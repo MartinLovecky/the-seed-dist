@@ -86,6 +86,7 @@
                 ].forEach(res => {
                     const w = document.createElement("div");
                     w.className = K.resWrap;
+                    w.dataset.res = res.key;
 
                     const lbl = document.createElement("div");
                     lbl.className = K.resLabel;
@@ -94,6 +95,7 @@
                     const inp = document.createElement("input");
                     inp.type = "number";
                     inp.className = K.resInput;
+
                     inp.min = "0";
                     inp.max = "9999999";
                     inp.value = preset[res.key] ?? 0;

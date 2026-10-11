@@ -781,73 +781,169 @@ CSS.bob = /* css */`
     `;
 
 CSS.presets = /* css */`
-        .mp-page { display:flex; flex-direction:column; height:100%; }
-        .mp-scroll {
-            flex:1; overflow-y:auto; padding:0 2px;
-            scrollbar-width:thin; scrollbar-color:rgba(110,70,20,.3) transparent;
-        }
-        .mp-scroll::-webkit-scrollbar { width:5px; }
-        .mp-scroll::-webkit-scrollbar-thumb { background:rgba(110,70,20,.3); border-radius:3px; }
-        .mp-card {
-            display:flex; align-items:center; gap:8px;
-            padding:7px 8px; margin-bottom:5px;
-            background:rgba(255,255,255,.12);
-            border:1px solid rgba(110,70,20,.14); border-radius:3px;
-        }
-        .mp-card.mp-disabled { opacity:.4; }
-        .mp-seal {
-            width:18px; height:18px; border-radius:50%; flex-shrink:0;
-            border:1.5px solid rgba(110,70,20,.25);
-            display:flex; align-items:center; justify-content:center;
-            font-size:7px; color:rgba(110,70,20,.3);
-            background:rgba(255,255,255,.1); cursor:pointer; transition:all .18s;
-            font-family:'Georgia',serif;
-        }
-        .mp-seal.on {
-            background:radial-gradient(circle at 35% 32%,#7a3818,#361006);
-            border-color:#7a3010; color:rgba(255,210,170,.85);
-            box-shadow:0 0 5px rgba(110,40,10,.38);
-        }
-        .mp-name {
-            font-family:'Georgia',serif; font-size:10px; letter-spacing:.4px;
-            background:rgba(255,255,255,.18); border:1px solid rgba(110,70,20,.18);
-            border-radius:2px; color:#2a1606; width:52px; flex-shrink:0;
-            padding:3px 4px; text-align:center;
-        }
-        .mp-name:focus { outline:none; border-color:rgba(110,70,20,.5); background:rgba(255,255,255,.3); }
-        .mp-res-group { display:flex; gap:4px; flex:1; min-width:0; }
-        .mp-res-wrap { display:flex; flex-direction:column; gap:1px; flex:1; min-width:0; }
-        .mp-res-lbl { font-family:'Georgia',serif; font-style:italic; font-size:8px; color:#8a6030; text-align:center; }
-        .mp-res-inp {
-            font-family:'Georgia',serif; font-size:11px;
-            background:rgba(255,255,255,.18); border:1px solid rgba(110,70,20,.15);
-            border-radius:2px; color:#2a1606; width:100%; padding:3px 3px;
-            text-align:center; min-width:0;
-        }
-        .mp-res-inp:focus { outline:none; border-color:rgba(110,70,20,.5); background:rgba(255,255,255,.3); }
-        .mp-all-lbl {
-            font-family:'Georgia',serif; font-style:italic;
-            font-size:10px; color:#8a6030; flex:1; text-align:center;
-        }
-        .mp-del {
-            width:18px; height:18px; flex-shrink:0; cursor:pointer;
-            display:flex; align-items:center; justify-content:center;
-            font-size:12px; color:rgba(110,70,20,.35); border-radius:2px;
-            transition:all .15s;
-        }
-        .mp-del:hover { color:#8a1010; background:rgba(138,16,16,.08); }
-        .mp-add-btn {
-            display:flex; align-items:center; justify-content:center; gap:6px;
-            padding:7px; margin-top:4px; cursor:pointer;
-            border:1px dashed rgba(110,70,20,.3); border-radius:3px;
-        }
-        .mp-add-btn:hover { border-color:rgba(110,70,20,.6); color:#4a2810; background:rgba(255,255,255,.1); }
-        .mp-footer-note {
-            font-family:'Georgia',serif; font-style:italic;
-            font-size:9px; color:#9a7028; text-align:center;
-            padding:6px 0 2px; flex-shrink:0;
-        }
-    `;
+    .mp-page { display:flex; flex-direction:column; height:100%; }
+
+    /* ── Topbar (mirrors chapter I) ─────────────────────────── */
+    .mp-topbar {
+        display:flex; align-items:center; gap:14px;
+        padding-bottom:18px; margin-bottom:22px;
+        border-bottom:1px solid #1e2a3d;
+    }
+    .mp-logo {
+        width:46px; height:46px; border-radius:12px;
+        background: linear-gradient(135deg,#1e3a5f,#0f1f38);
+        border:1px solid #2b4364;
+        display:flex; align-items:center; justify-content:center;
+        font-size:22px; color:#7dd3fc;
+        box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .mp-title-block { flex:1; }
+    .mp-title {
+        font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
+        letter-spacing:.4px; color:#f1f5f9;
+    }
+    .mp-subtitle {
+        font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
+        letter-spacing:2px; color:#64748b; text-transform:uppercase; margin-top:2px;
+    }
+
+    /* ── Section label ─────────────────────────────────────── */
+    .mp-section-label {
+        font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+        letter-spacing:1.5px; color:#64748b; text-transform:uppercase;
+        margin-bottom:10px;
+    }
+
+    /* ── Scroll container ──────────────────────────────────── */
+    .mp-scroll {
+        flex:1; overflow-y:auto; padding-right:4px;
+        scrollbar-width:thin; scrollbar-color:#334155 transparent;
+        display:flex; flex-direction:column; gap:10px;
+    }
+    .mp-scroll::-webkit-scrollbar { width:6px; }
+    .mp-scroll::-webkit-scrollbar-thumb {
+        background:#334155; border-radius:3px;
+    }
+
+    /* ── Card ──────────────────────────────────────────────── */
+    .mp-card {
+        display:flex; align-items:center; gap:14px;
+        padding:14px 18px;
+        background: linear-gradient(180deg,#111c2e,#0e1828);
+        border:1px solid #1e2a3d; border-radius:12px;
+        transition:border-color .15s, background .15s;
+    }
+    .mp-card:hover { border-color:#2b4364; background: linear-gradient(180deg,#13223a,#101c30); }
+    .mp-card.mp-disabled { opacity:.45; }
+
+    /* ── Seal toggle (enable/disable) ──────────────────────── */
+    .mp-seal {
+        width:20px; height:20px; border-radius:6px; flex-shrink:0;
+        border:1px solid #3b4c61; background:#111c2d;
+        display:flex; align-items:center; justify-content:center;
+        font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;
+        color:#64748b; cursor:pointer;
+        transition:all .15s;
+    }
+    .mp-seal:hover { border-color:#64748b; }
+    .mp-seal.on {
+        border-color:#34d399; background:#064e3b; color:#a7f3d0;
+        box-shadow: 0 0 12px rgba(52,211,153,.15);
+    }
+
+    /* ── Name input ────────────────────────────────────────── */
+    .mp-name {
+        width:90px; flex-shrink:0;
+        padding:8px 10px;
+        background:#0b1626; border:1px solid #334155; border-radius:8px;
+        color:#e2e8f0;
+        font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+        text-align:center; outline:none;
+        transition:border-color .15s, box-shadow .15s;
+    }
+    .mp-name:focus {
+        border-color:#38bdf8;
+        box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+    }
+    .mp-name::placeholder { color:#475569; }
+
+    /* ── Resource group ────────────────────────────────────── */
+    .mp-res-group {
+        display:flex; gap:10px; flex:1; min-width:0;
+    }
+    .mp-res-wrap {
+        display:flex; flex-direction:column; gap:4px;
+        flex:1; min-width:0;
+    }
+    .mp-res-lbl {
+        font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+        letter-spacing:1.2px; color:#64748b; text-transform:uppercase;
+        text-align:center;
+    }
+    .mp-res-inp {
+        padding:8px 10px;
+        background:#0b1626; border:1px solid #334155; border-radius:8px;
+        color:#e2e8f0;
+        font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+        text-align:center; outline:none;
+        min-width:0; box-sizing:border-box;
+        transition:border-color .15s, box-shadow .15s;
+    }
+    .mp-res-inp:focus {
+        border-color:#38bdf8;
+        box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+    }
+    /* color accents per resource */
+    .mp-res-wrap[data-res="stone"] .mp-res-inp:focus { border-color:#94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.15); }
+    .mp-res-wrap[data-res="wood"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }
+    .mp-res-wrap[data-res="ore"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }
+
+    /* ── "All resources" label ─────────────────────────────── */
+    .mp-all-lbl {
+        flex:1;
+        font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
+        color:#94a3b8;
+        padding:8px 12px;
+        background: rgba(56,189,248,.06);
+        border:1px dashed rgba(56,189,248,.25);
+        border-radius:8px;
+        text-align:center;
+    }
+
+    /* ── Delete button ─────────────────────────────────────── */
+    .mp-del {
+        width:32px; height:32px; flex-shrink:0; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+        font-size:14px; color:#64748b; border-radius:8px;
+        transition:all .15s;
+    }
+    .mp-del:hover { color:#f87171; background: rgba(248,113,113,.1); }
+
+    /* ── Add button ────────────────────────────────────────── */
+    .mp-add-btn {
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        padding:16px; margin-top:6px; cursor:pointer;
+        background: transparent;
+        border:1px dashed #334155; border-radius:12px;
+        color:#94a3b8;
+        font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+        letter-spacing:.3px;
+        transition:all .15s;
+    }
+    .mp-add-btn:hover {
+        border-color:#38bdf8; color:#7dd3fc;
+        background: rgba(56,189,248,.06);
+    }
+
+    /* ── Footer note ──────────────────────────────────────── */
+    .mp-footer-note {
+        font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;
+        color:#64748b;
+        text-align:center;
+        padding:14px 0 2px;
+        flex-shrink:0;
+    }
+`;
 
 /** Inject a CSS block exactly once. */
 function injectCSS(id, text) {
@@ -2822,26 +2918,70 @@ const UI = {
     _renderMarketPresets(chapter, updateCbs, totalEl) {
         injectCSS("kes-preset-style", CSS.presets);
 
-        return BookShell.build({
-            page: "Chapter II — Market Presets · Page iii",
-            pageNum: "iii",
-            title: "Market Presets",
-            subtitle: "Configure thy swift resource dispatches — changes save immediately",
-            prev: MODULE_CHAPTER,
-            next: BOB_CHAPTER,
-            body: (content) => {
-                content.classList.add("mp-page");
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
 
-                const domain = Core.Features.createMarketPresetsDomain({
-                    kv: window.localStorage,
-                    emit: () => {
-                        window.dispatchEvent(new CustomEvent("seed-market-presets-changed"));
-                    },
-                });
+        const book = document.createElement('div');
+        book.className = 'sb-book';
 
-                Core.Features.renderMarketPresetsEditor(content, { domain, css: null });
+        const pages = document.createElement('div');
+        pages.className = 'sb-pages';
+        // Force dark bg regardless of parchment rules
+        pages.style.background = '#0b1220';
+        pages.style.border = '0';
+
+        const page = document.createElement('div');
+        page.className = 'sb-page sb-page-l';
+        page.style.cssText =
+            'display:flex;flex-direction:column;' +
+            'background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);' +
+            'padding:24px 28px 32px;border:0;color:#e5edf8;';
+
+        // ── Topbar ─────────────────────────────────────────────
+        const topbar = document.createElement('div');
+        topbar.className = 'mp-topbar';
+        topbar.innerHTML = `
+        <div class="mp-logo">🛒</div>
+        <div class="mp-title-block">
+            <div class="mp-title">Market Presets</div>
+            <div class="mp-subtitle">Configure · One-click dispatch</div>
+        </div>
+    `;
+        page.appendChild(topbar);
+
+        // ── Section label ──────────────────────────────────────
+        const sectionLabel = document.createElement('div');
+        sectionLabel.className = 'mp-section-label';
+        sectionLabel.textContent = 'Active presets — each appears as a button on the Market page';
+        page.appendChild(sectionLabel);
+
+        // ── Editor (produces .mp-page + .mp-scroll internally) ──
+        const editorHost = document.createElement('div');
+        editorHost.style.cssText = 'flex:1;display:flex;flex-direction:column;min-height:0;';
+        page.appendChild(editorHost);
+
+        const domain = Core.Features.createMarketPresetsDomain({
+            kv: window.localStorage,
+            emit: () => {
+                window.dispatchEvent(new CustomEvent("seed-market-presets-changed"));
             },
         });
+
+        Core.Features.renderMarketPresetsEditor(editorHost, { domain, css: null });
+
+        pages.appendChild(page);
+        book.appendChild(pages);
+        wrap.appendChild(book);
+
+        // ── Nav (uses existing BookShell) ──────────────────────
+        const nav = BookShell.nav({
+            page: "Chapter II — Market Presets · Page iii",
+            prev: MODULE_CHAPTER,
+            next: BOB_CHAPTER,
+        });
+        wrap.appendChild(nav);
+
+        return wrap;
     },
 
     _renderComingSoon(chapter, updateCbs, totalEl) {
