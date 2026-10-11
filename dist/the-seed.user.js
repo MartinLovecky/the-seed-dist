@@ -17666,6 +17666,61 @@
             }
         `;
     
+    // ── Modern command-center skin 
+    CSS.ui += /* css */`
+      #kes-overlay{backdrop-filter:blur(5px);background:rgba(3,8,15,.76);}
+      #kes-panel{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;filter:drop-shadow(0 30px 80px rgba(0,0,0,.68));}
+      .sb-book{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(148,163,184,.24),0 18px 60px rgba(0,0,0,.28);}
+      .sb-cover{width:18px!important;border:0!important;background:linear-gradient(180deg,#111c2d,#080f1b)!important;}
+      .sb-cover::before,.sb-cover::after{display:none;}
+      .sb-cover-l,.sb-cover-r{border-radius:0!important;}
+      .sb-spine{width:1px!important;padding:0!important;border:0!important;background:#334155!important;}
+      .sb-gem{display:none;}
+      .sb-pages{height:min(74vh,760px)!important;min-height:440px;border:0!important;background:#0b1220;}
+      .sb-page,.sb-page-l,.sb-page-r{padding:24px 26px 38px!important;background:linear-gradient(145deg,#111c2e,#0b1220 72%)!important;border:0!important;color:#e5edf8;}
+      .sb-page::before,.sb-page::after{display:none!important;}
+      .sb-page-title{font:700 16px/1.3 Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.2px!important;color:#f1f5f9!important;text-shadow:none!important;}
+      .sb-page-sub{font:400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif!important;font-style:normal!important;color:#91a4bd!important;}
+      .sb-page-hdr{text-align:left!important;padding:0 0 16px!important;margin-bottom:18px!important;}
+      .sb-page-hdr::after{left:0!important;right:0!important;background:linear-gradient(90deg,#38bdf8,rgba(56,189,248,.05))!important;}
+      .sb-group-hdr{border-color:#26364b!important;margin-bottom:8px!important;}
+      .sb-group-name{font:700 10px/1.4 Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:1.3px!important;color:#8fa8c7!important;}
+      .sb-group-rune{color:#38bdf8!important;opacity:1!important;}
+      .sb-group-ct{font:500 10px/1.4 Inter,ui-sans-serif,system-ui,sans-serif!important;color:#6ee7b7!important;font-style:normal!important;}
+      .sb-grid{gap:7px!important;}
+      .sb-mod{padding:10px 11px!important;gap:9px!important;border:1px solid #26364b!important;border-radius:9px!important;background:rgba(20,34,53,.78)!important;min-height:40px;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s!important;}
+      .sb-mod:hover{transform:translateY(-1px);border-color:#3b82a0!important;background:#172b42!important;box-shadow:0 5px 16px rgba(0,0,0,.18);}
+      .sb-mod-name,.sb-mod.is-on .sb-mod-name{font:500 12px/1.35 Inter,ui-sans-serif,system-ui,sans-serif!important;color:#b8c7da!important;}
+      .sb-mod.is-on{border-color:rgba(52,211,153,.42)!important;background:linear-gradient(110deg,rgba(16,74,66,.5),rgba(20,34,53,.86))!important;}
+      .sb-mod.is-on .sb-mod-name{color:#f0fdf4!important;}
+      .sb-seal{width:18px!important;height:18px!important;border-radius:6px!important;border:1px solid #3b4c61!important;background:#111c2d!important;color:#64748b!important;font:700 10px Inter,system-ui,sans-serif!important;}
+      .sb-mod.is-on .sb-seal{border-color:#34d399!important;background:#064e3b!important;color:#a7f3d0!important;box-shadow:none!important;}
+      .sb-note{font:400 10px/1.5 Inter,system-ui,sans-serif!important;color:#647b98!important;font-style:normal!important;}
+      .sb-nav{padding:12px 16px!important;background:#080f1b!important;border:1px solid #26364b!important;border-top:1px solid #26364b!important;border-radius:0 0 14px 14px!important;box-shadow:none!important;}
+      .sb-nav-title{font:700 11px Inter,system-ui,sans-serif!important;letter-spacing:.5px!important;color:#dbeafe!important;text-shadow:none!important;}
+      .sb-nav-page{font:400 10px Inter,system-ui,sans-serif!important;color:#7186a2!important;font-style:normal!important;}
+      .sb-nav-btn,.sb-size-btn{font:600 11px Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:#c4d5e9!important;background:#142237!important;border:1px solid #31445e!important;border-radius:7px!important;text-shadow:none!important;}
+      .sb-nav-btn:hover,.sb-size-btn:hover{background:#1b304a!important;border-color:#38bdf8!important;color:#f0f9ff!important;}
+      .sb-nav-btn.home,.sb-size-btn.active-2k{background:#123047!important;border-color:#0ea5e9!important;color:#bae6fd!important;}
+      #kes-fab{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#12243a,#08111f);border:1px solid #38bdf8;box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 0 4px rgba(56,189,248,.08);}
+      #kes-fab:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 5px rgba(56,189,248,.12);}
+      #kes-fab-icon{font:800 20px Inter,system-ui,sans-serif;color:#7dd3fc;text-shadow:none;}
+      #kes-fab-pulse{border-color:rgba(56,189,248,.22);}
+      #kes-size-toggle{font:600 10px Inter,system-ui,sans-serif;color:#94a3b8;background:#111c2d;border:1px solid #334155;border-radius:7px;padding:6px 10px;}
+      .dm-collapse,.dm-accordion{border:1px solid #26364b!important;border-radius:9px!important;background:rgba(17,28,45,.75)!important;}
+      .dm-collapse>summary,.dm-accordion summary{font:600 12px Inter,system-ui,sans-serif!important;color:#dbeafe!important;}
+      .dm-collapse-body,.dm-accordion .dm-key-list{color:#cbd5e1;}
+      .dm-search,.dm-filter{font:500 12px Inter,system-ui,sans-serif!important;color:#e2e8f0!important;background:#0b1626!important;border:1px solid #334155!important;border-radius:7px!important;}
+      .dm-search:focus,.dm-filter:focus{border-color:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.12);}
+      .dm-key-row{background:rgba(17,28,45,.6)!important;border-color:#1e293b!important;}
+      .dm-key-name{font-family:Inter,system-ui,sans-serif!important;color:#dbeafe!important;}
+      .dm-key-value{color:#94a3b8!important;}
+      #kes-id-warning{font:500 12px/1.5 Inter,system-ui,sans-serif!important;border-radius:10px!important;}
+      #kes-id-warning .seed-id-warn-text strong{font:700 13px Inter,system-ui,sans-serif!important;}
+      @media(max-width:760px){#kes-panel{width:98vw!important;max-width:98vw!important;} .sb-cover{display:none!important;} .sb-pages{height:72vh!important;min-height:360px!important;} .sb-page,.sb-page-l,.sb-page-r{padding:18px 14px 32px!important;} .sb-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;} .sb-nav{padding:9px!important;gap:6px;} .sb-nav-btn{padding:6px 9px!important;} }
+      @media(prefers-reduced-motion:reduce){#kes-panel,.sb-mod,.sb-page,#kes-fab{transition:none!important;animation:none!important;}}
+    `;
+    
     CSS.tower = /* css */`
             /* Hide module FABs */
             #am_fab,#seed_attackspam_toggle,#seed_spy_toggle,
@@ -18481,12 +18536,18 @@
     
             const fab = document.createElement("div");
             fab.id = "kes-fab";
-            fab.title = "The Seed – Click to open grimoire";
+            fab.title = "The Seed – Open command center";
+            fab.setAttribute("role", "button");
+            fab.setAttribute("tabindex", "0");
+            fab.setAttribute("aria-label", "Open The Seed command center");
             fab.innerHTML =
                 `<span id="kes-fab-icon">S</span>` +
                 `<span id="kes-fab-pulse"></span>` +
                 `<span id="kes-fab-warn"></span>`;
             fab.addEventListener("click", () => this.open());
+            fab.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); this.open(); }
+            });
     
             const overlay = document.createElement("div");
             overlay.id = "kes-overlay";
@@ -18515,6 +18576,12 @@
             root.appendChild(overlay);
             root.appendChild(panel);
             document.body.appendChild(root);
+            if (!this._keyboardHandlerInstalled) {
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && this.isOpen) this.close();
+                });
+                this._keyboardHandlerInstalled = true;
+            }
         },
     
         // ── Open ──────────────────────────────────────────────────────────
