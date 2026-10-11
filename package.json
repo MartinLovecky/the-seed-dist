@@ -1,0 +1,15 @@
+{
+    "name": "the-seed",
+    "version": "4.0.0",
+    "private": true,
+    "scripts": {
+        "build": "node build/build.js",
+        "watch": "node build/watch.js"
+    },
+    "description": "",
+    "main": "main.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs"
+}
