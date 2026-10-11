@@ -396,7 +396,6 @@ CSS.ui = /* css */`
         }
     `;
 
-// ── Modern command-center skin 
 CSS.ui += /* css */`
   #kes-overlay{backdrop-filter:blur(5px);background:rgba(3,8,15,.76);}
   #kes-panel{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;filter:drop-shadow(0 30px 80px rgba(0,0,0,.68));}
@@ -449,6 +448,215 @@ CSS.ui += /* css */`
   #kes-id-warning .seed-id-warn-text strong{font:700 13px Inter,system-ui,sans-serif!important;}
   @media(max-width:760px){#kes-panel{width:98vw!important;max-width:98vw!important;} .sb-cover{display:none!important;} .sb-pages{height:72vh!important;min-height:360px!important;} .sb-page,.sb-page-l,.sb-page-r{padding:18px 14px 32px!important;} .sb-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;} .sb-nav{padding:9px!important;gap:6px;} .sb-nav-btn{padding:6px 9px!important;} }
   @media(prefers-reduced-motion:reduce){#kes-panel,.sb-mod,.sb-page,#kes-fab{transition:none!important;animation:none!important;}}
+`;
+
+CSS.ui += /* css */`
+/* ═══════════════════════════════════════════════════════════
+   Modern dashboard skin — applied only to Chapter I
+   ═══════════════════════════════════════════════════════════ */
+
+#kes-panel.seed-modern .sb-book {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(148,163,184,.18), 0 24px 80px rgba(0,0,0,.55);
+}
+#kes-panel.seed-modern .sb-cover { display: none; }
+#kes-panel.seed-modern .sb-spine { display: none; }
+#kes-panel.seed-modern .sb-pages {
+  height: min(80vh, 860px) !important;
+  border: 0 !important;
+  background: #0b1220;
+}
+#kes-panel.seed-modern .sb-page,
+#kes-panel.seed-modern .sb-page-l,
+#kes-panel.seed-modern .sb-page-r {
+  background: linear-gradient(180deg,#0b1220 0%,#0a101c 100%) !important;
+  padding: 24px 28px 32px !important;
+  border: 0 !important;
+  color: #e5edf8;
+}
+#kes-panel.seed-modern .sb-page::before,
+#kes-panel.seed-modern .sb-page::after { display: none !important; }
+#kes-panel.seed-modern .sb-corner,
+#kes-panel.seed-modern .sb-rune { display: none !important; }
+
+/* ── Top bar (branding) ───────────────────────────────────── */
+#kes-panel.seed-modern .sc-topbar {
+  display:flex; align-items:center; gap:14px;
+  padding-bottom:18px; margin-bottom:22px;
+  border-bottom:1px solid #1e2a3d;
+}
+#kes-panel.seed-modern .sc-logo {
+  width:46px; height:46px; border-radius:12px;
+  background: linear-gradient(135deg,#1e3a5f,#0f1f38);
+  border:1px solid #2b4364;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; color:#7dd3fc;
+  box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);
+}
+#kes-panel.seed-modern .sc-title-block { flex:1; }
+#kes-panel.seed-modern .sc-title {
+  font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.4px; color:#f1f5f9;
+}
+#kes-panel.seed-modern .sc-subtitle {
+  font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:2px; color:#64748b; text-transform:uppercase; margin-top:2px;
+}
+#kes-panel.seed-modern .sc-online {
+  font: 700 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:1.5px;
+  color:#4ade80;
+  background: rgba(34,197,94,.1);
+  border: 1px solid rgba(34,197,94,.3);
+  padding: 6px 12px; border-radius: 999px;
+  display:flex; align-items:center; gap:6px;
+}
+#kes-panel.seed-modern .sc-online::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:#22c55e; box-shadow: 0 0 8px #22c55e;
+}
+
+/* ── Stat cards ───────────────────────────────────────────── */
+#kes-panel.seed-modern .sc-stats {
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  gap:12px; margin-bottom:20px;
+}
+#kes-panel.seed-modern .sc-stat {
+  background: linear-gradient(180deg,#111c2e,#0e1828);
+  border:1px solid #1e2a3d; border-radius:12px;
+  padding:16px 18px;
+}
+#kes-panel.seed-modern .sc-stat-label {
+  font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:1.5px; color:#64748b; text-transform:uppercase;
+  margin-bottom:10px;
+}
+#kes-panel.seed-modern .sc-stat-value {
+  font: 700 30px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#f1f5f9; letter-spacing:-.5px;
+}
+#kes-panel.seed-modern .sc-stat-foot {
+  font: 500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#475569; margin-top:6px;
+}
+#kes-panel.seed-modern .sc-stat.enabled .sc-stat-value { color:#4ade80; }
+#kes-panel.seed-modern .sc-stat.disabled .sc-stat-value { color:#64748b; }
+
+/* ── Search bar ───────────────────────────────────────────── */
+#kes-panel.seed-modern .sc-search-wrap {
+  position:relative; margin-bottom:16px;
+}
+#kes-panel.seed-modern .sc-search-icon {
+  position:absolute; left:16px; top:50%; transform:translateY(-50%);
+  color:#475569; font-size:14px; pointer-events:none;
+}
+#kes-panel.seed-modern .sc-search {
+  width:100%; box-sizing:border-box;
+  padding:13px 80px 13px 42px;
+  background:#0e1828;
+  border:1px solid #1e2a3d; border-radius:10px;
+  color:#e2e8f0;
+  font: 500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  outline:none; transition:border-color .15s, box-shadow .15s;
+}
+#kes-panel.seed-modern .sc-search::placeholder { color:#475569; }
+#kes-panel.seed-modern .sc-search:focus {
+  border-color:#38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+}
+#kes-panel.seed-modern .sc-search-hint {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#475569; letter-spacing:.5px;
+  padding:4px 8px; background:#111c2e;
+  border:1px solid #1e2a3d; border-radius:6px;
+}
+
+/* ── Filter chips ─────────────────────────────────────────── */
+#kes-panel.seed-modern .sc-chips {
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;
+}
+#kes-panel.seed-modern .sc-chip {
+  padding:8px 16px; border-radius:999px;
+  background:#0e1828; border:1px solid #1e2a3d;
+  color:#94a3b8;
+  font: 600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.3px;
+  cursor:pointer; transition:all .15s;
+}
+#kes-panel.seed-modern .sc-chip:hover {
+  border-color:#334155; color:#cbd5e1;
+}
+#kes-panel.seed-modern .sc-chip.active {
+  background: rgba(56,189,248,.12);
+  border-color:#38bdf8; color:#7dd3fc;
+}
+
+/* ── Module list ──────────────────────────────────────────── */
+#kes-panel.seed-modern .sc-list {
+  display:flex; flex-direction:column; gap:10px;
+  overflow-y:auto; padding-right:4px;
+  scrollbar-width:thin; scrollbar-color:#334155 transparent;
+}
+#kes-panel.seed-modern .sc-list::-webkit-scrollbar { width:6px; }
+#kes-panel.seed-modern .sc-list::-webkit-scrollbar-thumb {
+  background:#334155; border-radius:3px;
+}
+#kes-panel.seed-modern .sc-mod {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px;
+  background: linear-gradient(180deg,#111c2e,#0e1828);
+  border:1px solid #1e2a3d; border-radius:12px;
+  cursor:pointer; transition:all .15s;
+}
+#kes-panel.seed-modern .sc-mod:hover {
+  border-color:#2b4364;
+  background: linear-gradient(180deg,#13223a,#101c30);
+}
+#kes-panel.seed-modern .sc-mod.is-on {
+  border-color: rgba(74,222,128,.25);
+}
+#kes-panel.seed-modern .sc-mod-icon {
+  width:42px; height:42px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg,#1e3a5f,#0f1f38);
+  border:1px solid #2b4364;
+  color:#7dd3fc; font-size:18px; flex-shrink:0;
+}
+#kes-panel.seed-modern .sc-mod.is-on .sc-mod-icon {
+  background: linear-gradient(135deg,#14532d,#052e16);
+  border-color: rgba(74,222,128,.35);
+  color:#4ade80;
+}
+#kes-panel.seed-modern .sc-mod-info { flex:1; min-width:0; }
+#kes-panel.seed-modern .sc-mod-name {
+  font: 600 14px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#e2e8f0; margin-bottom:3px;
+}
+#kes-panel.seed-modern .sc-mod-desc {
+  font: 400 11.5px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#64748b;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#kes-panel.seed-modern .sc-mod-badge {
+  padding:6px 14px; border-radius:999px; flex-shrink:0;
+  font: 700 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.6px; text-transform:uppercase;
+}
+#kes-panel.seed-modern .sc-mod.is-on .sc-mod-badge {
+  background: rgba(34,197,94,.12);
+  color:#4ade80; border:1px solid rgba(34,197,94,.25);
+}
+#kes-panel.seed-modern .sc-mod:not(.is-on) .sc-mod-badge {
+  background: rgba(100,116,139,.1);
+  color:#64748b; border:1px solid #1e2a3d;
+}
+#kes-panel.seed-modern .sc-empty {
+  text-align:center; padding:60px 20px;
+  font: 500 13px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;
+  color:#475569;
+}
 `;
 
 CSS.tower = /* css */`
@@ -1114,7 +1322,8 @@ const UI = {
     _dmSearch: '',
     _dmFilter: 'all',
     _dmInitialized: false,
-
+    _scSearch: '',
+    _scChip: 'all',
     // Caching for book render
     _cachedBook: null,
     _cachedChapter: null,
@@ -1345,7 +1554,7 @@ const UI = {
         if (!panel) return;
 
         const currentSize = Storage.get("uiSize", "size-1080");
-
+        panel.classList.toggle('seed-modern', this.currentChapter === 0);
         // If Data Management is already built, just refresh the key list
         if (this.currentChapter === DATA_CHAPTER && this._dmInitialized) {
             this._refreshDataManagementList();
@@ -1457,191 +1666,237 @@ const UI = {
 
     // ── Modules spread ────────────────────────────────────
     _renderModulesSpread(updateCbs, totalEl) {
-        // 1. Build dynamic groups from modules
-        const groupsMap = new Map();
-        for (const mod of Modules.registry.values()) {
-            const gid = mod.group && MODULE_GROUPS[mod.group] ? mod.group : 'other';
-            if (!groupsMap.has(gid)) {
-                groupsMap.set(gid, {
-                    ids: [],
-                    groupDef: MODULE_GROUPS[gid] || MODULE_GROUPS.other
-                });
-            }
-            groupsMap.get(gid).ids.push(mod.id);
-        }
-        // 2. Order groups according to catalogue order
-        const groupEntries = [...groupsMap.entries()]
-            .sort((a, b) => (a[1].groupDef.order || 99) - (b[1].groupDef.order || 99));
+        // Modern dashboard layout
+        const allMods = Array.from(Modules.registry.values());
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
 
-        // 3. Split into left/right pages
-        const RIGHT_ORDER = ['map', 'other'];
+        const book = document.createElement('div');
+        book.className = 'sb-book';
 
-        const leftGroups = groupEntries.filter(([gid]) => !RIGHT_ORDER.includes(gid));
-        const rightGroups = groupEntries
-            .filter(([gid]) => RIGHT_ORDER.includes(gid))
-            .sort((a, b) => RIGHT_ORDER.indexOf(a[0]) - RIGHT_ORDER.indexOf(b[0]));
+        const pages = document.createElement('div');
+        pages.className = 'sb-pages';
 
-        // --- Build the DOM (book, pages, etc.) ---
-        const wrap = document.createElement("div");
-        wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
-        const book = document.createElement("div");
-        book.className = "sb-book";
+        const page = document.createElement('div');
+        page.className = 'sb-page sb-page-l';
+        page.style.cssText = 'display:flex;flex-direction:column;';
 
-        const coverL = document.createElement("div");
-        coverL.className = "sb-cover sb-cover-l";
+        // ── Topbar ─────────────────────────────────────────────
+        const topbar = document.createElement('div');
+        topbar.className = 'sc-topbar';
+        topbar.innerHTML = `
+        <div class="sc-logo">⟠</div>
+        <div class="sc-title-block">
+            <div class="sc-title">THE SEED</div>
+            <div class="sc-subtitle">Strategy Control Center</div>
+        </div>
+        <div class="sc-online">ONLINE</div>
+    `;
+        page.appendChild(topbar);
 
-        const pages = document.createElement("div");
-        pages.className = "sb-pages";
+        // ── Stat cards ─────────────────────────────────────────
+        const total = allMods.length;
+        const enabled = allMods.filter(m => Modules.isEnabled(m.id)).length;
+        const disabled = total - enabled;
 
-        // LEFT PAGE
-        const pageL = document.createElement("div");
-        pageL.className = "sb-page sb-page-l";
-        pageL.innerHTML = `
-            <svg class="sb-corner tl" viewBox="0 0 68 68" fill="none">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <svg class="sb-corner tr" viewBox="0 0 68 68" fill="none" style="top:4px;right:4px;transform:scaleX(-1)">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <svg class="sb-corner bl" viewBox="0 0 68 68" fill="none" style="bottom:4px;left:4px;transform:scaleY(-1)">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <div class="sb-rune" style="bottom:38px;right:16px;">${this._runeSVG(100, 0.04)}</div>
-            `;
-        const contentL = document.createElement("div");
-        contentL.className = "sb-content";
+        const stats = document.createElement('div');
+        stats.className = 'sc-stats';
+        stats.innerHTML = `
+        <div class="sc-stat">
+            <div class="sc-stat-label">Total</div>
+            <div class="sc-stat-value">${total}</div>
+            <div class="sc-stat-foot">Modules</div>
+        </div>
+        <div class="sc-stat enabled">
+            <div class="sc-stat-label">Enabled</div>
+            <div class="sc-stat-value">${enabled}</div>
+            <div class="sc-stat-foot">Active</div>
+        </div>
+        <div class="sc-stat disabled">
+            <div class="sc-stat-label">Disabled</div>
+            <div class="sc-stat-value">${disabled}</div>
+            <div class="sc-stat-foot">Inactive</div>
+        </div>
+    `;
+        page.appendChild(stats);
 
-        const hdrL = document.createElement("div");
-        hdrL.className = "sb-page-hdr";
-        hdrL.innerHTML = `<div class="sb-page-title">Enchantments</div><div class="sb-page-sub">The foundational &amp; martial rites</div>`;
-        contentL.appendChild(hdrL);
-
-        const groupsWrapL = document.createElement("div");
-        groupsWrapL.className = "sb-groups-wrap";
-        leftGroups.forEach(([gid, { ids, groupDef }]) => {
-            const grp = this._makeGroup({
-                ...groupDef,
-                ids: ids
-            }, updateCbs);
-            if (grp) groupsWrapL.appendChild(grp);
+        updateCbs.push(() => {
+            const e = allMods.filter(m => Modules.isEnabled(m.id)).length;
+            const t = allMods.length;
+            stats.querySelector('.sc-stat.enabled .sc-stat-value').textContent = e;
+            stats.querySelector('.sc-stat.disabled .sc-stat-value').textContent = t - e;
         });
-        contentL.appendChild(groupsWrapL);
 
-        const orn = document.createElement("div");
-        orn.className = "sb-ornament";
-        orn.innerHTML = this._ornamentSVG();
-        contentL.appendChild(orn);
+        // ── Search ─────────────────────────────────────────────
+        const searchWrap = document.createElement('div');
+        searchWrap.className = 'sc-search-wrap';
+        searchWrap.innerHTML = `
+        <span class="sc-search-icon">🔍</span>
+        <input type="text" class="sc-search" placeholder="Search modules by name or description…" value="${this._scSearch || ''}">
+        <span class="sc-search-hint">Ctrl K</span>
+    `;
+        page.appendChild(searchWrap);
 
-        const actRow = document.createElement("div");
-        actRow.style.cssText =
-            "display:flex;justify-content:center;gap:10px;padding-top:4px;position:relative;z-index:1;flex-shrink:0;";
-        const resetBtn = document.createElement("button");
-        resetBtn.className = "sb-btn";
-        resetBtn.textContent = "Restore All";
-        resetBtn.addEventListener("click", () => {
+        const searchInput = searchWrap.querySelector('.sc-search');
+        searchInput.addEventListener('input', () => {
+            this._scSearch = searchInput.value.toLowerCase();
+            this._renderModuleList(listContainer);
+        });
+        // Ctrl+K focus
+        if (!this._scKeyHandler) {
+            this._scKeyHandler = (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && this.isOpen) {
+                    e.preventDefault();
+                    const inp = document.querySelector('#kes-panel .sc-search');
+                    if (inp) inp.focus();
+                }
+            };
+            document.addEventListener('keydown', this._scKeyHandler);
+        }
+
+        // ── Filter chips ───────────────────────────────────────
+        const chips = document.createElement('div');
+        chips.className = 'sc-chips';
+        const chipDefs = [
+            { id: 'all', label: 'All modules' },
+            { id: 'combat', label: 'Combat' },
+            { id: 'map', label: 'Map' },
+            { id: 'premium', label: 'Premium' },
+            { id: 'other', label: 'Utilities' },
+        ];
+        chipDefs.forEach(c => {
+            const chip = document.createElement('button');
+            chip.className = 'sc-chip' + (this._scChip === c.id ? ' active' : '');
+            chip.textContent = c.label;
+            chip.addEventListener('click', () => {
+                this._scChip = c.id;
+                chips.querySelectorAll('.sc-chip').forEach(el => el.classList.remove('active'));
+                chip.classList.add('active');
+                this._renderModuleList(listContainer);
+            });
+            chips.appendChild(chip);
+        });
+        page.appendChild(chips);
+
+        // ── Module list ────────────────────────────────────────
+        const listContainer = document.createElement('div');
+        listContainer.className = 'sc-list';
+        page.appendChild(listContainer);
+
+        this._renderModuleList(listContainer);
+
+        // ── Bottom actions ────────────────────────────────────
+        const actRow = document.createElement('div');
+        actRow.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;padding-top:14px;flex-shrink:0;';
+        const resetBtn = document.createElement('button');
+        resetBtn.className = 'sb-btn';
+        resetBtn.textContent = 'Restore All';
+        resetBtn.addEventListener('click', () => {
             Storage.del(Modules.settingsKey);
-            Modules._cachedSettings = null; // clear cache
+            Modules._cachedSettings = null;
             this.render();
             Modules.runAll(buildContext());
         });
-        const closeBtn = document.createElement("button");
-        closeBtn.className = "sb-btn";
-        closeBtn.textContent = "✕ Seal";
-        closeBtn.addEventListener("click", () => this.close());
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'sb-btn';
+        closeBtn.textContent = '✕ Seal';
+        closeBtn.addEventListener('click', () => this.close());
         actRow.appendChild(resetBtn);
         actRow.appendChild(closeBtn);
-        contentL.appendChild(actRow);
+        page.appendChild(actRow);
 
-        pageL.appendChild(contentL);
-        const pgnumL = document.createElement("div");
-        pgnumL.className = "sb-pgnum l";
-        pgnumL.textContent = "i";
-        pageL.appendChild(pgnumL);
-
-        // RIGHT PAGE
-        const pageR = document.createElement("div");
-        pageR.className = "sb-page sb-page-r";
-        pageR.innerHTML = `
-            <svg class="sb-corner tl" viewBox="0 0 68 68" fill="none">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <svg class="sb-corner tr" viewBox="0 0 68 68" fill="none" style="top:4px;right:4px;transform:scaleX(-1)">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <svg class="sb-corner br" viewBox="0 0 68 68" fill="none" style="bottom:4px;right:4px;transform:scale(-1,-1)">${this._cornerSVG()
-                .replace(/<svg[^>]*>/, "")
-                .replace("</svg>", "")}</svg>
-            <div class="sb-rune" style="top:50%;left:50%;transform:translate(-50%,-50%);">${this._runeSVG(200, 0.038)}</div>
-            `;
-
-        const contentR = document.createElement("div");
-        contentR.className = "sb-content";
-
-        const hdrR = document.createElement("div");
-        hdrR.className = "sb-page-hdr";
-        hdrR.innerHTML = `<div class="sb-page-title">Enchantments</div><div class="sb-page-sub">The arcane &amp; cartographic rites</div>`;
-        contentR.appendChild(hdrR);
-
-        const groupsWrapR = document.createElement("div");
-        groupsWrapR.className = "sb-groups-wrap";
-        groupsWrapR.style.flex = "0 0 auto";
-
-        rightGroups.forEach(([gid, { ids, groupDef }]) => {
-            const grp = this._makeGroup({ ...groupDef, ids }, updateCbs);
-            if (grp) {
-                if (gid === 'other') grp.style.marginTop = "12px";
-                groupsWrapR.appendChild(grp);
-            }
-        });
-
-        contentR.appendChild(groupsWrapR);
-
-        const shieldWrap = document.createElement("div");
-        shieldWrap.style.cssText =
-            "flex:1;display:flex;align-items:center;justify-content:center;" +
-            "position:relative;z-index:1;min-height:0;min-width:0;overflow:hidden;";
-        shieldWrap.innerHTML = this._shieldSVG();
-        contentR.appendChild(shieldWrap);
-
-        totalEl.style.cssText =
-            "font-family:'Georgia',serif;font-style:italic;font-size:10px;color:#9a7028;text-align:center;flex-shrink:0;padding-top:2px;";
-        contentR.appendChild(totalEl);
-
-        pageR.appendChild(contentR);
-        const pgnumR = document.createElement("div");
-        pgnumR.className = "sb-pgnum r";
-        pgnumR.textContent = "ii";
-        pageR.appendChild(pgnumR);
-
-        const spine = document.createElement("div");
-        spine.className = "sb-spine";
-        spine.innerHTML = `
-                <div class="sp-gem"></div>
-                <div class="sp-clasp"></div>
-                <div class="sp-gem"></div>
-                <div class="sp-clasp"></div>
-                <div class="sp-gem"></div>
-            `;
-
-        pages.append(pageL, spine, pageR);
-
-        const coverR = document.createElement("div");
-        coverR.className = "sb-cover sb-cover-r";
-        book.innerHTML = '';
-        book.append(coverL, pages, coverR);
+        pages.appendChild(page);
+        book.appendChild(pages);
         wrap.appendChild(book);
 
-        // NAV
+        // Nav (keeps same nav as before)
         const nav = BookShell.nav({
             page: 'Chapter I — The Enchantments · Pages i–ii',
             prev: null,
             next: MARKET_CHAPTER,
             home: false,
         });
-
         wrap.appendChild(nav);
 
         return wrap;
+    },
+
+    _renderModuleList(container) {
+        const allMods = Array.from(Modules.registry.values());
+        const q = (this._scSearch || '').trim();
+        const chip = this._scChip || 'all';
+
+        const iconFor = (mod) => {
+            const g = mod.group || 'other';
+            return { standard: '✦', combat: '⚔', map: '✧', premium: '✪', other: '⚒' }[g] || '·';
+        };
+
+        const filtered = allMods.filter(m => {
+            if (chip !== 'all' && (m.group || 'other') !== chip) return false;
+            if (!q) return true;
+            const hay = `${m.title || ''} ${m.description || ''}`.toLowerCase();
+            return hay.includes(q);
+        });
+
+        container.innerHTML = '';
+
+        if (!filtered.length) {
+            const empty = document.createElement('div');
+            empty.className = 'sc-empty';
+            empty.textContent = 'No modules match your search.';
+            container.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach(m => {
+            const on = Modules.isEnabled(m.id);
+            const row = document.createElement('div');
+            row.className = 'sc-mod' + (on ? ' is-on' : '');
+            row.dataset.modId = m.id;
+
+            const icon = document.createElement('div');
+            icon.className = 'sc-mod-icon';
+            icon.textContent = iconFor(m);
+
+            const info = document.createElement('div');
+            info.className = 'sc-mod-info';
+            const nameEl = document.createElement('div');
+            nameEl.className = 'sc-mod-name';
+            nameEl.textContent = m.title || m.id;
+            const descEl = document.createElement('div');
+            descEl.className = 'sc-mod-desc';
+            descEl.textContent = m.description || '';
+            info.appendChild(nameEl);
+            info.appendChild(descEl);
+
+            const badge = document.createElement('div');
+            badge.className = 'sc-mod-badge';
+            badge.textContent = on ? 'Enabled' : 'Disabled';
+
+            row.appendChild(icon);
+            row.appendChild(info);
+            row.appendChild(badge);
+
+            row.addEventListener('click', () => {
+                Modules.toggle(m.id);
+                const nowOn = Modules.isEnabled(m.id);
+                row.classList.toggle('is-on', nowOn);
+                badge.textContent = nowOn ? 'Enabled' : 'Disabled';
+
+                // Update stat cards
+                const e = allMods.filter(x => Modules.isEnabled(x.id)).length;
+                const t = allMods.length;
+                const stats = document.querySelector('#kes-panel .sc-stats');
+                if (stats) {
+                    stats.querySelector('.sc-stat.enabled .sc-stat-value').textContent = e;
+                    stats.querySelector('.sc-stat.disabled .sc-stat-value').textContent = t - e;
+                }
+
+                Modules.runAll(buildContext());
+            });
+
+            container.appendChild(row);
+        });
     },
 
     // ── Flip to chapter ───────────────────────────────────────────────
