@@ -1,7 +1,8 @@
+// packages/modules/settlement-navigator.js
 let _settlementNavigatorFeature = null;
 
 Modules.register({
-    id: "settlementNavigator",
+    id: "settlement-navigator",
     title: "Settlement Navigator",
     group: "standard",
     description: "Prev/next settlement navigation bar",

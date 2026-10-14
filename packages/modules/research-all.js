@@ -1,7 +1,8 @@
+// packages/modules/research-all.js
 let _researchAllFeature = null;
 
 Modules.register({
-    id: "researchAll",
+    id: "research-all",
     title: "Research All",
     group: "other",
     description: "Adds a 'Research All' button to the barracks",

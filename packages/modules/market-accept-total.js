@@ -1,7 +1,8 @@
+// packages/modules/market-accept-total.js
 let _marketAcceptTotalFeature = null;
 
 Modules.register({
-    id: "marketAcceptTotal",
+    id: "market-accept-total",
     title: "Market Accept Totals",
     group: "other",
     description: "Displays totals on the market accept page.",

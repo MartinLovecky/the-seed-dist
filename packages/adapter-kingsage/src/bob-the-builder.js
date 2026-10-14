@@ -1,3 +1,4 @@
+// packages/adapter-kingsage/scr/bob-the-builder.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -55,6 +56,7 @@
     const ICON_DELETE = "❌";
 
     const EXCL = "!";
+    const NO_EXCL = "";
     const SPRTR = "&";
     const ITEM_SPRTR = "=";
     const SETT_SPRTR = "|";
@@ -478,12 +480,25 @@
         constructor(domain, txt) {
             this.unknownLanguage = "unknownLanguage";
             this.unknownSomething = "???";
-            this.languageIndex = { unknownLanguage: "en", org: "en", sk: "sk" };
+            this.languageIndex = {
+                unknownLanguage: "en",
+                org: "en",
+                com: "en",
+                sk: "cz",
+                cs: "cs",
+                cz: "cz",
+            };
             this._txt = txt;
-            const m = domain.match(/\.([a-z]{2,6})$/i);
-            const n = m && this.languageIndex[m[1]] ? m[1] : this.unknownLanguage;
-            this.automaticLanguageID = n;
-            this.languageID = n;
+            const langID = this._detectLanguageID(domain);
+            this.automaticLanguageID = langID;
+            this.languageID = langID;
+        }
+        _detectLanguageID(domain) {
+            const h = String(domain || "").toLowerCase();
+            // KingsAge uses both *.kingsage.<ccTLD> and *.kingsage.gameforge.com.
+            if (h.endsWith(".kingsage.cz") || h.endsWith(".cz")) return "cz";
+            if (h.endsWith(".kingsage.sk") || h.endsWith(".sk")) return "sk";
+            return this.unknownLanguage;
         }
         setLanguage(lang) {
             if (!lang || lang === "-") return;
@@ -1099,7 +1114,7 @@
                 const stopSpan = document.createElement("span");
                 stopSpan.textContent = wb.isOvertakeble() ? ICON_UNLOCK : ICON_LOCK;
                 stopSpan.title = wb.isOvertakeble() ? "Unlocked – click to lock" : "Locked – click to unlock";
-                stopSpan.className = "bob-seal " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
+                stopSpan.className = "bob-inline-pill " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
                 aNode.appendChild(stopSpan);
                 aNode.addEventListener("click", function () {
                     const n = 1 * this.id.replace(RxR_overtake, "");
@@ -1114,7 +1129,7 @@
                 aNode.id = RxR_repeat + i;
                 const repSpan = document.createElement("span");
                 repSpan.textContent = ICON_REPEAT;
-                repSpan.className = "bob-seal " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
+                repSpan.className = "bob-inline-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
                 repSpan.title = wb.buildAutomatically()
                     ? "Repeat active – click to disable"
                     : "Repeat inactive – click to enable";
@@ -1178,7 +1193,7 @@
         RESOURCES, RES_IMG,
         ICON_ARROW_DOWN, ICON_ARROW_UP, ICON_LOCK, ICON_UNLOCK,
         ICON_MAN_AT_WORK, ICON_REPEAT, ICON_DELETE,
-        EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
+        EXCL, NO_EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
         AT_END, NO_SETT, MS_OF_DAY, BUILD_PARAM,
 
         // styles

@@ -1,7 +1,8 @@
+// packages/modules/bob-the-builder.js
 let _bobTheBuilderFeature = null;
 
 Modules.register({
-    id: "bobTheBuilder",
+    id: "bob-the-builder",
     title: "Bob the Builder",
     group: "other",
     description: "Virtual auto-build queue",
@@ -22,24 +23,47 @@ Modules.register({
         },
     },
 
-    // Eagerly init the feature so window.__SEED_BobBuilder_Opts
-    // is available before the user opens Chapter III.
     init() {
         if (_bobTheBuilderFeature) return;
 
-        // Inject STRUCTURE + TRANSLATIONS into the adapter/feature
-        // before the feature reads them.
+        const adapter = Core.Adapter
+            && Core.Adapter.KingAge
+            && Core.Adapter.KingAge.bobTheBuilder;
         const STRUCTURE = Core.Features.BobBuilderStructure;
         const TRANSLATIONS = Core.Features.BobBuilderTranslations;
 
-        _bobTheBuilderFeature = Core.Features.createBobTheBuilderFeature({
-            adapter: Core.Adapter.KingAge.bobTheBuilder,
-            storage: Storage,
-            modules: Modules,
-        });
+        if (!adapter) {
+            console.error("[Bob] adapter not loaded yet — aborting init");
+            return;
+        }
+        if (!STRUCTURE) {
+            console.error("[Bob] STRUCTURE not loaded yet — aborting init");
+            return;
+        }
+        if (typeof Core.Features.createBobTheBuilderFeature !== "function") {
+            console.error("[Bob] feature factory not loaded yet — aborting init");
+            return;
+        }
 
-        _bobTheBuilderFeature.setStructure(STRUCTURE);
-        Core.Features.setBobBuilderTranslations(TRANSLATIONS);
+        try {
+            _bobTheBuilderFeature = Core.Features.createBobTheBuilderFeature({
+                adapter,
+                storage: Storage,
+                modules: Modules,
+                translations: TRANSLATIONS || {},
+            });
+
+            _bobTheBuilderFeature.setStructure(STRUCTURE);
+
+
+            if (typeof Core.Features.setBobBuilderTranslations === "function") {
+                Core.Features.setBobBuilderTranslations(TRANSLATIONS);
+            }
+        } catch (e) {
+            console.error("[Bob] init failed:", e);
+            _bobTheBuilderFeature = null;
+            return;
+        }
 
         window.__SEED_BobBuilder_Opts = {
             load: _bobTheBuilderFeature.loadOptions,
@@ -70,11 +94,21 @@ Modules.register({
 
     run(ctx) {
         if (!_bobTheBuilderFeature) {
-            // Safety net — if `init()` didn't run for any reason,
-            // build the feature on first tick.
-            Modules.registry.get("bobTheBuilder").init();
+            try {
+                Modules.registry.get("bobTheBuilder").init();
+            } catch (e) {
+                console.error("[Bob] lazy init failed:", e);
+                return;
+            }
         }
-        _bobTheBuilderFeature.tick(ctx);
+
+        if (!_bobTheBuilderFeature) return;
+
+        try {
+            _bobTheBuilderFeature.tick(ctx);
+        } catch (e) {
+            console.error("[Bob] tick failed:", e);
+        }
     },
 
     onDisable() {

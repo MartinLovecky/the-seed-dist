@@ -1,7 +1,8 @@
+// packages/modules/silent-spy-sender.js
 let _silentSpySenderFeature = null;
 
 Modules.register({
-    id: "silentSpySender",
+    id: "silent-spy-sender",
     title: "Silent Spy Sender",
     group: "map",
     description: "Mass silent spy sender.",

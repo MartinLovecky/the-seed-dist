@@ -1,7 +1,8 @@
+// packages/modules/attack-flag-banner.js
 let _attacksFlagBannerFeature = null;
 
 Modules.register({
-    id: "attacksFlagBanner",
+    id: "attacks-flag-banner",
     title: "Banner",
     group: "combat",
     description: "Full KES‑style attack banner",

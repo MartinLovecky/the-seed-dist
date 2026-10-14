@@ -1,10 +1,11 @@
+// packages/modules/market-presets.js
 let _marketPresetsFeature = null;
 
 Modules.register({
-    id: "marketPresets",
+    id: "market-presets",
     title: "Market Presets (in-game)",
     group: "other",
-    description: "One-click market presets injected on the market page. Editor is in Chapter II.",
+    description: "One-click market presets. Editor is in Chapter II.",
     defaultEnabled: true,
 
     when(ctx) {

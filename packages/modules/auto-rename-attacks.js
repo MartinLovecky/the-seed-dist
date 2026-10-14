@@ -1,7 +1,8 @@
+// packages/modules/auto-rename-attacks.js
 let _autoRenameAttacksFeature = null;
 
 Modules.register({
-    id: "autoRenameAttacks",
+    id: "auto-rename-attacks",
     title: "Auto-Rename Attacks",
     group: "premium",
     description:

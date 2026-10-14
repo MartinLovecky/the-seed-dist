@@ -1,10 +1,11 @@
+// packages/modules/trooppoints-calc.js
 let _troopPointsFeature = null;
 
 Modules.register({
-    id: "trooppointsCalc",
+    id: "trooppoints-calc",
     title: "Trooppoints Calculation",
     group: "combat",
-    description: "Player + alliance trooppoints calculation.",
+    description: "Trooppoints calculation.",
     defaultEnabled: true,
 
     run(ctx) {

@@ -1,11 +1,11 @@
+// packages/modules/quick-notes.js
 let _quickNotesFeature = null;
 
 Modules.register({
-    id: "quickNotes",
+    id: "quick-notes",
     title: "Quick Notes",
     group: "other",
     description:
-        "Freeform notes on village pages, saved locally per account. " +
         "Player notes are shared across all of a player's villages.",
     defaultEnabled: false,
 

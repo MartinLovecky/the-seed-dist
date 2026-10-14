@@ -1,0 +1,127 @@
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --seed-bg: #0a0f1a;
+  --seed-bg-2: #0f1624;
+  --seed-bg-3: #131c2e;
+  --seed-bg-4: #182338;
+  --seed-bg-input: #0d1420;
+  --seed-bg-hover: #1a2740;
+  --seed-bg-button: #162032;
+  --seed-bg-button-h: #1e2d45;
+
+  /* ── Elevated surfaces (for cards, modals) ────────────── */
+  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));
+  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));
+
+  /* ── Borders ──────────────────────────────────────────── */
+  --seed-border: #1a2332;
+  --seed-border-2: #253347;
+  --seed-border-3: #2f4055;
+  --seed-border-4: #3a4d66;
+  --seed-border-5: #455a75;
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --seed-text: #f1f5f9;
+  --seed-text-2: #cbd5e1;
+  --seed-text-dim: #94a3b8;
+  --seed-text-mute: #64748b;
+  --seed-text-faint: #475569;
+
+  /* ── Accent (cyan) ────────────────────────────────────── */
+  --seed-accent: #38bdf8;
+  --seed-accent-lo: #7dd3fc;
+  --seed-accent-hi: #0ea5e9;
+  --seed-accent-bg: rgba(56, 189, 248, 0.08);
+  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);
+  --seed-accent-brd: rgba(56, 189, 248, 0.3);
+  --seed-accent-glow: rgba(56, 189, 248, 0.12);
+
+  /* ── Semantic ─────────────────────────────────────────── */
+  --seed-ok: #34d399;
+  --seed-ok-lo: #a7f3d0;
+  --seed-ok-bg: rgba(52, 211, 153, 0.08);
+  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);
+  --seed-ok-brd: rgba(52, 211, 153, 0.28);
+  --seed-ok-glow: rgba(52, 211, 153, 0.15);
+  --seed-ok-deep: #064e3b;
+
+  --seed-err: #f87171;
+  --seed-err-lo: #fca5a5;
+  --seed-err-bg: rgba(248, 113, 113, 0.08);
+  --seed-err-bg-2: rgba(248, 113, 113, 0.14);
+  --seed-err-brd: rgba(248, 113, 113, 0.28);
+  --seed-err-glow: rgba(248, 113, 113, 0.15);
+
+  --seed-warn: #fbbf24;
+  --seed-warn-lo: #fde68a;
+  --seed-warn-bg: rgba(251, 191, 36, 0.08);
+  --seed-warn-brd: rgba(251, 191, 36, 0.28);
+
+  /* ── Brand: Bob's gold (Chapter III identity) ─────────── */
+  --seed-gold: #f9d423;
+  --seed-gold-2: #f4a460;
+  --seed-gold-deep: #4a2f0a;
+  --seed-gold-bg: rgba(249, 212, 35, 0.08);
+  --seed-gold-brd: rgba(249, 212, 35, 0.28);
+
+  /* ── Chapter signature gradients ──────────────────────── */
+  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);
+  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);
+  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);
+  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);
+
+  /* ── Radius ───────────────────────────────────────────── */
+  --seed-r-xs: 4px;
+  --seed-r-sm: 6px;
+  --seed-r: 10px;
+  --seed-r-lg: 14px;
+  --seed-r-xl: 18px;
+  --seed-r-pill: 999px;
+
+  /* ── Spacing (8px base) ───────────────────────────────── */
+  --seed-s-xs: 4px;
+  --seed-s-sm: 8px;
+  --seed-s: 12px;
+  --seed-s-md: 16px;
+  --seed-s-lg: 20px;
+  --seed-s-xl: 28px;
+  --seed-s-2xl: 40px;
+
+  /* ── Typography ───────────────────────────────────────── */
+  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+  --seed-fs-xs: 10px;
+  --seed-fs-sm: 11px;
+  --seed-fs-base: 12px;
+  --seed-fs-md: 13px;
+  --seed-fs-lg: 15px;
+  --seed-fs-xl: 18px;
+  --seed-fs-2xl: 22px;
+
+  --seed-fw-normal: 400;
+  --seed-fw-medium: 500;
+  --seed-fw-semibold: 600;
+  --seed-fw-bold: 700;
+
+  /* ── Shadows ──────────────────────────────────────────── */
+  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --seed-glow: 0 0 24px var(--seed-accent-glow);
+
+  /* ── Transitions ──────────────────────────────────────── */
+  --seed-t-fast: 120ms ease;
+  --seed-t: 200ms ease;
+  --seed-t-slow: 320ms ease;
+  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-index scale ────────────────────────────────────── */
+  --seed-z-fab: 999999;
+  --seed-z-panel: 999999;
+  --seed-z-overlay: 999998;
+  --seed-z-tower: 50;
+}

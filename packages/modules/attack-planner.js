@@ -1,7 +1,8 @@
+// packages/modules/attack-planner.js
 let _attackPlannerFeature = null;
 
 Modules.register({
-    id: "attackPlanner",
+    id: "attack-planner",
     title: "Attack Planner",
     group: "premium",
     description: "Mass plan attacks/supports, auto-execute on schedule",

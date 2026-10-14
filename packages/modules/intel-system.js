@@ -1,7 +1,8 @@
+// packages/modules/intel-system.js
 let _intelSystemFeature = null;
 
 Modules.register({
-    id: "intelSystem",
+    id: "intel-system",
     title: "Intel System",
     group: "map",
     description: "Spy report capture + map overlay with enemy tags.",

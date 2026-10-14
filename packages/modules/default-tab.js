@@ -1,7 +1,8 @@
+// packages/modules/default-tab.js
 let _defaultTabFeature = null;
 
 Modules.register({
-    id: "defaultTab",
+    id: "default-tab",
     title: "Default Tab",
     group: "standard",
     description: "Forces the Overviews link to open the Production tab (m=2)",

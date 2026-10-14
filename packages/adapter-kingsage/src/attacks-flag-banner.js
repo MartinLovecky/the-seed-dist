@@ -1,3 +1,4 @@
+// packages/adapter-kingsage/scr/attacks-flag-banner.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

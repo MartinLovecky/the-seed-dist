@@ -89,7 +89,7 @@
                 shiftWindow: "Shift browser window up to hide header of page",
             },
         },
-        sk: {
+        cz: {
             languageName: "Čeština",
             constructionTable: {
                 buildingContract: "Stavební úkol",

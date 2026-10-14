@@ -2,20 +2,31 @@
 "use strict";
 
 /**
- * Every entry is { path, kind } where kind is one of:
- *   "core"     — Core.* modules (strict order)
- *   "adapter"  — Core.Adapter.kingsage.* modules
- *   "feature"  — Core.Features.create*Feature
- *   "module"   — Modules.register(...)
- *   "src"      — plain source, concatenated verbatim
+ * Single source of truth for build order.
  *
- * The build concatenates in this exact order, wrapping each file in
- * its existing IIFE (files are already self-contained).
+ * Invariants enforced by build/build.js#assertManifest:
+ *   - `bootstrap` runs first, inside the outer IIFE, before any file.
+ *   - `core[0]` MUST be seed.js  (creates/extends window.__SEED_CORE__).
+ *   - `core[last]` MUST be modules.js (depends on everything above).
+ *   - `main[last]` MUST be boot.js (depends on everything).
+ *
+ * Any file in `core`/`adapters`/`features`/`modules`/`ui`/`main`
+ * is inlined verbatim (4-space re-indented) into the outer IIFE.
+ * Each file is expected to be a self-contained IIFE that mutates
+ * `window.__SEED_CORE__` (or reads it), NOT to declare top-level
+ * `const`/`let` with names that could collide with a sibling.
  */
+
 module.exports = {
     version: "4.0.0",
 
-    // ── 1. Core ────────────────────────────────────────────────────
+    // Inlined by build.js immediately after `"use strict"`.
+    // Guarantees `window.__SEED_CORE__` exists before any core file runs,
+    // and exposes it as a local `Core` binding for downstream files.
+    bootstrap: `
+    const __SEED_NS__ = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+`,
+
     core: [
         "packages/core/src/seed.js",
         "packages/core/src/semaphore.js",
@@ -27,7 +38,8 @@ module.exports = {
         "packages/core/src/modules.js",
     ],
 
-    // ── 2. Adapters (kingsage) ──────────────────────────────────────
+    // Dependency order. Do NOT alphabetize — attack-planner reads
+    // state initialized by full-army-calc and bob-the-builder.
     adapters: [
         "packages/adapter-kingsage/src/market.js",
         "packages/adapter-kingsage/src/barracks-research.js",
@@ -50,9 +62,6 @@ module.exports = {
         "packages/adapter-kingsage/src/bob-the-builder.js",
     ],
 
-    // ── 3. Features ────────────────────────────────────────────────
-    // Note: bob-the-builder has three files and needs structure +
-    // translations loaded BEFORE the main index.js.
     features: [
         "packages/features/market-presets/domain.js",
         "packages/features/market-presets/editor.js",
@@ -75,13 +84,12 @@ module.exports = {
         "packages/features/attacks-flag-banner/index.js",
         "packages/features/attack-planner/index.js",
 
-        // Bob the Builder — order matters
+        // Bob the Builder — order matters (structure → translations → index)
         "packages/features/bob-the-builder/structure.js",
         "packages/features/bob-the-builder/translations.js",
         "packages/features/bob-the-builder/index.js",
     ],
 
-    // ── 4. Modules ─────────────────────────────────────────────────
     modules: [
         "packages/modules/market-presets.js",
         "packages/modules/research-all.js",
@@ -103,11 +111,72 @@ module.exports = {
         "packages/modules/bob-the-builder.js",
     ],
 
-    // ── 5. The "main" source ───────────────────────────────────────
-    // This is everything that ISN'T a core/adapter/feature/module:
-    // CSS, Tower, BookShell, UI chapters, Router, Boot.
-    // Pre-split it lives in src/main-body.js.
-    main: [
-        "src/main-body.js",
+    ui: [
+        "src/ui/styles/index.js",
+        "src/ui/inject.js",
+
+        // Core UI primitives
+        "src/ui/tower/index.js",
+        "src/ui/module-groups.js",
+        "src/ui/modules-override.js",
+        "src/ui/context.js",
+
+        // BookShell
+        "src/ui/book-shell/shell.js",
+
+        // The UI object (core methods only)
+        "src/ui/ui-core.js",
+
+        // Chapter constants
+        "src/ui/chapters/index.js",
+
+        // Chapter renderers (Object.assign onto UI)
+        "src/ui/chapters/modules.js",
+        "src/ui/chapters/market-presets.js",
+        "src/ui/chapters/bob-builder.js",
+        "src/ui/chapters/data-management.js",
+        "src/ui/chapters/coming-soon.js",
+
+        // Overrides the placeholder _renderChapter
+        "src/ui/ui-chapters-mixin.js",
+
+        // Cross-module event listeners
+        "src/events.js",
     ],
+
+    main: [
+        "src/router.js",
+        "src/boot.js",
+    ],
+
+    invariants: {
+        // Groups are inlined in this order. build.js already does this;
+        // the invariant makes the contract explicit and fails loudly if
+        // someone reorders the build script.
+        groupOrder: ["core", "adapters", "features", "modules", "ui", "main"],
+
+        coreOrder: [
+            "packages/core/src/seed.js",
+            "packages/core/src/storage.js",
+            "packages/core/src/entity-sync.js",
+            "packages/core/src/sync-service.js",
+            "packages/core/src/sync-scheduler.js",
+            "packages/core/src/modules.js",
+        ],
+
+        uiOrder: [
+            "src/ui/styles/index.js",
+            "src/ui/inject.js",
+            "src/ui/ui-core.js",
+            "src/ui/chapters/index.js",
+            "src/ui/ui-chapters-mixin.js",
+        ],
+        
+        mainLast: "src/boot.js",
+        checkExistence: true,
+        checkNoDuplicates: true,
+        // Warn if any inlined file declares a top-level `const`/`let`/`class`
+        // at column 0 (which would collide with a sibling in the outer IIFE).
+        lintTopLevelDeclarations: true,
+    },
 };

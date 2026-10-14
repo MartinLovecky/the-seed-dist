@@ -1,10 +1,11 @@
+// packages/modules/full-army-calc.js
 let _fullArmyCalcFeature = null;
 
 Modules.register({
-    id: "fullArmyCalc",
+    id: "full-army-calc",
     title: "Full Army Calculator",
     group: "combat",
-    description: "Kompletní kalkulačka bodů, nosnosti, útoku a dynamické obrany",
+    description: "calculator for points, load capacity, attack, and dynamic defense",
     defaultEnabled: true,
 
     tower: {

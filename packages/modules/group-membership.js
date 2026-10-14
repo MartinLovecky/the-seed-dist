@@ -1,12 +1,12 @@
+// packages/modules/group-membership.js
 let _groupMembershipFeature = null;
 
 Modules.register({
-    id: "groupMembership",
+    id: "group-membership",
     title: "Group Membership",
     group: "standard",
     description:
-        "On the Settlement view, replaces the group membership popup link " +
-        "with inline checkboxes that save instantly.",
+        "Displays checkbox to set groups for villages",
     defaultEnabled: true,
 
     when(ctx) {

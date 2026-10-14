@@ -34,12 +34,13 @@
      * Owns: queue model classes, options, world-speed cache, tick.
      * Adapter owns: all DOM reading/writing and the STRUCTURE constants.
      */
-    function createBobTheBuilderFeature({ adapter, storage, modules }) {
+    function createBobTheBuilderFeature({ adapter, storage, modules, translations }) {
         const { B, BUILDING_ORDER, SPRTR, ITEM_SPRTR, SETT_SPRTR,
             EXCL, NO_EXCL, AT_END, NO_SETT, MS_OF_DAY,
             ICON_LOCK, ICON_UNLOCK,
             RESOURCES } = adapter;
 
+        const TRANSLATIONS = translations || {};
         // STRUCTURE is injected by the module at registration time.
         let STRUCTURE = adapter.getStructure();
 
@@ -75,7 +76,7 @@
             _speedFetchInFlight = fetch("/help.php?m=worldinfo", { credentials: "same-origin" })
                 .then((r) => (r.ok ? r.text() : null))
                 .then((html) => {
-                    if (!html) return;
+                    if (!html) return 0;
                     const doc = new DOMParser().parseFromString(html, "text/html");
                     const rows = doc.querySelectorAll("table tr");
                     let speed = 0;
@@ -107,6 +108,7 @@
                         }
                     }
                     if (speed > 0) setCachedWorldSpeed(speed);
+                    return speed;
                 })
                 .catch(() => 0)
                 .finally(() => { _speedFetchInFlight = null; });
@@ -659,10 +661,12 @@
                 }
             }
 
-            if (_refreshTimer) clearTimeout(_refreshTimer);
-            _refreshTimer = setTimeout(() => {
-                window.location.href = window.location.href;
-            }, getDelayForRefreshMs(opts));
+            if (!_refreshTimer) {
+                _refreshTimer = setTimeout(() => {
+                    _refreshTimer = null;
+                    location.reload();
+                }, getDelayForRefreshMs(opts));
+            }
 
             adapter.setCurrentLevels(LoB, modern, state);
             adapter.readSupplies(state, gameVer);
@@ -748,12 +752,16 @@
                 }
             }
 
-            if (ucsList.isChanged(villageID)) {
-                if (opts.changeNotification && document.title.indexOf(EXCL) !== 0) {
-                    document.title = EXCL + " " + document.title;
+            {
+                const TITLE_MARK = EXCL + " ";
+                const marked = document.title.startsWith(TITLE_MARK);
+                const shouldMark = opts.changeNotification && ucsList.isChanged(villageID);
+
+                if (shouldMark && !marked) {
+                    document.title = TITLE_MARK + document.title;
+                } else if (!shouldMark && marked) {
+                    document.title = document.title.slice(TITLE_MARK.length);
                 }
-            } else {
-                document.title = document.title.replace(EXCL + " ", "");
             }
 
             if (opts.shiftWindow) window.scrollTo(0, 153);
@@ -835,5 +843,4 @@
 
     Core.Features = Core.Features || {};
     Core.Features.createBobTheBuilderFeature = createBobTheBuilderFeature;
-    Core.Features.setBobBuilderTranslations = setTranslations;
 })();

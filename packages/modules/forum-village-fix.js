@@ -1,7 +1,8 @@
+// packages/modules/forum-village-fix.js
 let _forumVillageFixFeature = null;
 
 Modules.register({
-    id: "forumVillageFix",
+    id: "forum-village-fix",
     title: "Forum Village Fix",
     group: "other",
     description:

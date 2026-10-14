@@ -13,8 +13,15 @@
 (function () {
     "use strict";
 
+    const __SEED_NS__ = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+
+    // ── CSS bundle (auto-generated) ──
+    window.__SEED_CSS_RAW__ = "/* ── tokens.css ──────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   tokens.css — The Seed Modern design system\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n:root {\r\n  /* ── Surfaces ─────────────────────────────────────────── */\r\n  --seed-bg: #0a0f1a;\r\n  --seed-bg-2: #0f1624;\r\n  --seed-bg-3: #131c2e;\r\n  --seed-bg-4: #182338;\r\n  --seed-bg-input: #0d1420;\r\n  --seed-bg-hover: #1a2740;\r\n  --seed-bg-button: #162032;\r\n  --seed-bg-button-h: #1e2d45;\r\n\r\n  /* ── Elevated surfaces (for cards, modals) ────────────── */\r\n  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));\r\n  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n\r\n  /* ── Borders ──────────────────────────────────────────── */\r\n  --seed-border: #1a2332;\r\n  --seed-border-2: #253347;\r\n  --seed-border-3: #2f4055;\r\n  --seed-border-4: #3a4d66;\r\n  --seed-border-5: #455a75;\r\n\r\n  /* ── Text ─────────────────────────────────────────────── */\r\n  --seed-text: #f1f5f9;\r\n  --seed-text-2: #cbd5e1;\r\n  --seed-text-dim: #94a3b8;\r\n  --seed-text-mute: #64748b;\r\n  --seed-text-faint: #475569;\r\n\r\n  /* ── Accent (cyan) ────────────────────────────────────── */\r\n  --seed-accent: #38bdf8;\r\n  --seed-accent-lo: #7dd3fc;\r\n  --seed-accent-hi: #0ea5e9;\r\n  --seed-accent-bg: rgba(56, 189, 248, 0.08);\r\n  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);\r\n  --seed-accent-brd: rgba(56, 189, 248, 0.3);\r\n  --seed-accent-glow: rgba(56, 189, 248, 0.12);\r\n\r\n  /* ── Semantic ─────────────────────────────────────────── */\r\n  --seed-ok: #34d399;\r\n  --seed-ok-lo: #a7f3d0;\r\n  --seed-ok-bg: rgba(52, 211, 153, 0.08);\r\n  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);\r\n  --seed-ok-brd: rgba(52, 211, 153, 0.28);\r\n  --seed-ok-glow: rgba(52, 211, 153, 0.15);\r\n  --seed-ok-deep: #064e3b;\r\n\r\n  --seed-err: #f87171;\r\n  --seed-err-lo: #fca5a5;\r\n  --seed-err-bg: rgba(248, 113, 113, 0.08);\r\n  --seed-err-bg-2: rgba(248, 113, 113, 0.14);\r\n  --seed-err-brd: rgba(248, 113, 113, 0.28);\r\n  --seed-err-glow: rgba(248, 113, 113, 0.15);\r\n\r\n  --seed-warn: #fbbf24;\r\n  --seed-warn-lo: #fde68a;\r\n  --seed-warn-bg: rgba(251, 191, 36, 0.08);\r\n  --seed-warn-brd: rgba(251, 191, 36, 0.28);\r\n\r\n  /* ── Brand: Bob's gold (Chapter III identity) ─────────── */\r\n  --seed-gold: #f9d423;\r\n  --seed-gold-2: #f4a460;\r\n  --seed-gold-deep: #4a2f0a;\r\n  --seed-gold-bg: rgba(249, 212, 35, 0.08);\r\n  --seed-gold-brd: rgba(249, 212, 35, 0.28);\r\n\r\n  /* ── Chapter signature gradients ──────────────────────── */\r\n  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);\r\n  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);\r\n  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);\r\n  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);\r\n\r\n  /* ── Radius ───────────────────────────────────────────── */\r\n  --seed-r-xs: 4px;\r\n  --seed-r-sm: 6px;\r\n  --seed-r: 10px;\r\n  --seed-r-lg: 14px;\r\n  --seed-r-xl: 18px;\r\n  --seed-r-pill: 999px;\r\n\r\n  /* ── Spacing (8px base) ───────────────────────────────── */\r\n  --seed-s-xs: 4px;\r\n  --seed-s-sm: 8px;\r\n  --seed-s: 12px;\r\n  --seed-s-md: 16px;\r\n  --seed-s-lg: 20px;\r\n  --seed-s-xl: 28px;\r\n  --seed-s-2xl: 40px;\r\n\r\n  /* ── Typography ───────────────────────────────────────── */\r\n  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;\r\n\r\n  --seed-fs-xs: 10px;\r\n  --seed-fs-sm: 11px;\r\n  --seed-fs-base: 12px;\r\n  --seed-fs-md: 13px;\r\n  --seed-fs-lg: 15px;\r\n  --seed-fs-xl: 18px;\r\n  --seed-fs-2xl: 22px;\r\n\r\n  --seed-fw-normal: 400;\r\n  --seed-fw-medium: 500;\r\n  --seed-fw-semibold: 600;\r\n  --seed-fw-bold: 700;\r\n\r\n  /* ── Shadows ──────────────────────────────────────────── */\r\n  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);\r\n  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\r\n  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);\r\n  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);\r\n  --seed-glow: 0 0 24px var(--seed-accent-glow);\r\n\r\n  /* ── Transitions ──────────────────────────────────────── */\r\n  --seed-t-fast: 120ms ease;\r\n  --seed-t: 200ms ease;\r\n  --seed-t-slow: 320ms ease;\r\n  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);\r\n\r\n  /* ── Z-index scale ────────────────────────────────────── */\r\n  --seed-z-fab: 999999;\r\n  --seed-z-panel: 999999;\r\n  --seed-z-overlay: 999998;\r\n  --seed-z-tower: 50;\r\n}\n\n/* ── base.css ────────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   base.css — Core UI primitives (FAB, panel, buttons)\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Kill any game transform/filter containing-block trap ─── */\r\n#kes-fab,\r\n#kes-overlay,\r\n#kes-panel {\r\n    position: fixed !important;\r\n    isolation: isolate;\r\n}\r\n\r\n/* ─── Floating Action Button ────────────────────────────── */\r\n#kes-fab {\r\n    position: fixed;\r\n    bottom: 24px;\r\n    right: 24px;\r\n    width: 56px;\r\n    height: 56px;\r\n    border-radius: var(--seed-r-lg, 14px);\r\n    background: linear-gradient(145deg, #131c2e, #0a0f1a);\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    box-shadow:\r\n        0 16px 48px rgba(0, 0, 0, 0.45),\r\n        0 0 0 4px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n    z-index: 999999;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition:\r\n        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),\r\n        box-shadow 200ms ease,\r\n        border-color 200ms ease;\r\n}\r\n\r\n#kes-fab:hover {\r\n    transform: translateY(-3px) scale(1.02);\r\n    border-color: #38bdf8;\r\n    box-shadow:\r\n        0 24px 64px rgba(0, 0, 0, 0.55),\r\n        0 0 0 6px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#kes-fab:active {\r\n    transform: translateY(0) scale(0.96);\r\n}\r\n\r\n#kes-fab-icon {\r\n    font: 700 22px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #7dd3fc;\r\n    text-shadow: 0 0 20px rgba(56, 189, 248, 0.12);\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-pulse {\r\n    position: absolute;\r\n    inset: -6px;\r\n    border-radius: 18px;\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    opacity: 0;\r\n    animation: seed-pulse 3.5s ease-in-out infinite;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-warn {\r\n    position: absolute;\r\n    top: -3px;\r\n    right: -3px;\r\n    width: 16px;\r\n    height: 16px;\r\n    border-radius: 50%;\r\n    background: #f87171;\r\n    border: 2px solid #0a0f1a;\r\n    display: none;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n#kes-fab.warn #kes-fab-warn {\r\n    display: block;\r\n    animation: warn-pulse 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 0;\r\n        transform: scale(0.95);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.6;\r\n        transform: scale(1.05);\r\n    }\r\n}\r\n\r\n@keyframes warn-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 1;\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.7;\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n/* ─── Overlay ───────────────────────────────────────────── */\r\n#kes-overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    z-index: 999998;\r\n    display: none;\r\n    background: rgba(5, 10, 20, 0.8);\r\n    backdrop-filter: blur(8px) saturate(1.2);\r\n    -webkit-backdrop-filter: blur(8px) saturate(1.2);\r\n}\r\n\r\n/* ─── Main Panel — CENTERED MODAL ───────────────────────── */\r\n#kes-panel {\r\n    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n    position: fixed !important;\r\n    top: 50% !important;\r\n    left: 50% !important;\r\n    transform: translate(-50%, -50%) scale(0.94) translateY(10px);\r\n    z-index: 999999;\r\n    display: none;\r\n    width: 1125px;\r\n    max-width: 96vw;\r\n    max-height: 94vh;\r\n    opacity: 0;\r\n    transition:\r\n        opacity 320ms ease,\r\n        transform 320ms ease,\r\n        width 200ms ease;\r\n    filter: drop-shadow(0 24px 64px rgba(0, 0, 0, 0.55));\r\n}\r\n\r\n#kes-panel.seed-open {\r\n    opacity: 1;\r\n    transform: translate(-50%, -50%) scale(1) translateY(0);\r\n}\r\n\r\n#kes-panel.size-1080 {\r\n    width: 1125px;\r\n}\r\n\r\n#kes-panel.size-2k {\r\n    width: 1520px;\r\n}\r\n\r\n/* ─── ID Warning Banner ─────────────────────────────────── */\r\n#kes-id-warning {\r\n    display: none;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 12px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 10px;\r\n    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), #0f1624);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    font: 500 12px/1.5 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n}\r\n\r\n#kes-id-warning.visible {\r\n    display: flex;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-icon {\r\n    font-size: 20px;\r\n    line-height: 1;\r\n    flex-shrink: 0;\r\n    color: #fbbf24;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text {\r\n    flex: 1;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text strong {\r\n    display: block;\r\n    font: 600 13px/1.3 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #fde68a;\r\n    margin-bottom: 2px;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text span {\r\n    color: #94a3b8;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn {\r\n    padding: 8px 16px;\r\n    border-radius: 6px;\r\n    background: rgba(251, 191, 36, 0.08);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    color: #fde68a;\r\n    font: 600 11px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    cursor: pointer;\r\n    transition: all 120ms ease;\r\n    white-space: nowrap;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn:hover {\r\n    background: rgba(251, 191, 36, 0.18);\r\n    border-color: #fbbf24;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* ─── Buttons ───────────────────────────────────────────── */\r\n.sb-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 8px;\r\n    padding: 10px 18px;\r\n    border-radius: 10px;\r\n    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: #cbd5e1;\r\n    background: #162032;\r\n    border: 1px solid #3a4d66;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    outline: none;\r\n    transition:\r\n        background 120ms ease,\r\n        border-color 120ms ease,\r\n        color 120ms ease,\r\n        transform 120ms ease,\r\n        box-shadow 120ms ease;\r\n}\r\n\r\n.sb-btn:hover {\r\n    background: #1e2d45;\r\n    border-color: #38bdf8;\r\n    color: #f1f5f9;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.sb-btn:focus-visible {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:disabled,\r\n.sb-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n    transform: none;\r\n    box-shadow: none;\r\n}\r\n\r\n.sb-btn.is-primary {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));\r\n    border-color: rgba(56, 189, 248, 0.3);\r\n    color: #7dd3fc;\r\n}\r\n\r\n.sb-btn.is-primary:hover {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));\r\n    border-color: #38bdf8;\r\n    color: #ffffff;\r\n    box-shadow:\r\n        0 0 0 3px rgba(56, 189, 248, 0.12),\r\n        0 4px 16px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn.is-danger {\r\n    background: rgba(248, 113, 113, 0.08);\r\n    border-color: rgba(248, 113, 113, 0.28);\r\n    color: #fca5a5;\r\n}\r\n\r\n.sb-btn.is-danger:hover {\r\n    background: rgba(248, 113, 113, 0.14);\r\n    border-color: #f87171;\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n.sb-btn.is-sm {\r\n    padding: 8px 14px;\r\n    font-size: 11px;\r\n    border-radius: 6px;\r\n}\n\n/* ── book-shell.css ──────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   book-shell.css — the book chrome around every chapter\r\n   ═══════════════════════════════════════════════════════════════ */\r\n.sb-book {\r\n    border-radius: var(--seed-r-xl);\r\n    overflow: hidden;\r\n    box-shadow:\r\n        0 0 0 1px rgba(148, 163, 184, 0.24),\r\n        0 18px 60px rgba(0, 0, 0, 0.28);\r\n}\r\n\r\n.sb-cover {\r\n    width: 18px !important;\r\n    border: 0 !important;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg)) !important;\r\n}\r\n\r\n.sb-cover::before,\r\n.sb-cover::after {\r\n    display: none;\r\n}\r\n\r\n.sb-cover-l,\r\n.sb-cover-r {\r\n    border-radius: 0 !important;\r\n}\r\n\r\n.sb-spine {\r\n    width: 1px !important;\r\n    padding: 0 !important;\r\n    border: 0 !important;\r\n    background: var(--seed-border-3) !important;\r\n}\r\n\r\n.sb-gem {\r\n    display: none;\r\n}\r\n\r\n.sb-pages {\r\n    height: min(74vh, 760px) !important;\r\n    min-height: 440px;\r\n    border: 0 !important;\r\n    background: var(--seed-bg);\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page,\r\n.sb-page-l,\r\n.sb-page-r {\r\n    padding: var(--seed-s-xl) var(--seed-s-xl) var(--seed-s-2xl) !important;\r\n    background: linear-gradient(145deg, var(--seed-bg-2), var(--seed-bg) 72%) !important;\r\n    border: 0 !important;\r\n    color: var(--seed-text);\r\n    flex: 1 1 auto;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page::before,\r\n.sb-page::after {\r\n    display: none !important;\r\n}\r\n\r\n.sb-page-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 16px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.3 !important;\r\n    letter-spacing: 0.01em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-page-sub {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-page-hdr {\r\n    text-align: left !important;\r\n    padding: 0 0 var(--seed-s-lg) !important;\r\n    margin-bottom: var(--seed-s-lg) !important;\r\n}\r\n\r\n.sb-page-hdr::after {\r\n    left: 0 !important;\r\n    right: 0 !important;\r\n    background: linear-gradient(90deg, var(--seed-accent), transparent) !important;\r\n}\r\n\r\n.sb-group-hdr {\r\n    border-color: var(--seed-border-2) !important;\r\n    margin-bottom: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-group-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.4 !important;\r\n    letter-spacing: 0.13em !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-group-rune {\r\n    color: var(--seed-accent) !important;\r\n    opacity: 1 !important;\r\n}\r\n\r\n.sb-group-ct {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.4 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-ok) !important;\r\n}\r\n\r\n.sb-grid {\r\n    gap: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-mod {\r\n    padding: var(--seed-s) !important;\r\n    gap: var(--seed-s-sm) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-radius: var(--seed-r) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    min-height: 40px;\r\n    transition:\r\n        transform var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        background var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast) !important;\r\n}\r\n\r\n.sb-mod:hover {\r\n    transform: translateY(-1px);\r\n    border-color: var(--seed-accent) !important;\r\n    background: var(--seed-bg-hover) !important;\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sb-mod-name,\r\n.sb-mod.is-on .sb-mod-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 12px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.35 !important;\r\n    color: var(--seed-text-2) !important;\r\n}\r\n\r\n.sb-mod.is-on {\r\n    border-color: var(--seed-ok-brd) !important;\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2)) !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-mod-name {\r\n    color: var(--seed-text) !important;\r\n}\r\n\r\n.sb-seal {\r\n    width: 18px !important;\r\n    height: 18px !important;\r\n    border-radius: var(--seed-r-sm) !important;\r\n    border: 1px solid var(--seed-border-5) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    color: var(--seed-text-mute) !important;\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-seal {\r\n    border-color: var(--seed-ok) !important;\r\n    background: var(--seed-ok-deep) !important;\r\n    color: var(--seed-ok-lo) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-note {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n.sb-nav {\r\n    padding: var(--seed-s) var(--seed-s-lg) !important;\r\n    background: var(--seed-bg) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-top: 1px solid var(--seed-border-2) !important;\r\n    border-radius: 0 0 var(--seed-r-lg) var(--seed-r-lg) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-nav-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 700 !important;\r\n    letter-spacing: 0.05em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-nav-page {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n/* ─── Nav buttons — smaller siblings of .sb-btn ───────── */\r\n.sb-nav-btn,\r\n.sb-size-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 6px;\r\n    padding: 8px 14px;\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: var(--seed-text-2);\r\n    background: var(--seed-bg-button);\r\n    border: 1px solid var(--seed-border-4);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    text-shadow: none;\r\n    outline: none;\r\n    transition:\r\n        background var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        color var(--seed-t-fast);\r\n}\r\n\r\n.sb-nav-btn:hover,\r\n.sb-size-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sb-nav-btn:disabled,\r\n.sb-nav-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.sb-nav-btn:disabled:hover,\r\n.sb-nav-btn[disabled]:hover {\r\n    background: var(--seed-bg-button);\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.sb-nav-btn.home,\r\n.sb-size-btn.active-2k {\r\n    background: var(--seed-accent-bg);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.sb-nav-btn.home:hover,\r\n.sb-size-btn.active-2k:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* ─── Responsive ──────────────────────────────────────── */\r\n@media (max-width: 760px) {\r\n    #kes-panel {\r\n        width: 98vw !important;\r\n        max-width: 98vw !important;\r\n    }\r\n\r\n    .sb-cover {\r\n        display: none !important;\r\n    }\r\n\r\n    .sb-pages {\r\n        height: 72vh !important;\r\n        min-height: 360px !important;\r\n    }\r\n\r\n    .sb-page,\r\n    .sb-page-l,\r\n    .sb-page-r {\r\n        padding: var(--seed-s-lg) var(--seed-s) var(--seed-s-2xl) !important;\r\n    }\r\n\r\n    .sb-grid {\r\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\r\n    }\r\n\r\n    .sb-nav {\r\n        padding: var(--seed-s-sm) !important;\r\n        gap: var(--seed-s-sm) !important;\r\n    }\r\n\r\n    .sb-nav-btn {\r\n        padding: var(--seed-s-sm) var(--seed-s) !important;\r\n    }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n\r\n    #kes-panel,\r\n    .sb-mod,\r\n    .sb-page,\r\n    #kes-fab {\r\n        transition: none !important;\r\n        animation: none !important;\r\n    }\r\n}\n\n/* ── sc-dashboard.css ────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   sc-dashboard.css — Chapter I: Strategy Control Center\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ────────────────────────────────────────────── */\r\n.sc-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-lg);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.sc-logo {\r\n    width: 48px;\r\n    height: 48px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-ch1-grad);\r\n    border: 1px solid var(--seed-accent-brd);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.sc-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.sc-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1.2;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    line-height: 1.4;\r\n    letter-spacing: 0.12em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n.sc-online {\r\n    padding: 5px 12px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    box-shadow: 0 0 12px var(--seed-ok-glow);\r\n}\r\n\r\n/* ─── Stat cards ────────────────────────────────────────── */\r\n.sc-stats {\r\n    display: grid;\r\n    grid-template-columns: repeat(3, 1fr);\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-lg);\r\n}\r\n\r\n.sc-stat {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t);\r\n}\r\n\r\n.sc-stat:hover {\r\n    border-color: var(--seed-border-3);\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sc-stat.enabled {\r\n    background: linear-gradient(135deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.sc-stat.disabled {\r\n    background: linear-gradient(135deg, var(--seed-err-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n.sc-stat-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.1em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.sc-stat-value {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-2xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-stat.enabled .sc-stat-value {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-stat.disabled .sc-stat-value {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.sc-stat-foot {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Search ────────────────────────────────────────────── */\r\n.sc-search-wrap {\r\n    position: relative;\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.sc-search-icon {\r\n    position: absolute;\r\n    left: 14px;\r\n    font-size: 14px;\r\n    opacity: 0.5;\r\n    pointer-events: none;\r\n}\r\n\r\n.sc-search {\r\n    width: 100%;\r\n    padding: 12px 16px 12px 42px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.sc-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.sc-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.sc-search-hint {\r\n    position: absolute;\r\n    right: 14px;\r\n    padding: 4px 8px;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-faint);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border);\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Filter chips ──────────────────────────────────────── */\r\n.sc-chips {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: var(--seed-s-md);\r\n}\r\n\r\n.sc-chip {\r\n    padding: 7px 14px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-chip:hover {\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.sc-chip.active {\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Module list ───────────────────────────────────────── */\r\n.sc-list {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-xs);\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Module row ────────────────────────────────────────── */\r\n.sc-mod {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod:hover {\r\n    border-color: var(--seed-border-4);\r\n    background: var(--seed-bg-hover);\r\n    transform: translateX(2px);\r\n}\r\n\r\n.sc-mod.is-on {\r\n    border-color: var(--seed-ok-brd);\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n}\r\n\r\n.sc-mod.is-on:hover {\r\n    border-color: var(--seed-ok);\r\n    box-shadow: 0 0 0 3px var(--seed-ok-glow);\r\n}\r\n\r\n.sc-mod-icon {\r\n    width: 32px;\r\n    height: 32px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    font-size: 14px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-icon {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-mod-info {\r\n    flex: 1;\r\n    min-width: 0;\r\n}\r\n\r\n.sc-mod-name {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 1.3;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-mod-desc {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-normal);\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.sc-mod-badge {\r\n    flex-shrink: 0;\r\n    padding: 4px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.04em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-badge {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n/* ─── Empty state ───────────────────────────────────────── */\r\n.sc-empty {\r\n    padding: 60px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Responsive ────────────────────────────────────────── */\r\n@media (max-width: 700px) {\r\n    .sc-stats {\r\n        grid-template-columns: repeat(3, 1fr);\r\n    }\r\n\r\n    .sc-stat {\r\n        padding: var(--seed-s);\r\n    }\r\n\r\n    .sc-stat-value {\r\n        font-size: var(--seed-fs-xl);\r\n    }\r\n\r\n    .sc-mod-desc {\r\n        display: none;\r\n    }\r\n\r\n    .sc-mod-badge {\r\n        display: none;\r\n    }\r\n}\n\n/* ── modules.css ─────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   data-mgmt.css — Chapter IV: Data Management\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-xl);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: var(--seed-purple, #a5b4fc);\r\n    background: var(--seed-ch4-grad);\r\n    border: 1px solid #4338ca;\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px rgba(99, 102, 241, 0.18),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 700;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.15em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.dm-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s);\r\n    padding-right: 4px;\r\n    overflow-y: auto;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Collapsible card ────────────────────────────────── */\r\n.dm-collapse {\r\n    flex-shrink: 0;\r\n    margin-bottom: 0;\r\n    overflow: hidden;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n}\r\n\r\n.dm-collapse>summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n    list-style: none;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    display: inline-block;\r\n    width: 12px;\r\n    font-size: 11px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    background: var(--seed-accent-bg);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: var(--seed-s-lg);\r\n    background: transparent;\r\n}\r\n\r\n/* ─── Sub-collapse ────────────────────────────────────── */\r\n.dm-subcollapse {\r\n    margin-top: var(--seed-s);\r\n    background: rgba(11, 22, 38, 0.6);\r\n    border-color: var(--seed-border);\r\n}\r\n\r\n/* ─── Advanced block ──────────────────────────────────── */\r\n.dm-advanced {\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n}\r\n\r\n/* ─── Badge ───────────────────────────────────────────── */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    max-width: 260px;\r\n    padding: 5px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    font-style: normal;\r\n    letter-spacing: 0.05em;\r\n    color: var(--seed-text-dim);\r\n    background: rgba(100, 116, 139, 0.12);\r\n    border: 1px solid var(--seed-border);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: var(--seed-err);\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Info note ──────────────────────────────────────── */\r\n.dm-note {\r\n    margin-bottom: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 11.5px;\r\n    font-weight: 400;\r\n    line-height: 1.55;\r\n    font-style: normal;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n/* ─── Field row ──────────────────────────────────────── */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-field-lbl {\r\n    flex: 0 0 100px;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: 0.55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* ─── Button row ─────────────────────────────────────── */\r\n.dm-btn-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s);\r\n}\r\n\r\n/* ─── Checkbox rows ──────────────────────────────────── */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-top: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    position: relative;\r\n    width: 18px;\r\n    height: 18px;\r\n    margin: 0;\r\n    flex-shrink: 0;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    appearance: none;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: 5px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: var(--seed-ok-deep);\r\n    border-color: var(--seed-ok);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n/* ─── Filter bar ─────────────────────────────────────── */\r\n.dm-header {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: 12px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px;\r\n    appearance: none;\r\n    cursor: pointer;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: right 10px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n}\r\n\r\n.dm-filter option {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n.dm-stats {\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    background: rgba(100, 116, 139, 0.10);\r\n    border: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Key accordion ──────────────────────────────────── */\r\n.dm-accordion {\r\n    margin-bottom: var(--seed-s-sm);\r\n    overflow: hidden;\r\n    background: rgba(17, 28, 45, 0.6);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n}\r\n\r\n.dm-accordion summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 11px 14px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-2);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0;\r\n}\r\n\r\n/* ─── Key row ────────────────────────────────────────── */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    flex-shrink: 0;\r\n    gap: 2px;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Full JSON preview ──────────────────────────────── */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Empty state ────────────────────────────────────── */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── data-mgmt.css ───────────────────────────────────── */\n.dm-collapse,\r\n.dm-accordion {\r\n    border: 1px solid #26364b !important;\r\n    border-radius: 9px !important;\r\n    background: rgba(17, 28, 45, .75) !important;\r\n}\r\n\r\n.dm-collapse>summary,\r\n.dm-accordion summary {\r\n    font: 600 12px Inter, system-ui, sans-serif !important;\r\n    color: #dbeafe !important;\r\n}\r\n\r\n.dm-collapse-body,\r\n.dm-accordion .dm-key-list {\r\n    color: #cbd5e1;\r\n}\r\n\r\n.dm-subcollapse {\r\n    margin-top: 10px !important;\r\n    background: rgba(11, 22, 38, .6) !important;\r\n    border-color: #1e2a3d !important;\r\n}\r\n\r\n.dm-advanced {\r\n    padding: 14px 18px !important;\r\n}\r\n\r\n.dm-advanced .dm-header {\r\n    margin-top: 0;\r\n}\r\n\r\n.dm-search,\r\n.dm-filter {\r\n    font: 500 12px Inter, system-ui, sans-serif !important;\r\n    color: #e2e8f0 !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 7px !important;\r\n}\r\n\r\n.dm-search:focus,\r\n.dm-filter:focus {\r\n    border-color: #38bdf8 !important;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12);\r\n}\r\n\r\n.dm-key-row {\r\n    background: rgba(17, 28, 45, .6) !important;\r\n    border-color: #1e293b !important;\r\n}\r\n\r\n.dm-key-name {\r\n    font-family: Inter, system-ui, sans-serif !important;\r\n    color: #dbeafe !important;\r\n}\r\n\r\n.dm-key-value {\r\n    color: #94a3b8 !important;\r\n}\r\n\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 14px;\r\n    padding-bottom: 18px;\r\n    margin-bottom: 20px;\r\n    border-bottom: 1px solid #1e2a3d;\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    border-radius: 12px;\r\n    background: linear-gradient(135deg, #312e81, #1e1b4b);\r\n    border: 1px solid #4338ca;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: #a5b4fc;\r\n    box-shadow: 0 0 24px rgba(99, 102, 241, .18), inset 0 1px 0 rgba(255, 255, 255, .06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font: 700 18px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: .4px;\r\n    color: #f1f5f9;\r\n}\r\n\r\n.dm-subtitle {\r\n    font: 500 11px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: 2px;\r\n    color: #64748b;\r\n    text-transform: uppercase;\r\n    margin-top: 2px;\r\n}\r\n\r\n/* Scroll body */\r\n.dm-scroll {\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: #334155 transparent;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 10px;\r\n    min-height: 0;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: #334155;\r\n    border-radius: 3px;\r\n}\r\n\r\n/* Collapsible card */\r\n.dm-collapse {\r\n    border: 1px solid #1e2a3d !important;\r\n    border-radius: 12px !important;\r\n    background: linear-gradient(180deg, #111c2e, #0e1828) !important;\r\n    margin-bottom: 0 !important;\r\n    flex-shrink: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.dm-collapse>summary {\r\n    cursor: pointer;\r\n    padding: 14px 18px !important;\r\n    list-style: none;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    font: 600 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .3px;\r\n    color: #e2e8f0 !important;\r\n    user-select: none;\r\n    transition: background .15s;\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: rgba(56, 189, 248, .04);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    font-size: 11px;\r\n    color: #64748b;\r\n    transition: transform .18s;\r\n    display: inline-block;\r\n    width: 12px;\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: #38bdf8;\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    border-bottom: 1px solid #1e2a3d !important;\r\n    background: rgba(56, 189, 248, .03);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: 16px 18px !important;\r\n    background: transparent;\r\n}\r\n\r\n/* Status badge */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    font: 600 10px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .5px;\r\n    padding: 5px 10px;\r\n    border-radius: 999px;\r\n    color: #94a3b8 !important;\r\n    background: rgba(100, 116, 139, .12);\r\n    border: 1px solid #1e2a3d;\r\n    font-style: normal !important;\r\n    max-width: 260px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: #4ade80 !important;\r\n    background: rgba(34, 197, 94, .1);\r\n    border-color: rgba(34, 197, 94, .28);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: #f87171 !important;\r\n    background: rgba(248, 113, 113, .1);\r\n    border-color: rgba(248, 113, 113, .28);\r\n}\r\n\r\n/* Info note */\r\n.dm-note {\r\n    font: 400 11.5px/1.55 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    color: #94a3b8 !important;\r\n    font-style: normal !important;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n/* Field row */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 12px;\r\n    margin-bottom: 10px;\r\n}\r\n\r\n.dm-field-lbl {\r\n    font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: 1px;\r\n    color: #64748b;\r\n    text-transform: uppercase;\r\n    flex: 0 0 100px;\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: #0b1626;\r\n    border: 1px solid #334155;\r\n    border-radius: 8px;\r\n    color: #e2e8f0;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    outline: none;\r\n    transition: border-color .15s, box-shadow .15s;\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: .55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* Button row */\r\n.dm-btn-row {\r\n    display: flex;\r\n    gap: 8px;\r\n    flex-wrap: wrap;\r\n    margin-top: 10px;\r\n}\r\n\r\n/* Dark sb-btn override inside DM */\r\n.dm-collapse-body .sb-btn,\r\n.dm-btn-row .sb-btn {\r\n    font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .3px !important;\r\n    color: #c4d5e9 !important;\r\n    background: #142237 !important;\r\n    border: 1px solid #31445e !important;\r\n    border-radius: 7px !important;\r\n    padding: 8px 14px !important;\r\n    text-shadow: none !important;\r\n    transition: all .15s;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:hover,\r\n.dm-btn-row .sb-btn:hover {\r\n    background: #1b304a !important;\r\n    border-color: #38bdf8 !important;\r\n    color: #f0f9ff !important;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:disabled,\r\n.dm-btn-row .sb-btn:disabled {\r\n    opacity: .5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger {\r\n    color: #fca5a5 !important;\r\n    border-color: rgba(248, 113, 113, .3) !important;\r\n    background: rgba(248, 113, 113, .06) !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger:hover {\r\n    color: #fef2f2 !important;\r\n    background: rgba(248, 113, 113, .16) !important;\r\n    border-color: #f87171 !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent {\r\n    color: #7dd3fc !important;\r\n    border-color: rgba(56, 189, 248, .35) !important;\r\n    background: rgba(56, 189, 248, .08) !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent:hover {\r\n    color: #f0f9ff !important;\r\n    background: rgba(56, 189, 248, .18) !important;\r\n    border-color: #38bdf8 !important;\r\n}\r\n\r\n/* Checkbox rows */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    margin-top: 10px;\r\n    font: 500 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    color: #cbd5e1;\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: #f1f5f9;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    appearance: none;\r\n    width: 18px;\r\n    height: 18px;\r\n    border-radius: 5px;\r\n    background: #0b1626;\r\n    border: 1px solid #334155;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    transition: all .15s;\r\n    flex-shrink: 0;\r\n    position: relative;\r\n    margin: 0;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: #064e3b;\r\n    border-color: #34d399;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font: 700 12px Inter, sans-serif;\r\n    color: #a7f3d0;\r\n    line-height: 1;\r\n}\r\n\r\n/* Filter bar */\r\n.dm-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    flex-wrap: wrap;\r\n    margin-bottom: 10px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 8px !important;\r\n    color: #e2e8f0 !important;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    outline: none;\r\n    transition: border-color .15s, box-shadow .15s;\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\") !important;\r\n    background-repeat: no-repeat !important;\r\n    background-position: 12px center !important;\r\n    background-size: 14px !important;\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: #475569 !important;\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: #38bdf8 !important;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12) !important;\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 8px !important;\r\n    color: #e2e8f0 !important;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    outline: none;\r\n    cursor: pointer;\r\n    appearance: none;\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\") !important;\r\n    background-repeat: no-repeat !important;\r\n    background-position: right 10px center !important;\r\n    background-size: 14px !important;\r\n}\r\n\r\n.dm-filter option {\r\n    background: #0b1626;\r\n    color: #e2e8f0;\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: #38bdf8 !important;\r\n}\r\n\r\n.dm-stats {\r\n    font: 500 11px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .4px;\r\n    color: #64748b !important;\r\n    font-style: normal !important;\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    background: rgba(100, 116, 139, .1);\r\n    border-radius: 999px;\r\n    border: 1px solid #1e2a3d;\r\n}\r\n\r\n/* Key accordion */\r\n.dm-accordion {\r\n    border: 1px solid #1e2a3d !important;\r\n    border-radius: 10px !important;\r\n    background: rgba(17, 28, 45, .6) !important;\r\n    margin-bottom: 8px !important;\r\n    overflow: hidden;\r\n}\r\n\r\n.dm-accordion summary {\r\n    cursor: pointer;\r\n    padding: 11px 14px !important;\r\n    font: 600 11px/1.4 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .5px;\r\n    color: #cbd5e1 !important;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    text-transform: uppercase;\r\n    transition: background .15s;\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: rgba(56, 189, 248, .04);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: #64748b;\r\n    transition: transform .18s;\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: #38bdf8;\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid #1e2a3d !important;\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0 !important;\r\n}\r\n\r\n/* Key row */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    gap: 2px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* Full JSON preview */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* Empty state */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── bob.css ─────────────────────────────────────────── */\n/* ─── Bob chapter shell ───────────────────────────────── */\r\n.bob-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    margin-bottom: var(--seed-s-lg);\r\n    padding-bottom: var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-logo {\r\n    width: 44px;\r\n    height: 44px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-ch3-grad);\r\n    box-shadow: 0 4px 14px rgba(244, 164, 96, 0.25);\r\n    color: var(--seed-gold-deep);\r\n}\r\n\r\n.bob-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.01em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    margin-top: 2px;\r\n}\r\n\r\n.bob-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-md);\r\n}\r\n\r\n.bob-section {\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n    padding: var(--seed-s-md) var(--seed-s-lg) var(--seed-s);\r\n}\r\n\r\n.bob-section-title {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-accent-lo);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.bob-section-rune {\r\n    font-size: 13px;\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.bob-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.bob-row+.bob-row {\r\n    border-top: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.bob-label {\r\n    flex: 1;\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.bob-seal {\r\n    width: 22px;\r\n    height: 22px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-5);\r\n    color: var(--seed-text-mute);\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bob-seal:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bob-seal.on {\r\n    color: var(--seed-gold-deep);\r\n    background: var(--seed-ch3-grad);\r\n    border-color: var(--seed-gold-2);\r\n    box-shadow: 0 0 10px rgba(249, 212, 35, 0.3);\r\n}\r\n\r\n.bob-num,\r\n.bob-sel {\r\n    min-width: 70px;\r\n    padding: 6px 10px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 500;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.bob-num:focus,\r\n.bob-sel:focus {\r\n    outline: none;\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bob-sel {\r\n    min-width: 160px;\r\n    cursor: pointer;\r\n}\r\n\r\n.bob-sel option {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-suffix {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    color: var(--seed-text-mute);\r\n    margin-left: -4px;\r\n}\r\n\r\n.bob-empty {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: var(--seed-s);\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n}\r\n\r\n.bob-empty-icon {\r\n    font-size: 52px;\r\n    opacity: 0.35;\r\n    filter: grayscale(0.6);\r\n}\r\n\r\n.bob-empty-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-empty-hint {\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-dim);\r\n    max-width: 340px;\r\n}\r\n\r\n/* ─── Footer note ─────────────────────────────────────── */\r\n.bob-footer-note {\r\n    flex-shrink: 0;\r\n    margin-top: var(--seed-s);\r\n    padding-top: var(--seed-s);\r\n    border-top: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\r\n\r\n/* ═══════════════════════════════════════════════════════════════\r\n   In-page game icons (light-compatible — DO NOT tokenize colors)\r\n   These are placed inside the game's own tables on light backgrounds.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n.bob-icon,\r\n.bob-icon-link {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 20px;\r\n    height: 20px;\r\n    margin: 0 1px;\r\n    font-size: 15px;\r\n    line-height: 1;\r\n    color: #2a2a2a;\r\n    opacity: 0.85;\r\n    text-decoration: none;\r\n    vertical-align: middle;\r\n    transition:\r\n        opacity var(--seed-t-fast),\r\n        transform 0.12s ease;\r\n}\r\n\r\n.bob-icon:hover,\r\n.bob-icon-link:hover {\r\n    opacity: 1;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* Worker icon — subtle instead of blinding yellow */\r\n.bob-icon-worker {\r\n    background: linear-gradient(135deg, #fde68a, #fbbf24);\r\n    border: 1px solid #d97706;\r\n    border-radius: 5px;\r\n    padding: 0 2px;\r\n    color: #78350f;\r\n    box-shadow: 0 1px 2px rgba(120, 53, 15, 0.2);\r\n}\r\n\r\n/* ─── Flex row of action icons in the queue table ─────── */\r\n.bob-icon-group {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 3px;\r\n}\r\n\r\n.bob-icon-group>* {\r\n    flex: 0 0 auto;\r\n    display: flex;\r\n    justify-content: center;\r\n    align-items: center;\r\n}\r\n\r\n/* Lock / repeat pills */\r\n.bob-seal.lock-on,\r\n.bob-seal.lock-off,\r\n.bob-seal.repeat-on,\r\n.bob-seal.repeat-off {\r\n    /* override for in-table use — small pill */\r\n    width: auto;\r\n    min-width: 18px;\r\n    height: 18px;\r\n    padding: 0 4px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    box-shadow: none;\r\n    color: #2a2a2a;\r\n}\r\n\r\n.bob-seal.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n}\r\n\r\n/* ─── Bob tower button ────────────────────────────────── */\r\n.tower[data-module=\"bobTheBuilder\"] {\r\n    background: linear-gradient(135deg, #f9d423, #f4a460) !important;\r\n    border-radius: 6px !important;\r\n    border: 1px solid #c98c3a !important;\r\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\r\n    font-weight: bold;\r\n    color: #4a2f0a;\r\n    transition: transform 0.1s, box-shadow 0.2s;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"]:hover {\r\n    transform: scale(1.02);\r\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\r\n}\r\n\r\n.bob-inline-pill {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 18px;\r\n    height: 18px;\r\n    padding: 0 4px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    color: #2a2a2a;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n}\r\n\r\n.bob-inline-pill.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n}\n\n/* ── presets.css ─────────────────────────────────────── */\n.mp-page { display:flex; flex-direction:column; height:100%; }\r\n\r\n/* ── Topbar (mirrors chapter I) ─────────────────────────── */\r\n.mp-topbar {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding-bottom:18px; margin-bottom:22px;\r\n    border-bottom:1px solid var(--seed-border);\r\n}\r\n.mp-logo {\r\n    width:46px; height:46px; border-radius:12px;\r\n    background: linear-gradient(135deg,#1e3a5f,#0f1f38);\r\n    border:1px solid var(--seed-border-2);\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:22px; color: var(--seed-accent-lo);\r\n    box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);\r\n}\r\n.mp-title-block { flex:1; }\r\n.mp-title {\r\n    font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.4px; color:var(--seed-text);\r\n}\r\n.mp-subtitle {\r\n    font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:2px; color:var(--seed-text-mute); text-transform:uppercase; margin-top:2px;\r\n}\r\n\r\n/* ── Section label ─────────────────────────────────────── */\r\n.mp-section-label {\r\n    font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.5px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    margin-bottom:10px;\r\n}\r\n\r\n/* ── Scroll container ──────────────────────────────────── */\r\n.mp-scroll {\r\n    flex:1; overflow-y:auto; padding-right:4px;\r\n    scrollbar-width:thin; scrollbar-color:var(--seed-border-3) transparent;\r\n    display:flex; flex-direction:column; gap:10px;\r\n}\r\n.mp-scroll::-webkit-scrollbar { width:6px; }\r\n.mp-scroll::-webkit-scrollbar-thumb {\r\n    background:var(--seed-border-3); border-radius:3px;\r\n}\r\n\r\n/* ── Card ──────────────────────────────────────────────── */\r\n.mp-card {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding:14px 18px;\r\n    background: linear-gradient(180deg, var(--seed-bg-2),var(--seed-bg-3));\r\n    border:1px solid var(--seed-border); border-radius:12px;\r\n    transition:border-color .15s, background .15s;\r\n}\r\n.mp-card:hover { border-color:var(--seed-border-2); background: linear-gradient(180deg,var(--seed-bg-hover),var(--seed-bg-2)); }\r\n.mp-card.mp-disabled { opacity:.45; }\r\n\r\n/* ── Seal toggle (enable/disable) ──────────────────────── */\r\n.mp-seal {\r\n    width:20px; height:20px; border-radius:6px; flex-shrink:0;\r\n    border:1px solid var(--seed-border-2); background:#111c2d;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute); cursor:pointer;\r\n    transition:all .15s;\r\n}\r\n.mp-seal:hover { border-color:var(--seed-text-mute); }\r\n.mp-seal.on {\r\n    border-color:var(--seed-ok); background:#064e3b; color:var(--seed-ok);\r\n    box-shadow: 0 0 12px rgba(52,211,153,.15);\r\n}\r\n\r\n/* ── Name input ────────────────────────────────────────── */\r\n.mp-name {\r\n    width:90px; flex-shrink:0;\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-name:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n.mp-name::placeholder { color:var(--seed-text-faint); }\r\n\r\n/* ── Resource group ────────────────────────────────────── */\r\n.mp-res-group {\r\n    display:flex; gap:10px; flex:1; min-width:0;\r\n}\r\n.mp-res-wrap {\r\n    display:flex; flex-direction:column; gap:4px;\r\n    flex:1; min-width:0;\r\n}\r\n.mp-res-lbl {\r\n    font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.2px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    text-align:center;\r\n}\r\n.mp-res-inp {\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    min-width:0; box-sizing:border-box;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-res-inp:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n/* color accents per resource */\r\n.mp-res-wrap[data-res=\"stone\"] .mp-res-inp:focus { border-color:var(--seed-text-dim); box-shadow: 0 0 0 3px rgba(148,163,184,.15); }\r\n.mp-res-wrap[data-res=\"wood\"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }\r\n.mp-res-wrap[data-res=\"ore\"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }\r\n\r\n/* ── \"All resources\" label ─────────────────────────────── */\r\n.mp-all-lbl {\r\n    flex:1;\r\n    font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-dim);\r\n    padding:8px 12px;\r\n    background: rgba(56,189,248,.06);\r\n    border:1px dashed rgba(56,189,248,.25);\r\n    border-radius:8px;\r\n    text-align:center;\r\n}\r\n\r\n/* ── Delete button ─────────────────────────────────────── */\r\n.mp-del {\r\n    width:32px; height:32px; flex-shrink:0; cursor:pointer;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:14px; color:var(--seed-text-mute); border-radius:8px;\r\n    transition:all .15s;\r\n}\r\n.mp-del:hover { color:var(--seed-err); background: rgba(248,113,113,.1); }\r\n\r\n/* ── Add button ────────────────────────────────────────── */\r\n.mp-add-btn {\r\n    display:flex; align-items:center; justify-content:center; gap:8px;\r\n    padding:16px; margin-top:6px; cursor:pointer;\r\n    background: transparent;\r\n    border:1px dashed var(--seed-border-3); border-radius:12px;\r\n    color:var(--seed-text-dim);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.3px;\r\n    transition:all .15s;\r\n}\r\n.mp-add-btn:hover {\r\n    border-color:var(--seed-accent); color: var(--seed-accent-lo);\r\n    background: rgba(56,189,248,.06);\r\n}\r\n\r\n/* ── Footer note ──────────────────────────────────────── */\r\n.mp-footer-note {\r\n    font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute);\r\n    text-align:center;\r\n    padding:14px 0 2px;\r\n    flex-shrink:0;\r\n}\n\n/* ── tower.css ───────────────────────────────────────── */\n\r\n#am_fab,#seed_attackspam_toggle,#seed_spy_toggle,\r\n#fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,\r\n#kes-fab,#seed_CommandCenter_toggle,\r\n.tw-hide-fab{\r\n    display:none!important;\r\n}\r\n.tw-container{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    right:0;\r\n    bottom:0;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    padding-top:340px;\r\n    pointer-events:none;\r\n    z-index:50;\r\n}\r\n.tw-win{position:relative;\r\n    width:58px;\r\n    height:62px;\r\n    margin-bottom:4px;\r\n    pointer-events:auto;\r\n    cursor:default;\r\n    flex-shrink:0;\r\n}\r\n.tw-win.tw-on{\r\n    cursor:pointer;\r\n}\r\n.tw-win.tw-on:hover .tw-glow{\r\n    opacity:.7;\r\n}\r\n.tw-win.tw-on:hover .tw-lbl{\r\n    color:#ffe8b0;\r\n}\r\n.tw-win.tw-on:active{\r\n    transform:scale(.95);\r\n}\r\n.tw-svg{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    width:100%;\r\n    height:50px;\r\n    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));\r\n}\r\n.tw-glow{\r\n    position:absolute;\r\n    top:6px;\r\n    left:10px;\r\n    right:10px;\r\n    height:38px;\r\n    border-radius:50%;\r\n    background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);\r\n    opacity:.35;\r\n    pointer-events:none;\r\n    transition:opacity .25s;\r\n    animation:twGlow 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes twGlow{\r\n    0%{opacity:.28;}\r\n    50%{opacity:.42;}\r\n    100%{opacity:.32;}\r\n}\r\n.tw-ico{\r\n    position:absolute;\r\n    top:11px;\r\n    left:0;\r\n    right:0;\r\n    text-align:center;\r\n    font-size:16px;\r\n    line-height:1;\r\n    color:#fde8c0;\r\n    text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);\r\n    pointer-events:none;\r\n    z-index:2;\r\n}\r\n.tw-sill{\r\n    position:absolute;\r\n    top:48px;\r\n    left:2px;\r\n    right:2px;\r\n    height:5px;\r\n    background:linear-gradient(180deg,#908070,#68604e,#504838);\r\n    border-top:1px solid rgba(180,160,140,.35);\r\n    box-shadow:0 2px 3px rgba(0,0,0,.5);\r\n}\r\n.tw-lbl{\r\n    position:absolute;\r\n    top:54px;\r\n    left:-6px;\r\n    right:-6px;\r\n    text-align:center;\r\n    font:bold 10px/1 Georgia,serif;\r\n    color:#d4a840;\r\n    text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);\r\n    white-space:nowrap;\r\n    pointer-events:none;\r\n    transition:color .2s;\r\n}\r\n.tw-badge{\r\n    margin-top:auto;\r\n    margin-bottom:12px;\r\n    width:42px;\r\n    height:28px;\r\n    background:rgba(18,10,4,.92);\r\n    border:1.5px solid #7a5a18;\r\n    border-radius:5px;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    justify-content:center;\r\n    cursor:pointer;\r\n    pointer-events:auto;\r\n    transition:border-color .3s,box-shadow .3s;\r\n    flex-shrink:0;\r\n    box-shadow:0 2px 8px rgba(0,0,0,.6);\r\n}\r\n.tw-badge:hover{\r\n    border-color:#d4a840;\r\n    box-shadow:0 2px 14px rgba(200,160,64,.35);\r\n}\r\n.tw-badge-i{\r\n    font-size:12px;\r\n    line-height:1;\r\n}\r\n.tw-badge-t{\r\n    font:bold 5.5px/1 Georgia,serif;\r\n    color:#c8a040;\r\n    letter-spacing:.4px;\r\n    margin-top:1px;\r\n} ";
+    window.__SEED_CSS_ADAPTERS__ = {"attackPlanner":"","silentSpy":"","battleMode":"","fullArmyCalc":"","autoRename":""};
+
+
     // ════════════════════════════════════════════════════════════
-    // §Core — inlined from packages/core/src/*
+    // §core
     // ════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════
@@ -942,10 +949,7 @@
             },
         };
     })();
-    // ════════════════════════════════════════════════════════════
-    // Core bindings — now available as locals throughout this IIFE
-    // ════════════════════════════════════════════════════════════
-    const Core = window.__SEED_CORE__;
+    const Core = __SEED_NS__;
     const {
         SEED,
         Semaphore,
@@ -955,16 +959,10 @@
         SyncScheduler,
         EntitySync,
     } = Core;
-
-    // ════════════════════════════════════════════════════════════
-    // Modules binding — must be declared here (before module files
-    // are concatenated) to avoid "can't access lexical declaration
-    // 'Modules' before initialization" errors.
-    // ════════════════════════════════════════════════════════════
     const Modules = Core.Modules;
 
     // ════════════════════════════════════════════════════════════
-    // §Adapter — KingAge
+    // §adapters
     // ════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════
@@ -8211,6 +8209,7 @@
         const ICON_DELETE = "❌";
     
         const EXCL = "!";
+        const NO_EXCL = "";
         const SPRTR = "&";
         const ITEM_SPRTR = "=";
         const SETT_SPRTR = "|";
@@ -8634,12 +8633,25 @@
             constructor(domain, txt) {
                 this.unknownLanguage = "unknownLanguage";
                 this.unknownSomething = "???";
-                this.languageIndex = { unknownLanguage: "en", org: "en", sk: "sk" };
+                this.languageIndex = {
+                    unknownLanguage: "en",
+                    org: "en",
+                    com: "en",
+                    sk: "cz",
+                    cs: "cs",
+                    cz: "cz",
+                };
                 this._txt = txt;
-                const m = domain.match(/\.([a-z]{2,6})$/i);
-                const n = m && this.languageIndex[m[1]] ? m[1] : this.unknownLanguage;
-                this.automaticLanguageID = n;
-                this.languageID = n;
+                const langID = this._detectLanguageID(domain);
+                this.automaticLanguageID = langID;
+                this.languageID = langID;
+            }
+            _detectLanguageID(domain) {
+                const h = String(domain || "").toLowerCase();
+                // KingsAge uses both *.kingsage.<ccTLD> and *.kingsage.gameforge.com.
+                if (h.endsWith(".kingsage.cz") || h.endsWith(".cz")) return "cz";
+                if (h.endsWith(".kingsage.sk") || h.endsWith(".sk")) return "sk";
+                return this.unknownLanguage;
             }
             setLanguage(lang) {
                 if (!lang || lang === "-") return;
@@ -9255,7 +9267,7 @@
                     const stopSpan = document.createElement("span");
                     stopSpan.textContent = wb.isOvertakeble() ? ICON_UNLOCK : ICON_LOCK;
                     stopSpan.title = wb.isOvertakeble() ? "Unlocked – click to lock" : "Locked – click to unlock";
-                    stopSpan.className = "bob-seal " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
+                    stopSpan.className = "bob-inline-pill " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
                     aNode.appendChild(stopSpan);
                     aNode.addEventListener("click", function () {
                         const n = 1 * this.id.replace(RxR_overtake, "");
@@ -9270,7 +9282,7 @@
                     aNode.id = RxR_repeat + i;
                     const repSpan = document.createElement("span");
                     repSpan.textContent = ICON_REPEAT;
-                    repSpan.className = "bob-seal " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
+                    repSpan.className = "bob-inline-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
                     repSpan.title = wb.buildAutomatically()
                         ? "Repeat active – click to disable"
                         : "Repeat inactive – click to enable";
@@ -9334,7 +9346,7 @@
             RESOURCES, RES_IMG,
             ICON_ARROW_DOWN, ICON_ARROW_UP, ICON_LOCK, ICON_UNLOCK,
             ICON_MAN_AT_WORK, ICON_REPEAT, ICON_DELETE,
-            EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
+            EXCL, NO_EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
             AT_END, NO_SETT, MS_OF_DAY, BUILD_PARAM,
     
             // styles
@@ -9378,7 +9390,7 @@
         };
     })();
     // ════════════════════════════════════════════════════════════
-    // §Features
+    // §features
     // ════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════
@@ -15583,7 +15595,7 @@
                     shiftWindow: "Shift browser window up to hide header of page",
                 },
             },
-            sk: {
+            cz: {
                 languageName: "Čeština",
                 constructionTable: {
                     buildingContract: "Stavební úkol",
@@ -15717,12 +15729,13 @@
          * Owns: queue model classes, options, world-speed cache, tick.
          * Adapter owns: all DOM reading/writing and the STRUCTURE constants.
          */
-        function createBobTheBuilderFeature({ adapter, storage, modules }) {
+        function createBobTheBuilderFeature({ adapter, storage, modules, translations }) {
             const { B, BUILDING_ORDER, SPRTR, ITEM_SPRTR, SETT_SPRTR,
                 EXCL, NO_EXCL, AT_END, NO_SETT, MS_OF_DAY,
                 ICON_LOCK, ICON_UNLOCK,
                 RESOURCES } = adapter;
     
+            const TRANSLATIONS = translations || {};
             // STRUCTURE is injected by the module at registration time.
             let STRUCTURE = adapter.getStructure();
     
@@ -15758,7 +15771,7 @@
                 _speedFetchInFlight = fetch("/help.php?m=worldinfo", { credentials: "same-origin" })
                     .then((r) => (r.ok ? r.text() : null))
                     .then((html) => {
-                        if (!html) return;
+                        if (!html) return 0;
                         const doc = new DOMParser().parseFromString(html, "text/html");
                         const rows = doc.querySelectorAll("table tr");
                         let speed = 0;
@@ -15790,6 +15803,7 @@
                             }
                         }
                         if (speed > 0) setCachedWorldSpeed(speed);
+                        return speed;
                     })
                     .catch(() => 0)
                     .finally(() => { _speedFetchInFlight = null; });
@@ -16342,10 +16356,12 @@
                     }
                 }
     
-                if (_refreshTimer) clearTimeout(_refreshTimer);
-                _refreshTimer = setTimeout(() => {
-                    window.location.href = window.location.href;
-                }, getDelayForRefreshMs(opts));
+                if (!_refreshTimer) {
+                    _refreshTimer = setTimeout(() => {
+                        _refreshTimer = null;
+                        location.reload();
+                    }, getDelayForRefreshMs(opts));
+                }
     
                 adapter.setCurrentLevels(LoB, modern, state);
                 adapter.readSupplies(state, gameVer);
@@ -16431,12 +16447,16 @@
                     }
                 }
     
-                if (ucsList.isChanged(villageID)) {
-                    if (opts.changeNotification && document.title.indexOf(EXCL) !== 0) {
-                        document.title = EXCL + " " + document.title;
+                {
+                    const TITLE_MARK = EXCL + " ";
+                    const marked = document.title.startsWith(TITLE_MARK);
+                    const shouldMark = opts.changeNotification && ucsList.isChanged(villageID);
+    
+                    if (shouldMark && !marked) {
+                        document.title = TITLE_MARK + document.title;
+                    } else if (!shouldMark && marked) {
+                        document.title = document.title.slice(TITLE_MARK.length);
                     }
-                } else {
-                    document.title = document.title.replace(EXCL + " ", "");
                 }
     
                 if (opts.shiftWindow) window.scrollTo(0, 153);
@@ -16518,10 +16538,9 @@
     
         Core.Features = Core.Features || {};
         Core.Features.createBobTheBuilderFeature = createBobTheBuilderFeature;
-        Core.Features.setBobBuilderTranslations = setTranslations;
     })();
     // ════════════════════════════════════════════════════════════
-    // §Modules
+    // §modules
     // ════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════
@@ -17203,24 +17222,47 @@
             },
         },
     
-        // Eagerly init the feature so window.__SEED_BobBuilder_Opts
-        // is available before the user opens Chapter III.
         init() {
             if (_bobTheBuilderFeature) return;
     
-            // Inject STRUCTURE + TRANSLATIONS into the adapter/feature
-            // before the feature reads them.
+            const adapter = Core.Adapter
+                && Core.Adapter.KingAge
+                && Core.Adapter.KingAge.bobTheBuilder;
             const STRUCTURE = Core.Features.BobBuilderStructure;
             const TRANSLATIONS = Core.Features.BobBuilderTranslations;
     
-            _bobTheBuilderFeature = Core.Features.createBobTheBuilderFeature({
-                adapter: Core.Adapter.KingAge.bobTheBuilder,
-                storage: Storage,
-                modules: Modules,
-            });
+            if (!adapter) {
+                console.error("[Bob] adapter not loaded yet — aborting init");
+                return;
+            }
+            if (!STRUCTURE) {
+                console.error("[Bob] STRUCTURE not loaded yet — aborting init");
+                return;
+            }
+            if (typeof Core.Features.createBobTheBuilderFeature !== "function") {
+                console.error("[Bob] feature factory not loaded yet — aborting init");
+                return;
+            }
     
-            _bobTheBuilderFeature.setStructure(STRUCTURE);
-            Core.Features.setBobBuilderTranslations(TRANSLATIONS);
+            try {
+                _bobTheBuilderFeature = Core.Features.createBobTheBuilderFeature({
+                    adapter,
+                    storage: Storage,
+                    modules: Modules,
+                    translations: TRANSLATIONS || {},
+                });
+    
+                _bobTheBuilderFeature.setStructure(STRUCTURE);
+    
+           
+                if (typeof Core.Features.setBobBuilderTranslations === "function") {
+                    Core.Features.setBobBuilderTranslations(TRANSLATIONS);
+                }
+            } catch (e) {
+                console.error("[Bob] init failed:", e);
+                _bobTheBuilderFeature = null;
+                return;
+            }
     
             window.__SEED_BobBuilder_Opts = {
                 load: _bobTheBuilderFeature.loadOptions,
@@ -17251,11 +17293,21 @@
     
         run(ctx) {
             if (!_bobTheBuilderFeature) {
-                // Safety net — if `init()` didn't run for any reason,
-                // build the feature on first tick.
-                Modules.registry.get("bobTheBuilder").init();
+                try {
+                    Modules.registry.get("bobTheBuilder").init();
+                } catch (e) {
+                    console.error("[Bob] lazy init failed:", e);
+                    return;
+                }
             }
-            _bobTheBuilderFeature.tick(ctx);
+          
+            if (!_bobTheBuilderFeature) return;
+    
+            try {
+                _bobTheBuilderFeature.tick(ctx);
+            } catch (e) {
+                console.error("[Bob] tick failed:", e);
+            }
         },
     
         onDisable() {
@@ -17266,956 +17318,53 @@
             delete window.__SEED_BobBuilder_Opts;
         },
     });
+    // ════════════════════════════════════════════════════════════
+    // §ui
+    // ════════════════════════════════════════════════════════════
+
 // ═══════════════════════════════════════════════════════════
-// src/main-body.js
+// src/ui/styles/index.js
 // ═══════════════════════════════════════════════════════════
 
-    // ════════════════════════════════════════════════════════════
-    // §2 CSS  
-    // ════════════════════════════════════════════════════════════
+    // src/ui/styles/index.js
+    "use strict";
+    
+    /**
+     * CSS bundle shim.
+     * ────────────────
+     * Consumes the CSS payload emitted by build/css-bundle.js
+     * (injected into the outer IIFE right after manifest.bootstrap as
+     * window.__SEED_CSS_RAW__ and window.__SEED_CSS_ADAPTERS__).
+     *
+     * Declares the single `const CSS` for the whole bundle. Every other
+     * file (css/index.js, tower.css.js, bob.css.js, presets.css.js,
+     * adapters) mutates this object — none of them re-declare it.
+     */
+    
     const CSS = {};
     
-    CSS.ui = /* css */`
-            /* ── Data Management collapsibles ──────────────── */
-            .dm-collapse {
-              border:1px solid rgba(110,70,20,.18); border-radius:4px;
-              padding:0; margin-bottom:8px; background:rgba(255,255,255,.06);
-              flex-shrink:0;
-            }
-            .dm-collapse > summary {
-              cursor:pointer; padding:8px 10px; list-style:none;
-              font-family:Georgia,serif; font-size:11px; font-weight:bold;
-              color:#2a1606; display:flex; align-items:center; gap:6px;
-              user-select:none;
-            }
-            .dm-collapse > summary::-webkit-details-marker { display:none; }
-            .dm-collapse > summary::before {
-              content:'▸'; font-size:10px; color:#8a5c20;
-              transition:transform .15s; display:inline-block;
-            }
-            .dm-collapse[open] > summary::before { transform:rotate(90deg); }
-            .dm-collapse[open] > summary { border-bottom:1px solid rgba(110,70,20,.12); }
-            .dm-collapse-body { padding:8px 10px; }
-            .dm-collapse .dm-badge {
-              margin-left:auto; font-family:Georgia,serif; font-style:italic;
-              font-size:10px; font-weight:normal; color:#8a6030;
-            }
-            .dm-collapse .dm-badge.ok  { color:#4a7a2a; }
-            .dm-collapse .dm-badge.err { color:#a04020; }
-            /* ── FAB ───────────────────────────────────────── */
-            #kes-fab{
-              position:fixed;bottom:20px;right:20px;z-index:999999;
-              width:52px;height:52px;border-radius:50%;
-              background:radial-gradient(circle at 35% 35%,#3a1e08,#1a0a02);
-              border:2px solid #8a5c20;
-              box-shadow:0 2px 14px rgba(0,0,0,.6),0 0 0 1px #4a2e08,inset 0 1px 2px rgba(200,160,64,.2);
-              cursor:pointer;user-select:none;
-              display:flex;align-items:center;justify-content:center;
-              transition:transform .2s,box-shadow .2s;
-            }
-            #kes-fab:hover{transform:scale(1.08);box-shadow:0 4px 20px rgba(0,0,0,.7),0 0 12px rgba(138,92,32,.3),0 0 0 1px #6a4010;}
-            #kes-fab:active{transform:scale(.95);}
-            #kes-fab-icon{
-              font-family:'Georgia','Times New Roman',serif;font-size:18px;color:#c8a040;
-              text-shadow:0 0 8px rgba(200,160,64,.5);line-height:1;pointer-events:none;
-            }
-            #kes-fab-pulse{
-              position:absolute;inset:-4px;border-radius:50%;
-              border:1.5px solid rgba(200,160,64,.4);
-              animation:seed-pulse 3s ease-in-out infinite;pointer-events:none;
-            }
-            #kes-fab-warn{
-              position:absolute;top:-2px;right:-2px;
-              width:14px;height:14px;border-radius:50%;
-              background:radial-gradient(circle at 35% 35%,#ff5544,#a01010);
-              border:2px solid #3a1e08;
-              box-shadow:0 0 8px rgba(255,80,60,.7);
-              display:none;pointer-events:none;
-            }
-            #kes-fab.warn #kes-fab-warn{display:block;}
-            @keyframes seed-pulse{0%,100%{opacity:0;transform:scale(.92);}60%{opacity:1;transform:scale(1.06);}}
-            /* ── Overlay ───────────────────────────────────── */
-            #kes-overlay{
-              position:fixed;inset:0;z-index:999998;display:none;
-              background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,.8));
-            }
-            /* ── Book panel ────────────────────────────────── */
-            #kes-panel{
-              position:fixed;top:50%;left:50%;
-              transform:translate(-50%,-50%) scale(.92) rotateY(-4deg);
-              z-index:999999;display:none;
-              width:1125px;max-width:98vw;
-              border-radius:3px;
-              filter:drop-shadow(0 28px 56px rgba(0,0,0,.75));
-              opacity:0;transition:opacity .35s,transform .35s,width .25s;
-              font-family:'Georgia','Times New Roman',serif;
-            }
-            #kes-panel.seed-open{
-              opacity:1;transform:translate(-50%,-50%) scale(1) rotateY(0deg);
-            }
-            /* ── Player ID warning banner ──────────────────── */
-            #kes-id-warning{
-              display:none;
-              align-items:center;gap:10px;
-              padding:10px 14px;margin-bottom:8px;
-              font-family:'Georgia',serif;font-size:12px;line-height:1.4;
-              color:#4a2e08;
-              background:linear-gradient(180deg,#f5d878,#e8c04a);
-              border:2px solid #8a5c20;
-              border-radius:6px 6px 0 0;
-              box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);
-            }
-            #kes-id-warning.visible{
-              display:flex;
-            }
-            #kes-id-warning .seed-id-warn-icon{
-              font-size:18px;line-height:1;flex-shrink:0;
-              filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
-            }
-            #kes-id-warning .seed-id-warn-text{
-              flex:1;font-weight:600;
-              text-shadow:0 1px 0 rgba(255,255,255,.5);
-            }
-            #kes-id-warning .seed-id-warn-text strong{
-              display:block;font-size:13px;color:#2a1606;margin-bottom:2px;
-            }
-            #kes-id-warning .seed-id-warn-text span{
-              font-weight:400;font-style:italic;font-size:11px;color:#5a3810;
-            }
-            #kes-id-warning .seed-id-warn-btn{
-              font-family:'Georgia',serif;font-size:11px;font-weight:700;
-              letter-spacing:.4px;
-              color:#f5e8c0;
-              background:linear-gradient(180deg,#5a3010,#3a1e08);
-              border:1px solid #2a1406;
-              border-radius:4px;
-              padding:6px 14px;cursor:pointer;
-              box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,200,120,.25);
-              transition:all .15s;white-space:nowrap;
-            }
-            #kes-id-warning .seed-id-warn-btn:hover{
-              background:linear-gradient(180deg,#7a4020,#4a2408);
-              transform:translateY(-1px);
-              box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,200,120,.35);
-            }
-            #kes-id-warning .seed-id-warn-btn:active{
-              transform:translateY(0);
-            }
-            /* ── Size modes ────────────────────────────────── */
-            #kes-panel.size-1080 { width:1125px; }
-            #kes-panel.size-1080 .sb-pages { height:620px; }
-            #kes-panel.size-1080 .sb-mod-name { font-size:13px; }
-            #kes-panel.size-1080 .sb-page { padding:20px 24px 36px; }
-            #kes-panel.size-1080 .sb-page-title { font-size:14px; }
-            #kes-panel.size-1080 .sb-group-name { font-size:10.5px; }
-            #kes-panel.size-1080 .sb-cover { width:52px; }
-            #kes-panel.size-1080 .sb-spine { width:24px; }
-            #kes-panel.size-1080 .sb-pgnum { font-size:11px; }
-            #kes-panel.size-2k { width:1520px; }
-            #kes-panel.size-2k .sb-pages { height:860px; }
-            #kes-panel.size-2k .sb-mod { padding:8px 13px; gap:9px; }
-            #kes-panel.size-2k .sb-mod-name { font-size:15px; }
-            #kes-panel.size-2k .sb-seal { width:24px; height:24px; font-size:9px; }
-            #kes-panel.size-2k .sb-page { padding:28px 34px 46px; }
-            #kes-panel.size-2k .sb-page-title { font-size:18px; letter-spacing:1.5px; }
-            #kes-panel.size-2k .sb-page-sub { font-size:12px; }
-            #kes-panel.size-2k .sb-page-hdr { margin-bottom:20px; padding-bottom:12px; }
-            #kes-panel.size-2k .sb-group-name { font-size:13px; letter-spacing:1.5px; }
-            #kes-panel.size-2k .sb-group-ct { font-size:12px; }
-            #kes-panel.size-2k .sb-group-hdr { margin-bottom:8px; padding-bottom:5px; }
-            #kes-panel.size-2k .sb-grid { gap:6px; }
-            #kes-panel.size-2k .sb-note { font-size:11px; }
-            #kes-panel.size-2k .sb-cover { width:68px; }
-            #kes-panel.size-2k .sb-spine { width:30px; }
-            #kes-panel.size-2k .sb-corner { width:90px; height:90px; }
-            #kes-panel.size-2k .sb-pgnum { font-size:14px; bottom:14px; }
-            #kes-panel.size-2k .sb-btn { font-size:13px; padding:6px 18px; }
-            #kes-panel.size-2k .sb-nav-title { font-size:14px; }
-            #kes-panel.size-2k .sb-nav-page { font-size:12px; }
-            #kes-panel.size-2k .sb-nav-btn { font-size:13px; padding:7px 20px; }
-            #kes-panel.size-2k .sb-size-btn { font-size:12px; padding:5px 16px; }
-            #kes-panel.size-2k .sp-gem { width:16px; height:16px; }
-            #kes-panel.size-2k .sp-clasp { width:18px; height:28px; }
-            /* ── Size toggle button ─────────────────────────── */
-            #kes-size-toggle{
-              position:absolute;top:10px;right:10px;z-index:10;
-              font-family:'Georgia',serif;font-size:9px;letter-spacing:.6px;
-              background:rgba(110,70,20,.08);border:1px solid rgba(110,70,20,.22);
-              color:#7a5018;border-radius:2px;padding:3px 9px;cursor:pointer;
-              transition:all .15s;user-select:none;
-            }
-            #kes-size-toggle:hover{background:rgba(110,70,20,.15);border-color:#8a5c20;color:#3a2208;}
-            /* ── Book structure ────────────────────────────── */
-            .sb-book{display:flex;width:100%;min-width:0;}
-            .sb-cover{
-              width:52px;flex-shrink:0;position:relative;
-              border:2px solid #5a3818;
-            }
-            .sb-cover-l{
-              background:linear-gradient(90deg,#1c0f05 0%,#321a08 40%,#3e2210 70%,#2a1508 100%);
-              border-radius:8px 0 0 8px;border-right:none;
-            }
-            .sb-cover-r{
-              background:linear-gradient(90deg,#2a1508 0%,#3e2210 30%,#321a08 60%,#1c0f05 100%);
-              border-radius:0 8px 8px 0;border-left:none;
-            }
-            .sb-cover::before,.sb-cover::after{
-              content:'';position:absolute;width:9px;height:9px;border-radius:50%;
-              background:radial-gradient(circle at 35% 35%,#c8a040,#5a3808);
-              border:1px solid #c8a040;left:50%;transform:translateX(-50%);
-              box-shadow:0 0 4px rgba(200,160,64,.3);
-            }
-            .sb-cover::before{top:16px;}.sb-cover::after{bottom:16px;}
-            .sb-cover-r::before{top:16px;}.sb-cover-r::after{bottom:16px;}
-            /* ── Pages area ────────────────────────────────── */
-            .sb-pages{flex:1;display:flex;border-top:2px solid #4a2e10;border-bottom:2px solid #4a2e10;height:620px;}
-            /* ── Single page ───────────────────────────────── */
-            .sb-page{flex:1;position:relative;overflow:visible;padding:20px 24px 36px;}
-            .sb-page-l{
-              background:
-                radial-gradient(ellipse at 15% 10%,rgba(180,140,80,.13) 0%,transparent 55%),
-                radial-gradient(ellipse at 85% 90%,rgba(110,75,30,.1) 0%,transparent 50%),
-                linear-gradient(160deg,#f4ebd0 0%,#ede1bc 35%,#e8dab4 65%,#eee3c4 100%);
-              border-right:1px solid #b89050;
-              clip-path:inset(0);
-            }
-            .sb-page-r{
-              background:
-                radial-gradient(ellipse at 85% 10%,rgba(180,140,80,.13) 0%,transparent 55%),
-                radial-gradient(ellipse at 15% 90%,rgba(110,75,30,.1) 0%,transparent 50%),
-                linear-gradient(200deg,#eee3c4 0%,#e8dab4 35%,#ede1bc 65%,#f4ebd0 100%);
-              border-left:1px solid #b89050;
-              clip-path:inset(0);
-            }
-            /* ruled lines */
-            .sb-page::before{
-              content:'';position:absolute;inset:0;
-              background:repeating-linear-gradient(180deg,transparent 0,transparent 27px,rgba(150,110,50,.07) 27px,rgba(150,110,50,.07) 28px);
-              pointer-events:none;z-index:0;
-            }
-            /* stain corners */
-            .sb-page-l::after{content:'';position:absolute;bottom:0;left:0;width:90px;height:90px;background:radial-gradient(ellipse at 0% 100%,rgba(90,55,15,.11) 0%,transparent 70%);pointer-events:none;z-index:0;}
-            .sb-page-r::after{content:'';position:absolute;bottom:0;right:0;width:90px;height:90px;background:radial-gradient(ellipse at 100% 100%,rgba(90,55,15,.11) 0%,transparent 70%);pointer-events:none;z-index:0;}
-            /* page flip animation */
-            .sb-page{transition:opacity .28s,transform .28s;}
-            .sb-page.flipping-out{opacity:0;transform:rotateY(-12deg) translateX(-8px);}
-            .sb-page.flipping-in{animation:flipIn .3s ease-out forwards;}
-            @keyframes flipIn{from{opacity:0;transform:rotateY(12deg) translateX(8px);}to{opacity:1;transform:none;}}
-            /* ── Spine ─────────────────────────────────────── */
-            .sb-spine{
-              width:24px;flex-shrink:0;
-              background:linear-gradient(90deg,#180a02,#3a1e08,#180a02);
-              border-left:1px solid #4a2e10;border-right:1px solid #4a2e10;
-              display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
-              padding:24px 0;
-            }
-            .sp-gem{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c8a040,#3a1e08);border:1px solid #c8a040;box-shadow:0 0 5px rgba(200,160,64,.35);}
-            .sp-clasp{width:14px;height:22px;border-radius:2px;background:linear-gradient(180deg,#d4a840,#7a4e10,#d4a840);border:1px solid #c8a040;}
-            /* ── Page content wrapper ──────────────────────── */
-            .sb-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;}
-            .sb-content svg[viewBox="0 0 220 210"]{max-width:70% !important;height:auto !important;}
-            /* ── Corner flourishes ─────────────────────────── */
-            .sb-corner{position:absolute;width:68px;height:68px;z-index:2;pointer-events:none;}
-            .sb-corner.tl{top:4px;left:4px;}
-            .sb-corner.tr{top:4px;right:4px;transform:scaleX(-1);}
-            .sb-corner.bl{bottom:4px;left:4px;transform:scaleY(-1);}
-            .sb-corner.br{bottom:4px;right:4px;transform:scale(-1,-1);}
-            /* ── Page header ───────────────────────────────── */
-            .sb-page-hdr{text-align:center;margin-bottom:14px;padding-bottom:8px;position:relative;flex-shrink:0;}
-            .sb-page-hdr::after{content:'';position:absolute;bottom:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#7a5018 15%,#c0a040 50%,#7a5018 85%,transparent);}
-            .sb-page-title{font-family:'Georgia',serif;font-weight:bold;font-size:14px;color:#2a1606;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.45);}
-            .sb-page-sub{font-family:'Georgia',serif;font-style:italic;font-size:10px;color:#7a5018;margin-top:2px;}
-            /* ── Groups wrapper ─────────────────────────────── */
-            .sb-groups-wrap{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;}
-            /* ── Ink group ─────────────────────────────────── */
-            .sb-group{position:relative;z-index:1;}
-            .sb-group-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;padding-bottom:3px;border-bottom:1px solid rgba(110,70,20,.18);}
-            .sb-group-name{font-family:'Georgia',serif;font-size:10.5px;letter-spacing:1.2px;color:#2a1606;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
-            .sb-group-rune{font-size:11px;color:#8a5a18;opacity:.65;}
-            .sb-group-ct{font-family:'Georgia',serif;font-style:italic;font-size:10px;color:#9a7028;}
-            /* ── Module grid ───────────────────────────────── */
-            .sb-grid{display:grid;gap:4px;}
-            .sbg5{grid-template-columns:repeat(5,minmax(0,1fr));}
-            .sbg4{grid-template-columns:repeat(4,minmax(0,1fr));}
-            .sbg3{grid-template-columns:repeat(3,minmax(0,1fr));}
-            .sbg2{grid-template-columns:repeat(2,minmax(0,1fr));}
-            /* ── Module item ───────────────────────────────── */
-            .sb-mod{
-              display:flex;align-items:center;gap:7px;padding:6px 10px;
-              border:1px solid rgba(110,70,20,.12);border-radius:2px;
-              cursor:pointer;transition:all .14s;background:rgba(255,255,255,.1);
-              min-width:0;
-            }
-            .sb-mod:hover{background:rgba(110,70,20,.09);border-color:rgba(110,70,20,.28);}
-            .sb-mod-name{
-              font-family:'Georgia',serif;font-size:13px;color:#5a3810;
-              overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;
-              transition:color .14s;line-height:1.3;
-            }
-            .sb-mod.is-on .sb-mod-name{color:#1e1004;}
-            /* Wax seal toggle */
-            .sb-seal{
-              width:20px;height:20px;border-radius:50%;flex-shrink:0;
-              border:1.5px solid rgba(110,70,20,.22);
-              display:flex;align-items:center;justify-content:center;
-              font-size:7px;color:rgba(110,70,20,.22);
-              background:rgba(255,255,255,.12);transition:all .2s;
-              font-family:'Georgia',serif;
-            }
-            .sb-mod.is-on .sb-seal{
-              background:radial-gradient(circle at 35% 32%,#7a3818,#361006);
-              border-color:#7a3010;color:rgba(255,210,170,.85);
-              box-shadow:0 0 5px rgba(110,40,10,.38);
-            }
-            /* ── Group note ────────────────────────────────── */
-            .sb-note{font-family:'Georgia',serif;font-style:italic;font-size:9px;color:#9a7028;margin-top:3px;position:relative;z-index:1;}
-            /* ── Ink btn ───────────────────────────────────── */
-            .sb-btn{
-              font-family:'Georgia',serif;font-size:10px;letter-spacing:.5px;
-              background:none;border:1px solid rgba(110,70,20,.28);color:#4a2e0e;
-              padding:4px 13px;border-radius:2px;cursor:pointer;transition:all .14s;
-            }
-            .sb-btn:hover{background:rgba(110,70,20,.09);border-color:#7a5018;color:#2a1606;}
-            /* ── Page number ───────────────────────────────── */
-            .sb-pgnum{position:absolute;bottom:9px;font-family:'Georgia',serif;font-style:italic;font-size:11px;color:#9a7028;z-index:2;}
-            .sb-pgnum.l{left:18px;}.sb-pgnum.r{right:18px;}
-            /* ── Runic watermark ───────────────────────────── */
-            .sb-rune{position:absolute;opacity:.04;pointer-events:none;z-index:0;}
-            /* ── Navigation ────────────────────────────────── */
-            .sb-nav{
-                display:flex;justify-content:space-between;align-items:center;
-                width:100%;min-width:0;padding:8px 16px;margin-top:0;
-                background:linear-gradient(180deg,#1e1008,#150c04);
-                border:2px solid #4a2e10;
-                border-top:none;
-                border-radius:0 0 6px 6px;
-                box-shadow:0 6px 20px rgba(0,0,0,.5);
-                box-sizing:border-box;
-            }
-            .sb-nav-btn{
-              font-family:'Georgia',serif;font-size:11px;letter-spacing:.5px;
-              color:#c8a050;background:rgba(255,255,255,.04);border:1px solid rgba(200,160,64,.25);
-              border-radius:2px;padding:5px 16px;cursor:pointer;transition:all .18s;
-              text-shadow:0 1px 2px rgba(0,0,0,.5);
-            }
-            .sb-nav-btn:hover{border-color:#c8a050;color:#f0d080;background:rgba(200,160,64,.1);}
-            .sb-nav-btn:disabled{opacity:.3;cursor:default;}
-            .sb-nav-btn.home{background:rgba(200,160,64,.1);border-color:rgba(200,160,64,.4);color:#e0c060;}
-            .sb-nav-center{text-align:center;}
-            .sb-nav-title{font-family:'Georgia',serif;font-weight:bold;font-size:11px;color:#c8a050;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.6);}
-            .sb-nav-page{font-family:'Georgia',serif;font-style:italic;font-size:10px;color:#8a6030;margin-top:1px;}
-            /* ── Size toggle pill ───────────────────────────── */
-            .sb-size-btn{
-              font-family:'Georgia',serif;font-size:10px;letter-spacing:.8px;
-              color:#8a6030;background:rgba(255,255,255,.04);
-              border:1px solid rgba(138,96,48,.3);
-              border-radius:10px;padding:4px 12px;cursor:pointer;transition:all .18s;
-              text-shadow:0 1px 2px rgba(0,0,0,.4);
-            }
-            .sb-size-btn:hover{border-color:#c8a050;color:#c8a050;background:rgba(200,160,64,.08);}
-            .sb-size-btn.active-2k{color:#c8a050;border-color:rgba(200,160,64,.5);background:rgba(200,160,64,.1);}
-            /* ── Ornament divider ──────────────────────────── */
-            .sb-ornament{text-align:center;margin:8px 0;position:relative;z-index:1;}
-            /* ── Data Management (Chapter IV) ────────────────────── */
-            .dm-header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
-            .dm-search { flex:1; min-width:150px; padding:6px 10px; font-family:Georgia,serif; font-size:12px; border:1px solid rgba(110,70,20,.2); border-radius:3px; background:rgba(255,255,255,.15); color:#2a1606; }
-            .dm-search:focus { outline:none; border-color:#7a5018; background:rgba(255,255,255,.25); }
-            .dm-filter { padding:5px 8px; font-family:Georgia,serif; font-size:12px; border:1px solid rgba(110,70,20,.2); border-radius:3px; background:rgba(255,255,255,.1); color:#2a1606; }
-            .dm-stats { font-family:Georgia,serif; font-style:italic; font-size:11px; color:#7a5018; margin-left:auto; }
-            .dm-accordion { margin-bottom:8px; border:1px solid rgba(110,70,20,.12); border-radius:4px; background:rgba(255,255,255,.06); }
-            .dm-accordion summary { cursor:pointer; padding:8px 12px; font-family:Georgia,serif; font-weight:bold; font-size:12px; color:#2a1606; display:flex; align-items:center; gap:8px; }
-            .dm-accordion summary span { font-weight:normal; opacity:.6; font-size:11px; }
-            .dm-accordion[open] summary { border-bottom:1px solid rgba(110,70,20,.1); }
-            .dm-accordion .dm-key-list { padding:4px 8px 8px; }
-            .dm-key-row {
-              display:flex; align-items:center; gap:8px;
-              padding:5px 8px; border-bottom:1px dashed rgba(110,70,20,.07);
-              background:rgba(255,255,255,.03);
-              transition:background .1s;
-            }
-            .dm-key-row:hover { background:rgba(255,255,255,.1); }
-            .dm-key-name {
-              flex:0 0 30%; font-family:Georgia,serif; font-size:11px;
-              color:#2a1606; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-            }
-            .dm-key-value {
-              flex:1; font-family:'Courier New',monospace; font-size:10px;
-              color:#5a3810; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-              background:rgba(255,255,255,.1); padding:2px 6px; border-radius:2px;
-              max-width:45%;
-            }
-            .dm-key-value .dm-type-badge {
-              display:inline-block; background:rgba(110,70,20,.15); padding:0 6px;
-              border-radius:3px; font-size:8px; color:#5a3810; margin-right:5px;
-            }
-            .dm-key-actions {
-              display:flex; gap:4px; flex-shrink:0;
-            }
-            .dm-key-actions button {
-              background:none; border:none; cursor:pointer;
-              font-size:12px; padding:2px 4px; border-radius:2px;
-              color:rgba(110,70,20,.5); transition:all .15s;
-            }
-            .dm-key-actions button:hover { background:rgba(110,70,20,.1); color:#2a1606; }
-            .dm-key-actions .dm-del { color:rgba(180,50,50,.5); }
-            .dm-key-actions .dm-del:hover { color:#a00; background:rgba(200,0,0,.08); }
-            .dm-full-json {
-              border:1px solid rgba(110,70,20,.15); border-radius:3px;
-              background:rgba(255,255,255,.08); padding:6px;
-              max-height:180px; overflow:auto; font-family:'Courier New',monospace;
-              font-size:10px; white-space:pre-wrap; word-break:break-all;
-              color:#2a1606; margin-top:6px;
-            }
-        `;
+    CSS.raw = (typeof window !== "undefined" && window.__SEED_CSS_RAW__) || "";
     
-    CSS.ui += /* css */`
-      #kes-overlay{backdrop-filter:blur(5px);background:rgba(3,8,15,.76);}
-      #kes-panel{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;filter:drop-shadow(0 30px 80px rgba(0,0,0,.68));}
-      .sb-book{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(148,163,184,.24),0 18px 60px rgba(0,0,0,.28);}
-      .sb-cover{width:18px!important;border:0!important;background:linear-gradient(180deg,#111c2d,#080f1b)!important;}
-      .sb-cover::before,.sb-cover::after{display:none;}
-      .sb-cover-l,.sb-cover-r{border-radius:0!important;}
-      .sb-spine{width:1px!important;padding:0!important;border:0!important;background:#334155!important;}
-      .sb-gem{display:none;}
-      .sb-pages{height:min(74vh,760px)!important;min-height:440px;border:0!important;background:#0b1220;}
-      .sb-page,.sb-page-l,.sb-page-r{padding:24px 26px 38px!important;background:linear-gradient(145deg,#111c2e,#0b1220 72%)!important;border:0!important;color:#e5edf8;}
-      .sb-page::before,.sb-page::after{display:none!important;}
-      .sb-page-title{font:700 16px/1.3 Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.2px!important;color:#f1f5f9!important;text-shadow:none!important;}
-      .sb-page-sub{font:400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif!important;font-style:normal!important;color:#91a4bd!important;}
-      .sb-page-hdr{text-align:left!important;padding:0 0 16px!important;margin-bottom:18px!important;}
-      .sb-page-hdr::after{left:0!important;right:0!important;background:linear-gradient(90deg,#38bdf8,rgba(56,189,248,.05))!important;}
-      .sb-group-hdr{border-color:#26364b!important;margin-bottom:8px!important;}
-      .sb-group-name{font:700 10px/1.4 Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:1.3px!important;color:#8fa8c7!important;}
-      .sb-group-rune{color:#38bdf8!important;opacity:1!important;}
-      .sb-group-ct{font:500 10px/1.4 Inter,ui-sans-serif,system-ui,sans-serif!important;color:#6ee7b7!important;font-style:normal!important;}
-      .sb-grid{gap:7px!important;}
-      .sb-mod{padding:10px 11px!important;gap:9px!important;border:1px solid #26364b!important;border-radius:9px!important;background:rgba(20,34,53,.78)!important;min-height:40px;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s!important;}
-      .sb-mod:hover{transform:translateY(-1px);border-color:#3b82a0!important;background:#172b42!important;box-shadow:0 5px 16px rgba(0,0,0,.18);}
-      .sb-mod-name,.sb-mod.is-on .sb-mod-name{font:500 12px/1.35 Inter,ui-sans-serif,system-ui,sans-serif!important;color:#b8c7da!important;}
-      .sb-mod.is-on{border-color:rgba(52,211,153,.42)!important;background:linear-gradient(110deg,rgba(16,74,66,.5),rgba(20,34,53,.86))!important;}
-      .sb-mod.is-on .sb-mod-name{color:#f0fdf4!important;}
-      .sb-seal{width:18px!important;height:18px!important;border-radius:6px!important;border:1px solid #3b4c61!important;background:#111c2d!important;color:#64748b!important;font:700 10px Inter,system-ui,sans-serif!important;}
-      .sb-mod.is-on .sb-seal{border-color:#34d399!important;background:#064e3b!important;color:#a7f3d0!important;box-shadow:none!important;}
-      .sb-note{font:400 10px/1.5 Inter,system-ui,sans-serif!important;color:#647b98!important;font-style:normal!important;}
-      .sb-nav{padding:12px 16px!important;background:#080f1b!important;border:1px solid #26364b!important;border-top:1px solid #26364b!important;border-radius:0 0 14px 14px!important;box-shadow:none!important;}
-      .sb-nav-title{font:700 11px Inter,system-ui,sans-serif!important;letter-spacing:.5px!important;color:#dbeafe!important;text-shadow:none!important;}
-      .sb-nav-page{font:400 10px Inter,system-ui,sans-serif!important;color:#7186a2!important;font-style:normal!important;}
-      .sb-nav-btn,.sb-size-btn{font:600 11px Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:#c4d5e9!important;background:#142237!important;border:1px solid #31445e!important;border-radius:7px!important;text-shadow:none!important;}
-      .sb-nav-btn:hover,.sb-size-btn:hover{background:#1b304a!important;border-color:#38bdf8!important;color:#f0f9ff!important;}
-      .sb-nav-btn.home,.sb-size-btn.active-2k{background:#123047!important;border-color:#0ea5e9!important;color:#bae6fd!important;}
-      #kes-fab{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#12243a,#08111f);border:1px solid #38bdf8;box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 0 4px rgba(56,189,248,.08);}
-      #kes-fab:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 5px rgba(56,189,248,.12);}
-      #kes-fab-icon{font:800 20px Inter,system-ui,sans-serif;color:#7dd3fc;text-shadow:none;}
-      #kes-fab-pulse{border-color:rgba(56,189,248,.22);}
-      #kes-size-toggle{font:600 10px Inter,system-ui,sans-serif;color:#94a3b8;background:#111c2d;border:1px solid #334155;border-radius:7px;padding:6px 10px;}
-      .dm-collapse,.dm-accordion{border:1px solid #26364b!important;border-radius:9px!important;background:rgba(17,28,45,.75)!important;}
-      .dm-collapse>summary,.dm-accordion summary{font:600 12px Inter,system-ui,sans-serif!important;color:#dbeafe!important;}
-      .dm-collapse-body,.dm-accordion .dm-key-list{color:#cbd5e1;}
-      .dm-search,.dm-filter{font:500 12px Inter,system-ui,sans-serif!important;color:#e2e8f0!important;background:#0b1626!important;border:1px solid #334155!important;border-radius:7px!important;}
-      .dm-search:focus,.dm-filter:focus{border-color:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.12);}
-      .dm-key-row{background:rgba(17,28,45,.6)!important;border-color:#1e293b!important;}
-      .dm-key-name{font-family:Inter,system-ui,sans-serif!important;color:#dbeafe!important;}
-      .dm-key-value{color:#94a3b8!important;}
-      #kes-id-warning{font:500 12px/1.5 Inter,system-ui,sans-serif!important;border-radius:10px!important;}
-      #kes-id-warning .seed-id-warn-text strong{font:700 13px Inter,system-ui,sans-serif!important;}
-      @media(max-width:760px){#kes-panel{width:98vw!important;max-width:98vw!important;} .sb-cover{display:none!important;} .sb-pages{height:72vh!important;min-height:360px!important;} .sb-page,.sb-page-l,.sb-page-r{padding:18px 14px 32px!important;} .sb-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;} .sb-nav{padding:9px!important;gap:6px;} .sb-nav-btn{padding:6px 9px!important;} }
-      @media(prefers-reduced-motion:reduce){#kes-panel,.sb-mod,.sb-page,#kes-fab{transition:none!important;animation:none!important;}}
-    `;
+    CSS.adapters =
+        (typeof window !== "undefined" && window.__SEED_CSS_ADAPTERS__) || {};
     
-    CSS.ui += /* css */`
-    /* ═══════════════════════════════════════════════════════════
-       Modern dashboard skin — applied only to Chapter I
-       ═══════════════════════════════════════════════════════════ */
+    // Convenience aliases for adapters that still inject their own styles.
+    CSS.attackPlanner = CSS.adapters.attackPlanner || "";
+    CSS.silentSpy = CSS.adapters.silentSpy || "";
+    CSS.battleMode = CSS.adapters.battleMode || "";
+    CSS.fullArmyCalc = CSS.adapters.fullArmyCalc || "";
+    CSS.autoRename = CSS.adapters.autoRename || "";
     
-    #kes-panel.seed-modern .sb-book {
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 0 0 1px rgba(148,163,184,.18), 0 24px 80px rgba(0,0,0,.55);
-    }
-    #kes-panel.seed-modern .sb-cover { display: none; }
-    #kes-panel.seed-modern .sb-spine { display: none; }
-    #kes-panel.seed-modern .sb-pages {
-      height: min(80vh, 860px) !important;
-      border: 0 !important;
-      background: #0b1220;
-    }
-    #kes-panel.seed-modern .sb-page,
-    #kes-panel.seed-modern .sb-page-l,
-    #kes-panel.seed-modern .sb-page-r {
-      background: linear-gradient(180deg,#0b1220 0%,#0a101c 100%) !important;
-      padding: 24px 28px 32px !important;
-      border: 0 !important;
-      color: #e5edf8;
-    }
-    #kes-panel.seed-modern .sb-page::before,
-    #kes-panel.seed-modern .sb-page::after { display: none !important; }
-    #kes-panel.seed-modern .sb-corner,
-    #kes-panel.seed-modern .sb-rune { display: none !important; }
-    
-    /* ── Top bar (branding) ───────────────────────────────────── */
-    #kes-panel.seed-modern .sc-topbar {
-      display:flex; align-items:center; gap:14px;
-      padding-bottom:18px; margin-bottom:22px;
-      border-bottom:1px solid #1e2a3d;
-    }
-    #kes-panel.seed-modern .sc-logo {
-      width:46px; height:46px; border-radius:12px;
-      background: linear-gradient(135deg,#1e3a5f,#0f1f38);
-      border:1px solid #2b4364;
-      display:flex; align-items:center; justify-content:center;
-      font-size:22px; color:#7dd3fc;
-      box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);
-    }
-    #kes-panel.seed-modern .sc-title-block { flex:1; }
-    #kes-panel.seed-modern .sc-title {
-      font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:.4px; color:#f1f5f9;
-    }
-    #kes-panel.seed-modern .sc-subtitle {
-      font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:2px; color:#64748b; text-transform:uppercase; margin-top:2px;
-    }
-    #kes-panel.seed-modern .sc-online {
-      font: 700 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:1.5px;
-      color:#4ade80;
-      background: rgba(34,197,94,.1);
-      border: 1px solid rgba(34,197,94,.3);
-      padding: 6px 12px; border-radius: 999px;
-      display:flex; align-items:center; gap:6px;
-    }
-    #kes-panel.seed-modern .sc-online::before {
-      content:''; width:6px; height:6px; border-radius:50%;
-      background:#22c55e; box-shadow: 0 0 8px #22c55e;
-    }
-    
-    /* ── Stat cards ───────────────────────────────────────────── */
-    #kes-panel.seed-modern .sc-stats {
-      display:grid; grid-template-columns: repeat(3, 1fr);
-      gap:12px; margin-bottom:20px;
-    }
-    #kes-panel.seed-modern .sc-stat {
-      background: linear-gradient(180deg,#111c2e,#0e1828);
-      border:1px solid #1e2a3d; border-radius:12px;
-      padding:16px 18px;
-    }
-    #kes-panel.seed-modern .sc-stat-label {
-      font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:1.5px; color:#64748b; text-transform:uppercase;
-      margin-bottom:10px;
-    }
-    #kes-panel.seed-modern .sc-stat-value {
-      font: 700 30px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#f1f5f9; letter-spacing:-.5px;
-    }
-    #kes-panel.seed-modern .sc-stat-foot {
-      font: 500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#475569; margin-top:6px;
-    }
-    #kes-panel.seed-modern .sc-stat.enabled .sc-stat-value { color:#4ade80; }
-    #kes-panel.seed-modern .sc-stat.disabled .sc-stat-value { color:#64748b; }
-    
-    /* ── Search bar ───────────────────────────────────────────── */
-    #kes-panel.seed-modern .sc-search-wrap {
-      position:relative; margin-bottom:16px;
-    }
-    #kes-panel.seed-modern .sc-search-icon {
-      position:absolute; left:16px; top:50%; transform:translateY(-50%);
-      color:#475569; font-size:14px; pointer-events:none;
-    }
-    #kes-panel.seed-modern .sc-search {
-      width:100%; box-sizing:border-box;
-      padding:13px 80px 13px 42px;
-      background:#0e1828;
-      border:1px solid #1e2a3d; border-radius:10px;
-      color:#e2e8f0;
-      font: 500 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      outline:none; transition:border-color .15s, box-shadow .15s;
-    }
-    #kes-panel.seed-modern .sc-search::placeholder { color:#475569; }
-    #kes-panel.seed-modern .sc-search:focus {
-      border-color:#38bdf8;
-      box-shadow: 0 0 0 3px rgba(56,189,248,.12);
-    }
-    #kes-panel.seed-modern .sc-search-hint {
-      position:absolute; right:14px; top:50%; transform:translateY(-50%);
-      font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#475569; letter-spacing:.5px;
-      padding:4px 8px; background:#111c2e;
-      border:1px solid #1e2a3d; border-radius:6px;
-    }
-    
-    /* ── Filter chips ─────────────────────────────────────────── */
-    #kes-panel.seed-modern .sc-chips {
-      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;
-    }
-    #kes-panel.seed-modern .sc-chip {
-      padding:8px 16px; border-radius:999px;
-      background:#0e1828; border:1px solid #1e2a3d;
-      color:#94a3b8;
-      font: 600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:.3px;
-      cursor:pointer; transition:all .15s;
-    }
-    #kes-panel.seed-modern .sc-chip:hover {
-      border-color:#334155; color:#cbd5e1;
-    }
-    #kes-panel.seed-modern .sc-chip.active {
-      background: rgba(56,189,248,.12);
-      border-color:#38bdf8; color:#7dd3fc;
-    }
-    
-    /* ── Module list ──────────────────────────────────────────── */
-    #kes-panel.seed-modern .sc-list {
-      display:flex; flex-direction:column; gap:10px;
-      overflow-y:auto; padding-right:4px;
-      scrollbar-width:thin; scrollbar-color:#334155 transparent;
-    }
-    #kes-panel.seed-modern .sc-list::-webkit-scrollbar { width:6px; }
-    #kes-panel.seed-modern .sc-list::-webkit-scrollbar-thumb {
-      background:#334155; border-radius:3px;
-    }
-    #kes-panel.seed-modern .sc-mod {
-      display:flex; align-items:center; gap:14px;
-      padding:14px 18px;
-      background: linear-gradient(180deg,#111c2e,#0e1828);
-      border:1px solid #1e2a3d; border-radius:12px;
-      cursor:pointer; transition:all .15s;
-    }
-    #kes-panel.seed-modern .sc-mod:hover {
-      border-color:#2b4364;
-      background: linear-gradient(180deg,#13223a,#101c30);
-    }
-    #kes-panel.seed-modern .sc-mod.is-on {
-      border-color: rgba(74,222,128,.25);
-    }
-    #kes-panel.seed-modern .sc-mod-icon {
-      width:42px; height:42px; border-radius:10px;
-      display:flex; align-items:center; justify-content:center;
-      background: linear-gradient(135deg,#1e3a5f,#0f1f38);
-      border:1px solid #2b4364;
-      color:#7dd3fc; font-size:18px; flex-shrink:0;
-    }
-    #kes-panel.seed-modern .sc-mod.is-on .sc-mod-icon {
-      background: linear-gradient(135deg,#14532d,#052e16);
-      border-color: rgba(74,222,128,.35);
-      color:#4ade80;
-    }
-    #kes-panel.seed-modern .sc-mod-info { flex:1; min-width:0; }
-    #kes-panel.seed-modern .sc-mod-name {
-      font: 600 14px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#e2e8f0; margin-bottom:3px;
-    }
-    #kes-panel.seed-modern .sc-mod-desc {
-      font: 400 11.5px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#64748b;
-      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-    }
-    #kes-panel.seed-modern .sc-mod-badge {
-      padding:6px 14px; border-radius:999px; flex-shrink:0;
-      font: 700 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-      letter-spacing:.6px; text-transform:uppercase;
-    }
-    #kes-panel.seed-modern .sc-mod.is-on .sc-mod-badge {
-      background: rgba(34,197,94,.12);
-      color:#4ade80; border:1px solid rgba(34,197,94,.25);
-    }
-    #kes-panel.seed-modern .sc-mod:not(.is-on) .sc-mod-badge {
-      background: rgba(100,116,139,.1);
-      color:#64748b; border:1px solid #1e2a3d;
-    }
-    #kes-panel.seed-modern .sc-empty {
-      text-align:center; padding:60px 20px;
-      font: 500 13px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;
-      color:#475569;
-    }
-    `;
-    
-    CSS.tower = /* css */`
-            /* Hide module FABs */
-            #am_fab,#seed_attackspam_toggle,#seed_spy_toggle,
-            #fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,
-            #kes-fab,#seed_CommandCenter_toggle,
-            .tw-hide-fab{display:none!important;}
-            .tw-container{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:340px;pointer-events:none;z-index:50;}
-            .tw-win{position:relative;width:58px;height:62px;margin-bottom:4px;pointer-events:auto;cursor:default;flex-shrink:0;}
-            .tw-win.tw-on{cursor:pointer;}
-            .tw-win.tw-on:hover .tw-glow{opacity:.7;}
-            .tw-win.tw-on:hover .tw-lbl{color:#ffe8b0;}
-            .tw-win.tw-on:active{transform:scale(.95);}
-            .tw-svg{position:absolute;top:0;left:0;width:100%;height:50px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
-            .tw-glow{position:absolute;top:6px;left:10px;right:10px;height:38px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);opacity:.35;pointer-events:none;transition:opacity .25s;animation:twGlow 2.8s ease-in-out infinite alternate;}
-            @keyframes twGlow{0%{opacity:.28;}50%{opacity:.42;}100%{opacity:.32;}}
-            .tw-ico{position:absolute;top:11px;left:0;right:0;text-align:center;font-size:16px;line-height:1;color:#fde8c0;text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);pointer-events:none;z-index:2;}
-            .tw-sill{position:absolute;top:48px;left:2px;right:2px;height:5px;background:linear-gradient(180deg,#908070,#68604e,#504838);border-top:1px solid rgba(180,160,140,.35);box-shadow:0 2px 3px rgba(0,0,0,.5);}
-            .tw-lbl{position:absolute;top:54px;left:-6px;right:-6px;text-align:center;font:bold 10px/1 Georgia,serif;color:#d4a840;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;transition:color .2s;}
-            .tw-badge{margin-top:auto;margin-bottom:12px;width:42px;height:28px;background:rgba(18,10,4,.92);border:1.5px solid #7a5a18;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;transition:border-color .3s,box-shadow .3s;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.6);}
-            .tw-badge:hover{border-color:#d4a840;box-shadow:0 2px 14px rgba(200,160,64,.35);}
-            .tw-badge-i{font-size:12px;line-height:1;}
-            .tw-badge-t{font:bold 5.5px/1 Georgia,serif;color:#c8a040;letter-spacing:.4px;margin-top:1px;} 
-        `;
-    
-    CSS.bob = /* css */`
-            .bob-page { display:flex; flex-direction:column; height:100%; }
-            .bob-scroll {
-                flex:1; overflow-y:auto; padding:0 4px;
-                scrollbar-width:thin; scrollbar-color:rgba(110,70,20,.3) transparent;
-            }
-            .bob-scroll::-webkit-scrollbar { width:5px; }
-            .bob-scroll::-webkit-scrollbar-thumb { background:rgba(110,70,20,.3); border-radius:3px; }
-            .bob-section {
-                margin-bottom:10px; padding:8px 10px;
-                background:rgba(255,255,255,.08);
-                border:1px solid rgba(110,70,20,.14); border-radius:3px;
-            }
-            .bob-section-title {
-                font-family:'Georgia',serif; font-size:10px; letter-spacing:1.2px;
-                color:#2a1606; text-transform:uppercase; margin-bottom:6px;
-                padding-bottom:3px; border-bottom:1px solid rgba(110,70,20,.18);
-                display:flex; align-items:center; gap:5px;
-            }
-            .bob-section-rune { font-size:11px; color:#8a5a18; opacity:.65; }
-            .bob-row {
-                display:flex; align-items:center; gap:8px;
-                padding:4px 2px; min-height:24px;
-            }
-            .bob-row + .bob-row { border-top:1px dashed rgba(110,70,20,.1); }
-            .bob-label {
-                font-family:'Georgia',serif; font-size:12px;
-                color:#3a2208; flex:1; line-height:1.35;
-            }
-            .bob-seal {
-                width:18px; height:18px; border-radius:50%; flex-shrink:0;
-                border:1.5px solid rgba(110,70,20,.25);
-                display:flex; align-items:center; justify-content:center;
-                font-size:7px; color:rgba(110,70,20,.3);
-                background:rgba(255,255,255,.1); cursor:pointer; transition:all .18s;
-                font-family:'Georgia',serif;
-            }
-            .bob-seal.on {
-                background:radial-gradient(circle at 35% 32%,#7a3818,#361006);
-                border-color:#7a3010; color:rgba(255,210,170,.85);
-                box-shadow:0 0 5px rgba(110,40,10,.38);
-            }
-            /* ── Repeat button states ───────────────────────────────── */
-            .bob-seal.repeat-on {
-                background: radial-gradient(circle at 35% 32%, #7a3818, #361006);
-                border-color: #7a3010;
-                color: rgba(255, 210, 170, .85);
-                box-shadow: 0 0 5px rgba(110, 40, 10, .38);
-            }
-            .bob-seal.repeat-off {
-                background: rgba(200, 200, 200, .25);
-                border-color: rgba(110, 70, 20, .25);
-                color: rgba(110, 70, 20, .4);
-            }
-    
-            /* ── Lock button states ─────────────────────────────────── */
-            .bob-seal.lock-on {
-                /* unlocked = overtakeable → green tint */
-                background: radial-gradient(circle at 35% 32%, #2f7a3a, #0e3612);
-                border-color: #2a6b33;
-                color: rgba(200, 255, 200, .9);
-                box-shadow: 0 0 5px rgba(30, 100, 40, .4);
-            }
-            .bob-seal.lock-off {
-                /* locked = do not overtake → red tint */
-                background: radial-gradient(circle at 35% 32%, #7a2828, #360a0a);
-                border-color: #6b2020;
-                color: rgba(255, 200, 200, .9);
-                box-shadow: 0 0 5px rgba(100, 20, 20, .4);
-            }
-            .bob-num, .bob-sel {
-                font-family:'Georgia',serif; font-size:11px;
-                background:rgba(255,255,255,.18); border:1px solid rgba(110,70,20,.18);
-                border-radius:2px; color:#2a1606; padding:3px 5px;
-                text-align:center;
-            }
-            .bob-num { width:54px; }
-            .bob-sel { min-width:120px; padding:3px 4px; }
-            .bob-num:focus, .bob-sel:focus {
-                outline:none; border-color:rgba(110,70,20,.5); background:rgba(255,255,255,.3);
-            }
-            .bob-suffix {
-                font-family:'Georgia',serif; font-style:italic;
-                font-size:10px; color:#8a6030; margin-left:4px;
-            }
-            .bob-footer-note {
-                font-family:'Georgia',serif; font-style:italic;
-                font-size:9px; color:#9a7028; text-align:center;
-                padding:6px 0 2px; flex-shrink:0;
-            }
-            .bob-empty {
-                font-family:'Georgia',serif; font-style:italic;
-                font-size:13px; color:#8a6030; text-align:center;
-                padding:60px 30px; line-height:1.5;
-            }
-        `;
-    
-    CSS.presets = /* css */`
-        .mp-page { display:flex; flex-direction:column; height:100%; }
-    
-        /* ── Topbar (mirrors chapter I) ─────────────────────────── */
-        .mp-topbar {
-            display:flex; align-items:center; gap:14px;
-            padding-bottom:18px; margin-bottom:22px;
-            border-bottom:1px solid #1e2a3d;
-        }
-        .mp-logo {
-            width:46px; height:46px; border-radius:12px;
-            background: linear-gradient(135deg,#1e3a5f,#0f1f38);
-            border:1px solid #2b4364;
-            display:flex; align-items:center; justify-content:center;
-            font-size:22px; color:#7dd3fc;
-            box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);
-        }
-        .mp-title-block { flex:1; }
-        .mp-title {
-            font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
-            letter-spacing:.4px; color:#f1f5f9;
-        }
-        .mp-subtitle {
-            font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
-            letter-spacing:2px; color:#64748b; text-transform:uppercase; margin-top:2px;
-        }
-    
-        /* ── Section label ─────────────────────────────────────── */
-        .mp-section-label {
-            font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-            letter-spacing:1.5px; color:#64748b; text-transform:uppercase;
-            margin-bottom:10px;
-        }
-    
-        /* ── Scroll container ──────────────────────────────────── */
-        .mp-scroll {
-            flex:1; overflow-y:auto; padding-right:4px;
-            scrollbar-width:thin; scrollbar-color:#334155 transparent;
-            display:flex; flex-direction:column; gap:10px;
-        }
-        .mp-scroll::-webkit-scrollbar { width:6px; }
-        .mp-scroll::-webkit-scrollbar-thumb {
-            background:#334155; border-radius:3px;
-        }
-    
-        /* ── Card ──────────────────────────────────────────────── */
-        .mp-card {
-            display:flex; align-items:center; gap:14px;
-            padding:14px 18px;
-            background: linear-gradient(180deg,#111c2e,#0e1828);
-            border:1px solid #1e2a3d; border-radius:12px;
-            transition:border-color .15s, background .15s;
-        }
-        .mp-card:hover { border-color:#2b4364; background: linear-gradient(180deg,#13223a,#101c30); }
-        .mp-card.mp-disabled { opacity:.45; }
-    
-        /* ── Seal toggle (enable/disable) ──────────────────────── */
-        .mp-seal {
-            width:20px; height:20px; border-radius:6px; flex-shrink:0;
-            border:1px solid #3b4c61; background:#111c2d;
-            display:flex; align-items:center; justify-content:center;
-            font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;
-            color:#64748b; cursor:pointer;
-            transition:all .15s;
-        }
-        .mp-seal:hover { border-color:#64748b; }
-        .mp-seal.on {
-            border-color:#34d399; background:#064e3b; color:#a7f3d0;
-            box-shadow: 0 0 12px rgba(52,211,153,.15);
-        }
-    
-        /* ── Name input ────────────────────────────────────────── */
-        .mp-name {
-            width:90px; flex-shrink:0;
-            padding:8px 10px;
-            background:#0b1626; border:1px solid #334155; border-radius:8px;
-            color:#e2e8f0;
-            font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-            text-align:center; outline:none;
-            transition:border-color .15s, box-shadow .15s;
-        }
-        .mp-name:focus {
-            border-color:#38bdf8;
-            box-shadow: 0 0 0 3px rgba(56,189,248,.12);
-        }
-        .mp-name::placeholder { color:#475569; }
-    
-        /* ── Resource group ────────────────────────────────────── */
-        .mp-res-group {
-            display:flex; gap:10px; flex:1; min-width:0;
-        }
-        .mp-res-wrap {
-            display:flex; flex-direction:column; gap:4px;
-            flex:1; min-width:0;
-        }
-        .mp-res-lbl {
-            font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-            letter-spacing:1.2px; color:#64748b; text-transform:uppercase;
-            text-align:center;
-        }
-        .mp-res-inp {
-            padding:8px 10px;
-            background:#0b1626; border:1px solid #334155; border-radius:8px;
-            color:#e2e8f0;
-            font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-            text-align:center; outline:none;
-            min-width:0; box-sizing:border-box;
-            transition:border-color .15s, box-shadow .15s;
-        }
-        .mp-res-inp:focus {
-            border-color:#38bdf8;
-            box-shadow: 0 0 0 3px rgba(56,189,248,.12);
-        }
-        /* color accents per resource */
-        .mp-res-wrap[data-res="stone"] .mp-res-inp:focus { border-color:#94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.15); }
-        .mp-res-wrap[data-res="wood"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }
-        .mp-res-wrap[data-res="ore"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }
-    
-        /* ── "All resources" label ─────────────────────────────── */
-        .mp-all-lbl {
-            flex:1;
-            font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;
-            color:#94a3b8;
-            padding:8px 12px;
-            background: rgba(56,189,248,.06);
-            border:1px dashed rgba(56,189,248,.25);
-            border-radius:8px;
-            text-align:center;
-        }
-    
-        /* ── Delete button ─────────────────────────────────────── */
-        .mp-del {
-            width:32px; height:32px; flex-shrink:0; cursor:pointer;
-            display:flex; align-items:center; justify-content:center;
-            font-size:14px; color:#64748b; border-radius:8px;
-            transition:all .15s;
-        }
-        .mp-del:hover { color:#f87171; background: rgba(248,113,113,.1); }
-    
-        /* ── Add button ────────────────────────────────────────── */
-        .mp-add-btn {
-            display:flex; align-items:center; justify-content:center; gap:8px;
-            padding:16px; margin-top:6px; cursor:pointer;
-            background: transparent;
-            border:1px dashed #334155; border-radius:12px;
-            color:#94a3b8;
-            font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;
-            letter-spacing:.3px;
-            transition:all .15s;
-        }
-        .mp-add-btn:hover {
-            border-color:#38bdf8; color:#7dd3fc;
-            background: rgba(56,189,248,.06);
-        }
-    
-        /* ── Footer note ──────────────────────────────────────── */
-        .mp-footer-note {
-            font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;
-            color:#64748b;
-            text-align:center;
-            padding:14px 0 2px;
-            flex-shrink:0;
-        }
-    `;
+    // Clean up the window globals — they were just a transport.
+    try {
+        delete window.__SEED_CSS_RAW__;
+        delete window.__SEED_CSS_ADAPTERS__;
+    } catch { /* ignore */ }
+// ═══════════════════════════════════════════════════════════
+// src/ui/inject.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
     /** Inject a CSS block exactly once. */
     function injectCSS(id, text) {
@@ -18226,9 +17375,15 @@
         document.head.appendChild(s);
     }
     
-    // ════════════════════════════════════════════════════════════
-    // §3 Tower  
-    // ════════════════════════════════════════════════════════════
+    function injectAllCSS() {
+        injectCSS('seed-all', CSS.raw);
+    }
+// ═══════════════════════════════════════════════════════════
+// src/ui/tower/index.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
+    
     const Tower = {
         LEFT_ID: "seed-tw-left",
         RIGHT_ID: "seed-tw-right",
@@ -18279,7 +17434,6 @@
         },
     
         ensureCSS() {
-            injectCSS(this.STYLE_ID, CSS.tower);
         },
     
         _archSVG(filled) {
@@ -18413,10 +17567,12 @@
             this.buttons.clear();
         },
     };
+// ═══════════════════════════════════════════════════════════
+// src/ui/module-groups.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §4 Module Groups  
-    // ════════════════════════════════════════════════════════════
     const MODULE_GROUPS = {
         standard: {
             id: 'standard',
@@ -18457,12 +17613,14 @@
             order: 99
         }
     };
+// ═══════════════════════════════════════════════════════════
+// src/ui/modules-override.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §5 Modules — override the core registry's runAll to add
-    //              Tower button sync (a UI concern, not core).
-    // ════════════════════════════════════════════════════════════
-    
+    // Override the core registry's runAll to add Tower button sync
+    // (a UI concern, not core).
     Modules.runAll = function (ctx) {
         for (const mod of this.registry.values()) {
             if (mod.tower) {
@@ -18476,10 +17634,12 @@
             }
         }
     };
+// ═══════════════════════════════════════════════════════════
+// src/ui/context.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §6 buildContext  
-    // ════════════════════════════════════════════════════════════
     function buildContext() {
         const u = new URL(location.href);
         return {
@@ -18493,10 +17653,12 @@
             id: u.searchParams.get("id") || "",
         };
     }
+// ═══════════════════════════════════════════════════════════
+// src/ui/book-shell/shell.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §7 UI — BOOK SHELL  
-    // ════════════════════════════════════════════════════════════
     const BookShell = {
         _cornerInner: null,
     
@@ -18597,13 +17759,11 @@
                 nav.appendChild(b);
             }
     
-            // Previous — three modes: null = disabled, number = navigate, undefined = omit
             if (prev === null) {
                 const b = document.createElement('button');
                 b.className = 'sb-nav-btn';
                 b.textContent = '◀ Previous';
                 b.disabled = true;
-                b.style.opacity = '.35';
                 nav.appendChild(b);
             } else if (prev !== undefined) {
                 const b = document.createElement('button');
@@ -18615,18 +17775,13 @@
     
             nav.appendChild(BookShell.sizeBtn());
     
-            // Data button (chapters I–III want this; chapter IV shouldn't call nav at all)
-            if (data) {
-                nav.appendChild(BookShell.dataBtn());
-            }
+            if (data) nav.appendChild(BookShell.dataBtn());
     
-            // Next
             if (nextDisabled) {
                 const b = document.createElement('button');
                 b.className = 'sb-nav-btn';
                 b.textContent = 'Next ▶';
                 b.disabled = true;
-                b.style.opacity = '.35';
                 nav.appendChild(b);
             } else if (next !== undefined) {
                 const b = document.createElement('button');
@@ -18636,11 +17791,15 @@
                 nav.appendChild(b);
             }
     
+            // Center label — split chapter / page
             const center = document.createElement('div');
             center.className = 'sb-nav-center';
+            const parts = String(page).split('·').map(s => s.trim());
+            const chapterPart = parts[0] || '';
+            const pagePart = parts.slice(1).join(' · ') || '';
             center.innerHTML =
-                `<div class="sb-nav-title">The Seed · Enhancement Grimoire</div>` +
-                `<div class="sb-nav-page">${page}</div>`;
+                `<div class="sb-nav-title">The Seed · Control Center</div>` +
+                `<div class="sb-nav-page">${chapterPart}${pagePart ? ' · ' + pagePart : ''}</div>`;
             nav.appendChild(center);
     
             return nav;
@@ -18651,37 +17810,35 @@
             const current = Storage.get('uiSize', 'size-1080');
             const btn = document.createElement('button');
             btn.className = 'sb-size-btn' + (current === 'size-2k' ? ' active-2k' : '');
-            btn.textContent = current === 'size-2k' ? '2K ✦' : '1080p';
+            btn.textContent = current === 'size-2k' ? '2K' : '1080p';
+            btn.title = 'Toggle panel size';
             btn.addEventListener('click', () => {
                 const panel = document.getElementById('kes-panel');
                 const next = panel.classList.contains('size-2k') ? 'size-1080' : 'size-2k';
                 panel.classList.remove('size-1080', 'size-2k');
                 panel.classList.add(next);
                 Storage.set('uiSize', next);
-                btn.textContent = next === 'size-2k' ? '2K ✦' : '1080p';
+                btn.textContent = next === 'size-2k' ? '2K' : '1080p';
                 btn.className = 'sb-size-btn' + (next === 'size-2k' ? ' active-2k' : '');
             });
             return btn;
         },
     
-        /** The "Data" nav button (used by chapters I/II/III). */
         dataBtn() {
             const b = document.createElement('button');
             b.className = 'sb-nav-btn';
-            b.textContent = 'Data';
+            b.textContent = '🗄 Data';
             b.title = 'Open Data Management';
             b.addEventListener('click', () => UI._flipTo(DATA_CHAPTER));
             return b;
         },
     };
+// ═══════════════════════════════════════════════════════════
+// src/ui/ui-core.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §8 UI — CHAPTERS + dispatcher
-    // ════════════════════════════════════════════════════════════
-    const MODULE_CHAPTER = 0;
-    const MARKET_CHAPTER = 1;
-    const BOB_CHAPTER = 2;
-    const DATA_CHAPTER = 3;
     const UI = {
         rootId: "kes-root",
         cssId: "kes-style",
@@ -18705,7 +17862,7 @@
         _cornerHTML: null, // raw string for innerHTML
     
         ensureCSS() {
-            injectCSS(this.cssId, CSS.ui);
+            if (typeof injectAllCSS === "function") injectAllCSS();
         },
     
         // ── SVG helpers ──────────────────────────────────────────────────
@@ -18769,77 +17926,10 @@
                 <text x="186" y="38" font-size="10" fill="#8a5c20" font-family="serif">✧</text>
                 </svg>`;
         },
-    
-        // ── Module item builder ───────────────────────────────────────────
-        _makeModItem(m, updateCbs) {
-            const on = Modules.isEnabled(m.id);
-            const item = document.createElement("div");
-            item.className = "sb-mod" + (on ? " is-on" : "");
-            item.dataset.modId = m.id;
-            item.title = m.description || "";
-    
-            const nameEl = document.createElement("div");
-            nameEl.className = "sb-mod-name";
-            nameEl.textContent = m.title || m.id;
-    
-            const seal = document.createElement("div");
-            seal.className = "sb-seal";
-            seal.textContent = on ? "✦" : "·";
-    
-            item.appendChild(nameEl);
-            item.appendChild(seal);
-            return item;
-        },
-    
-        // ── Build a group block ───────────────────────────────────────────
-        _makeGroup(grp, updateCbs) {
-            const mods = grp.ids
-                .map((id) => Modules.registry.get(id))
-                .filter(Boolean);
-            if (!mods.length) return null;
-    
-            const enabledCount = () =>
-                mods.filter((m) => Modules.isEnabled(m.id)).length;
-            const wrap = document.createElement("div");
-            wrap.className = "sb-group";
-            const hdr = document.createElement("div");
-            hdr.className = "sb-group-hdr";
-            const nameEl = document.createElement("div");
-            nameEl.className = "sb-group-name";
-            nameEl.innerHTML = `<span class="sb-group-rune">${grp.rune || "✦"}</span> ${grp.label}`;
-            const ct = document.createElement("div");
-            ct.className = "sb-group-ct";
-            ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
-    
-            hdr.appendChild(nameEl);
-            hdr.appendChild(ct);
-            wrap.appendChild(hdr);
-    
-            updateCbs.push(() => {
-                ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
-            });
-    
-            const grid = document.createElement("div");
-            grid.className = `sb-grid sbg${grp.cols || 5}`;
-            mods.forEach((m) => grid.appendChild(this._makeModItem(m, updateCbs)));
-            wrap.appendChild(grid);
-    
-            if (grp.note) {
-                const note = document.createElement("div");
-                note.className = "sb-note";
-                note.textContent = grp.note;
-                wrap.appendChild(note);
-            }
-            return wrap;
-        },
-    
         // ── Mount ─────────────────────────────────────────────────────────
         mount() {
             if (document.getElementById(this.rootId)) return;
             this.ensureCSS();
-    
-            const root = document.createElement("div");
-            root.id = this.rootId;
     
             const fab = document.createElement("div");
             fab.id = "kes-fab";
@@ -18866,23 +17956,25 @@
             const idWarn = document.createElement("div");
             idWarn.id = "kes-id-warning";
             idWarn.innerHTML = `
-                    <span class="seed-id-warn-icon">⚠</span>
-                    <div class="seed-id-warn-text">
-                        <strong>Player ID not set</strong>
-                        <span>Your data is saved under a shared "anon" namespace that other accounts may also use.</span>
-                    </div>
-                    <button class="seed-id-warn-btn" type="button">Set it now →</button>
-                `;
+                <span class="seed-id-warn-icon">⚠</span>
+                <div class="seed-id-warn-text">
+                    <strong>Player ID not set</strong>
+                    <span>Your data is saved under a shared "anon" namespace that other accounts may also use.</span>
+                </div>
+                <button class="seed-id-warn-btn" type="button">Set it now →</button>
+            `;
             idWarn.querySelector('.seed-id-warn-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 this._flipTo(DATA_CHAPTER);
             });
     
             panel.appendChild(idWarn);
-            root.appendChild(fab);
-            root.appendChild(overlay);
-            root.appendChild(panel);
-            document.body.appendChild(root);
+    
+            // Append directly to <body> — no wrapper, so nothing can trap the fixed positioning.
+            document.body.appendChild(fab);
+            document.body.appendChild(overlay);
+            document.body.appendChild(panel);
+    
             if (!this._keyboardHandlerInstalled) {
                 document.addEventListener("keydown", (event) => {
                     if (event.key === "Escape" && this.isOpen) this.close();
@@ -19019,20 +18111,114 @@
                 const enabled = groupEl.querySelectorAll(".sb-mod.is-on").length;
                 ct.textContent = `${enabled} / ${total} awakened`;
             });
-            // Update the big total if present (in chapter 0 spread)
-            const bigTotal = container.querySelector(
-                ".sb-content .sb-page-r .sb-content > div:last-child",
-            );
-            if (bigTotal && bigTotal.style && bigTotal.style.fontStyle === "italic") {
-                const allMods = Array.from(Modules.registry.values());
-                const cnt = allMods.filter((m) => Modules.isEnabled(m.id)).length;
-                container.querySelectorAll(".sb-total-count").forEach((el) => {
-                    el.textContent = `${cnt} of ${allMods.length} enchantments awakened`;
-                });
-            }
         },
     
-        // ── Modules spread ────────────────────────────────────
+        // ── Flip to chapter ───────────────────────────────────────────────
+        _flipTo(chapter) {
+            const panel = document.getElementById("kes-panel");
+            if (!panel) return;
+            if (this._flipTimer) {
+                clearTimeout(this._flipTimer);
+                this._flipTimer = null;
+            }
+            const pages = panel.querySelectorAll(".sb-page");
+            pages.forEach((p) => p.classList.add("flipping-out"));
+            this._flipTimer = setTimeout(() => {
+                this._flipTimer = null;
+                this.currentChapter = chapter;
+                this.render();
+            }, 290);
+        },
+    
+        // ── Placeholder — replaced by ui-chapters-mixin.js ────────────────
+        _renderChapter(chapter, updateCbs, totalEl) {
+            return this._renderComingSoon(chapter, updateCbs, totalEl);
+        },
+    };
+    
+    window.__SEED_CORE__ = window.__SEED_CORE__ || {};
+    window.__SEED_CORE__.UI = UI;
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/index.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
+    
+    const MODULE_CHAPTER = 0;
+    const MARKET_CHAPTER = 1;
+    const BOB_CHAPTER = 2;
+    const DATA_CHAPTER = 3;
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/modules.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
+    
+    Object.assign(UI, {
+        // ── Module item builder ───────────────────────────────────────────
+        _makeModItem(m, updateCbs) {
+            const on = Modules.isEnabled(m.id);
+            const item = document.createElement("div");
+            item.className = "sb-mod" + (on ? " is-on" : "");
+            item.dataset.modId = m.id;
+            item.title = m.description || "";
+    
+            const nameEl = document.createElement("div");
+            nameEl.className = "sb-mod-name";
+            nameEl.textContent = m.title || m.id;
+    
+            const seal = document.createElement("div");
+            seal.className = "sb-seal";
+            seal.textContent = on ? "✦" : "·";
+    
+            item.appendChild(nameEl);
+            item.appendChild(seal);
+            return item;
+        },
+    
+        // ── Build a group block ───────────────────────────────────────────
+        _makeGroup(grp, updateCbs) {
+            const mods = grp.ids
+                .map((id) => Modules.registry.get(id))
+                .filter(Boolean);
+            if (!mods.length) return null;
+    
+            const enabledCount = () =>
+                mods.filter((m) => Modules.isEnabled(m.id)).length;
+            const wrap = document.createElement("div");
+            wrap.className = "sb-group";
+            const hdr = document.createElement("div");
+            hdr.className = "sb-group-hdr";
+            const nameEl = document.createElement("div");
+            nameEl.className = "sb-group-name";
+            nameEl.innerHTML = `<span class="sb-group-rune">${grp.rune || "✦"}</span> ${grp.label}`;
+            const ct = document.createElement("div");
+            ct.className = "sb-group-ct";
+            ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
+    
+            hdr.appendChild(nameEl);
+            hdr.appendChild(ct);
+            wrap.appendChild(hdr);
+    
+            updateCbs.push(() => {
+                ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
+            });
+    
+            const grid = document.createElement("div");
+            grid.className = `sb-grid sbg${grp.cols || 5}`;
+            mods.forEach((m) => grid.appendChild(this._makeModItem(m, updateCbs)));
+            wrap.appendChild(grid);
+    
+            if (grp.note) {
+                const note = document.createElement("div");
+                note.className = "sb-note";
+                note.textContent = grp.note;
+                wrap.appendChild(note);
+            }
+            return wrap;
+        },
+    
+        // ── Modules spread (Chapter I) ────────────────────────────────────
         _renderModulesSpread(updateCbs, totalEl) {
             // Modern dashboard layout
             const allMods = Array.from(Modules.registry.values());
@@ -19166,7 +18352,7 @@
                 Modules.runAll(buildContext());
             });
             const closeBtn = document.createElement('button');
-            closeBtn.className = 'sb-btn';
+            closeBtn.className = 'sb-btn is-danger';
             closeBtn.textContent = '✕ Seal';
             closeBtn.addEventListener('click', () => this.close());
             actRow.appendChild(resetBtn);
@@ -19179,7 +18365,7 @@
     
             // Nav (keeps same nav as before)
             const nav = BookShell.nav({
-                page: 'Chapter I — The Enchantments · Pages i–ii',
+                page: 'Chapter I — The Enchantments',
                 prev: null,
                 next: MARKET_CHAPTER,
                 home: false,
@@ -19266,196 +18452,314 @@
                 container.appendChild(row);
             });
         },
+    });
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/market-presets.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-        // ── Flip to chapter ───────────────────────────────────────────────
-        _flipTo(chapter) {
-            const panel = document.getElementById("kes-panel");
-            if (!panel) return;
-            if (this._flipTimer) {
-                clearTimeout(this._flipTimer);
-                this._flipTimer = null;
-            }
-            const pages = panel.querySelectorAll(".sb-page");
-            pages.forEach((p) => p.classList.add("flipping-out"));
-            this._flipTimer = setTimeout(() => {
-                this._flipTimer = null;
-                this.currentChapter = chapter;
-                this.render();
-            }, 290);
+    Object.assign(UI, {
+        _renderMarketPresets(chapter, updateCbs, totalEl) {
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
+    
+            const book = document.createElement('div');
+            book.className = 'sb-book';
+    
+            const pages = document.createElement('div');
+            pages.className = 'sb-pages';
+            // Force dark bg regardless of parchment rules
+            pages.style.background = '#0b1220';
+            pages.style.border = '0';
+    
+            const page = document.createElement('div');
+            page.className = 'sb-page sb-page-l';
+            page.style.cssText =
+                'display:flex;flex-direction:column;' +
+                'background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);' +
+                'padding:24px 28px 32px;border:0;color:#e5edf8;';
+    
+            // ── Topbar ─────────────────────────────────────────────
+            const topbar = document.createElement('div');
+            topbar.className = 'mp-topbar';
+            topbar.innerHTML = `
+            <div class="mp-logo">🛒</div>
+            <div class="mp-title-block">
+                <div class="mp-title">Market Presets</div>
+                <div class="mp-subtitle">Configure · One-click dispatch</div>
+            </div>
+        `;
+            page.appendChild(topbar);
+    
+            // ── Section label ──────────────────────────────────────
+            const sectionLabel = document.createElement('div');
+            sectionLabel.className = 'mp-section-label';
+            sectionLabel.textContent = 'Active presets — each appears as a button on the Market page';
+            page.appendChild(sectionLabel);
+    
+            // ── Editor (produces .mp-page + .mp-scroll internally) ──
+            const editorHost = document.createElement('div');
+            editorHost.style.cssText = 'flex:1;display:flex;flex-direction:column;min-height:0;';
+            page.appendChild(editorHost);
+    
+            const domain = Core.Features.createMarketPresetsDomain({
+                kv: window.localStorage,
+                emit: () => {
+                    window.dispatchEvent(new CustomEvent("seed-market-presets-changed"));
+                },
+            });
+    
+            Core.Features.renderMarketPresetsEditor(editorHost, { domain, css: null });
+    
+            pages.appendChild(page);
+            book.appendChild(pages);
+            wrap.appendChild(book);
+    
+            // ── Nav (uses existing BookShell) ──────────────────────
+            const nav = BookShell.nav({
+                page: "Chapter II — Market Presets · Page iii",
+                prev: MODULE_CHAPTER,
+                next: BOB_CHAPTER,
+            });
+            wrap.appendChild(nav);
+    
+            return wrap;
         },
+    });
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/bob-builder.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-        // ── Chapter dispatcher ────────────────────────────────────────────
-        _renderChapter(chapter, updateCbs, totalEl) {
-            if (chapter === MARKET_CHAPTER)
-                return this._renderMarketPresets(chapter, updateCbs, totalEl);
-            if (chapter === BOB_CHAPTER)
-                return this._renderBobBuilder(chapter, updateCbs, totalEl);
-            if (chapter === DATA_CHAPTER)
-                return this._renderDataManagement(chapter, updateCbs, totalEl);
-            return this._renderComingSoon(chapter, updateCbs, totalEl);
-        },
-    
+    Object.assign(UI, {
         _renderBobBuilder(chapter, updateCbs, totalEl) {
-            injectCSS('kes-bob-style', CSS.bob);
-    
             const Bob = window.__SEED_BobBuilder_Opts;
             const opts = Bob ? Bob.load() : null;
             const langList = Bob && opts ? Bob.getLanguageList() : { "-": "Auto-detect" };
     
-            return BookShell.build({
-                page: 'Chapter III — Bob the Builder · Page iv',
-                pageNum: 'iv',
-                title: 'Bob the Builder',
-                subtitle: "The master mason's rites — changes save immediately",
+            // ── Shell ────────────────────────────────────────────────
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
+    
+            const book = document.createElement('div');
+            book.className = 'sb-book';
+    
+            const pages = document.createElement('div');
+            pages.className = 'sb-pages';
+            pages.style.background = '#0b1220';
+            pages.style.border = '0';
+    
+            const page = document.createElement('div');
+            page.className = 'sb-page sb-page-l';
+            page.style.cssText =
+                'display:flex;flex-direction:column;' +
+                'background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);' +
+                'padding:24px 28px 32px;border:0;color:#e5edf8;';
+    
+            // ── Topbar ───────────────────────────────────────────────
+            const topbar = document.createElement('div');
+            topbar.className = 'bob-topbar';
+            topbar.innerHTML = `
+            <div class="bob-logo">⚒</div>
+            <div class="bob-title-block">
+                <div class="bob-title">Bob the Builder</div>
+                <div class="bob-subtitle">Auto-build queue · Settings</div>
+            </div>
+        `;
+            page.appendChild(topbar);
+    
+            // ── Empty state ──────────────────────────────────────────
+            if (!Bob || !opts) {
+                const empty = document.createElement('div');
+                empty.className = 'bob-empty';
+                empty.style.flex = '1';
+                empty.innerHTML = `
+                <div class="bob-empty-icon">⚒</div>
+                <div class="bob-empty-title">Bob the Builder is sleeping.</div>
+                <div class="bob-empty-hint">
+                    Enable him in <strong style="color:#7dd3fc;">Chapter I → Other</strong>,
+                    then return to wake the mason's settings.
+                </div>
+            `;
+                page.appendChild(empty);
+    
+                pages.appendChild(page);
+                book.appendChild(pages);
+                wrap.appendChild(book);
+    
+                wrap.appendChild(BookShell.nav({
+                    page: 'Chapter III — Bob the Builder',
+                    prev: MARKET_CHAPTER,
+                    next: DATA_CHAPTER,
+                }));
+                return wrap;
+            }
+    
+            // ── Scroll body ──────────────────────────────────────────
+            const scroll = document.createElement('div');
+            scroll.className = 'bob-scroll';
+            const persist = () => Bob.save(opts);
+    
+            const makeSection = (title, rune) => {
+                const section = document.createElement('div');
+                section.className = 'bob-section';
+                const h = document.createElement('div');
+                h.className = 'bob-section-title';
+                h.innerHTML = `<span class="bob-section-rune">${rune || '✦'}</span> ${title}`;
+                section.appendChild(h);
+                return section;
+            };
+    
+            const addToggleRow = (section, key, label) => {
+                const row = document.createElement('div');
+                row.className = 'bob-row';
+    
+                const seal = document.createElement('div');
+                seal.className = 'bob-seal' + (opts[key] ? ' on' : '');
+                seal.textContent = opts[key] ? '✓' : '';
+                seal.title = opts[key] ? 'Disable' : 'Enable';
+    
+                const lbl = document.createElement('div');
+                lbl.className = 'bob-label';
+                lbl.textContent = label;
+    
+                const flip = () => {
+                    opts[key] = !opts[key];
+                    persist();
+                    seal.className = 'bob-seal' + (opts[key] ? ' on' : '');
+                    seal.textContent = opts[key] ? '✓' : '';
+                    seal.title = opts[key] ? 'Disable' : 'Enable';
+                };
+                seal.addEventListener('click', flip);
+                lbl.addEventListener('click', flip);
+    
+                row.appendChild(seal);
+                row.appendChild(lbl);
+                section.appendChild(row);
+            };
+    
+            const addNumberRow = (section, key, label, suffix, min, max) => {
+                const row = document.createElement('div');
+                row.className = 'bob-row';
+    
+                const lbl = document.createElement('div');
+                lbl.className = 'bob-label';
+                lbl.textContent = label;
+    
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.className = 'bob-num';
+                inp.value = opts[key];
+                if (typeof min === 'number') inp.min = String(min);
+                if (typeof max === 'number') inp.max = String(max);
+                inp.addEventListener('input', () => {
+                    const v = parseInt(inp.value, 10);
+                    opts[key] = isNaN(v) ? 0 : v;
+                    persist();
+                });
+    
+                row.appendChild(lbl);
+                row.appendChild(inp);
+                if (suffix) {
+                    const sfx = document.createElement('span');
+                    sfx.className = 'bob-suffix';
+                    sfx.textContent = suffix;
+                    row.appendChild(sfx);
+                }
+                section.appendChild(row);
+            };
+    
+            const addSelectRow = (section, key, label, optionsMap) => {
+                const row = document.createElement('div');
+                row.className = 'bob-row';
+    
+                const lbl = document.createElement('div');
+                lbl.className = 'bob-label';
+                lbl.textContent = label;
+    
+                const sel = document.createElement('select');
+                sel.className = 'bob-sel';
+                for (const v in optionsMap) {
+                    const o = document.createElement('option');
+                    o.value = v;
+                    o.textContent = optionsMap[v];
+                    if (String(opts[key]) === v) o.selected = true;
+                    sel.appendChild(o);
+                }
+                sel.addEventListener('change', () => {
+                    opts[key] = sel.value;
+                    persist();
+                });
+    
+                row.appendChild(lbl);
+                row.appendChild(sel);
+                section.appendChild(row);
+            };
+    
+            // ── Sections ─────────────────────────────────────────────
+            const sDisplay = makeSection('Display & Layout', '✧');
+            addToggleRow(sDisplay, 'showAllBuildings', 'Show all buildings in list');
+            addToggleRow(sDisplay, 'hideMaxLevelBuilding', 'Hide buildings of maximum level');
+            addToggleRow(sDisplay, 'highlightRow', 'Highlight queue row under cursor');
+            addToggleRow(sDisplay, 'showNumberOfDays', 'Display number of days in "Completion" column instead of exact date');
+            addToggleRow(sDisplay, 'showNumberInsteadOfTomorrow', "Display '+1' instead of 'tomorrow'");
+            addToggleRow(sDisplay, 'showMissingResourcesIncrementaly', 'Summarize missing resources cumulatively');
+            addToggleRow(sDisplay, 'shiftWindow', 'Shift browser window up to hide page header');
+            scroll.appendChild(sDisplay);
+    
+            const sQueue = makeSection('Queue Behaviour', '⚒');
+            addToggleRow(sQueue, 'automaticallyAddMiller', 'Auto-add Miller when settlers are needed');
+            addToggleRow(sQueue, 'showAllLinksInPA', 'Allow adding to queue while Premium Account is active');
+            addToggleRow(sQueue, 'removeAwesomePremiumButtons', 'Remove "awesome" Premium buttons');
+            addToggleRow(sQueue, 'changeNotification', 'Notify of queue changes (! mark in page title)');
+            addToggleRow(sQueue, 'dontRefreshOnFullQueue', "Don't refresh page when queue is full");
+            addNumberRow(sQueue, 'limitPremiumQueue', 'Limit Premium queue depth', '(0 = no limit)', 0, 99);
+            scroll.appendChild(sQueue);
+    
+            const sTime = makeSection('Time & Refresh', '⏳');
+            addNumberRow(sTime, 'delayForRefresh', 'Auto-refresh interval', 'minutes', 1, 60);
+            scroll.appendChild(sTime);
+    
+            const sLang = makeSection('Language', '✦');
+            const langOptions = { '-': 'Auto-detect from server domain' };
+            for (const code in langList) {
+                if (code === '-') continue;
+                langOptions[code] = langList[code];
+            }
+            addSelectRow(sLang, 'forcedLanguage', 'Display language', langOptions);
+            scroll.appendChild(sLang);
+    
+            page.appendChild(scroll);
+    
+            // ── Footer ──────────────────────────────────────────────
+            const footerNote = document.createElement('div');
+            footerNote.className = 'bob-footer-note';
+            footerNote.textContent = 'Settings apply to the next page load. Open a building page to see them in effect.';
+            page.appendChild(footerNote);
+    
+            // ── Assemble ────────────────────────────────────────────
+            pages.appendChild(page);
+            book.appendChild(pages);
+            wrap.appendChild(book);
+    
+            wrap.appendChild(BookShell.nav({
+                page: 'Chapter III — Bob the Builder',
                 prev: MARKET_CHAPTER,
                 next: DATA_CHAPTER,
-                body: (content) => {
-                    content.classList.add('bob-page');
+            }));
     
-                    if (!Bob || !opts) {
-                        const empty = document.createElement('div');
-                        empty.className = 'bob-empty';
-                        empty.innerHTML = `
-                        <div style="font-size:24px;margin-bottom:8px;opacity:.4;">⚒</div>
-                        <div>Bob the Builder is sleeping.</div>
-                        <div style="margin-top:8px;font-size:11px;">Enable him in Chapter I, then return to wake the mason's settings.</div>
-                    `;
-                        content.appendChild(empty);
-                        return;
-                    }
-    
-                    const scroll = document.createElement('div');
-                    scroll.className = 'bob-scroll';
-                    const persist = () => Bob.save(opts);
-    
-                    const makeSection = (title, rune) => {
-                        const section = document.createElement('div');
-                        section.className = 'bob-section';
-                        const h = document.createElement('div');
-                        h.className = 'bob-section-title';
-                        h.innerHTML = `<span class="bob-section-rune">${rune || '✦'}</span> ${title}`;
-                        section.appendChild(h);
-                        return section;
-                    };
-    
-                    const addToggleRow = (section, key, label) => {
-                        const row = document.createElement('div');
-                        row.className = 'bob-row';
-                        const seal = document.createElement('div');
-                        seal.className = 'bob-seal' + (opts[key] ? ' on' : '');
-                        seal.textContent = opts[key] ? '✦' : '·';
-                        seal.title = opts[key] ? 'Disable' : 'Enable';
-                        const lbl = document.createElement('div');
-                        lbl.className = 'bob-label';
-                        lbl.textContent = label;
-                        const flip = () => {
-                            opts[key] = !opts[key];
-                            persist();
-                            seal.className = 'bob-seal' + (opts[key] ? ' on' : '');
-                            seal.textContent = opts[key] ? '✦' : '·';
-                            seal.title = opts[key] ? 'Disable' : 'Enable';
-                        };
-                        seal.addEventListener('click', flip);
-                        lbl.addEventListener('click', flip);
-                        row.appendChild(seal);
-                        row.appendChild(lbl);
-                        section.appendChild(row);
-                    };
-    
-                    const addNumberRow = (section, key, label, suffix, min, max) => {
-                        const row = document.createElement('div');
-                        row.className = 'bob-row';
-                        const lbl = document.createElement('div');
-                        lbl.className = 'bob-label';
-                        lbl.textContent = label;
-                        const inp = document.createElement('input');
-                        inp.type = 'number';
-                        inp.className = 'bob-num';
-                        inp.value = opts[key];
-                        if (typeof min === 'number') inp.min = String(min);
-                        if (typeof max === 'number') inp.max = String(max);
-                        inp.addEventListener('input', () => {
-                            const v = parseInt(inp.value);
-                            opts[key] = isNaN(v) ? 0 : v;
-                            persist();
-                        });
-                        row.appendChild(lbl);
-                        row.appendChild(inp);
-                        if (suffix) {
-                            const sfx = document.createElement('span');
-                            sfx.className = 'bob-suffix';
-                            sfx.textContent = suffix;
-                            row.appendChild(sfx);
-                        }
-                        section.appendChild(row);
-                    };
-    
-                    const addSelectRow = (section, key, label, optionsMap) => {
-                        const row = document.createElement('div');
-                        row.className = 'bob-row';
-                        const lbl = document.createElement('div');
-                        lbl.className = 'bob-label';
-                        lbl.textContent = label;
-                        const sel = document.createElement('select');
-                        sel.className = 'bob-sel';
-                        for (const v in optionsMap) {
-                            const o = document.createElement('option');
-                            o.value = v;
-                            o.textContent = optionsMap[v];
-                            if (String(opts[key]) === v) o.selected = true;
-                            sel.appendChild(o);
-                        }
-                        sel.addEventListener('change', () => {
-                            opts[key] = sel.value;
-                            persist();
-                        });
-                        row.appendChild(lbl);
-                        row.appendChild(sel);
-                        section.appendChild(row);
-                    };
-    
-                    const sDisplay = makeSection('Display & Layout', '✧');
-                    addToggleRow(sDisplay, 'showAllBuildings', 'Show all buildings in list');
-                    addToggleRow(sDisplay, 'hideMaxLevelBuilding', 'Hide buildings of maximum level');
-                    addToggleRow(sDisplay, 'highlightRow', 'Highlight queue row under cursor');
-                    addToggleRow(sDisplay, 'showNumberOfDays', 'Display number of days in "Completion" column instead of exact date');
-                    addToggleRow(sDisplay, 'showNumberInsteadOfTomorrow', "Display '+1' instead of 'tomorrow'");
-                    addToggleRow(sDisplay, 'showMissingResourcesIncrementaly', 'Summarize missing resources cumulatively');
-                    addToggleRow(sDisplay, 'shiftWindow', 'Shift browser window up to hide page header');
-                    scroll.appendChild(sDisplay);
-    
-                    const sQueue = makeSection('Queue Behaviour', '⚒');
-                    addToggleRow(sQueue, 'automaticallyAddMiller', 'Auto-add Miller when settlers are needed');
-                    addToggleRow(sQueue, 'showAllLinksInPA', 'Allow adding to queue while Premium Account is active');
-                    addToggleRow(sQueue, 'removeAwesomePremiumButtons', 'Remove "awesome" Premium buttons');
-                    addToggleRow(sQueue, 'changeNotification', 'Notify of queue changes (! mark in page title)');
-                    addToggleRow(sQueue, 'dontRefreshOnFullQueue', "Don't refresh page when queue is full");
-                    addNumberRow(sQueue, 'limitPremiumQueue', 'Limit Premium queue depth', '(0 = no limit)', 0, 99);
-                    scroll.appendChild(sQueue);
-    
-                    const sTime = makeSection('Time & Refresh', '⏳');
-                    addNumberRow(sTime, 'delayForRefresh', 'Auto-refresh interval', 'minutes', 1, 60);
-                    scroll.appendChild(sTime);
-    
-                    const sLang = makeSection('Language', '✦');
-                    const langOptions = { '-': 'Auto-detect from server domain' };
-                    for (const code in langList) {
-                        if (code === '-') continue;
-                        langOptions[code] = langList[code];
-                    }
-                    addSelectRow(sLang, 'forcedLanguage', 'Display language', langOptions);
-                    scroll.appendChild(sLang);
-    
-                    content.appendChild(scroll);
-    
-                    const footerNote = document.createElement('div');
-                    footerNote.className = 'bob-footer-note';
-                    footerNote.textContent = 'Settings apply to the next page load. Open a building page to see them in effect.';
-                    content.appendChild(footerNote);
-                },
-            });
+            return wrap;
         },
+    });
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/data-management.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
+    Object.assign(UI, {
         _renderDataManagement(chapter, updateCbs, totalEl) {
             const importData = (json) => {
                 try {
@@ -19496,50 +18800,50 @@
             });
             const sortedModules = Object.keys(groups).sort();
     
+            // ── Shell ──────────────────────────────────────────────
             const wrap = document.createElement('div');
             wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
+    
             const book = document.createElement('div');
             book.className = 'sb-book';
     
-            const coverL = document.createElement('div');
-            coverL.className = 'sb-cover sb-cover-l';
-            book.appendChild(coverL);
-    
             const pages = document.createElement('div');
             pages.className = 'sb-pages';
+            pages.style.background = '#0b1220';
+            pages.style.border = '0';
     
             const page = document.createElement('div');
-            page.className = 'sb-page sb-page-l flipping-in';
-            page.innerHTML = `
-                <svg class="sb-corner tl" viewBox="0 0 68 68" fill="none">${this._cornerSVG().replace(/<svg[^>]*>/, '').replace('</svg>', '')}</svg>
-                <svg class="sb-corner tr" viewBox="0 0 68 68" fill="none" style="top:4px;right:4px;transform:scaleX(-1)">${this._cornerSVG().replace(/<svg[^>]*>/, '').replace('</svg>', '')}</svg>
-                <svg class="sb-corner bl" viewBox="0 0 68 68" fill="none" style="bottom:4px;left:4px;transform:scaleY(-1)">${this._cornerSVG().replace(/<svg[^>]*>/, '').replace('</svg>', '')}</svg>
-                <svg class="sb-corner br" viewBox="0 0 68 68" fill="none" style="bottom:4px;right:4px;transform:scale(-1,-1)">${this._cornerSVG().replace(/<svg[^>]*>/, '').replace('</svg>', '')}</svg>
-                <div class="sb-rune" style="top:50%;left:50%;transform:translate(-50%,-50%);">${this._runeSVG(200, 0.03)}</div>
-                `;
+            page.className = 'sb-page sb-page-l';
+            page.style.cssText =
+                'display:flex;flex-direction:column;' +
+                'background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);' +
+                'padding:24px 28px 32px;border:0;color:#e5edf8;';
     
-            const content = document.createElement('div');
-            content.className = 'sb-content';
-            // key change: no height:100% override; the class already sets height:100%
+            // ── Topbar ──────────────────────────────────────────────
+            const topbar = document.createElement('div');
+            topbar.className = 'dm-topbar';
+            topbar.innerHTML = `
+            <div class="dm-logo">🗄</div>
+            <div class="dm-title-block">
+                <div class="dm-title">Data Management</div>
+                <div class="dm-subtitle">Inspect · Export · Sync</div>
+            </div>
+        `;
+            page.appendChild(topbar);
     
-            const hdr = document.createElement('div');
-            hdr.className = 'sb-page-hdr';
-            hdr.innerHTML = `<div class="sb-page-title">Data Management</div><div class="sb-page-sub">Inspect, export, import, and control saved enchantments</div>`;
-            content.appendChild(hdr);
+            // ── Scroll body ─────────────────────────────────────────
+            const body = document.createElement('div');
+            body.className = 'dm-scroll';
+            body.style.flex = '1';
+            body.style.minHeight = '0';
+            page.appendChild(body);
     
-            // ─── Everything between header and key list goes into a fixed-height
-            //     scrollable "settings strip" so the nav below never gets pushed out.
-            const topStack = document.createElement('div');
-            topStack.style.cssText =
-                'flex:0 0 auto;max-height:50%;overflow-y:auto;' +
-                'padding-right:4px;margin-bottom:6px;' +
-                'scrollbar-width:thin;scrollbar-color:rgba(110,70,20,.3) transparent;';
-            content.appendChild(topStack);
-    
-            // ───────── Player ID (collapsible) ─────────
+            // ═══════════════════════════════════════════════════════
+            // Player Identity
+            // ═══════════════════════════════════════════════════════
             const idDetails = document.createElement('details');
             idDetails.className = 'dm-collapse';
-            idDetails.open = !Identity.storedPlayerId(); // auto-open if not set
+            idDetails.open = !Identity.storedPlayerId();
     
             const ns = Identity.syncNamespace();
             const isAnon = ns.endsWith(':anon');
@@ -19554,20 +18858,18 @@
             idBody.className = 'dm-collapse-body';
     
             const idNote = document.createElement('div');
-            idNote.style.cssText =
-                "font-family:Georgia,serif;font-size:10px;color:#7a5018;" +
-                "font-style:italic;margin-bottom:6px;line-height:1.4;";
+            idNote.className = 'dm-note';
             idNote.textContent =
                 'Set your in-game player ID to namespace your data correctly. ' +
                 'You can find it on your profile page in the URL (id=123456).';
             idBody.appendChild(idNote);
     
             const idRow = document.createElement('div');
-            idRow.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:6px;';
+            idRow.className = 'dm-field';
     
             const idLbl = document.createElement('span');
-            idLbl.style.cssText = "font-family:Georgia,serif;font-size:11px;color:#3a2208;flex:0 0 80px;";
-            idLbl.textContent = 'Player ID:';
+            idLbl.className = 'dm-field-lbl';
+            idLbl.textContent = 'Player ID';
             idRow.appendChild(idLbl);
     
             const idInput = document.createElement('input');
@@ -19575,20 +18877,16 @@
             idInput.inputMode = 'numeric';
             idInput.pattern = '\\d*';
             idInput.placeholder = 'e.g. 123456';
-            idInput.style.cssText =
-                'flex:1;font-family:Georgia,serif;font-size:11px;padding:4px 6px;' +
-                'border:1px solid rgba(110,70,20,.2);border-radius:2px;' +
-                'background:rgba(255,255,255,.15);color:#2a1606;';
             const stored = Identity.storedPlayerId();
             if (stored) idInput.value = stored;
             idRow.appendChild(idInput);
             idBody.appendChild(idRow);
     
             const idBtnRow = document.createElement('div');
-            idBtnRow.style.cssText = 'display:flex;gap:6px;';
+            idBtnRow.className = 'dm-btn-row';
     
             const idSaveBtn = document.createElement('button');
-            idSaveBtn.className = 'sb-btn';
+            idSaveBtn.className = 'sb-btn is-primary';
             idSaveBtn.textContent = '💾 Save & Reload';
             idSaveBtn.addEventListener('click', () => {
                 const raw = idInput.value.trim();
@@ -19617,7 +18915,6 @@
                 Identity.clearPlayerId();
                 idInput.value = '';
                 idNote.textContent = 'Manual player ID cleared. Reloading…';
-                idNote.style.color = '#7a5018';
                 setTimeout(() => location.reload(), 150);
             });
     
@@ -19625,12 +18922,14 @@
             idBtnRow.appendChild(idClearBtn);
             idBody.appendChild(idBtnRow);
             idDetails.appendChild(idBody);
-            topStack.appendChild(idDetails);
+            body.appendChild(idDetails);
     
-            // ───────── Cloud Sync (collapsible) ─────────
+            // ═══════════════════════════════════════════════════════
+            // Cloud Sync
+            // ═══════════════════════════════════════════════════════
             const cloudDetails = document.createElement('details');
             cloudDetails.className = 'dm-collapse';
-            cloudDetails.open = false; // collapsed by default — this is the point
+            cloudDetails.open = false;
     
             const cloudSummary = document.createElement('summary');
             const cloudSt = SyncService.status();
@@ -19647,17 +18946,16 @@
     
             function fieldRow(name, label, value, placeholder) {
                 const row = document.createElement('div');
-                row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:4px;';
+                row.className = 'dm-field';
+    
                 const lbl = document.createElement('span');
-                lbl.style.cssText = "font-family:Georgia,serif;font-size:11px;color:#3a2208;flex:0 0 90px;";
+                lbl.className = 'dm-field-lbl';
                 lbl.textContent = label;
+    
                 const inp = document.createElement('input');
                 inp.type = 'text';
                 inp.value = value || '';
                 inp.placeholder = placeholder || '';
-                inp.style.cssText =
-                    "flex:1;font-family:Georgia,serif;font-size:11px;padding:4px 6px;" +
-                    "border:1px solid rgba(110,70,20,.2);border-radius:2px;background:rgba(255,255,255,.15);";
     
                 let debounceTimer = null;
                 inp.addEventListener('input', () => {
@@ -19685,7 +18983,6 @@
             cloudBody.appendChild(fieldRow('token', 'Bearer token', cfg.token, '(auto after register)'));
             const worldRow = fieldRow('world', 'World', cfg.world, '');
             worldRow.querySelector('input').readOnly = true;
-            worldRow.querySelector('input').style.opacity = '.6';
             cloudBody.appendChild(worldRow);
     
             const flushFields = () => {
@@ -19722,14 +19019,17 @@
     
             const statusEl = document.createElement('div');
             statusEl.id = 'seed-dm-cloud-status';
-            statusEl.style.cssText =
-                "font-family:Georgia,serif;font-style:italic;font-size:10px;margin:6px 0;" +
-                "color:" + (cloudSt.state === 'ok' ? '#4a7a2a' : cloudSt.state === 'err' ? '#a04020' : '#8a6030') + ";";
+            statusEl.className = 'dm-note';
+            statusEl.style.margin = '12px 0 0 0';
+            statusEl.style.color =
+                cloudSt.state === 'ok' ? '#4ade80'
+                    : cloudSt.state === 'err' ? '#f87171'
+                        : '#94a3b8';
             statusEl.textContent = cloudSt.text;
             cloudBody.appendChild(statusEl);
     
             const cloudBtns = document.createElement('div');
-            cloudBtns.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+            cloudBtns.className = 'dm-btn-row';
     
             cloudBtns.appendChild(mkBtn('🔗 Register', 'Register this device with the server',
                 () => SyncService.register()));
@@ -19754,9 +19054,7 @@
             cloudBody.appendChild(cloudBtns);
     
             const autoRow = document.createElement('label');
-            autoRow.style.cssText =
-                'display:flex;align-items:center;gap:6px;margin-top:6px;' +
-                'font-family:Georgia,serif;font-size:11px;color:#3a2208;cursor:pointer;';
+            autoRow.className = 'dm-check';
             const autoCb = document.createElement('input');
             autoCb.type = 'checkbox';
             autoCb.checked = Storage.get('sync.auto', true);
@@ -19773,9 +19071,7 @@
             cloudBody.appendChild(autoRow);
     
             const entityRow = document.createElement('label');
-            entityRow.style.cssText =
-                'display:flex;align-items:center;gap:6px;margin-top:4px;' +
-                'font-family:Georgia,serif;font-size:11px;color:#3a2208;cursor:pointer;';
+            entityRow.className = 'dm-check';
             const entityCb = document.createElement('input');
             entityCb.type = 'checkbox';
             entityCb.checked = Storage.get('sync.entitySyncEnabled', true);
@@ -19792,9 +19088,8 @@
             const cursors = Storage.get('sync.entityCursors', {}) || {};
             const entityCount = Object.keys(cursors).length;
             entityStatusEl.id = 'seed-dm-entity-status';
-            entityStatusEl.style.cssText =
-                "font-family:Georgia,serif;font-style:italic;font-size:10px;" +
-                "margin:2px 0;color:#8a6030;";
+            entityStatusEl.className = 'dm-note';
+            entityStatusEl.style.margin = '10px 0 0 0';
             entityStatusEl.textContent = entityCount
                 ? `${entityCount} entit${entityCount === 1 ? 'y' : 'ies'} tracking cursors`
                 : 'No entities synced yet';
@@ -19802,7 +19097,7 @@
     
             const resetLink = document.createElement('span');
             resetLink.style.cssText =
-                "font-family:Georgia,serif;font-size:9px;color:#8a6030;" +
+                "font:500 11px Inter,sans-serif; color:#7dd3fc;" +
                 "text-decoration:underline;cursor:pointer;margin-left:8px;";
             resetLink.textContent = 'reset sync state';
             resetLink.title = 'Zero out the client version counter. Use if pushes fail with 409.';
@@ -19815,21 +19110,38 @@
             });
     
             const resetRow = document.createElement('div');
-            resetRow.style.cssText = 'text-align:right;margin-top:6px;';
+            resetRow.style.cssText = 'text-align:right;margin-top:10px;';
             resetRow.appendChild(resetLink);
             cloudBody.appendChild(resetRow);
     
             cloudDetails.appendChild(cloudBody);
-            topStack.appendChild(cloudDetails);
+            body.appendChild(cloudDetails);
     
-            // ───────── Search / filter bar (fixed, not scrolled) ─────────
+            // ═══════════════════════════════════════════════════════
+            // Advanced section (search + key list + export + actions)
+            // ═══════════════════════════════════════════════════════
+            const advDetails = document.createElement('details');
+            advDetails.className = 'dm-collapse';
+            advDetails.open = false;
+    
+            const advSummary = document.createElement('summary');
+            advSummary.innerHTML =
+                '🔧 Advanced' +
+                `<span class="dm-badge">${allKeys.length} key${allKeys.length !== 1 ? 's' : ''}</span>`;
+            advDetails.appendChild(advSummary);
+    
+            const advBody = document.createElement('div');
+            advBody.className = 'dm-collapse-body dm-advanced';
+            advDetails.appendChild(advBody);
+    
+            // ─── Search / filter bar ────────────────────────────────
             const headerControls = document.createElement('div');
             headerControls.className = 'dm-header';
     
             const searchInput = document.createElement('input');
             searchInput.type = 'text';
             searchInput.className = 'dm-search';
-            searchInput.placeholder = '🔍 Search keys or values…';
+            searchInput.placeholder = 'Search keys or values…';
             searchInput.value = this._dmSearch || '';
             searchInput.addEventListener('input', () => {
                 this._dmSearch = searchInput.value.toLowerCase();
@@ -19856,27 +19168,28 @@
     
             const stats = document.createElement('div');
             stats.className = 'dm-stats';
+            stats.id = 'seed-dm-stats';
             const totalKeys = allKeys.length;
             stats.textContent = `${totalKeys} key${totalKeys !== 1 ? 's' : ''}`;
     
             headerControls.appendChild(searchInput);
             headerControls.appendChild(filterSelect);
             headerControls.appendChild(stats);
-            content.appendChild(headerControls);
+            advBody.appendChild(headerControls);
     
-            // ───────── Key list (flex:1, scrolls) ─────────
+            // ─── Key list ──────────────────────────────────────────
             const groupsContainer = document.createElement('div');
             groupsContainer.id = 'seed-dm-groups';
             groupsContainer.style.cssText =
-                'flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;';
-            content.appendChild(groupsContainer);
+                'max-height:380px;overflow-y:auto;padding-right:4px;margin-top:4px;';
+            advBody.appendChild(groupsContainer);
             this._renderDataManagementKeys(groupsContainer);
     
-            // ───────── Full-state export (collapsible) ─────────
+            // ─── Full state export ─────────────────────────────────
             const fullDetails = document.createElement('details');
-            fullDetails.className = 'dm-collapse';
+            fullDetails.className = 'dm-collapse dm-subcollapse';
             fullDetails.open = false;
-            fullDetails.style.marginTop = '6px';
+    
             const fullSummary = document.createElement('summary');
             fullSummary.textContent = '📦 Full Seed State';
             fullDetails.appendChild(fullSummary);
@@ -19889,7 +19202,7 @@
             jsonPreview.textContent = 'Click "Show Export" to preview.';
     
             const fullBtnRow = document.createElement('div');
-            fullBtnRow.style.cssText = 'display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;';
+            fullBtnRow.className = 'dm-btn-row';
     
             const showExportBtn = document.createElement('button');
             showExportBtn.className = 'sb-btn';
@@ -19944,7 +19257,6 @@
             });
     
             jsonPreview.contentEditable = true;
-            jsonPreview.style.outline = 'none';
             jsonPreview.addEventListener('input', () => {
                 jsonPreview.dataset.fullJson = jsonPreview.textContent;
             });
@@ -19956,14 +19268,15 @@
             fullBody.appendChild(jsonPreview);
             fullBody.appendChild(fullBtnRow);
             fullDetails.appendChild(fullBody);
-            content.appendChild(fullDetails);
+            advBody.appendChild(fullDetails);
     
-            // ───────── Bottom actions ─────────
+            // ─── Bottom actions ────────────────────────────────────
             const actions = document.createElement('div');
-            actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;flex-shrink:0;';
+            actions.className = 'dm-btn-row';
+            actions.style.marginTop = '12px';
     
             const clearBtn = document.createElement('button');
-            clearBtn.className = 'sb-btn';
+            clearBtn.className = 'sb-btn is-danger';
             clearBtn.textContent = '🗑 Clear All';
             clearBtn.title = 'Delete all Seed data';
             clearBtn.addEventListener('click', clearAllData);
@@ -19976,32 +19289,24 @@
             newProfileBtn.addEventListener('click', createNewProfile);
             actions.appendChild(newProfileBtn);
     
-            content.appendChild(actions);
+            advBody.appendChild(actions);
     
-            const pgnum = document.createElement('div');
-            pgnum.className = 'sb-pgnum l';
-            pgnum.textContent = 'v';
+            // Add Advanced block to the DM scroll body
+            body.appendChild(advDetails);
     
-            page.appendChild(content);
-            page.appendChild(pgnum);
+            // ── Assemble ────────────────────────────────────────────
             pages.appendChild(page);
             book.appendChild(pages);
-    
-            const coverR = document.createElement('div');
-            coverR.className = 'sb-cover sb-cover-r';
-            book.appendChild(coverR);
             wrap.appendChild(book);
     
-            const nav = BookShell.nav({
-                page: 'Chapter IV — Data Management · Page v',
+            wrap.appendChild(BookShell.nav({
+                page: 'Chapter IV — Data Management',
                 prev: BOB_CHAPTER,
                 nextDisabled: true,
                 data: false,
-            });
-            wrap.appendChild(nav);
+            }));
     
             this._dmInitialized = true;
-    
             return wrap;
         },
     
@@ -20143,7 +19448,7 @@
     
             if (visibleCount === 0) {
                 const empty = document.createElement('div');
-                empty.style.cssText = 'text-align:center;font-family:Georgia,serif;font-style:italic;color:#8a6030;padding:30px;';
+                empty.className = 'dm-empty';
                 empty.textContent = 'No matching keys found.';
                 container.appendChild(empty);
             }
@@ -20186,98 +19491,33 @@
             }
             this._renderDataManagementKeys(container);
         },
+    });
+// ═══════════════════════════════════════════════════════════
+// src/ui/chapters/coming-soon.js
+// ═══════════════════════════════════════════════════════════
+
+
+// ═══════════════════════════════════════════════════════════
+// src/ui/ui-chapters-mixin.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-        _renderMarketPresets(chapter, updateCbs, totalEl) {
-            injectCSS("kes-preset-style", CSS.presets);
-    
-            const wrap = document.createElement('div');
-            wrap.style.cssText = 'width:100%;min-width:0;display:flex;flex-direction:column;';
-    
-            const book = document.createElement('div');
-            book.className = 'sb-book';
-    
-            const pages = document.createElement('div');
-            pages.className = 'sb-pages';
-            // Force dark bg regardless of parchment rules
-            pages.style.background = '#0b1220';
-            pages.style.border = '0';
-    
-            const page = document.createElement('div');
-            page.className = 'sb-page sb-page-l';
-            page.style.cssText =
-                'display:flex;flex-direction:column;' +
-                'background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);' +
-                'padding:24px 28px 32px;border:0;color:#e5edf8;';
-    
-            // ── Topbar ─────────────────────────────────────────────
-            const topbar = document.createElement('div');
-            topbar.className = 'mp-topbar';
-            topbar.innerHTML = `
-            <div class="mp-logo">🛒</div>
-            <div class="mp-title-block">
-                <div class="mp-title">Market Presets</div>
-                <div class="mp-subtitle">Configure · One-click dispatch</div>
-            </div>
-        `;
-            page.appendChild(topbar);
-    
-            // ── Section label ──────────────────────────────────────
-            const sectionLabel = document.createElement('div');
-            sectionLabel.className = 'mp-section-label';
-            sectionLabel.textContent = 'Active presets — each appears as a button on the Market page';
-            page.appendChild(sectionLabel);
-    
-            // ── Editor (produces .mp-page + .mp-scroll internally) ──
-            const editorHost = document.createElement('div');
-            editorHost.style.cssText = 'flex:1;display:flex;flex-direction:column;min-height:0;';
-            page.appendChild(editorHost);
-    
-            const domain = Core.Features.createMarketPresetsDomain({
-                kv: window.localStorage,
-                emit: () => {
-                    window.dispatchEvent(new CustomEvent("seed-market-presets-changed"));
-                },
-            });
-    
-            Core.Features.renderMarketPresetsEditor(editorHost, { domain, css: null });
-    
-            pages.appendChild(page);
-            book.appendChild(pages);
-            wrap.appendChild(book);
-    
-            // ── Nav (uses existing BookShell) ──────────────────────
-            const nav = BookShell.nav({
-                page: "Chapter II — Market Presets · Page iii",
-                prev: MODULE_CHAPTER,
-                next: BOB_CHAPTER,
-            });
-            wrap.appendChild(nav);
-    
-            return wrap;
-        },
-    
-        _renderComingSoon(chapter, updateCbs, totalEl) {
-            return BookShell.build({
-                page: `Chapter ${chapter}`,
-                pageNum: '?',
-                title: 'This chapter is yet unwritten.',
-                subtitle: '',
-                prev: MODULE_CHAPTER,
-                body: (content) => {
-                    content.style.cssText += 'align-items:center;justify-content:center;';
-                    content.innerHTML = `
-                    <div style="text-align:center;font-family:'Georgia',serif;color:#7a5018;">
-                        <div style="font-size:32px;opacity:.4;">✦</div>
-                    </div>
-                `;
-                },
-            });
-        },
+    UI._renderChapter = function (chapter, updateCbs, totalEl) {
+        if (chapter === MARKET_CHAPTER)
+            return this._renderMarketPresets(chapter, updateCbs, totalEl);
+        if (chapter === BOB_CHAPTER)
+            return this._renderBobBuilder(chapter, updateCbs, totalEl);
+        if (chapter === DATA_CHAPTER)
+            return this._renderDataManagement(chapter, updateCbs, totalEl);
+        return this._renderComingSoon(chapter, updateCbs, totalEl);
     };
+// ═══════════════════════════════════════════════════════════
+// src/events.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §9 Cross-module events
-    // ════════════════════════════════════════════════════════════
     window.addEventListener("seed:sync-pulled", () => {
         if (UI.currentChapter === DATA_CHAPTER && UI._dmInitialized) {
             UI._refreshDataManagementList();
@@ -20287,10 +19527,16 @@
     window.addEventListener("seed:storage-cleared", () => {
         Modules._cachedSettings = null;
     });
+    // ════════════════════════════════════════════════════════════
+    // §main
+    // ════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════
+// src/router.js
+// ═══════════════════════════════════════════════════════════
+
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §11 Router  
-    // ════════════════════════════════════════════════════════════
     const Router = (() => {
         let observer = null;
         let lastKey = "";
@@ -20368,11 +19614,15 @@
             }
         };
     })();
+// ═══════════════════════════════════════════════════════════
+// src/boot.js
+// ═══════════════════════════════════════════════════════════
+
+    // src/boot.js
+    "use strict";
     
-    // ════════════════════════════════════════════════════════════
-    // §12 Boot
-    // ════════════════════════════════════════════════════════════
     async function boot() {
+        injectAllCSS();
         try {
             for (let i = localStorage.length - 1; i >= 0; i--) {
                 const k = localStorage.key(i);

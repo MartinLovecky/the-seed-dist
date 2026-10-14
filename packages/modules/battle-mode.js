@@ -1,7 +1,8 @@
+// packages/modules/battle-mode.js
 let _battleModeFeature = null;
 
 Modules.register({
-    id: "battleMode",
+    id: "battle-mode",
     title: "Battle Mode",
     group: "standard",
     description:
