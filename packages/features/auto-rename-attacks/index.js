@@ -1,3 +1,4 @@
+// packages/features/auto-rename-attacks/index.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

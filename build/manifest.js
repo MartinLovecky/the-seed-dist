@@ -60,13 +60,14 @@ module.exports = {
         "packages/adapter-kingsage/src/attacks-flag-banner.js",
         "packages/adapter-kingsage/src/attack-planner.js",
         "packages/adapter-kingsage/src/bob-the-builder.js",
+        "packages/adapter-kingsage/src/message-center-pro.js",
+        "packages/adapter-kingsage/src/arrival-time.js",
     ],
 
     features: [
         "packages/features/market-presets/domain.js",
         "packages/features/market-presets/editor.js",
         "packages/features/market-presets/index.js",
-
         "packages/features/research-all/index.js",
         "packages/features/market-accept-total/index.js",
         "packages/features/resource-warning/index.js",
@@ -88,6 +89,8 @@ module.exports = {
         "packages/features/bob-the-builder/structure.js",
         "packages/features/bob-the-builder/translations.js",
         "packages/features/bob-the-builder/index.js",
+        "packages/features/message-center-pro/index.js",
+        "packages/features/arrival-time/index.js",
     ],
 
     modules: [
@@ -109,6 +112,8 @@ module.exports = {
         "packages/modules/attacks-flag-banner.js",
         "packages/modules/attack-planner.js",
         "packages/modules/bob-the-builder.js",
+        "packages/modules/message-center-pro.js",
+        "packages/modules/arrival-time.js"
     ],
 
     ui: [
@@ -171,7 +176,7 @@ module.exports = {
             "src/ui/chapters/index.js",
             "src/ui/ui-chapters-mixin.js",
         ],
-        
+
         mainLast: "src/boot.js",
         checkExistence: true,
         checkNoDuplicates: true,

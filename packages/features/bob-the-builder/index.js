@@ -1,8 +1,7 @@
+// packages/features/bob-the-builder/index.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-
-    const MOD_ID = "bobTheBuilder";
     const SPEED_KEY = "bobTheBuilder.worldSpeed";
     const SPEED_FETCHED_KEY = "bobTheBuilder.speedFetched";
     const OPTS_KEY = "bobTheBuilder.opts";
