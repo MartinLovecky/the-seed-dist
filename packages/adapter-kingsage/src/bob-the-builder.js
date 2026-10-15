@@ -66,69 +66,6 @@
     const MS_OF_DAY = 86400000;
     const BUILD_PARAM = "BUILD";
 
-    // ── Style injection ────────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById("bob-icon-style")) return;
-        const style = document.createElement("style");
-        style.id = "bob-icon-style";
-        style.textContent = `
-            .bob-icon, .bob-icon-link {
-                font-size: 16px;
-                line-height: 16px;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 20px;
-                height: 20px;
-                margin: 0;
-                color: #2a2a2a;
-                opacity: 0.85;
-                transition: opacity 0.15s ease, color 0.15s ease;
-                text-decoration: none;
-            }
-            .bob-icon-repeat-active {
-                background-color: #d4edda;
-                border-radius: 4px;
-                padding: 0 2px;
-                box-sizing: border-box;
-            }
-            .bob-icon:hover, .bob-icon-link:hover { opacity: 1; }
-            .bob-icon-group {
-                display: flex;
-                flex-wrap: nowrap;
-                justify-content: center;
-                align-items: center;
-                gap: 2px;
-            }
-            .bob-icon-group > * {
-                flex: 1 1 0;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                min-width: 0;
-            }
-            .bob-icon-worker {
-                background: #ffe066 !important;
-                border-radius: 4px;
-                padding: 0 3px;
-            }
-            .tower[data-module="bobTheBuilder"] {
-                background: linear-gradient(135deg, #f9d423, #f4a460) !important;
-                border-radius: 6px !important;
-                border: 1px solid #c98c3a !important;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-                font-weight: bold;
-                color: #4a2f0a;
-                transition: transform 0.1s, box-shadow 0.2s;
-            }
-            .tower[data-module="bobTheBuilder"]:hover {
-                transform: scale(1.02);
-                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
     // ── XPath + tree-walk helpers ──────────────────────────────────
     function xpath(node, query) {
         return document.evaluate(
@@ -1114,7 +1051,7 @@
                 const stopSpan = document.createElement("span");
                 stopSpan.textContent = wb.isOvertakeble() ? ICON_UNLOCK : ICON_LOCK;
                 stopSpan.title = wb.isOvertakeble() ? "Unlocked – click to lock" : "Locked – click to unlock";
-                stopSpan.className = "bob-inline-pill " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
+                stopSpan.className = "bob-pill " + (wb.isOvertakeble() ? "lock-off" : "lock-on");
                 aNode.appendChild(stopSpan);
                 aNode.addEventListener("click", function () {
                     const n = 1 * this.id.replace(RxR_overtake, "");
@@ -1129,7 +1066,7 @@
                 aNode.id = RxR_repeat + i;
                 const repSpan = document.createElement("span");
                 repSpan.textContent = ICON_REPEAT;
-                repSpan.className = "bob-inline-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
+                repSpan.className = "bob-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
                 repSpan.title = wb.buildAutomatically()
                     ? "Repeat active – click to disable"
                     : "Repeat inactive – click to enable";
@@ -1196,8 +1133,6 @@
         EXCL, NO_EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
         AT_END, NO_SETT, MS_OF_DAY, BUILD_PARAM,
 
-        // styles
-        ensureStyles,
         cleanup,
 
         // xpath + tree

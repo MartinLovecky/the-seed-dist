@@ -1,0 +1,103 @@
+/* src/ui/styles/adapters/message-center-pro.css */
+
+#msg_pro_bar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 2px auto;
+    padding: var(--seed-s-sm);
+    background-image: url(img/layout/lay_content_bg.png);
+}
+
+.mc-nav-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    text-decoration: none !important;
+}
+
+.mc-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.mc-row:last-child {
+    margin-bottom: 0;
+    padding-top: 7px;
+    border-top: 1px solid var(--seed-border-2);
+}
+
+.mc-btn {
+    min-width: 60px;
+    height: 28px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-sm);
+    font-weight: var(--seed-fw-semibold);
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid var(--seed-border-4);
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-button);
+    color: var(--seed-text-2);
+    transition: all var(--seed-t-fast);
+}
+
+.mc-btn:hover {
+    background: var(--seed-bg-button-h);
+    border-color: var(--seed-accent);
+    color: var(--seed-text);
+}
+
+.mc-btn:active {
+    transform: translateY(1px);
+}
+
+.mc-green {
+    border-bottom: 3px solid var(--seed-ok);
+}
+
+.mc-yellow {
+    border-bottom: 3px solid var(--seed-warn);
+}
+
+.mc-blue {
+    border-bottom: 3px solid var(--seed-info);
+}
+
+.mc-red {
+    border-bottom: 3px solid var(--seed-err);
+}
+
+.mc-orange {
+    border-bottom: 3px solid var(--seed-warn-2);
+}
+
+.mc-purple {
+    border-bottom: 3px solid var(--seed-tag-purple);
+}
+
+.mc-gold {
+    border-bottom: 3px solid var(--seed-gold);
+}
+
+.mc-gray {
+    border-bottom: 3px solid var(--seed-text-mute);
+}
+
+.mc-danger {
+    background: var(--seed-danger-bg);
+    color: #fef2f2;
+    border-color: var(--seed-danger-brd);
+    min-width: 80px;
+}
+
+.mc-danger:hover {
+    background: var(--seed-danger-bg-2);
+    border-color: var(--seed-danger);
+}

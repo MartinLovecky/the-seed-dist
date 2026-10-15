@@ -30,7 +30,6 @@
     ];
     const RES_IMGS = ["/img/res2.png", "/img/res1.png", "/img/res3.png"];
 
-    const STYLE_OVERLAY_ID = "seed-enemy-overlay-style";
     const PANEL_ID = "seed-intel-panel";
     const TAG_ATTR = "data-seed-tag-init";
     const CHIP_CLASS = "seed-tag-chip";
@@ -251,210 +250,6 @@
         panel.style.display = "none";
     }
 
-    // ── Styles (single monolithic block) ───────────────────────────
-    function ensureStyles() {
-        if (document.getElementById(STYLE_OVERLAY_ID)) return;
-        const s = document.createElement("style");
-        s.id = STYLE_OVERLAY_ID;
-        s.textContent = `
-            .${CHIP_CLASS} {
-                position: absolute;
-                top: 10px;
-                left: -2px;
-                display: flex;
-                align-items: center;
-                height: 16px;
-                max-width: 85px;
-                padding: 0 6px;
-                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                font-size: 10px;
-                font-weight: 600;
-                line-height: 16px;
-                color: #ffffff;
-                background: rgba(22, 28, 36, 0.82);
-                backdrop-filter: blur(5px);
-                border-radius: 999px;
-                border: 1px solid rgba(255,255,255,0.08);
-                box-shadow:
-                    0 2px 6px rgba(0,0,0,0.25),
-                    inset 0 1px 0 rgba(255,255,255,0.08);
-                overflow: hidden;
-                white-space: nowrap;
-                text-overflow: ellipsis;
-                cursor: pointer;
-                z-index: 20;
-                pointer-events: all;
-                transition: all 0.15s ease;
-            }
-            .${CHIP_CLASS}:hover {
-                transform: translateY(-1px);
-                background: rgba(32, 40, 50, 0.95);
-                box-shadow:
-                    0 4px 12px rgba(0,0,0,0.35),
-                    inset 0 1px 0 rgba(255,255,255,0.08);
-            }
-            .${CHIP_CLASS}.empty {
-                background: rgba(70,70,70,0.45);
-                color: rgba(255,255,255,0.65);
-            }
-            .${CHIP_CLASS}.intel::before {
-                background: #22d3ee;
-                box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
-            }
-            .${CHIP_CLASS}.intel {
-                border: 1px solid rgba(34, 211, 238, 0.35);
-                box-shadow:
-                    0 0 0 1px rgba(34, 211, 238, 0.15),
-                    0 2px 8px rgba(0,0,0,0.25);
-            }
-            .${CHIP_CLASS}.enemy::before { background: #ff4d4d; }
-            .${CHIP_CLASS}.ally::before { background: #3ddc84; }
-            .${CHIP_CLASS}.neutral::before { background: #9aa4b2; }
-            .${CHIP_CLASS}.default::before {
-                background: #6aa9ff;
-                opacity: 0.85;
-            }
-            .${CHIP_CLASS}.orange::before { background: #fb923c; }
-            .${CHIP_CLASS}.purple::before { background: #a78bfa; }
-            .${CHIP_CLASS}::before { content: none; }
-            .${CHIP_CLASS}:not(.empty)::before {
-                content: '';
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                margin-right: 4px;
-                flex-shrink: 0;
-                box-shadow: 0 0 6px rgba(0,0,0,0.4);
-            }
-            .${CHIP_CLASS}.has-intel {
-                border: 1px solid rgba(45,212,191,0.25);
-                box-shadow:
-                    0 0 0 1px rgba(45,212,191,0.12),
-                    0 2px 6px rgba(0,0,0,0.25);
-            }
-            .${CHIP_CLASS}.not-exported {
-                border: 1px solid rgba(250, 204, 21, 0.7) !important;
-                box-shadow:
-                    0 0 0 1px rgba(250, 204, 21, 0.3),
-                    0 2px 6px rgba(0,0,0,0.3) !important;
-            }
-            #${PANEL_ID} {
-                position: fixed;
-                z-index: 9999;
-                min-width: 220px;
-                max-width: 300px;
-                background: rgba(42,48,58,0.96);
-                color: #eef2f7;
-                border-radius: 14px;
-                overflow: hidden;
-                border: 1px solid rgba(255,255,255,0.08);
-                box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-                backdrop-filter: blur(12px);
-                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                font-size: 12px;
-                pointer-events: none;
-            }
-            #${PANEL_ID} .sip-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 10px 12px;
-                background: rgba(255,255,255,0.10);
-                border-bottom: 1px solid rgba(255,255,255,0.06);
-                font-weight: 700;
-                font-size: 13px;
-            }
-            #${PANEL_ID} .sip-header-name {
-                flex: 1;
-                overflow: hidden;
-                white-space: nowrap;
-                text-overflow: ellipsis;
-            }
-            #${PANEL_ID} .sip-age {
-                font-size: 10px;
-                color: rgba(255,255,255,0.55);
-            }
-            #${PANEL_ID} .sip-section {
-                padding: 10px 12px;
-                border-bottom: 1px solid rgba(255,255,255,0.05);
-            }
-            #${PANEL_ID} .sip-section:last-child { border-bottom: none; }
-            #${PANEL_ID} .sip-units-row {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px 10px;
-                align-items: center;
-            }
-            #${PANEL_ID} .sip-res-row {
-                display: flex;
-                flex-wrap: nowrap;
-                gap: 8px 10px;
-                align-items: center;
-            }
-            #${PANEL_ID} .sip-unit-cell,
-            #${PANEL_ID} .sip-res-cell {
-                display: flex;
-                align-items: center;
-                gap: 4px;
-                padding: 3px 6px;
-                border-radius: 6px;
-                background: rgba(255,255,255,0.06);
-            }
-            #${PANEL_ID} .sip-unit-cell img,
-            #${PANEL_ID} .sip-res-cell img {
-                width: 20px;
-                height: 20px;
-                padding: 3px;
-                border-radius: 6px;
-                background: rgba(255,255,255,0.22);
-                border: 1px solid rgba(255,255,255,0.12);
-                object-fit: contain;
-                object-position: center;
-                filter: brightness(1.35) contrast(1.15) drop-shadow(0 1px 2px rgba(0,0,0,0.35));
-                box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
-            }
-            #${PANEL_ID} .sip-unit-val,
-            #${PANEL_ID} .sip-res-val {
-                color: #f8fafc;
-                font-size: 12px;
-                font-weight: 700;
-                text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-            }
-            #${PANEL_ID} .sip-empty {
-                color: rgba(255,255,255,0.5);
-                font-style: italic;
-                font-size: 11px;
-            }
-            #${PANEL_ID} .sip-export-info {
-                font-size: 11px;
-                padding: 8px 12px;
-                color: rgba(255,255,255,0.75);
-                background: rgba(0,0,0,0.15);
-            }
-            .${INPUT_CLASS} {
-                position: fixed;
-                z-index: 10000;
-                width: 100px;
-                padding: 5px 8px;
-                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                font-size: 12px;
-                color: #ffffff;
-                background: rgba(20,24,31,0.97);
-                border: 1px solid rgba(74,158,255,0.5);
-                border-radius: 8px;
-                outline: none;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-            }
-            .${INPUT_CLASS}:focus {
-                border-color: #4a9eff;
-                box-shadow:
-                    0 0 0 2px rgba(74,158,255,0.25),
-                    0 8px 20px rgba(0,0,0,0.35);
-            }
-        `;
-        document.head.appendChild(s);
-    }
-
     // ── Map tile scraping ──────────────────────────────────────────
     function getVillageIdFromTd(td) {
         const a = td.querySelector("a[href*='info_village']");
@@ -565,58 +360,33 @@
     function openExportModal({ reportCount, chunks }) {
         const modal = document.createElement("div");
         modal.id = "seed-bb-export-modal";
-        modal.style.cssText = `
-            position: fixed; inset: 0; z-index: 99999;
-            background: rgba(0,0,0,0.7);
-            display: flex; align-items: center; justify-content: center;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        `;
 
         const box = document.createElement("div");
-        box.style.cssText = `
-            background: #1e2530; color: #eef2f7;
-            border-radius: 12px; padding: 16px;
-            width: min(900px, 92vw); max-height: 88vh;
-            display: flex; flex-direction: column;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-            border: 1px solid rgba(255,255,255,0.08);
-        `;
+        box.className = "bb-box";
 
         const header = document.createElement("div");
-        header.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;";
-        header.innerHTML = `<b style="font-size:15px;">BBCode Export — ${reportCount} reportů / ${chunks.length} zpráv (limit ${BB_MAX_CHARS})</b>`;
+        header.className = "bb-header";
+        header.innerHTML = `<b>BBCode Export — ${reportCount} reportů / ${chunks.length} zpráv (limit ${BB_MAX_CHARS})</b>`;
 
         const closeBtn = document.createElement("button");
+        closeBtn.className = "bb-close";
         closeBtn.textContent = "✕";
-        closeBtn.style.cssText = "background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;";
         closeBtn.onclick = () => modal.remove();
         header.appendChild(closeBtn);
 
         const tabs = document.createElement("div");
-        tabs.style.cssText = "display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;";
+        tabs.className = "bb-tabs";
 
         const ta = document.createElement("textarea");
-        ta.style.cssText = `
-            flex: 1; min-height: 300px;
-            background: #0f141a; color: #d4e0ec;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px; padding: 10px;
-            font-family: ui-monospace, Menlo, Consolas, monospace;
-            font-size: 11px; line-height: 1.4; resize: vertical;
-            white-space: pre; overflow: auto;
-        `;
 
         const copyBtn = document.createElement("button");
+        copyBtn.className = "bb-copy-btn";
         copyBtn.textContent = "📋 Kopírovat tuto zprávu";
-        copyBtn.style.cssText = `
-            margin-top:8px;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;
-            background:#3b82f6;color:#fff;font-weight:600;align-self:flex-start;
-        `;
 
         function selectChunk(i) {
             ta.value = chunks[i];
             [...tabs.children].forEach((b, idx) => {
-                b.style.background = idx === i ? "#3b82f6" : "rgba(255,255,255,0.08)";
+                b.classList.toggle("is-active", idx === i);
             });
         }
 
@@ -624,12 +394,8 @@
             const b = document.createElement("button");
             const len = chunk.length;
             const over = len > BB_MAX_CHARS;
+            b.className = "bb-chunk-tab" + (over ? " is-over" : "");
             b.textContent = `Zpráva ${i + 1} (${len}/${BB_MAX_CHARS})`;
-            b.style.cssText = `
-                padding:5px 10px;border-radius:6px;border:none;cursor:pointer;
-                color:#fff;font-size:11px;font-weight:600;
-                background: ${over ? "#dc2626" : "rgba(255,255,255,0.08)"};
-            `;
             b.onclick = () => selectChunk(i);
             tabs.appendChild(b);
         });
@@ -659,14 +425,6 @@
             const btn = document.createElement("div");
             btn.id = "seed-bb-export-btn";
             btn.textContent = "📋 Export BBCode";
-            btn.style.cssText = `
-                position: fixed; right: 12px; bottom: 12px; z-index: 9998;
-                padding: 8px 14px; border-radius: 8px; cursor: pointer;
-                background: #3b82f6; color: #fff; font-weight: 700;
-                font-family: system-ui, -apple-system, sans-serif;
-                font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-                user-select: none;
-            `;
             btn.addEventListener("click", onExport);
             document.body.appendChild(btn);
         }
@@ -675,14 +433,6 @@
             const btn = document.createElement("div");
             btn.id = "seed-bb-reset-btn";
             btn.textContent = "↺ Reset export flagů";
-            btn.style.cssText = `
-                position: fixed; right: 12px; bottom: 52px; z-index: 9998;
-                padding: 6px 12px; border-radius: 8px; cursor: pointer;
-                background: rgba(100,100,100,0.85); color: #fff; font-weight: 600;
-                font-family: system-ui, -apple-system, sans-serif;
-                font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-                user-select: none;
-            `;
             btn.addEventListener("click", onReset);
             document.body.appendChild(btn);
         }
@@ -823,7 +573,7 @@
 
     /**
      * Insert a "Save to Map" button next to the spy report.
-     * Returns an unmount function, or null if the anchor isn't present.
+     * Returns an unmount function, or null if the anchor isn't present.f
      */
     function injectSaveButton(anchorTable, onSave) {
         const BTN_ID = "seed-spy-save-btn";
@@ -834,7 +584,6 @@
         const a = document.createElement("a");
         a.id = BTN_ID;
         a.href = "#";
-        a.style.cursor = "pointer";
         const span = document.createElement("span");
         span.textContent = "Save to Map";
         a.appendChild(span);
@@ -947,7 +696,6 @@
         );
         document.getElementById(PANEL_ID)?.remove();
         document.querySelectorAll(`.${INPUT_CLASS}`).forEach((el) => el.remove());
-        document.getElementById(STYLE_OVERLAY_ID)?.remove();
         document.getElementById("seed-bb-export-btn")?.remove();
         document.getElementById("seed-bb-reset-btn")?.remove();
         document.getElementById("seed-bb-export-modal")?.remove();
@@ -999,9 +747,6 @@
         // export modal
         ensureExportButtons,
         openExportModal,
-
-        // styles + lifecycle
-        ensureStyles,
         cleanup,
     };
 })();

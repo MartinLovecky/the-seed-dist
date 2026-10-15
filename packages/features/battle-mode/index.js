@@ -275,6 +275,15 @@
                 onActivate: (decoyName) => activate(decoyName),
                 onDeactivate: () => deactivate(),
                 onClose: () => { /* UI hides itself */ },
+
+                // ── Position persistence ───────────────────────────────
+                loadPosition: () => {
+                    const pos = modules.getModuleData(MOD_ID, "panelPos", null);
+                    return pos && typeof pos === "object" ? pos : null;
+                },
+                savePosition: (left, top) => {
+                    modules.setModuleData(MOD_ID, "panelPos", { left, top });
+                },
             });
 
             adapter.setActiveHandles(panelHandles);

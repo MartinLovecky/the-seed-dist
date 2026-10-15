@@ -77,77 +77,6 @@
         });
     }
 
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (el(STYLE_ID)) return;
-        const style = document.createElement("style");
-        style.id = STYLE_ID;
-        style.textContent = `
-            #${BAR_ID} {
-                width: 100%;
-                max-width: 100%;
-                box-sizing: border-box;
-                margin: 2px auto;
-                padding: 6px 8px;
-                background: linear-gradient(#f6e8c8, #e2c58b);
-                border: 2px solid #7b4a12;
-                border-radius: 0 0 6px 6px;
-                border-top: none;
-                box-shadow: inset 0 1px rgba(255,255,255,.5),
-                            inset 0 -1px rgba(0,0,0,.15);
-            }
-            .mc-nav-disabled {
-                opacity: 0.45;
-                pointer-events: none;
-                text-decoration: none !important;
-            }
-            .mc-row {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 5px;
-                align-items: center;
-                margin-bottom: 7px;
-            }
-            .mc-row:last-child {
-                margin-bottom: 0;
-                padding-top: 5px;
-                border-top: 1px solid rgba(0,0,0,0.2);
-            }
-            .mc-btn {
-                min-width: 60px;
-                height: 26px;
-                padding: 0 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font: bold 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-                cursor: pointer;
-                user-select: none;
-                border: 1px solid #73450f;
-                background: linear-gradient(#fff5dd, #e8c57a);
-                box-shadow: inset 0 1px rgba(255,255,255,.6),
-                            0 1px 1px rgba(0,0,0,.15);
-            }
-            .mc-btn:hover { filter: brightness(1.06); }
-            .mc-btn:active { transform: translateY(1px); }
-            .mc-green { border-bottom: 3px solid #3ba93b; }
-            .mc-yellow { border-bottom: 3px solid #d7b019; }
-            .mc-blue { border-bottom: 3px solid #3b79d8; }
-            .mc-red { border-bottom: 3px solid #c64040; }
-            .mc-orange { border-bottom: 3px solid #ff9933; }
-            .mc-purple { border-bottom: 3px solid #9b8ad9; }
-            .mc-gold { border-bottom: 3px solid #c68a15; }
-            .mc-gray { border-bottom: 3px solid #6d6d6d; }
-            .mc-danger {
-                background: linear-gradient(#b03030, #7f1111);
-                color: white;
-                border-color: #540000;
-                min-width: 80px;
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
     // ── UI construction ────────────────────────────────────────────
     function createRow(buttons) {
         const row = document.createElement("div");
@@ -173,7 +102,6 @@
      * @returns {HTMLElement|null}
      */
     function mountBulkBar(handlers) {
-        ensureStyles();
         const form = findMessageForm();
         if (!form) return null;
         if (el(BAR_ID)) return el(BAR_ID);
@@ -213,7 +141,6 @@
      * @returns {HTMLElement|null}
      */
     function mountSingleBar(handlers) {
-        ensureStyles();
         const deleteLink = document.querySelector(
             'div.smallButton a[href*="delete=1"], div.smallButton a[href*="delete="]'
         );
@@ -334,7 +261,6 @@
         detectType,
 
         // UI
-        ensureStyles,
         mountBulkBar,
         mountSingleBar,
         addNavigationButtons,

@@ -4,7 +4,6 @@
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const PANEL_ID = "seed_ap2_panel";
-    const STYLE_ID = "seed_ap2_style";
     const LOG_ID = "seed_ap2_log";
 
     // ── Shared UI constants ────────────────────────────────────────
@@ -38,81 +37,6 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;");
-    }
-
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (el(STYLE_ID)) return;
-        const s = document.createElement("style");
-        s.id = STYLE_ID;
-        s.textContent = `
-            @import url('https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap');
-            #${PANEL_ID}.seed-ap-visible{display:flex;flex-direction:column;}
-            #${PANEL_ID}{position:fixed;z-index:999999;display:none;min-width:320px;min-height:220px;width:430px;height:520px;resize:both;overflow:hidden;background:linear-gradient(170deg,#faf3e3 0%,#f0e4c8 40%,#e8d5aa 100%);border:2px solid #b8860b;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 1px rgba(255,240,200,.3) inset;font-family:'IM Fell English',Georgia,serif;color:#3e2723;}
-            #${PANEL_ID} *{box-sizing:border-box;}
-            .ap2-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(180deg,#c8903a,#a06820);border-bottom:2px solid #8a5a20;cursor:move;user-select:none;flex-shrink:0;}
-            .ap2-title{font:bold 14px 'Almendra',Georgia,serif;letter-spacing:.6px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);}
-            .ap2-close{cursor:pointer;font-size:16px;color:rgba(255,255,255,.7);padding:0 4px;line-height:1;}
-            .ap2-close:hover{color:#fff;}
-            .ap2-tabs{display:flex;border-bottom:2px solid #c8903a;flex-shrink:0;background:linear-gradient(180deg,#f5e6c8,#e8d5aa);}
-            .ap2-tab{flex:1;padding:7px 0;text-align:center;cursor:pointer;font:bold 11px 'Almendra',Georgia,serif;letter-spacing:.4px;text-transform:uppercase;color:#8a6830;border-bottom:2px solid transparent;transition:color .15s,border-color .15s,background .15s;user-select:none;}
-            .ap2-tab:hover{color:#5a3810;background:rgba(200,144,58,.1);}
-            .ap2-tab.active{color:#3e1a08;border-bottom-color:#8a5a20;background:rgba(200,144,58,.15);}
-            .ap2-body{display:flex;flex-direction:column;height:calc(100% - 68px);overflow:hidden;}
-            .ap2-pane{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 12px;}
-            .ap2-pane.active{display:flex;flex-direction:column;}
-            .ap2-pane::-webkit-scrollbar{width:6px;}
-            .ap2-pane::-webkit-scrollbar-track{background:transparent;}
-            .ap2-pane::-webkit-scrollbar-thumb{background:rgba(139,90,43,.3);border-radius:3px;}
-            .ap2-lbl{font:bold 12px 'Almendra',Georgia,serif;color:#5a3810;text-transform:uppercase;letter-spacing:.3px;min-width:56px;flex-shrink:0;}
-            .ap2-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
-            .ap2-input,.ap2-select,.ap2-ta{background:#fdf8ef;border:1px solid #c8a060;border-radius:3px;color:#3e2723;font-family:'IM Fell English',serif;padding:4px 7px;font-size:13px;}
-            .ap2-input:focus,.ap2-select:focus,.ap2-ta:focus{outline:none;border-color:#8a5a20;box-shadow:0 0 4px rgba(139,90,43,.2);}
-            .ap2-ta{width:100%;min-height:120px;resize:vertical;font-family:monospace;font-size:12px;}
-            .ap2-btn{cursor:pointer;border:1px solid #b8860b;border-radius:4px;background:linear-gradient(180deg,#f5e6c8,#e0d0a0);color:#5a3810;font-family:'Almendra',serif;font-size:12px;font-weight:700;padding:5px 12px;text-transform:uppercase;letter-spacing:.3px;transition:all .15s;}
-            .ap2-btn:hover{background:linear-gradient(180deg,#ffe8b0,#f0d890);border-color:#8a5a20;color:#3e1a08;}
-            .ap2-btn:disabled{opacity:.4;cursor:not-allowed;}
-            .ap2-btn.primary{border-color:#2e7d32;background:linear-gradient(180deg,#e8f5e9,#c8e6c9);color:#1b5e20;}
-            .ap2-btn.primary:hover{background:linear-gradient(180deg,#c8e6c9,#a5d6a7);}
-            .ap2-btn.danger{border-color:#c62828;background:linear-gradient(180deg,#ffebee,#ffcdd2);color:#b71c1c;}
-            .ap2-btn.danger:hover{background:linear-gradient(180deg,#ffcdd2,#ef9a9a);}
-            .ap2-units{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0;}
-            .ap2-unit-cell{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(200,160,96,.1);border:1px solid rgba(200,160,96,.2);border-radius:3px;padding:3px 2px;}
-            .ap2-unit-cell .ap2-ulbl{font:bold 9px 'Almendra',serif;color:#8a6830;text-transform:uppercase;letter-spacing:.2px;text-align:center;line-height:1.1;}
-            .ap2-unit-cell .ap2-input{width:100%;text-align:center;padding:2px 3px;font-size:12px;min-width:0;}
-            .ap2-arrival{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
-            .ap2-arrival .ap2-input{width:34px;text-align:center;padding:3px;}
-            .ap2-arrival .ap2-input.yr{width:48px;}
-            .ap2-arrival span{color:#8a6830;font-size:13px;font-weight:700;}
-            .ap2-progress{height:6px;background:#e8d5aa;border:1px solid #c8a060;border-radius:3px;margin:5px 0;overflow:hidden;}
-            .ap2-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#c8903a,#e8c860);transition:width .3s;}
-            .ap2-slider-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
-            .ap2-slider-row .ap2-lbl{min-width:68px;font-size:11px;}
-            .ap2-slider-row input[type=range]{flex:1;cursor:pointer;accent-color:#b8860b;height:16px;}
-            .ap2-slider-val{font-size:11px;font-weight:700;font-family:monospace;min-width:48px;text-align:right;color:#8a5a20;}
-            #${LOG_ID}{flex:1;overflow-y:auto;font-size:12px;line-height:1.4;min-height:0;}
-            #${LOG_ID} .log-line{padding:3px 0;border-bottom:1px solid rgba(139,90,43,.12);}
-            #${LOG_ID} .log-ts{opacity:.4;font-size:10px;margin-right:5px;}
-            #${LOG_ID} .log-err{color:#c62828;}
-            .ap2-hl-row{display:flex;gap:5px;align-items:center;margin-bottom:5px;}
-            .ap2-swatch{width:20px;height:20px;border-radius:3px;cursor:pointer;flex-shrink:0;border:2px solid #c8a060;transition:border-color .15s;}
-            .ap2-swatch:hover,.ap2-swatch.sel{border-color:#5a3810;}
-            .ap2-hl-del{cursor:pointer;color:#c62828;font-size:14px;font-weight:700;padding:0 3px;}
-            .ap2-hl-del:hover{color:#e53935;}
-            .ap2-palette{display:flex;gap:3px;flex-wrap:wrap;margin:5px 0;}
-            .ap2-multibox{border:1px solid #c8a060;background:#fdf8ef;border-radius:3px;padding:5px;max-height:200px;overflow:auto;display:none;margin-bottom:5px;}
-            .ap2-multibox label{display:flex;gap:5px;align-items:center;font-size:12px;padding:2px 0;cursor:pointer;}
-            .ap2-status{font-size:12px;font-weight:700;margin-top:4px;min-height:16px;}
-            .ap2-status.err{color:#c62828;}
-            .ap2-status.ok{color:#2e7d32;}
-            .ap2-empty{color:#8a6830;font-style:italic;font-size:12px;padding:5px 0;}
-            .ap2-hint{font-size:11px;color:#8a6830;margin-top:4px;font-style:italic;}
-            .ap2-autoref{padding:5px 10px;text-align:center;border-radius:4px;cursor:pointer;font:bold 12px 'Almendra',serif;text-transform:uppercase;letter-spacing:.3px;border:1px solid #c8a060;background:#fdf8ef;color:#8a6830;transition:all .15s;margin-bottom:6px;}
-            .ap2-autoref.on{border-color:#2e7d32;color:#1b5e20;background:#e8f5e9;}
-            .ap2-cleaner-info{font-size:13px;color:#5a3810;line-height:1.5;margin-bottom:10px;}
-            .ap2-cleaner-count{font-size:16px;font-weight:700;color:#8a5a20;margin:10px 0;}
-        `;
-        document.head.appendChild(s);
     }
 
     // ── Game-form reader ───────────────────────────────────────────
@@ -174,7 +98,6 @@
      * @returns {Object} handles
      */
     function mountPanel(opts) {
-        ensureStyles();
         if (el(PANEL_ID)) return null;
 
         const { defaults, savedState } = opts;
@@ -233,124 +156,124 @@
         const multiOn = savedState.multi === "1";
 
         panel.innerHTML = `
-        <div class="ap2-hdr">
-            <span class="ap2-title">⚔ Attack Planner</span>
-            <span id="ap2_count" style="font-size:8px;opacity:.6;"></span>
-            <span class="ap2-close" id="ap2_close">✕</span>
+<div class="ap2-hdr">
+    <span class="ap2-title">⚔ Attack Planner</span>
+    <span id="ap2_count" class="ap2-count"></span>
+    <span class="ap2-close" id="ap2_close">✕</span>
+</div>
+<div class="ap2-tabs">
+    <div class="ap2-tab${activeTab === "planner" ? " active" : ""}" data-tab="planner">Planner</div>
+    <div class="ap2-tab${activeTab === "executor" ? " active" : ""}" data-tab="executor">Executor</div>
+    <div class="ap2-tab${activeTab === "highlight" ? " active" : ""}" data-tab="highlight">Highlight</div>
+    <div class="ap2-tab${activeTab === "cleaner" ? " active" : ""}" data-tab="cleaner">Cleaner</div>
+</div>
+<div class="ap2-body">
+    <div class="ap2-pane${activeTab === "planner" ? " active" : ""}" data-pane="planner">
+        <div class="ap2-row">
+            <span class="ap2-lbl">Start</span>
+            <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_dd" ${useDD ? "checked" : ""}> Drop</label>
+            <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_co" ${!useDD ? "checked" : ""}> Coords</label>
+            <label class="ap2-radio-label"><input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi</label>
         </div>
-        <div class="ap2-tabs">
-            <div class="ap2-tab${activeTab === "planner" ? " active" : ""}" data-tab="planner">Planner</div>
-            <div class="ap2-tab${activeTab === "executor" ? " active" : ""}" data-tab="executor">Executor</div>
-            <div class="ap2-tab${activeTab === "highlight" ? " active" : ""}" data-tab="highlight">Highlight</div>
-            <div class="ap2-tab${activeTab === "cleaner" ? " active" : ""}" data-tab="cleaner">Cleaner</div>
+        <select id="ap2_startsel" class="ap2-select is-full">${ownOpts}</select>
+        <div id="ap2_multibox" class="ap2-multibox" style="display:none;">${ownChecks}</div>
+        <div class="ap2-row">
+            <span class="ap2-lbl is-tiny">x</span>
+            <input id="ap2_sx" class="ap2-input is-coord" value="${esc(defaults.start_x)}">
+            <span class="ap2-lbl is-tiny">y</span>
+            <input id="ap2_sy" class="ap2-input is-coord" value="${esc(defaults.start_y)}">
+            <button class="ap2-btn is-tiny" id="ap2_copyfp">Copy page</button>
         </div>
-        <div class="ap2-body">
-            <div class="ap2-pane${activeTab === "planner" ? " active" : ""}" data-pane="planner">
-                <div class="ap2-row">
-                    <span class="ap2-lbl">Start</span>
-                    <label style="font-size:9px;cursor:pointer;"><input type="radio" name="ap2_sm" id="ap2_sm_dd" ${useDD ? "checked" : ""}> Drop</label>
-                    <label style="font-size:9px;cursor:pointer;"><input type="radio" name="ap2_sm" id="ap2_sm_co" ${!useDD ? "checked" : ""}> Coords</label>
-                    <label style="font-size:9px;cursor:pointer;"><input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi</label>
-                </div>
-                <select id="ap2_startsel" class="ap2-select" style="width:100%;margin-bottom:3px;">${ownOpts}</select>
-                <div id="ap2_multibox" class="ap2-multibox" style="display:none;">${ownChecks}</div>
-                <div class="ap2-row">
-                    <span class="ap2-lbl" style="min-width:10px;">x</span>
-                    <input id="ap2_sx" class="ap2-input" style="width:50px;" value="${esc(defaults.start_x)}">
-                    <span class="ap2-lbl" style="min-width:10px;">y</span>
-                    <input id="ap2_sy" class="ap2-input" style="width:50px;" value="${esc(defaults.start_y)}">
-                    <button class="ap2-btn" id="ap2_copyfp" style="font-size:8px;">Copy page</button>
-                </div>
-                <div class="ap2-row" style="align-items:flex-start;">
-                    <span class="ap2-lbl">Targets</span>
-                    <textarea id="ap2_targets" class="ap2-ta" placeholder="514|517&#10;520|520">${esc(savedState.targets || "")}</textarea>
-                </div>
-                <div class="ap2-row">
-                    <span class="ap2-lbl">Arrival</span>
-                    <div class="ap2-arrival">
-                        <input id="ap2_day" class="ap2-input" value="${esc(defaults.day)}"><span>.</span>
-                        <input id="ap2_month" class="ap2-input" value="${esc(defaults.month)}"><span>.</span>
-                        <input id="ap2_year" class="ap2-input yr" value="${esc(defaults.year)}"><span>–</span>
-                        <input id="ap2_hour" class="ap2-input" value="${esc(defaults.hour)}"><span>:</span>
-                        <input id="ap2_min" class="ap2-input" value="${esc(defaults.minute)}"><span>:</span>
-                        <input id="ap2_sec" class="ap2-input" value="${esc(defaults.second)}">
-                    </div>
-                </div>
-                <div class="ap2-row">
-                    <span class="ap2-lbl">Delay</span>
-                    <input id="ap2_delay" class="ap2-input" type="number" min="0" value="${esc(savedState.delay || "80")}" style="width:50px;">
-                </div>
-                <div class="ap2-row">
-                    <span class="ap2-lbl">Send as</span>
-                    <select id="ap2_sendmode" class="ap2-select" style="min-width:80px;">
-                        <option value="attack" ${smDef === "attack" ? "selected" : ""}>⚔ Attack</option>
-                        <option value="support" ${smDef === "support" ? "selected" : ""}>🛡 Support</option>
-                        <option value="silentspy" ${smDef === "silentspy" ? "selected" : ""}>👁 Silent Spy</option>
-                    </select>
-                    <div style="display:flex;align-items:center;gap:4px;border-left:1px solid rgba(200,160,96,.5);padding-left:6px;margin-left:2px;">
-                        <label style="cursor:pointer;display:flex;align-items:center;" title="Enable Trebuchet Target">
-                            <input type="checkbox" id="ap2_use_kata" ${useKataDef ? "checked" : ""} style="margin:0 4px 0 0;">🎯
-                        </label>
-                        <select id="ap2_katatarget" class="ap2-select" style="min-width:90px;${useKataDef ? "" : "opacity:0.4;pointer-events:none;"}">
-                            ${Object.entries(KATA_TARGETS)
+        <div class="ap2-row is-top">
+            <span class="ap2-lbl">Targets</span>
+            <textarea id="ap2_targets" class="ap2-ta" placeholder="514|517&#10;520|520">${esc(savedState.targets || "")}</textarea>
+        </div>
+        <div class="ap2-row">
+            <span class="ap2-lbl">Arrival</span>
+            <div class="ap2-arrival">
+                <input id="ap2_day" class="ap2-input" value="${esc(defaults.day)}"><span>.</span>
+                <input id="ap2_month" class="ap2-input" value="${esc(defaults.month)}"><span>.</span>
+                <input id="ap2_year" class="ap2-input yr" value="${esc(defaults.year)}"><span>–</span>
+                <input id="ap2_hour" class="ap2-input" value="${esc(defaults.hour)}"><span>:</span>
+                <input id="ap2_min" class="ap2-input" value="${esc(defaults.minute)}"><span>:</span>
+                <input id="ap2_sec" class="ap2-input" value="${esc(defaults.second)}">
+            </div>
+        </div>
+        <div class="ap2-row">
+            <span class="ap2-lbl">Delay</span>
+            <input id="ap2_delay" class="ap2-input is-num-sm" type="number" min="0" value="${esc(savedState.delay || "80")}">
+        </div>
+        <div class="ap2-row">
+            <span class="ap2-lbl">Send as</span>
+            <select id="ap2_sendmode" class="ap2-select is-md">
+                <option value="attack" ${smDef === "attack" ? "selected" : ""}>⚔ Attack</option>
+                <option value="support" ${smDef === "support" ? "selected" : ""}>🛡 Support</option>
+                <option value="silentspy" ${smDef === "silentspy" ? "selected" : ""}>👁 Silent Spy</option>
+            </select>
+            <div class="ap2-kata-wrap">
+                <label class="ap2-kata-label" title="Enable Trebuchet Target">
+                    <input type="checkbox" id="ap2_use_kata" class="ap2-kata-check" ${useKataDef ? "checked" : ""}>🎯
+                </label>
+                <select id="ap2_katatarget" class="ap2-select${useKataDef ? "" : " is-disabled"}" style="min-width:90px;">
+                    ${Object.entries(KATA_TARGETS)
                 .map(([val, label]) =>
                     `<option value="${val}" ${val === ktDef ? "selected" : ""}>${label}</option>`
                 )
                 .join("")}
-                        </select>
-                    </div>
-                </div>
-                <div class="ap2-units">
-                    ${TROOP_KEYS.map((k) => `
-                        <div class="ap2-unit-cell">
-                            <span class="ap2-ulbl">${TROOP_LABELS[k]}</span>
-                            <input id="ap2_t_${k}" class="ap2-input" type="number" min="0" value="${esc(defaults.troops[k])}">
-                        </div>`).join("")}
-                </div>
-                <div class="ap2-row" style="gap:4px;margin-top:4px;">
-                    <button class="ap2-btn" id="ap2_test1">Plan 1</button>
-                    <button class="ap2-btn primary" id="ap2_planall">Plan All</button>
-                    <button class="ap2-btn" id="ap2_stop" disabled>Stop</button>
-                </div>
-                <div class="ap2-progress"><div id="ap2_progbar" class="ap2-progress-bar"></div></div>
-                <div id="ap2_progtxt" style="font-size:8px;font-weight:700;color:#8b7a50;">0 / 0</div>
-                <div id="ap2_status" class="ap2-status"></div>
+                </select>
             </div>
-            <div class="ap2-pane${activeTab === "executor" ? " active" : ""}" data-pane="executor">
-                <div id="ap2_autoref" class="ap2-autoref">Auto-Refresh: OFF</div>
-                <div class="ap2-slider-row"><span class="ap2-lbl">Lead (Ping)</span><input id="ap2_sl_early" type="range" min="0" max="2000" step="50"><span id="ap2_v_early" class="ap2-slider-val"></span></div>
-                <div class="ap2-slider-row"><span class="ap2-lbl">Pre-fetch</span><input id="ap2_sl_pf" type="range" min="1000" max="10000" step="500"><span id="ap2_v_pf" class="ap2-slider-val"></span></div>
-                <div class="ap2-slider-row"><span class="ap2-lbl">Stagger</span><input id="ap2_sl_st" type="range" min="0" max="200" step="5"><span id="ap2_v_st" class="ap2-slider-val"></span></div>
-                <div class="ap2-slider-row"><span class="ap2-lbl">Refresh ></span><input id="ap2_sl_ar" type="range" min="5" max="300" step="5"><span id="ap2_v_ar" class="ap2-slider-val"></span></div>
-                <div id="${LOG_ID}" style="margin-top:4px;"><div class="ap2-empty">Scanning planner…</div></div>
-            </div>
-            <div class="ap2-pane${activeTab === "highlight" ? " active" : ""}" data-pane="highlight">
-                <div class="ap2-row" style="margin-bottom:6px;">
-                    <span class="ap2-lbl">Match</span>
-                    <label style="font-size:9px;cursor:pointer;">
-                        <input type="radio" name="ap2_hlm" value="target" ${(savedState.hlMode || "target") === "target" ? "checked" : ""}> Target
-                    </label>
-                    <label style="font-size:9px;cursor:pointer;">
-                        <input type="radio" name="ap2_hlm" value="start" ${(savedState.hlMode || "target") === "start" ? "checked" : ""}> Start
-                    </label>
-                </div>
-                <div id="ap2_hlrows"></div>
-                <div class="ap2-row" style="margin-top:4px;">
-                    <input id="ap2_hlnew" class="ap2-input" placeholder="xxx|xxx" style="width:70px;">
-                    <div class="ap2-palette" id="ap2_hlpal"></div>
-                </div>
-                <div class="ap2-row" style="margin-top:3px;">
-                    <button class="ap2-btn" id="ap2_hladd">+ Add</button>
-                    <button class="ap2-btn" id="ap2_hlclear" style="margin-left:auto;">Clear</button>
-                </div>
-                <div class="ap2-hint">Rows matching coords get coloured backgrounds.</div>
-            </div>
-            <div class="ap2-pane${activeTab === "cleaner" ? " active" : ""}" data-pane="cleaner">
-                <div class="ap2-cleaner-info">Deletes all planned entries from the Attack Planner. Handles pagination automatically.</div>
-                <div id="ap2_cleaner_count" class="ap2-cleaner-count"></div>
-                <button class="ap2-btn danger" id="ap2_clearall" style="width:100%;padding:8px;">🗑 Clear All Attacks</button>
-                <div id="ap2_cleaner_status" class="ap2-status" style="margin-top:8px;"></div>
-            </div>
+        </div>
+        <div class="ap2-units">
+            ${TROOP_KEYS.map((k) => `
+                <div class="ap2-unit-cell">
+                    <span class="ap2-ulbl">${TROOP_LABELS[k]}</span>
+                    <input id="ap2_t_${k}" class="ap2-input" type="number" min="0" value="${esc(defaults.troops[k])}">
+                </div>`).join("")}
+        </div>
+        <div class="ap2-row is-actions">
+            <button class="ap2-btn" id="ap2_test1">Plan 1</button>
+            <button class="ap2-btn primary" id="ap2_planall">Plan All</button>
+            <button class="ap2-btn" id="ap2_stop" disabled>Stop</button>
+        </div>
+        <div class="ap2-progress"><div id="ap2_progbar" class="ap2-progress-bar"></div></div>
+        <div id="ap2_progtxt" class="ap2-progtxt">0 / 0</div>
+        <div id="ap2_status" class="ap2-status"></div>
+    </div>
+    <div class="ap2-pane${activeTab === "executor" ? " active" : ""}" data-pane="executor">
+        <div id="ap2_autoref" class="ap2-autoref">Auto-Refresh: OFF</div>
+        <div class="ap2-slider-row"><span class="ap2-lbl">Lead (Ping)</span><input id="ap2_sl_early" type="range" min="0" max="2000" step="50"><span id="ap2_v_early" class="ap2-slider-val"></span></div>
+        <div class="ap2-slider-row"><span class="ap2-lbl">Pre-fetch</span><input id="ap2_sl_pf" type="range" min="1000" max="10000" step="500"><span id="ap2_v_pf" class="ap2-slider-val"></span></div>
+        <div class="ap2-slider-row"><span class="ap2-lbl">Stagger</span><input id="ap2_sl_st" type="range" min="0" max="200" step="5"><span id="ap2_v_st" class="ap2-slider-val"></span></div>
+        <div class="ap2-slider-row"><span class="ap2-lbl">Refresh ></span><input id="ap2_sl_ar" type="range" min="5" max="300" step="5"><span id="ap2_v_ar" class="ap2-slider-val"></span></div>
+        <div id="${LOG_ID}" class="ap2-log-wrap"><div class="ap2-empty">Scanning planner…</div></div>
+    </div>
+    <div class="ap2-pane${activeTab === "highlight" ? " active" : ""}" data-pane="highlight">
+        <div class="ap2-row is-tight">
+            <span class="ap2-lbl">Match</span>
+            <label class="ap2-radio-label">
+                <input type="radio" name="ap2_hlm" value="target" ${(savedState.hlMode || "target") === "target" ? "checked" : ""}> Target
+            </label>
+            <label class="ap2-radio-label">
+                <input type="radio" name="ap2_hlm" value="start" ${(savedState.hlMode || "target") === "start" ? "checked" : ""}> Start
+            </label>
+        </div>
+        <div id="ap2_hlrows"></div>
+        <div class="ap2-row is-mt-sm">
+            <input id="ap2_hlnew" class="ap2-input is-hl-new" placeholder="xxx|xxx">
+            <div class="ap2-palette" id="ap2_hlpal"></div>
+        </div>
+        <div class="ap2-row is-mt-xs">
+            <button class="ap2-btn" id="ap2_hladd">+ Add</button>
+            <button class="ap2-btn is-right" id="ap2_hlclear">Clear</button>
+        </div>
+        <div class="ap2-hint">Rows matching coords get coloured backgrounds.</div>
+    </div>
+    <div class="ap2-pane${activeTab === "cleaner" ? " active" : ""}" data-pane="cleaner">
+        <div class="ap2-cleaner-info">Deletes all planned entries from the Attack Planner. Handles pagination automatically.</div>
+        <div id="ap2_cleaner_count" class="ap2-cleaner-count"></div>
+        <button class="ap2-btn danger is-full-lg" id="ap2_clearall">🗑 Clear All Attacks</button>
+        <div id="ap2_cleaner_status" class="ap2-status is-mt-md"></div>
+    </div>
         </div>`;
         document.body.appendChild(panel);
 
@@ -529,8 +452,7 @@
             ukCheck.addEventListener("change", () => {
                 const on = ukCheck.checked;
                 opts.onSaveSetting("useKata", on ? "1" : "0");
-                ktSel.style.opacity = on ? "1" : "0.4";
-                ktSel.style.pointerEvents = on ? "auto" : "none";
+                ktSel.classList.toggle("is-disabled", !on);
             });
         }
 
@@ -647,11 +569,11 @@
         if (!c) return;
         c.innerHTML = rules
             .map((r, i) => `
-                <div class="ap2-hl-row" data-idx="${i}">
-                    <input class="ap2-input" value="${esc(r.coord)}" readonly style="width:60px;font-size:9px;">
-                    <div class="ap2-swatch" style="background:${r.colour};"></div>
-                    <span class="ap2-hl-del">✕</span>
-                </div>`)
+        <div class="ap2-hl-row" data-idx="${i}">
+            <input class="ap2-input is-hl-row" value="${esc(r.coord)}" readonly>
+            <div class="ap2-swatch" style="background:${r.colour};"></div>
+            <span class="ap2-hl-del">✕</span>
+        </div>`)
             .join("");
     }
 
@@ -917,7 +839,6 @@
     // ── Full cleanup ───────────────────────────────────────────────
     function cleanup() {
         el(PANEL_ID)?.remove();
-        el(STYLE_ID)?.remove();
         clearHighlights();
     }
 
@@ -937,7 +858,6 @@
         readFormDefaults,
 
         // panel
-        ensureStyles,
         mountPanel,
 
         // child wiring exposed for feature callbacks

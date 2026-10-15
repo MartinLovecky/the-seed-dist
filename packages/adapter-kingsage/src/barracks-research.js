@@ -1,10 +1,11 @@
-// packages/adapter-kingsage/scr/barracks-research.js
+// packages/adapter-kingsage/src/barracks-research.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const BTN_ID = "seed-research-all-btn";
 
+    // ── Page layout detection ──────────────────────────────────────
     function detectStyle() {
         if (document.querySelector("div.mainBuildModern")) return "modern";
         if (document.querySelector("div.mainBuildList")) return "classicBox";
@@ -33,40 +34,10 @@
         return Array.from(links).map(a => a.getAttribute("href")).filter(Boolean);
     }
 
-    function applyStyle(btn, style) {
-        if (style === "modern") {
-            btn.style.cssText = `
-        display:block;width:100%;margin:0 0 10px 0;padding:8px 18px;
-        background:linear-gradient(180deg,#8b1a1a,#6a1010);
-        border:1px solid #5a0808;border-radius:4px;
-        color:#f5e8ce;font-family:Garamond,"Times New Roman",serif;
-        font-size:14px;font-weight:bold;cursor:pointer;
-        box-shadow:0 2px 6px rgba(139,26,26,.4);
-      `;
-        } else if (style === "classicBox") {
-            btn.style.cssText = `
-        display:block;width:calc(100% - 2px);margin:0 0 10px 0;padding:8px 12px;
-        background:linear-gradient(180deg,#8b1a1a,#6a1010);
-        border:1px solid #5a0808;border-radius:4px;
-        color:#f5e8ce;font-family:Arial,sans-serif;
-        font-size:14px;font-weight:bold;cursor:pointer;
-        text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.3);
-      `;
-        } else if (style === "classicTable") {
-            btn.style.cssText = `
-        display:inline-block;padding:8px 24px;
-        background:linear-gradient(180deg,#8b1a1a,#6a1010);
-        border:1px solid #5a0808;border-radius:4px;
-        color:#f5e8ce;font-family:Arial,sans-serif;
-        font-size:14px;font-weight:bold;cursor:pointer;
-        text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.3);
-      `;
-        }
-    }
-
+    // ── Button mount / unmount ─────────────────────────────────────
     /**
-     * Inject the button. Returns true if inserted, false if the DOM isn't
-     * ready yet (the router will retry).
+     * Inject the button. Returns true if inserted, false if the DOM
+     * isn't ready yet (the router will retry).
      */
     function mountButton(onClick) {
         if (document.getElementById(BTN_ID)) return true;
@@ -77,18 +48,12 @@
         const btn = document.createElement("button");
         btn.id = BTN_ID;
         btn.type = "button";
+        btn.dataset.layout = style;
         btn.textContent = "⚗ Research All";
-        applyStyle(btn, style);
 
-        btn.addEventListener("mouseover", () => {
-            btn.style.background = "linear-gradient(180deg,#a01e1e,#8b1a1a)";
-        });
-        btn.addEventListener("mouseout", () => {
-            btn.style.background = "linear-gradient(180deg,#8b1a1a,#6a1010)";
-        });
         btn.addEventListener("click", () => onClick(btn));
 
-        // Insert based on style — same logic as the old code.
+        // Insert based on layout — same logic as the old code.
         if (style === "modern") {
             const modern = document.querySelector("div.mainBuildModern");
             if (!modern) return false;
@@ -124,6 +89,7 @@
         }
     }
 
+    // ── State ──────────────────────────────────────────────────────
     /**
      * Update button visual state.
      * state: "idle" | "running" | "done" | "partial"
@@ -133,23 +99,26 @@
         if (state === "running") {
             btn.disabled = true;
             btn.textContent = `Researching ${done} / ${total}...`;
-            btn.style.background = "linear-gradient(180deg,#6a5010,#4a3a08)";
+            btn.dataset.state = "running";
         } else if (state === "done") {
             btn.disabled = true;
             btn.textContent = total > 0
                 ? `✓ Queued ${total} research${total !== 1 ? "es" : ""}`
                 : "✓ Nothing to research";
-            btn.style.background = "linear-gradient(180deg,#2d5a1e,#1a3d0f)";
-            btn.style.borderColor = "#1a3d0f";
-            btn.style.cursor = "default";
+            btn.dataset.state = "done";
         } else if (state === "partial") {
             btn.disabled = false;
             btn.textContent = `⚠ Queued ${done} / ${total} (some failed)`;
-            btn.style.background = "linear-gradient(180deg,#8b6d1a,#6a5010)";
-            btn.style.borderColor = "#6a5010";
+            btn.dataset.state = "partial";
+        } else {
+            // "idle"
+            btn.disabled = false;
+            btn.textContent = "⚗ Research All";
+            delete btn.dataset.state;
         }
     }
 
+    // ── Exports ────────────────────────────────────────────────────
     Core.Adapter = Core.Adapter || {};
     Core.Adapter.KingAge = Core.Adapter.KingAge || {};
     Core.Adapter.KingAge.barracksResearch = {

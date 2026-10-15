@@ -330,7 +330,6 @@
         // ── Panel ──────────────────────────────────────────────────
         function ensurePanel() {
             if (panelHandles) return;
-            adapter.ensureStyles();
 
             panelHandles = adapter.mountPanel({
                 strings: {

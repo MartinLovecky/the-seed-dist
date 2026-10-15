@@ -4,7 +4,6 @@
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     // ── Element IDs ────────────────────────────────────────────────
-    const STYLE_ID = "kes-attacks-banner-style-v2";
     const WRAPPER_ID = "kes_attacks_wrapper";
     const HOVERBOX_ID = "kes_attacks_hoverbox";
     const ORIGINS_OVERLAY_ID = "kes_origins_overlay";
@@ -128,54 +127,6 @@
         if (minutes > 60) return "kes-time-green";
         if (minutes > 30) return "kes-time-yellow";
         return "kes-time-red";
-    }
-
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById(STYLE_ID)) return;
-        const st = document.createElement("style");
-        st.id = STYLE_ID;
-        st.textContent = `
-            #${WRAPPER_ID} { margin: 0; }
-            #kes_attacks_header_table, #kes_attacks_table { width: 100%; border-collapse: collapse; }
-            #kes_attacks_header_table th, #kes_attacks_header_table td,
-            #kes_attacks_table th, #kes_attacks_table td { padding: 4px 8px; font-size: 11px; vertical-align: middle; }
-            #kes_attacks_count { font-size: 24px; font-weight: bold; }
-            .kes-filter-section { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-            .kes-filter-section input[type="text"] { width: 100px; padding: 2px 6px; }
-            .kes-filter-section label { font-size: 11px; cursor: pointer; }
-            .kes-top-controls { display: flex; align-items: center; gap: 15px; justify-content: flex-end; flex-wrap: wrap; }
-            .kes-top-controls label { font-size: 11px; cursor: pointer; white-space: nowrap; }
-            .kes-btn-small { padding: 3px 10px; font-size: 11px; cursor: pointer; }
-            .kes-unit-icon { width: 18px; height: 18px; vertical-align: middle; margin-right: 4px; }
-            .kes-attack-link { text-decoration: none; font-weight: bold; font-size: 11px; }
-            .kes-attack-link:hover { text-decoration: underline; }
-            tr.kes-snob-row { background: rgba(220, 38, 38, 0.18) !important; }
-            tr.kes-snob-row:hover { background: rgba(220, 38, 38, 0.28) !important; }
-            tr.kes-swapped-row td { box-shadow: inset 0 0 0 2px #ff8c00; }
-            tr.kes-swapped-row td:first-child { box-shadow: inset 2px 0 0 #ff8c00, inset 0 2px 0 #ff8c00, inset 0 -2px 0 #ff8c00; }
-            tr.kes-swapped-row td:last-child  { box-shadow: inset -2px 0 0 #ff8c00, inset 0 2px 0 #ff8c00, inset 0 -2px 0 #ff8c00; }
-            .kes-swap-warning { display: inline-block; margin-right: 3px; color: #ff8c00; font-weight: bold; cursor: help; }
-            .kes-time-green { background-color: rgba(144, 238, 144, 0.5) !important; }
-            .kes-time-yellow { background-color: rgba(255, 255, 150, 0.6) !important; }
-            .kes-time-red { background-color: rgba(255, 160, 160, 0.6) !important; }
-            #${LOADING_INDICATOR_ID} { padding: 20px; text-align: center; font-size: 14px; font-weight: bold; }
-            #${HOVERBOX_ID} { position: fixed; top: 56px; right: 10px; z-index: 999999; width: 360px; max-width: 40vw; background: rgba(0,0,0,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px 12px; font: 11px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; pointer-events: none; }
-            #${HOVERBOX_ID} b { font-weight: 900; }
-            #${HOVERBOX_ID} .kes-dim { opacity: 0.7; }
-            #${HOVERBOX_ID} .kes-sep { height: 1px; background: rgba(255,255,255,0.15); margin: 6px 0; }
-            #${HOVERBOX_ID} .kes-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-            #${HOVERBOX_ID} .kes-warn { color: #ffb347; font-weight: bold; }
-            #${ORIGINS_OVERLAY_ID}, #${EXTRACT_OVERLAY_ID} { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999998; display: none; }
-            #${ORIGINS_MODAL_ID}, #${EXTRACT_MODAL_ID} { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #f5f0e1; border: 2px solid #7d510f; border-radius: 6px; padding: 15px; z-index: 999999; width: 350px; max-width: 90vw; display: none; }
-            #${ORIGINS_MODAL_ID} h3, #${EXTRACT_MODAL_ID} h3 { margin: 0 0 10px 0; font-size: 14px; }
-            #${ORIGINS_MODAL_ID} textarea, #${EXTRACT_MODAL_ID} textarea { width: 100%; height: 120px; font-family: monospace; font-size: 11px; resize: vertical; box-sizing: border-box; }
-            #${ORIGINS_MODAL_ID} .kes-modal-hint, #${EXTRACT_MODAL_ID} .kes-modal-hint { font-size: 10px; color: #666; margin: 5px 0 10px 0; }
-            #${ORIGINS_MODAL_ID} button, #${EXTRACT_MODAL_ID} button { margin-right: 8px; padding: 5px 12px; cursor: pointer; }
-            #kes_attacks_footer { padding: 6px 10px; font-size: 11px; }
-            #kes_attacks_footer span.kes-link { cursor: pointer; font-weight: bold; text-decoration: underline; }
-        `;
-        document.head.appendChild(st);
     }
 
     // ── Hover box ──────────────────────────────────────────────────
@@ -464,12 +415,12 @@
                 ? `"${entry.previousRenameText}"`
                 : "rename";
             html += `<div class="kes-warn">⚠ SWAP DETECTED — defender's ${escapeHtml(prev)} was lost, slot was relaunched.</div>`;
-            html += `<div class="kes-dim" style="font-size:10px;">Original count was cancelled and replaced. Treat with suspicion.</div>`;
+            html += `<div class="kes-dim-sm">Original count was cancelled and replaced. Treat with suspicion.</div>`;
             html += `<div class="kes-sep"></div>`;
         }
 
         html += `<div><b>Detected Unit:</b> <span class="kes-mono">${UNITS_DISPLAY[entry.unit] || entry.unit}</span></div>`;
-        html += `<div class="kes-dim" style="font-size:10px;">First seen: ${formatDuration(entry.firstSeenTimeRemaining)} remaining</div>`;
+        html += `<div class="kes-dim-sm">First seen: ${formatDuration(entry.firstSeenTimeRemaining)} remaining</div>`;
         html += `<div class="kes-sep"></div>`;
 
         if (entry.sentAt) {
@@ -486,7 +437,7 @@
 
         html += `<div><b>Travel to attacker (${entry.source}):</b></div>`;
         html += unitLines(own, entry.source, attacking_units);
-        html += `<div style="margin-top:4px"><b>Travel to defender (${entry.target}):</b></div>`;
+        html += `<div class="kes-sep-top"><b>Travel to defender (${entry.target}):</b></div>`;
         html += unitLines(own, entry.target, defending_units);
 
         return html;
@@ -505,8 +456,6 @@
      * @returns {HTMLElement} wrapper element
      */
     function mountCustomUI(originalTable, opts) {
-        ensureStyles();
-
         originalTable.style.display = "none";
         const paginationRow = originalTable.querySelector("tr:first-child td[colspan]");
         if (paginationRow) paginationRow.style.display = "none";
@@ -521,17 +470,17 @@
 
         const headerRow1 = document.createElement("tr");
         headerRow1.innerHTML = `
-            <th colspan="2" style="text-align:center;">Attacks</th>
-            <th colspan="2" style="text-align:center;">Filter</th>
-            <th colspan="2" style="text-align:center;">Controls</th>
+            <th colspan="2">Attacks</th>
+            <th colspan="2">Filter</th>
+            <th colspan="2">Controls</th>
         `;
 
         const headerRow2 = document.createElement("tr");
         headerRow2.innerHTML = `
-            <td colspan="2" style="text-align:center;vertical-align:middle;">
+            <td colspan="2">
                 <span id="kes_attacks_count">0</span>
             </td>
-            <td colspan="2" style="vertical-align:middle;">
+            <td colspan="2">
                 <div class="kes-filter-section">
                     <span>Coordinates:</span>
                     <input type="text" id="kes_filter_text" placeholder="">
@@ -541,7 +490,7 @@
                     </div>
                 </div>
             </td>
-            <td colspan="2" style="vertical-align:middle;">
+            <td colspan="2">
                 <div class="kes-top-controls">
                     <label><input type="checkbox" id="kes_alarm_checkbox"> Alarm</label>
                     <label><input type="checkbox" id="kes_counts_only"> Counts only</label>
@@ -560,26 +509,22 @@
         // ── Scroll container ───────────────────────────────────────
         const scrollContainer = document.createElement("div");
         scrollContainer.id = "kes_scroll_container";
-        scrollContainer.style.cssText = "max-height:600px; overflow-y:auto; position:relative;";
 
         const spacer = document.createElement("div");
         spacer.id = "kes_scroll_spacer";
-        spacer.style.cssText =
-            "height:0; width:1px; position:absolute; top:0; left:0; pointer-events:none;";
         scrollContainer.appendChild(spacer);
 
         // ── Main table ─────────────────────────────────────────────
         const mainTable = document.createElement("table");
         mainTable.id = "kes_attacks_table";
         mainTable.className = "borderlist";
-        mainTable.style.cssText = "position:relative;";
 
         const mainTbody = document.createElement("tbody");
         mainTbody.id = "kes_attacks_tbody";
 
         const mainHeader = document.createElement("tr");
         mainHeader.innerHTML = `
-            <th style="width:25px;"><input type="checkbox" id="kes_select_all" title="Select all visible"></th>
+            <th><input type="checkbox" id="kes_select_all" title="Select all visible"></th>
             <th>Order</th>
             <th>Target</th>
             <th>Origin</th>
@@ -872,12 +817,12 @@
             const modal = document.createElement("div");
             modal.id = ORIGINS_MODAL_ID;
             modal.innerHTML = `
-                <h3 style="margin:0 0 10px 0;font-size:14px;">Ignore Origins</h3>
+                <h3>Ignore Origins</h3>
                 <textarea id="kes_origins_textarea" placeholder="Enter coordinates to ignore, one per line:&#10;494|506&#10;507|519&#10;..."></textarea>
                 <div class="kes-modal-hint">All attacks from these villages will be automatically hidden.<br>Accepts formats: 494|506, (494|506), etc.</div>
                 <button id="kes_origins_save">Save</button>
                 <button id="kes_origins_cancel">Cancel</button>
-                <button id="kes_origins_clear" style="float:right;background:#ffcccc;">Clear All Ignored</button>
+                <button id="kes_origins_clear" class="kes-btn-clear">Clear All Ignored</button>
             `;
             modal.addEventListener("click", (e) => e.stopPropagation());
             document.body.appendChild(modal);
@@ -932,8 +877,8 @@
             const modal = document.createElement("div");
             modal.id = EXTRACT_MODAL_ID;
             modal.innerHTML = `
-                <h3 style="margin:0 0 10px 0;font-size:14px;">Extract Origins</h3>
-                <textarea id="kes_extract_textarea" readonly style="height:200px;"></textarea>
+                <h3>Extract Origins</h3>
+                <textarea id="kes_extract_textarea" readonly></textarea>
                 <div class="kes-modal-hint">Unique origin coordinates of all loaded attacks (one per line).</div>
                 <button id="kes_extract_close">Close</button>
             `;
@@ -1026,7 +971,6 @@
             EXTRACT_OVERLAY_ID,
             EXTRACT_MODAL_ID,
             LOADING_INDICATOR_ID,
-            STYLE_ID,
         ].forEach((id) => document.getElementById(id)?.remove());
 
         // Restore original table
@@ -1073,7 +1017,6 @@
         buildHoverHtml,
 
         // UI
-        ensureStyles,
         mountCustomUI,
         applySettings,
         showLoadingIndicator,

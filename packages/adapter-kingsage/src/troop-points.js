@@ -2,8 +2,6 @@
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-
-    const STYLE_ID = "kes-tp-style";
     const WRAP_CLASS = "kes_tp_wrap";
     const TP_ROW_ATTR = "data-kes-tp";
     const TP_ROW_ID = "kes_getAllyTroopPoints";
@@ -21,23 +19,6 @@
 
     function textNum(s) {
         return Number(String(s || "0").replace(/[.,]/g, "").trim()) || 0;
-    }
-
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById(STYLE_ID)) return;
-        const st = document.createElement("style");
-        st.id = STYLE_ID;
-        st.textContent = `
-            .kes_progressOuter{border:1px solid #CFAB65;overflow:hidden;width:120px;height:10px;background:#CFAB65;display:inline-block;vertical-align:middle;margin-left:8px;}
-            .kes_progressInner{width:0;height:10px;background:#FFCC6E;}
-            .kes_tp_wrap{margin-top:10px;}
-            .kes_tp_table td,.kes_tp_table th{padding:2px 6px;}
-            .kes_tp_btnlike{cursor:pointer;text-decoration:underline;}
-            .kes_tp_cancel{margin-left:10px;cursor:pointer;text-decoration:underline;}
-            .kes_bbcode_box{width:98%;height:260px;margin-top:6px;display:none;}
-        `;
-        document.head.appendChild(st);
     }
 
     // ── Table detection (local + remote docs) ──────────────────────
@@ -270,7 +251,6 @@
 
     // ── Local DOM: player info page ────────────────────────────────
     function injectPlayerLine() {
-        ensureStyles();
         const table = findPropertiesTable();
         if (!table) return;
         if (table.querySelector(`[${TP_ROW_ATTR}="1"]`)) return;
@@ -310,7 +290,6 @@
      * Returns handles with setOnClick / setProgress / setCancelPending / remove.
     */
     function injectAllianceLine() {
-        ensureStyles();
         const table = findPropertiesTable();
         if (!table) return null;
         if (table.querySelector(`#${TP_ROW_ID}`)) return null;
@@ -332,7 +311,7 @@
             },
 
             setProgress(done, total) {
-                tr.innerHTML = `<td style="white-space:nowrap;">Loading: ${done}/${total}</td><td style="white-space:nowrap;">
+                tr.innerHTML = `<td class="kes_tp_cell-nowrap">Loading: ${done}/${total}</td><td class="kes_tp_cell-nowrap">
                 <span class="kes_progressOuter"><span id="kes_progress" class="kes_progressInner"></span></span>
                 <span id="kes_cancel" class="kes_tp_cancel">Cancel</span></td>`;
                 const bar = tr.querySelector("#kes_progress");
@@ -343,8 +322,7 @@
                 const el = tr.querySelector("#kes_cancel");
                 if (!el) return;
                 el.textContent = "Canceling…";
-                el.style.pointerEvents = "none";
-                el.style.opacity = "0.7";
+                el.classList.add("is-pending");
             },
 
             getCancelButton() {
@@ -365,7 +343,6 @@
      * @param {Array<[string, [number, number]]>} allyTroopPoints
      */
     function showAllianceData(allyName, allyTroopPoints) {
-        ensureStyles();
         document.querySelectorAll(`.${WRAP_CLASS}`).forEach(n => n.remove());
         document.querySelectorAll(".seed_coords_wrap").forEach(n => n.remove());
         document.querySelectorAll(".seed_coords_wrap_player").forEach(n => n.remove());
@@ -387,7 +364,6 @@
 
         const table = document.createElement("table");
         table.className = "borderlist kes_tp_table";
-        table.style.width = "100%";
 
         const head = document.createElement("tr");
         head.innerHTML = `<th>Player</th><th>Trooppoints</th>`;
@@ -433,14 +409,12 @@
         document.querySelectorAll(`#${TP_ROW_ID}`).forEach(el => el.remove());
         document.querySelectorAll(`.${WRAP_CLASS}`).forEach(el => el.remove());
         document.querySelectorAll(".seed_coords_wrap, .seed_coords_wrap_player").forEach(el => el.remove());
-        document.getElementById(STYLE_ID)?.remove();
     }
 
     // ── Exports ────────────────────────────────────────────────────
     Core.Adapter = Core.Adapter || {};
     Core.Adapter.KingAge = Core.Adapter.KingAge || {};
     Core.Adapter.KingAge.troopPoints = {
-        ensureStyles,
         prettyNumber,
 
         // local page scraping

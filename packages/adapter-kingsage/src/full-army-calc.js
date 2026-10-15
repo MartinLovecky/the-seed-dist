@@ -1,11 +1,10 @@
-// packages/adapter-kingsage/scr/forum-village-fix.js
+// packages/adapter-kingsage/scr/full-army-calc.js.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const WRAPPER_ID = "army-calculator-wrapper";
     const CONTAINER_ID = "army-points-calculator";
-    const STYLE_ID = "ka-fullcalc-style";
 
     // ── Pure data tables (presentation-adjacent, adapter-owned) ────
     const UNIT_IMAGE_FILES = {
@@ -59,43 +58,7 @@
         return `${window.location.origin}/img/units/`;
     }
 
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById(STYLE_ID)) return;
-        const style = document.createElement("style");
-        style.id = STYLE_ID;
-        style.textContent = `
-            #${WRAPPER_ID} { position: fixed; z-index:10000; font-size:11px; font-family: Arial, sans-serif; display:flex; flex-direction:column; align-items:flex-end; pointer-events: none; }
-            #${CONTAINER_ID} { border:2px solid #543725; background-color:#241710; box-shadow:0 4px 12px rgba(0,0,0,0.8); width: 255px; border-radius: 3px; user-select: none; pointer-events: auto; display:flex; flex-direction:column; }
-            .ka-header-bar { display:flex; justify-content:space-between; align-items:center; background-color:#362318; border-bottom:2px solid #543725; padding:6px; cursor:move; border-radius:1px 1px 0 0; }
-            .ka-header-bar:hover { background-color:#40291c; }
-            .ka-title { font-weight:bold; color:#ffdf9e; letter-spacing: 1px; flex:1; text-align:center; pointer-events:none; }
-            .ka-btn { background: #422a1d !important; color:#f7e6c4 !important; border:1px solid #7c5a43 !important; padding:2px 8px !important; cursor:pointer !important; font-weight:bold !important; font-size:11px !important; border-radius:2px !important; display:inline-block !important; }
-            .ka-btn-reset:hover { background: #993333 !important; color:white !important; }
-            .ka-btn-close:hover { background: #573929 !important; color:white !important; }
-            .acc-section { border-bottom: 1px dashed #422a1d; }
-            .acc-section:last-child { border-bottom: none; }
-            .acc-header { background-color:#1c120c; padding:5px 8px; cursor:pointer; color:#ffdf9e; font-weight:bold; display:flex; align-items:center; transition: background 0.2s; }
-            .acc-header:hover { background-color:#2e1d13; }
-            .acc-icon { display:inline-block; width:15px; font-size:10px; color:#a68962; }
-            .acc-body { background-color:#140d09; padding:5px; border-top: 1px solid #362318; }
-            #${CONTAINER_ID} table { width:100%; border-collapse:collapse; }
-            #${CONTAINER_ID} th { background-color: #362318; color: #ffdf9e; padding:3px; border:1px solid #543725; font-weight: bold; text-align: center; }
-            #${CONTAINER_ID} td { padding:2px 3px; border:1px solid #422a1d; color:#e1d2b7; text-align:center; }
-            #${CONTAINER_ID} input[type="number"] { padding:2px; text-align:right; border:1px solid #543725; background-color: #000000; color: #ffffff; font-size:11px; border-radius: 2px; box-sizing: border-box; width: 65px; }
-            #${CONTAINER_ID} input[type="number"]:focus { border-color: #8a6148; outline: none; }
-            .unit-icon-cell { display:flex; align-items:center; justify-content:center; padding:1px; width:22px; background-color: #1c120c; border:none; margin:0 auto; }
-            .unit-icon-cell img { width:16px; height:16px; }
-            .total-row td { font-weight:bold; background-color:#362318; color: #ffdf9e; border-top: 2px solid #543725; }
-            .custom-legend-box { padding: 5px; border-top: 2px solid #543725; background-color: #140d09; font-weight: bold; }
-            .legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 10px; color: #d1c2a5; }
-            #dyn-copy-btn { background-color: #422a1d; color: #ffdf9e; border: 1px solid #7c5a43; padding: 1px 4px; cursor: pointer; font-size: 10px; font-weight: bold; border-radius: 2px; margin-right:5px; }
-            #dyn-copy-btn:hover { background-color: #573929; color: #ffffff; }
-        `;
-        document.head.appendChild(style);
-    }
 
-    // ── Accordion ──────────────────────────────────────────────────
     /**
      * Create an accordion section.
      *
@@ -137,107 +100,106 @@
 
     // ── Table HTML builders ────────────────────────────────────────
     function buildBodyTableHTML(savedCounts, unitData) {
-        let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Body/ks</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+        let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Body/ks</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
         for (const unit in unitData) {
             const val = savedCounts[unit] !== undefined ? savedCounts[unit] : 0;
             html += `<tr data-unit-name="${unit}">
-                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                <td style="text-align:right;">${unitData[unit].toFixed(2)}</td>
-                <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]}"></td>
-                <td style="text-align:right;" class="unit-total">0.00</td>
-            </tr>`;
+            <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+            <td class="cell-right">${unitData[unit].toFixed(2)}</td>
+            <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]}"></td>
+            <td class="unit-total cell-right">0.00</td>
+        </tr>`;
         }
         html += `</tbody><tfoot>
-            <tr class="total-row">
-                <td colspan="3" style="text-align:right;">CELKEM BODŮ:</td>
-                <td id="grand-total" style="text-align:right;">0.00</td>
-            </tr>
-        </tfoot></table>`;
+        <tr class="total-row">
+            <td colspan="3" class="cell-right">CELKEM BODŮ:</td>
+            <td id="grand-total" class="cell-right">0.00</td>
+        </tr>
+    </tfoot></table>`;
         return html;
     }
 
     function buildCargoTableHTML(savedCargo, cargoUnits) {
-        let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Nosnost</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+        let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Nosnost</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
         for (const unit in cargoUnits) {
             const val = savedCargo[unit] !== undefined ? savedCargo[unit] : 0;
             html += `<tr data-unit-name="${unit}">
-                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                <td style="text-align:center;">${cargoUnits[unit]}</td>
-                <td><input type="number" min="0" value="${val}" class="cargo-count" data-capacity="${cargoUnits[unit]}"></td>
-                <td class="cargo-total" style="text-align:right;">0</td>
-            </tr>`;
+            <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+            <td class="cell-center">${cargoUnits[unit]}</td>
+            <td><input type="number" min="0" value="${val}" class="cargo-count" data-capacity="${cargoUnits[unit]}"></td>
+            <td class="cargo-total cell-right">0</td>
+        </tr>`;
         }
         html += `</tbody><tfoot>
-            <tr class="total-row">
-                <td colspan="2" style="text-align:right;">CELKEM:</td>
-                <td id="grand-cargo-count">0</td>
-                <td id="grand-cargo-total" style="text-align:right;">0</td>
-            </tr>
-        </tfoot></table>`;
+        <tr class="total-row">
+            <td colspan="2" class="cell-right">CELKEM:</td>
+            <td id="grand-cargo-count">0</td>
+            <td id="grand-cargo-total" class="cell-right">0</td>
+        </tr>
+    </tfoot></table>`;
         return html;
     }
 
     function buildAttackTableHTML(savedAttack, attackUnits) {
-        let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+        let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
         for (const unit in attackUnits) {
             const val = savedAttack[unit] !== undefined ? savedAttack[unit] : 0;
             html += `<tr data-unit-name="${unit}">
-                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                <td><input type="number" min="0" value="${val}" class="attack-count" data-attack="${attackUnits[unit]}"></td>
-                <td class="attack-total" style="text-align:right;">0</td>
-            </tr>`;
+            <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+            <td><input type="number" min="0" value="${val}" class="attack-count" data-attack="${attackUnits[unit]}"></td>
+            <td class="attack-total cell-right">0</td>
+        </tr>`;
         }
         html += `</tbody><tfoot>
-            <tr class="total-row">
-                <td style="text-align:center;">CEL:</td>
-                <td id="grand-attack-count">0</td>
-                <td id="grand-attack-total" style="text-align:right;">0</td>
-            </tr>
-        </tfoot></table>`;
+        <tr class="total-row">
+            <td class="cell-center">CEL:</td>
+            <td id="grand-attack-count">0</td>
+            <td id="grand-attack-total" class="cell-right">0</td>
+        </tr>
+    </tfoot></table>`;
         return html;
     }
 
     function buildDynTableHTML(savedDyn, savedWall, savedMon) {
         let html = `
-            <div style="display:flex; align-items:center; margin-bottom:4px; gap:4px;">
-                <button id="dyn-copy-btn">COPY</button>
-                <img src="${window.location.origin}/img/buildings/wall.png" style="width:16px; height:16px;">
-                <select id="dyn-wall-level" style="background:#000; color:#fff; border:1px solid #543725; padding:2px; flex:1;">`;
+        <div class="dyn-controls-row">
+            <button id="dyn-copy-btn">COPY</button>
+            <img src="${window.location.origin}/img/buildings/wall.png" class="dyn-wall-icon" alt="">
+            <select id="dyn-wall-level">`;
 
         for (let i = 0; i <= 20; i++) {
             html += `<option value="${i}" ${i == savedWall ? "selected" : ""}>Lv ${i}</option>`;
         }
 
         html += `</select>
-                <label style="color:#ffdf9e; font-size:10px;">
-                    <input type="checkbox" id="dyn-monument-toggle" style="vertical-align:middle; width:auto;" ${savedMon ? "checked" : ""}> +110%
-                </label>
-            </div>
-            <div style="text-align:center; color:#ffdf9e; font-size:10px; background:#000; border:1px solid #422a1d; padding:2px; margin-bottom:4px;">
-                Celkový bonus: <span id="dyn-total-bonus-pct">100</span> %
-            </div>
-            <table><thead><tr><th style="width:25px;">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+            <label class="dyn-monument-label">
+                <input type="checkbox" id="dyn-monument-toggle" ${savedMon ? "checked" : ""}> +110%
+            </label>
+        </div>
+        <div class="dyn-bonus-display">
+            Celkový bonus: <span id="dyn-total-bonus-pct">100</span> %
+        </div>
+        <table><thead><tr><th class="col-icon">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
 
         DYNAMIC_UNITS.forEach((u, idx) => {
             const val = savedDyn[u.name] !== undefined ? savedDyn[u.name] : 0;
             html += `<tr data-idx="${idx}" data-unit-name="${u.name}">
-                <td class="unit-icon-cell"><img src="${getBaseUrl()}${u.file}"></td>
-                <td><input type="number" min="0" value="${val}" class="dyn-unit-count"></td>
-                <td class="dyn-unit-total" style="text-align:right;">0</td>
-            </tr>`;
+            <td class="unit-icon-cell"><img src="${getBaseUrl()}${u.file}" alt=""></td>
+            <td><input type="number" min="0" value="${val}" class="dyn-unit-count"></td>
+            <td class="dyn-unit-total cell-right">0</td>
+        </tr>`;
         });
 
         html += `</tbody><tfoot>
-            <tr class="total-row">
-                <td style="text-align:center;">CEL:</td>
-                <td id="dyn-grand-count">0</td>
-                <td id="dyn-grand-total" style="text-align:right;">0</td>
-            </tr>
-        </tfoot></table>`;
+        <tr class="total-row">
+            <td class="cell-center">CEL:</td>
+            <td id="dyn-grand-count">0</td>
+            <td id="dyn-grand-total" class="cell-right">0</td>
+        </tr>
+    </tfoot></table>`;
         return html;
     }
 
-    // ── Calculation (pure DOM pass — read inputs, write outputs) ──
     /**
      * Read every input in the panel, compute totals, write outputs.
      * Returns the raw numeric state — the feature uses this to persist.
@@ -385,15 +347,12 @@
      * @returns {Object} handles
      */
     function mountPanel(opts) {
-        ensureStyles();
 
         // Remove any stale panel first.
         document.getElementById(WRAPPER_ID)?.remove();
 
         const wrapper = document.createElement("div");
         wrapper.id = WRAPPER_ID;
-        wrapper.style.top = "15px";
-        wrapper.style.right = "25px";
 
         const container = document.createElement("div");
         container.id = CONTAINER_ID;
@@ -559,9 +518,6 @@
         // constants (feature reuses for table-building)
         DYNAMIC_UNITS,
         WALL_BONUSES,
-
-        // panel
-        ensureStyles,
         mountPanel,
 
         // computation

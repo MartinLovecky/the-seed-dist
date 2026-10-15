@@ -250,7 +250,6 @@
 
         // ── Map page ───────────────────────────────────────────────
         function runMapPage() {
-            adapter.ensureStyles();
             adapter.ensureExportButtons({
                 onExport: exportAllBBCode,
                 onReset: resetExportFlags,

@@ -823,7 +823,6 @@
         // ── Module init ────────────────────────────────────────────
         async function initModule() {
             initServerUtcOffset();
-            adapter.ensureStyles();
             adapter.ensureHoverBox();
 
             const originalTable = adapter.findAttacksTable();
@@ -885,7 +884,6 @@
 
             if (isRuntimeCalc) {
                 stopLoop(false);
-                adapter.ensureStyles();
                 setTimeout(prefillRuntimeCalculator, 400);
                 return;
             }

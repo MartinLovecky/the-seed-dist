@@ -16,8 +16,8 @@
     const __SEED_NS__ = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     // ── CSS bundle (auto-generated) ──
-    window.__SEED_CSS_RAW__ = "/* ── tokens.css ──────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   tokens.css — The Seed Modern design system\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n:root {\r\n  /* ── Surfaces ─────────────────────────────────────────── */\r\n  --seed-bg: #0a0f1a;\r\n  --seed-bg-2: #0f1624;\r\n  --seed-bg-3: #131c2e;\r\n  --seed-bg-4: #182338;\r\n  --seed-bg-input: #0d1420;\r\n  --seed-bg-hover: #1a2740;\r\n  --seed-bg-button: #162032;\r\n  --seed-bg-button-h: #1e2d45;\r\n\r\n  /* ── Elevated surfaces (for cards, modals) ────────────── */\r\n  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));\r\n  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n\r\n  /* ── Borders ──────────────────────────────────────────── */\r\n  --seed-border: #1a2332;\r\n  --seed-border-2: #253347;\r\n  --seed-border-3: #2f4055;\r\n  --seed-border-4: #3a4d66;\r\n  --seed-border-5: #455a75;\r\n\r\n  /* ── Text ─────────────────────────────────────────────── */\r\n  --seed-text: #f1f5f9;\r\n  --seed-text-2: #cbd5e1;\r\n  --seed-text-dim: #94a3b8;\r\n  --seed-text-mute: #64748b;\r\n  --seed-text-faint: #475569;\r\n\r\n  /* ── Accent (cyan) ────────────────────────────────────── */\r\n  --seed-accent: #38bdf8;\r\n  --seed-accent-lo: #7dd3fc;\r\n  --seed-accent-hi: #0ea5e9;\r\n  --seed-accent-bg: rgba(56, 189, 248, 0.08);\r\n  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);\r\n  --seed-accent-brd: rgba(56, 189, 248, 0.3);\r\n  --seed-accent-glow: rgba(56, 189, 248, 0.12);\r\n\r\n  /* ── Semantic ─────────────────────────────────────────── */\r\n  --seed-ok: #34d399;\r\n  --seed-ok-lo: #a7f3d0;\r\n  --seed-ok-bg: rgba(52, 211, 153, 0.08);\r\n  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);\r\n  --seed-ok-brd: rgba(52, 211, 153, 0.28);\r\n  --seed-ok-glow: rgba(52, 211, 153, 0.15);\r\n  --seed-ok-deep: #064e3b;\r\n\r\n  --seed-err: #f87171;\r\n  --seed-err-lo: #fca5a5;\r\n  --seed-err-bg: rgba(248, 113, 113, 0.08);\r\n  --seed-err-bg-2: rgba(248, 113, 113, 0.14);\r\n  --seed-err-brd: rgba(248, 113, 113, 0.28);\r\n  --seed-err-glow: rgba(248, 113, 113, 0.15);\r\n\r\n  --seed-warn: #fbbf24;\r\n  --seed-warn-lo: #fde68a;\r\n  --seed-warn-bg: rgba(251, 191, 36, 0.08);\r\n  --seed-warn-brd: rgba(251, 191, 36, 0.28);\r\n\r\n  /* ── Brand: Bob's gold (Chapter III identity) ─────────── */\r\n  --seed-gold: #f9d423;\r\n  --seed-gold-2: #f4a460;\r\n  --seed-gold-deep: #4a2f0a;\r\n  --seed-gold-bg: rgba(249, 212, 35, 0.08);\r\n  --seed-gold-brd: rgba(249, 212, 35, 0.28);\r\n\r\n  /* ── Chapter signature gradients ──────────────────────── */\r\n  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);\r\n  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);\r\n  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);\r\n  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);\r\n\r\n  /* ── Radius ───────────────────────────────────────────── */\r\n  --seed-r-xs: 4px;\r\n  --seed-r-sm: 6px;\r\n  --seed-r: 10px;\r\n  --seed-r-lg: 14px;\r\n  --seed-r-xl: 18px;\r\n  --seed-r-pill: 999px;\r\n\r\n  /* ── Spacing (8px base) ───────────────────────────────── */\r\n  --seed-s-xs: 4px;\r\n  --seed-s-sm: 8px;\r\n  --seed-s: 12px;\r\n  --seed-s-md: 16px;\r\n  --seed-s-lg: 20px;\r\n  --seed-s-xl: 28px;\r\n  --seed-s-2xl: 40px;\r\n\r\n  /* ── Typography ───────────────────────────────────────── */\r\n  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;\r\n\r\n  --seed-fs-xs: 10px;\r\n  --seed-fs-sm: 11px;\r\n  --seed-fs-base: 12px;\r\n  --seed-fs-md: 13px;\r\n  --seed-fs-lg: 15px;\r\n  --seed-fs-xl: 18px;\r\n  --seed-fs-2xl: 22px;\r\n\r\n  --seed-fw-normal: 400;\r\n  --seed-fw-medium: 500;\r\n  --seed-fw-semibold: 600;\r\n  --seed-fw-bold: 700;\r\n\r\n  /* ── Shadows ──────────────────────────────────────────── */\r\n  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);\r\n  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\r\n  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);\r\n  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);\r\n  --seed-glow: 0 0 24px var(--seed-accent-glow);\r\n\r\n  /* ── Transitions ──────────────────────────────────────── */\r\n  --seed-t-fast: 120ms ease;\r\n  --seed-t: 200ms ease;\r\n  --seed-t-slow: 320ms ease;\r\n  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);\r\n\r\n  /* ── Z-index scale ────────────────────────────────────── */\r\n  --seed-z-fab: 999999;\r\n  --seed-z-panel: 999999;\r\n  --seed-z-overlay: 999998;\r\n  --seed-z-tower: 50;\r\n}\n\n/* ── base.css ────────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   base.css — Core UI primitives (FAB, panel, buttons)\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Kill any game transform/filter containing-block trap ─── */\r\n#kes-fab,\r\n#kes-overlay,\r\n#kes-panel {\r\n    position: fixed !important;\r\n    isolation: isolate;\r\n}\r\n\r\n/* ─── Floating Action Button ────────────────────────────── */\r\n#kes-fab {\r\n    position: fixed;\r\n    bottom: 24px;\r\n    right: 24px;\r\n    width: 56px;\r\n    height: 56px;\r\n    border-radius: var(--seed-r-lg, 14px);\r\n    background: linear-gradient(145deg, #131c2e, #0a0f1a);\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    box-shadow:\r\n        0 16px 48px rgba(0, 0, 0, 0.45),\r\n        0 0 0 4px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n    z-index: 999999;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition:\r\n        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),\r\n        box-shadow 200ms ease,\r\n        border-color 200ms ease;\r\n}\r\n\r\n#kes-fab:hover {\r\n    transform: translateY(-3px) scale(1.02);\r\n    border-color: #38bdf8;\r\n    box-shadow:\r\n        0 24px 64px rgba(0, 0, 0, 0.55),\r\n        0 0 0 6px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#kes-fab:active {\r\n    transform: translateY(0) scale(0.96);\r\n}\r\n\r\n#kes-fab-icon {\r\n    font: 700 22px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #7dd3fc;\r\n    text-shadow: 0 0 20px rgba(56, 189, 248, 0.12);\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-pulse {\r\n    position: absolute;\r\n    inset: -6px;\r\n    border-radius: 18px;\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    opacity: 0;\r\n    animation: seed-pulse 3.5s ease-in-out infinite;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-warn {\r\n    position: absolute;\r\n    top: -3px;\r\n    right: -3px;\r\n    width: 16px;\r\n    height: 16px;\r\n    border-radius: 50%;\r\n    background: #f87171;\r\n    border: 2px solid #0a0f1a;\r\n    display: none;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n#kes-fab.warn #kes-fab-warn {\r\n    display: block;\r\n    animation: warn-pulse 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 0;\r\n        transform: scale(0.95);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.6;\r\n        transform: scale(1.05);\r\n    }\r\n}\r\n\r\n@keyframes warn-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 1;\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.7;\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n/* ─── Overlay ───────────────────────────────────────────── */\r\n#kes-overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    z-index: 999998;\r\n    display: none;\r\n    background: rgba(5, 10, 20, 0.8);\r\n    backdrop-filter: blur(8px) saturate(1.2);\r\n    -webkit-backdrop-filter: blur(8px) saturate(1.2);\r\n}\r\n\r\n/* ─── Main Panel — CENTERED MODAL ───────────────────────── */\r\n#kes-panel {\r\n    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n    position: fixed !important;\r\n    top: 50% !important;\r\n    left: 50% !important;\r\n    transform: translate(-50%, -50%) scale(0.94) translateY(10px);\r\n    z-index: 999999;\r\n    display: none;\r\n    width: 1125px;\r\n    max-width: 96vw;\r\n    max-height: 94vh;\r\n    opacity: 0;\r\n    transition:\r\n        opacity 320ms ease,\r\n        transform 320ms ease,\r\n        width 200ms ease;\r\n    filter: drop-shadow(0 24px 64px rgba(0, 0, 0, 0.55));\r\n}\r\n\r\n#kes-panel.seed-open {\r\n    opacity: 1;\r\n    transform: translate(-50%, -50%) scale(1) translateY(0);\r\n}\r\n\r\n#kes-panel.size-1080 {\r\n    width: 1125px;\r\n}\r\n\r\n#kes-panel.size-2k {\r\n    width: 1520px;\r\n}\r\n\r\n/* ─── ID Warning Banner ─────────────────────────────────── */\r\n#kes-id-warning {\r\n    display: none;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 12px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 10px;\r\n    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), #0f1624);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    font: 500 12px/1.5 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n}\r\n\r\n#kes-id-warning.visible {\r\n    display: flex;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-icon {\r\n    font-size: 20px;\r\n    line-height: 1;\r\n    flex-shrink: 0;\r\n    color: #fbbf24;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text {\r\n    flex: 1;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text strong {\r\n    display: block;\r\n    font: 600 13px/1.3 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #fde68a;\r\n    margin-bottom: 2px;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text span {\r\n    color: #94a3b8;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn {\r\n    padding: 8px 16px;\r\n    border-radius: 6px;\r\n    background: rgba(251, 191, 36, 0.08);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    color: #fde68a;\r\n    font: 600 11px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    cursor: pointer;\r\n    transition: all 120ms ease;\r\n    white-space: nowrap;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn:hover {\r\n    background: rgba(251, 191, 36, 0.18);\r\n    border-color: #fbbf24;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* ─── Buttons ───────────────────────────────────────────── */\r\n.sb-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 8px;\r\n    padding: 10px 18px;\r\n    border-radius: 10px;\r\n    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: #cbd5e1;\r\n    background: #162032;\r\n    border: 1px solid #3a4d66;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    outline: none;\r\n    transition:\r\n        background 120ms ease,\r\n        border-color 120ms ease,\r\n        color 120ms ease,\r\n        transform 120ms ease,\r\n        box-shadow 120ms ease;\r\n}\r\n\r\n.sb-btn:hover {\r\n    background: #1e2d45;\r\n    border-color: #38bdf8;\r\n    color: #f1f5f9;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.sb-btn:focus-visible {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:disabled,\r\n.sb-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n    transform: none;\r\n    box-shadow: none;\r\n}\r\n\r\n.sb-btn.is-primary {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));\r\n    border-color: rgba(56, 189, 248, 0.3);\r\n    color: #7dd3fc;\r\n}\r\n\r\n.sb-btn.is-primary:hover {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));\r\n    border-color: #38bdf8;\r\n    color: #ffffff;\r\n    box-shadow:\r\n        0 0 0 3px rgba(56, 189, 248, 0.12),\r\n        0 4px 16px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn.is-danger {\r\n    background: rgba(248, 113, 113, 0.08);\r\n    border-color: rgba(248, 113, 113, 0.28);\r\n    color: #fca5a5;\r\n}\r\n\r\n.sb-btn.is-danger:hover {\r\n    background: rgba(248, 113, 113, 0.14);\r\n    border-color: #f87171;\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n.sb-btn.is-sm {\r\n    padding: 8px 14px;\r\n    font-size: 11px;\r\n    border-radius: 6px;\r\n}\n\n/* ── book-shell.css ──────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   book-shell.css — the book chrome around every chapter\r\n   ═══════════════════════════════════════════════════════════════ */\r\n.sb-book {\r\n    border-radius: var(--seed-r-xl);\r\n    overflow: hidden;\r\n    box-shadow:\r\n        0 0 0 1px rgba(148, 163, 184, 0.24),\r\n        0 18px 60px rgba(0, 0, 0, 0.28);\r\n}\r\n\r\n.sb-cover {\r\n    width: 18px !important;\r\n    border: 0 !important;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg)) !important;\r\n}\r\n\r\n.sb-cover::before,\r\n.sb-cover::after {\r\n    display: none;\r\n}\r\n\r\n.sb-cover-l,\r\n.sb-cover-r {\r\n    border-radius: 0 !important;\r\n}\r\n\r\n.sb-spine {\r\n    width: 1px !important;\r\n    padding: 0 !important;\r\n    border: 0 !important;\r\n    background: var(--seed-border-3) !important;\r\n}\r\n\r\n.sb-gem {\r\n    display: none;\r\n}\r\n\r\n.sb-pages {\r\n    height: min(74vh, 760px) !important;\r\n    min-height: 440px;\r\n    border: 0 !important;\r\n    background: var(--seed-bg);\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page,\r\n.sb-page-l,\r\n.sb-page-r {\r\n    padding: var(--seed-s-xl) var(--seed-s-xl) var(--seed-s-2xl) !important;\r\n    background: linear-gradient(145deg, var(--seed-bg-2), var(--seed-bg) 72%) !important;\r\n    border: 0 !important;\r\n    color: var(--seed-text);\r\n    flex: 1 1 auto;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page::before,\r\n.sb-page::after {\r\n    display: none !important;\r\n}\r\n\r\n.sb-page-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 16px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.3 !important;\r\n    letter-spacing: 0.01em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-page-sub {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-page-hdr {\r\n    text-align: left !important;\r\n    padding: 0 0 var(--seed-s-lg) !important;\r\n    margin-bottom: var(--seed-s-lg) !important;\r\n}\r\n\r\n.sb-page-hdr::after {\r\n    left: 0 !important;\r\n    right: 0 !important;\r\n    background: linear-gradient(90deg, var(--seed-accent), transparent) !important;\r\n}\r\n\r\n.sb-group-hdr {\r\n    border-color: var(--seed-border-2) !important;\r\n    margin-bottom: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-group-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.4 !important;\r\n    letter-spacing: 0.13em !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-group-rune {\r\n    color: var(--seed-accent) !important;\r\n    opacity: 1 !important;\r\n}\r\n\r\n.sb-group-ct {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.4 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-ok) !important;\r\n}\r\n\r\n.sb-grid {\r\n    gap: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-mod {\r\n    padding: var(--seed-s) !important;\r\n    gap: var(--seed-s-sm) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-radius: var(--seed-r) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    min-height: 40px;\r\n    transition:\r\n        transform var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        background var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast) !important;\r\n}\r\n\r\n.sb-mod:hover {\r\n    transform: translateY(-1px);\r\n    border-color: var(--seed-accent) !important;\r\n    background: var(--seed-bg-hover) !important;\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sb-mod-name,\r\n.sb-mod.is-on .sb-mod-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 12px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.35 !important;\r\n    color: var(--seed-text-2) !important;\r\n}\r\n\r\n.sb-mod.is-on {\r\n    border-color: var(--seed-ok-brd) !important;\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2)) !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-mod-name {\r\n    color: var(--seed-text) !important;\r\n}\r\n\r\n.sb-seal {\r\n    width: 18px !important;\r\n    height: 18px !important;\r\n    border-radius: var(--seed-r-sm) !important;\r\n    border: 1px solid var(--seed-border-5) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    color: var(--seed-text-mute) !important;\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-seal {\r\n    border-color: var(--seed-ok) !important;\r\n    background: var(--seed-ok-deep) !important;\r\n    color: var(--seed-ok-lo) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-note {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n.sb-nav {\r\n    padding: var(--seed-s) var(--seed-s-lg) !important;\r\n    background: var(--seed-bg) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-top: 1px solid var(--seed-border-2) !important;\r\n    border-radius: 0 0 var(--seed-r-lg) var(--seed-r-lg) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-nav-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 700 !important;\r\n    letter-spacing: 0.05em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-nav-page {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n/* ─── Nav buttons — smaller siblings of .sb-btn ───────── */\r\n.sb-nav-btn,\r\n.sb-size-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 6px;\r\n    padding: 8px 14px;\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: var(--seed-text-2);\r\n    background: var(--seed-bg-button);\r\n    border: 1px solid var(--seed-border-4);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    text-shadow: none;\r\n    outline: none;\r\n    transition:\r\n        background var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        color var(--seed-t-fast);\r\n}\r\n\r\n.sb-nav-btn:hover,\r\n.sb-size-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sb-nav-btn:disabled,\r\n.sb-nav-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.sb-nav-btn:disabled:hover,\r\n.sb-nav-btn[disabled]:hover {\r\n    background: var(--seed-bg-button);\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.sb-nav-btn.home,\r\n.sb-size-btn.active-2k {\r\n    background: var(--seed-accent-bg);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.sb-nav-btn.home:hover,\r\n.sb-size-btn.active-2k:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* ─── Responsive ──────────────────────────────────────── */\r\n@media (max-width: 760px) {\r\n    #kes-panel {\r\n        width: 98vw !important;\r\n        max-width: 98vw !important;\r\n    }\r\n\r\n    .sb-cover {\r\n        display: none !important;\r\n    }\r\n\r\n    .sb-pages {\r\n        height: 72vh !important;\r\n        min-height: 360px !important;\r\n    }\r\n\r\n    .sb-page,\r\n    .sb-page-l,\r\n    .sb-page-r {\r\n        padding: var(--seed-s-lg) var(--seed-s) var(--seed-s-2xl) !important;\r\n    }\r\n\r\n    .sb-grid {\r\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\r\n    }\r\n\r\n    .sb-nav {\r\n        padding: var(--seed-s-sm) !important;\r\n        gap: var(--seed-s-sm) !important;\r\n    }\r\n\r\n    .sb-nav-btn {\r\n        padding: var(--seed-s-sm) var(--seed-s) !important;\r\n    }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n\r\n    #kes-panel,\r\n    .sb-mod,\r\n    .sb-page,\r\n    #kes-fab {\r\n        transition: none !important;\r\n        animation: none !important;\r\n    }\r\n}\n\n/* ── sc-dashboard.css ────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   sc-dashboard.css — Chapter I: Strategy Control Center\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ────────────────────────────────────────────── */\r\n.sc-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-lg);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.sc-logo {\r\n    width: 48px;\r\n    height: 48px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-ch1-grad);\r\n    border: 1px solid var(--seed-accent-brd);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.sc-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.sc-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1.2;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    line-height: 1.4;\r\n    letter-spacing: 0.12em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n.sc-online {\r\n    padding: 5px 12px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    box-shadow: 0 0 12px var(--seed-ok-glow);\r\n}\r\n\r\n/* ─── Stat cards ────────────────────────────────────────── */\r\n.sc-stats {\r\n    display: grid;\r\n    grid-template-columns: repeat(3, 1fr);\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-lg);\r\n}\r\n\r\n.sc-stat {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t);\r\n}\r\n\r\n.sc-stat:hover {\r\n    border-color: var(--seed-border-3);\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sc-stat.enabled {\r\n    background: linear-gradient(135deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.sc-stat.disabled {\r\n    background: linear-gradient(135deg, var(--seed-err-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n.sc-stat-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.1em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.sc-stat-value {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-2xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-stat.enabled .sc-stat-value {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-stat.disabled .sc-stat-value {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.sc-stat-foot {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Search ────────────────────────────────────────────── */\r\n.sc-search-wrap {\r\n    position: relative;\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.sc-search-icon {\r\n    position: absolute;\r\n    left: 14px;\r\n    font-size: 14px;\r\n    opacity: 0.5;\r\n    pointer-events: none;\r\n}\r\n\r\n.sc-search {\r\n    width: 100%;\r\n    padding: 12px 16px 12px 42px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.sc-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.sc-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.sc-search-hint {\r\n    position: absolute;\r\n    right: 14px;\r\n    padding: 4px 8px;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-faint);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border);\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Filter chips ──────────────────────────────────────── */\r\n.sc-chips {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: var(--seed-s-md);\r\n}\r\n\r\n.sc-chip {\r\n    padding: 7px 14px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-chip:hover {\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.sc-chip.active {\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Module list ───────────────────────────────────────── */\r\n.sc-list {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-xs);\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Module row ────────────────────────────────────────── */\r\n.sc-mod {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod:hover {\r\n    border-color: var(--seed-border-4);\r\n    background: var(--seed-bg-hover);\r\n    transform: translateX(2px);\r\n}\r\n\r\n.sc-mod.is-on {\r\n    border-color: var(--seed-ok-brd);\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n}\r\n\r\n.sc-mod.is-on:hover {\r\n    border-color: var(--seed-ok);\r\n    box-shadow: 0 0 0 3px var(--seed-ok-glow);\r\n}\r\n\r\n.sc-mod-icon {\r\n    width: 32px;\r\n    height: 32px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    font-size: 14px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-icon {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-mod-info {\r\n    flex: 1;\r\n    min-width: 0;\r\n}\r\n\r\n.sc-mod-name {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 1.3;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-mod-desc {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-normal);\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.sc-mod-badge {\r\n    flex-shrink: 0;\r\n    padding: 4px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.04em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-badge {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n/* ─── Empty state ───────────────────────────────────────── */\r\n.sc-empty {\r\n    padding: 60px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Responsive ────────────────────────────────────────── */\r\n@media (max-width: 700px) {\r\n    .sc-stats {\r\n        grid-template-columns: repeat(3, 1fr);\r\n    }\r\n\r\n    .sc-stat {\r\n        padding: var(--seed-s);\r\n    }\r\n\r\n    .sc-stat-value {\r\n        font-size: var(--seed-fs-xl);\r\n    }\r\n\r\n    .sc-mod-desc {\r\n        display: none;\r\n    }\r\n\r\n    .sc-mod-badge {\r\n        display: none;\r\n    }\r\n}\n\n/* ── modules.css ─────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   data-mgmt.css — Chapter IV: Data Management\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-xl);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: var(--seed-purple, #a5b4fc);\r\n    background: var(--seed-ch4-grad);\r\n    border: 1px solid #4338ca;\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px rgba(99, 102, 241, 0.18),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 700;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.15em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.dm-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s);\r\n    padding-right: 4px;\r\n    overflow-y: auto;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Collapsible card ────────────────────────────────── */\r\n.dm-collapse {\r\n    flex-shrink: 0;\r\n    margin-bottom: 0;\r\n    overflow: hidden;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n}\r\n\r\n.dm-collapse>summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n    list-style: none;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    display: inline-block;\r\n    width: 12px;\r\n    font-size: 11px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    background: var(--seed-accent-bg);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: var(--seed-s-lg);\r\n    background: transparent;\r\n}\r\n\r\n/* ─── Sub-collapse ────────────────────────────────────── */\r\n.dm-subcollapse {\r\n    margin-top: var(--seed-s);\r\n    background: rgba(11, 22, 38, 0.6);\r\n    border-color: var(--seed-border);\r\n}\r\n\r\n/* ─── Advanced block ──────────────────────────────────── */\r\n.dm-advanced {\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n}\r\n\r\n/* ─── Badge ───────────────────────────────────────────── */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    max-width: 260px;\r\n    padding: 5px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    font-style: normal;\r\n    letter-spacing: 0.05em;\r\n    color: var(--seed-text-dim);\r\n    background: rgba(100, 116, 139, 0.12);\r\n    border: 1px solid var(--seed-border);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: var(--seed-err);\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Info note ──────────────────────────────────────── */\r\n.dm-note {\r\n    margin-bottom: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 11.5px;\r\n    font-weight: 400;\r\n    line-height: 1.55;\r\n    font-style: normal;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n/* ─── Field row ──────────────────────────────────────── */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-field-lbl {\r\n    flex: 0 0 100px;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: 0.55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* ─── Button row ─────────────────────────────────────── */\r\n.dm-btn-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s);\r\n}\r\n\r\n/* ─── Checkbox rows ──────────────────────────────────── */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-top: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    position: relative;\r\n    width: 18px;\r\n    height: 18px;\r\n    margin: 0;\r\n    flex-shrink: 0;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    appearance: none;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: 5px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: var(--seed-ok-deep);\r\n    border-color: var(--seed-ok);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n/* ─── Filter bar ─────────────────────────────────────── */\r\n.dm-header {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: 12px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px;\r\n    appearance: none;\r\n    cursor: pointer;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: right 10px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n}\r\n\r\n.dm-filter option {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n.dm-stats {\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    background: rgba(100, 116, 139, 0.10);\r\n    border: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Key accordion ──────────────────────────────────── */\r\n.dm-accordion {\r\n    margin-bottom: var(--seed-s-sm);\r\n    overflow: hidden;\r\n    background: rgba(17, 28, 45, 0.6);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n}\r\n\r\n.dm-accordion summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 11px 14px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-2);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0;\r\n}\r\n\r\n/* ─── Key row ────────────────────────────────────────── */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    flex-shrink: 0;\r\n    gap: 2px;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Full JSON preview ──────────────────────────────── */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Empty state ────────────────────────────────────── */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── data-mgmt.css ───────────────────────────────────── */\n.dm-collapse,\r\n.dm-accordion {\r\n    border: 1px solid #26364b !important;\r\n    border-radius: 9px !important;\r\n    background: rgba(17, 28, 45, .75) !important;\r\n}\r\n\r\n.dm-collapse>summary,\r\n.dm-accordion summary {\r\n    font: 600 12px Inter, system-ui, sans-serif !important;\r\n    color: #dbeafe !important;\r\n}\r\n\r\n.dm-collapse-body,\r\n.dm-accordion .dm-key-list {\r\n    color: #cbd5e1;\r\n}\r\n\r\n.dm-subcollapse {\r\n    margin-top: 10px !important;\r\n    background: rgba(11, 22, 38, .6) !important;\r\n    border-color: #1e2a3d !important;\r\n}\r\n\r\n.dm-advanced {\r\n    padding: 14px 18px !important;\r\n}\r\n\r\n.dm-advanced .dm-header {\r\n    margin-top: 0;\r\n}\r\n\r\n.dm-search,\r\n.dm-filter {\r\n    font: 500 12px Inter, system-ui, sans-serif !important;\r\n    color: #e2e8f0 !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 7px !important;\r\n}\r\n\r\n.dm-search:focus,\r\n.dm-filter:focus {\r\n    border-color: #38bdf8 !important;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12);\r\n}\r\n\r\n.dm-key-row {\r\n    background: rgba(17, 28, 45, .6) !important;\r\n    border-color: #1e293b !important;\r\n}\r\n\r\n.dm-key-name {\r\n    font-family: Inter, system-ui, sans-serif !important;\r\n    color: #dbeafe !important;\r\n}\r\n\r\n.dm-key-value {\r\n    color: #94a3b8 !important;\r\n}\r\n\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 14px;\r\n    padding-bottom: 18px;\r\n    margin-bottom: 20px;\r\n    border-bottom: 1px solid #1e2a3d;\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    border-radius: 12px;\r\n    background: linear-gradient(135deg, #312e81, #1e1b4b);\r\n    border: 1px solid #4338ca;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: #a5b4fc;\r\n    box-shadow: 0 0 24px rgba(99, 102, 241, .18), inset 0 1px 0 rgba(255, 255, 255, .06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font: 700 18px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: .4px;\r\n    color: #f1f5f9;\r\n}\r\n\r\n.dm-subtitle {\r\n    font: 500 11px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: 2px;\r\n    color: #64748b;\r\n    text-transform: uppercase;\r\n    margin-top: 2px;\r\n}\r\n\r\n/* Scroll body */\r\n.dm-scroll {\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: #334155 transparent;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 10px;\r\n    min-height: 0;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: #334155;\r\n    border-radius: 3px;\r\n}\r\n\r\n/* Collapsible card */\r\n.dm-collapse {\r\n    border: 1px solid #1e2a3d !important;\r\n    border-radius: 12px !important;\r\n    background: linear-gradient(180deg, #111c2e, #0e1828) !important;\r\n    margin-bottom: 0 !important;\r\n    flex-shrink: 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.dm-collapse>summary {\r\n    cursor: pointer;\r\n    padding: 14px 18px !important;\r\n    list-style: none;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    font: 600 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .3px;\r\n    color: #e2e8f0 !important;\r\n    user-select: none;\r\n    transition: background .15s;\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: rgba(56, 189, 248, .04);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    font-size: 11px;\r\n    color: #64748b;\r\n    transition: transform .18s;\r\n    display: inline-block;\r\n    width: 12px;\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: #38bdf8;\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    border-bottom: 1px solid #1e2a3d !important;\r\n    background: rgba(56, 189, 248, .03);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: 16px 18px !important;\r\n    background: transparent;\r\n}\r\n\r\n/* Status badge */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    font: 600 10px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .5px;\r\n    padding: 5px 10px;\r\n    border-radius: 999px;\r\n    color: #94a3b8 !important;\r\n    background: rgba(100, 116, 139, .12);\r\n    border: 1px solid #1e2a3d;\r\n    font-style: normal !important;\r\n    max-width: 260px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: #4ade80 !important;\r\n    background: rgba(34, 197, 94, .1);\r\n    border-color: rgba(34, 197, 94, .28);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: #f87171 !important;\r\n    background: rgba(248, 113, 113, .1);\r\n    border-color: rgba(248, 113, 113, .28);\r\n}\r\n\r\n/* Info note */\r\n.dm-note {\r\n    font: 400 11.5px/1.55 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    color: #94a3b8 !important;\r\n    font-style: normal !important;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n/* Field row */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 12px;\r\n    margin-bottom: 10px;\r\n}\r\n\r\n.dm-field-lbl {\r\n    font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    letter-spacing: 1px;\r\n    color: #64748b;\r\n    text-transform: uppercase;\r\n    flex: 0 0 100px;\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: #0b1626;\r\n    border: 1px solid #334155;\r\n    border-radius: 8px;\r\n    color: #e2e8f0;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    outline: none;\r\n    transition: border-color .15s, box-shadow .15s;\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: .55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* Button row */\r\n.dm-btn-row {\r\n    display: flex;\r\n    gap: 8px;\r\n    flex-wrap: wrap;\r\n    margin-top: 10px;\r\n}\r\n\r\n/* Dark sb-btn override inside DM */\r\n.dm-collapse-body .sb-btn,\r\n.dm-btn-row .sb-btn {\r\n    font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .3px !important;\r\n    color: #c4d5e9 !important;\r\n    background: #142237 !important;\r\n    border: 1px solid #31445e !important;\r\n    border-radius: 7px !important;\r\n    padding: 8px 14px !important;\r\n    text-shadow: none !important;\r\n    transition: all .15s;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:hover,\r\n.dm-btn-row .sb-btn:hover {\r\n    background: #1b304a !important;\r\n    border-color: #38bdf8 !important;\r\n    color: #f0f9ff !important;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:disabled,\r\n.dm-btn-row .sb-btn:disabled {\r\n    opacity: .5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger {\r\n    color: #fca5a5 !important;\r\n    border-color: rgba(248, 113, 113, .3) !important;\r\n    background: rgba(248, 113, 113, .06) !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger:hover {\r\n    color: #fef2f2 !important;\r\n    background: rgba(248, 113, 113, .16) !important;\r\n    border-color: #f87171 !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent {\r\n    color: #7dd3fc !important;\r\n    border-color: rgba(56, 189, 248, .35) !important;\r\n    background: rgba(56, 189, 248, .08) !important;\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent:hover {\r\n    color: #f0f9ff !important;\r\n    background: rgba(56, 189, 248, .18) !important;\r\n    border-color: #38bdf8 !important;\r\n}\r\n\r\n/* Checkbox rows */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    margin-top: 10px;\r\n    font: 500 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\r\n    color: #cbd5e1;\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: #f1f5f9;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    appearance: none;\r\n    width: 18px;\r\n    height: 18px;\r\n    border-radius: 5px;\r\n    background: #0b1626;\r\n    border: 1px solid #334155;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    transition: all .15s;\r\n    flex-shrink: 0;\r\n    position: relative;\r\n    margin: 0;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: #064e3b;\r\n    border-color: #34d399;\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font: 700 12px Inter, sans-serif;\r\n    color: #a7f3d0;\r\n    line-height: 1;\r\n}\r\n\r\n/* Filter bar */\r\n.dm-header {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    flex-wrap: wrap;\r\n    margin-bottom: 10px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 8px !important;\r\n    color: #e2e8f0 !important;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    outline: none;\r\n    transition: border-color .15s, box-shadow .15s;\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\") !important;\r\n    background-repeat: no-repeat !important;\r\n    background-position: 12px center !important;\r\n    background-size: 14px !important;\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: #475569 !important;\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: #38bdf8 !important;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, .12) !important;\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px !important;\r\n    background: #0b1626 !important;\r\n    border: 1px solid #334155 !important;\r\n    border-radius: 8px !important;\r\n    color: #e2e8f0 !important;\r\n    font: 500 12px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    outline: none;\r\n    cursor: pointer;\r\n    appearance: none;\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\") !important;\r\n    background-repeat: no-repeat !important;\r\n    background-position: right 10px center !important;\r\n    background-size: 14px !important;\r\n}\r\n\r\n.dm-filter option {\r\n    background: #0b1626;\r\n    color: #e2e8f0;\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: #38bdf8 !important;\r\n}\r\n\r\n.dm-stats {\r\n    font: 500 11px/1 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .4px;\r\n    color: #64748b !important;\r\n    font-style: normal !important;\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    background: rgba(100, 116, 139, .1);\r\n    border-radius: 999px;\r\n    border: 1px solid #1e2a3d;\r\n}\r\n\r\n/* Key accordion */\r\n.dm-accordion {\r\n    border: 1px solid #1e2a3d !important;\r\n    border-radius: 10px !important;\r\n    background: rgba(17, 28, 45, .6) !important;\r\n    margin-bottom: 8px !important;\r\n    overflow: hidden;\r\n}\r\n\r\n.dm-accordion summary {\r\n    cursor: pointer;\r\n    padding: 11px 14px !important;\r\n    font: 600 11px/1.4 Inter, ui-sans-serif, system-ui, sans-serif !important;\r\n    letter-spacing: .5px;\r\n    color: #cbd5e1 !important;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    text-transform: uppercase;\r\n    transition: background .15s;\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: rgba(56, 189, 248, .04);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: #64748b;\r\n    transition: transform .18s;\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: #38bdf8;\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid #1e2a3d !important;\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0 !important;\r\n}\r\n\r\n/* Key row */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    gap: 2px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* Full JSON preview */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* Empty state */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── bob.css ─────────────────────────────────────────── */\n/* ─── Bob chapter shell ───────────────────────────────── */\r\n.bob-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    margin-bottom: var(--seed-s-lg);\r\n    padding-bottom: var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-logo {\r\n    width: 44px;\r\n    height: 44px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-ch3-grad);\r\n    box-shadow: 0 4px 14px rgba(244, 164, 96, 0.25);\r\n    color: var(--seed-gold-deep);\r\n}\r\n\r\n.bob-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.01em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    margin-top: 2px;\r\n}\r\n\r\n.bob-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-md);\r\n}\r\n\r\n.bob-section {\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n    padding: var(--seed-s-md) var(--seed-s-lg) var(--seed-s);\r\n}\r\n\r\n.bob-section-title {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-accent-lo);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.bob-section-rune {\r\n    font-size: 13px;\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.bob-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.bob-row+.bob-row {\r\n    border-top: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.bob-label {\r\n    flex: 1;\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.bob-seal {\r\n    width: 22px;\r\n    height: 22px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-5);\r\n    color: var(--seed-text-mute);\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bob-seal:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bob-seal.on {\r\n    color: var(--seed-gold-deep);\r\n    background: var(--seed-ch3-grad);\r\n    border-color: var(--seed-gold-2);\r\n    box-shadow: 0 0 10px rgba(249, 212, 35, 0.3);\r\n}\r\n\r\n.bob-num,\r\n.bob-sel {\r\n    min-width: 70px;\r\n    padding: 6px 10px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 500;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.bob-num:focus,\r\n.bob-sel:focus {\r\n    outline: none;\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bob-sel {\r\n    min-width: 160px;\r\n    cursor: pointer;\r\n}\r\n\r\n.bob-sel option {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-suffix {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    color: var(--seed-text-mute);\r\n    margin-left: -4px;\r\n}\r\n\r\n.bob-empty {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: var(--seed-s);\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n}\r\n\r\n.bob-empty-icon {\r\n    font-size: 52px;\r\n    opacity: 0.35;\r\n    filter: grayscale(0.6);\r\n}\r\n\r\n.bob-empty-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-empty-hint {\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-dim);\r\n    max-width: 340px;\r\n}\r\n\r\n/* ─── Footer note ─────────────────────────────────────── */\r\n.bob-footer-note {\r\n    flex-shrink: 0;\r\n    margin-top: var(--seed-s);\r\n    padding-top: var(--seed-s);\r\n    border-top: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\r\n\r\n/* ═══════════════════════════════════════════════════════════════\r\n   In-page game icons (light-compatible — DO NOT tokenize colors)\r\n   These are placed inside the game's own tables on light backgrounds.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n.bob-icon,\r\n.bob-icon-link {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 20px;\r\n    height: 20px;\r\n    margin: 0 1px;\r\n    font-size: 15px;\r\n    line-height: 1;\r\n    color: #2a2a2a;\r\n    opacity: 0.85;\r\n    text-decoration: none;\r\n    vertical-align: middle;\r\n    transition:\r\n        opacity var(--seed-t-fast),\r\n        transform 0.12s ease;\r\n}\r\n\r\n.bob-icon:hover,\r\n.bob-icon-link:hover {\r\n    opacity: 1;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* Worker icon — subtle instead of blinding yellow */\r\n.bob-icon-worker {\r\n    background: linear-gradient(135deg, #fde68a, #fbbf24);\r\n    border: 1px solid #d97706;\r\n    border-radius: 5px;\r\n    padding: 0 2px;\r\n    color: #78350f;\r\n    box-shadow: 0 1px 2px rgba(120, 53, 15, 0.2);\r\n}\r\n\r\n/* ─── Flex row of action icons in the queue table ─────── */\r\n.bob-icon-group {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 3px;\r\n}\r\n\r\n.bob-icon-group>* {\r\n    flex: 0 0 auto;\r\n    display: flex;\r\n    justify-content: center;\r\n    align-items: center;\r\n}\r\n\r\n/* Lock / repeat pills */\r\n.bob-seal.lock-on,\r\n.bob-seal.lock-off,\r\n.bob-seal.repeat-on,\r\n.bob-seal.repeat-off {\r\n    /* override for in-table use — small pill */\r\n    width: auto;\r\n    min-width: 18px;\r\n    height: 18px;\r\n    padding: 0 4px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    box-shadow: none;\r\n    color: #2a2a2a;\r\n}\r\n\r\n.bob-seal.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n}\r\n\r\n/* ─── Bob tower button ────────────────────────────────── */\r\n.tower[data-module=\"bobTheBuilder\"] {\r\n    background: linear-gradient(135deg, #f9d423, #f4a460) !important;\r\n    border-radius: 6px !important;\r\n    border: 1px solid #c98c3a !important;\r\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\r\n    font-weight: bold;\r\n    color: #4a2f0a;\r\n    transition: transform 0.1s, box-shadow 0.2s;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"]:hover {\r\n    transform: scale(1.02);\r\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\r\n}\r\n\r\n.bob-inline-pill {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 18px;\r\n    height: 18px;\r\n    padding: 0 4px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    color: #2a2a2a;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n}\r\n\r\n.bob-inline-pill.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n}\n\n/* ── presets.css ─────────────────────────────────────── */\n.mp-page { display:flex; flex-direction:column; height:100%; }\r\n\r\n/* ── Topbar (mirrors chapter I) ─────────────────────────── */\r\n.mp-topbar {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding-bottom:18px; margin-bottom:22px;\r\n    border-bottom:1px solid var(--seed-border);\r\n}\r\n.mp-logo {\r\n    width:46px; height:46px; border-radius:12px;\r\n    background: linear-gradient(135deg,#1e3a5f,#0f1f38);\r\n    border:1px solid var(--seed-border-2);\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:22px; color: var(--seed-accent-lo);\r\n    box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);\r\n}\r\n.mp-title-block { flex:1; }\r\n.mp-title {\r\n    font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.4px; color:var(--seed-text);\r\n}\r\n.mp-subtitle {\r\n    font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:2px; color:var(--seed-text-mute); text-transform:uppercase; margin-top:2px;\r\n}\r\n\r\n/* ── Section label ─────────────────────────────────────── */\r\n.mp-section-label {\r\n    font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.5px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    margin-bottom:10px;\r\n}\r\n\r\n/* ── Scroll container ──────────────────────────────────── */\r\n.mp-scroll {\r\n    flex:1; overflow-y:auto; padding-right:4px;\r\n    scrollbar-width:thin; scrollbar-color:var(--seed-border-3) transparent;\r\n    display:flex; flex-direction:column; gap:10px;\r\n}\r\n.mp-scroll::-webkit-scrollbar { width:6px; }\r\n.mp-scroll::-webkit-scrollbar-thumb {\r\n    background:var(--seed-border-3); border-radius:3px;\r\n}\r\n\r\n/* ── Card ──────────────────────────────────────────────── */\r\n.mp-card {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding:14px 18px;\r\n    background: linear-gradient(180deg, var(--seed-bg-2),var(--seed-bg-3));\r\n    border:1px solid var(--seed-border); border-radius:12px;\r\n    transition:border-color .15s, background .15s;\r\n}\r\n.mp-card:hover { border-color:var(--seed-border-2); background: linear-gradient(180deg,var(--seed-bg-hover),var(--seed-bg-2)); }\r\n.mp-card.mp-disabled { opacity:.45; }\r\n\r\n/* ── Seal toggle (enable/disable) ──────────────────────── */\r\n.mp-seal {\r\n    width:20px; height:20px; border-radius:6px; flex-shrink:0;\r\n    border:1px solid var(--seed-border-2); background:#111c2d;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute); cursor:pointer;\r\n    transition:all .15s;\r\n}\r\n.mp-seal:hover { border-color:var(--seed-text-mute); }\r\n.mp-seal.on {\r\n    border-color:var(--seed-ok); background:#064e3b; color:var(--seed-ok);\r\n    box-shadow: 0 0 12px rgba(52,211,153,.15);\r\n}\r\n\r\n/* ── Name input ────────────────────────────────────────── */\r\n.mp-name {\r\n    width:90px; flex-shrink:0;\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-name:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n.mp-name::placeholder { color:var(--seed-text-faint); }\r\n\r\n/* ── Resource group ────────────────────────────────────── */\r\n.mp-res-group {\r\n    display:flex; gap:10px; flex:1; min-width:0;\r\n}\r\n.mp-res-wrap {\r\n    display:flex; flex-direction:column; gap:4px;\r\n    flex:1; min-width:0;\r\n}\r\n.mp-res-lbl {\r\n    font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.2px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    text-align:center;\r\n}\r\n.mp-res-inp {\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    min-width:0; box-sizing:border-box;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-res-inp:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n/* color accents per resource */\r\n.mp-res-wrap[data-res=\"stone\"] .mp-res-inp:focus { border-color:var(--seed-text-dim); box-shadow: 0 0 0 3px rgba(148,163,184,.15); }\r\n.mp-res-wrap[data-res=\"wood\"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }\r\n.mp-res-wrap[data-res=\"ore\"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }\r\n\r\n/* ── \"All resources\" label ─────────────────────────────── */\r\n.mp-all-lbl {\r\n    flex:1;\r\n    font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-dim);\r\n    padding:8px 12px;\r\n    background: rgba(56,189,248,.06);\r\n    border:1px dashed rgba(56,189,248,.25);\r\n    border-radius:8px;\r\n    text-align:center;\r\n}\r\n\r\n/* ── Delete button ─────────────────────────────────────── */\r\n.mp-del {\r\n    width:32px; height:32px; flex-shrink:0; cursor:pointer;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:14px; color:var(--seed-text-mute); border-radius:8px;\r\n    transition:all .15s;\r\n}\r\n.mp-del:hover { color:var(--seed-err); background: rgba(248,113,113,.1); }\r\n\r\n/* ── Add button ────────────────────────────────────────── */\r\n.mp-add-btn {\r\n    display:flex; align-items:center; justify-content:center; gap:8px;\r\n    padding:16px; margin-top:6px; cursor:pointer;\r\n    background: transparent;\r\n    border:1px dashed var(--seed-border-3); border-radius:12px;\r\n    color:var(--seed-text-dim);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.3px;\r\n    transition:all .15s;\r\n}\r\n.mp-add-btn:hover {\r\n    border-color:var(--seed-accent); color: var(--seed-accent-lo);\r\n    background: rgba(56,189,248,.06);\r\n}\r\n\r\n/* ── Footer note ──────────────────────────────────────── */\r\n.mp-footer-note {\r\n    font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute);\r\n    text-align:center;\r\n    padding:14px 0 2px;\r\n    flex-shrink:0;\r\n}\n\n/* ── tower.css ───────────────────────────────────────── */\n\r\n#am_fab,#seed_attackspam_toggle,#seed_spy_toggle,\r\n#fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,\r\n#kes-fab,#seed_CommandCenter_toggle,\r\n.tw-hide-fab{\r\n    display:none!important;\r\n}\r\n.tw-container{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    right:0;\r\n    bottom:0;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    padding-top:340px;\r\n    pointer-events:none;\r\n    z-index:50;\r\n}\r\n.tw-win{position:relative;\r\n    width:58px;\r\n    height:62px;\r\n    margin-bottom:4px;\r\n    pointer-events:auto;\r\n    cursor:default;\r\n    flex-shrink:0;\r\n}\r\n.tw-win.tw-on{\r\n    cursor:pointer;\r\n}\r\n.tw-win.tw-on:hover .tw-glow{\r\n    opacity:.7;\r\n}\r\n.tw-win.tw-on:hover .tw-lbl{\r\n    color:#ffe8b0;\r\n}\r\n.tw-win.tw-on:active{\r\n    transform:scale(.95);\r\n}\r\n.tw-svg{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    width:100%;\r\n    height:50px;\r\n    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));\r\n}\r\n.tw-glow{\r\n    position:absolute;\r\n    top:6px;\r\n    left:10px;\r\n    right:10px;\r\n    height:38px;\r\n    border-radius:50%;\r\n    background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);\r\n    opacity:.35;\r\n    pointer-events:none;\r\n    transition:opacity .25s;\r\n    animation:twGlow 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes twGlow{\r\n    0%{opacity:.28;}\r\n    50%{opacity:.42;}\r\n    100%{opacity:.32;}\r\n}\r\n.tw-ico{\r\n    position:absolute;\r\n    top:11px;\r\n    left:0;\r\n    right:0;\r\n    text-align:center;\r\n    font-size:16px;\r\n    line-height:1;\r\n    color:#fde8c0;\r\n    text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);\r\n    pointer-events:none;\r\n    z-index:2;\r\n}\r\n.tw-sill{\r\n    position:absolute;\r\n    top:48px;\r\n    left:2px;\r\n    right:2px;\r\n    height:5px;\r\n    background:linear-gradient(180deg,#908070,#68604e,#504838);\r\n    border-top:1px solid rgba(180,160,140,.35);\r\n    box-shadow:0 2px 3px rgba(0,0,0,.5);\r\n}\r\n.tw-lbl{\r\n    position:absolute;\r\n    top:54px;\r\n    left:-6px;\r\n    right:-6px;\r\n    text-align:center;\r\n    font:bold 10px/1 Georgia,serif;\r\n    color:#d4a840;\r\n    text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);\r\n    white-space:nowrap;\r\n    pointer-events:none;\r\n    transition:color .2s;\r\n}\r\n.tw-badge{\r\n    margin-top:auto;\r\n    margin-bottom:12px;\r\n    width:42px;\r\n    height:28px;\r\n    background:rgba(18,10,4,.92);\r\n    border:1.5px solid #7a5a18;\r\n    border-radius:5px;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    justify-content:center;\r\n    cursor:pointer;\r\n    pointer-events:auto;\r\n    transition:border-color .3s,box-shadow .3s;\r\n    flex-shrink:0;\r\n    box-shadow:0 2px 8px rgba(0,0,0,.6);\r\n}\r\n.tw-badge:hover{\r\n    border-color:#d4a840;\r\n    box-shadow:0 2px 14px rgba(200,160,64,.35);\r\n}\r\n.tw-badge-i{\r\n    font-size:12px;\r\n    line-height:1;\r\n}\r\n.tw-badge-t{\r\n    font:bold 5.5px/1 Georgia,serif;\r\n    color:#c8a040;\r\n    letter-spacing:.4px;\r\n    margin-top:1px;\r\n} ";
-    window.__SEED_CSS_ADAPTERS__ = {"attackPlanner":"","silentSpy":"","battleMode":"","fullArmyCalc":"","autoRename":""};
+    window.__SEED_CSS_RAW__ = "/* ── tokens.css ──────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   tokens.css — The Seed Modern design system\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n:root {\r\n  /* ═══ Surfaces ═══════════════════════════════════════════ */\r\n  --seed-bg: #0a0f1a;\r\n  --seed-bg-2: #0f1624;\r\n  --seed-bg-3: #131c2e;\r\n  --seed-bg-4: #182338;\r\n  --seed-bg-input: #0d1420;\r\n  --seed-bg-hover: #1a2740;\r\n  --seed-bg-button: #162032;\r\n  --seed-bg-button-h: #1e2d45;\r\n\r\n  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));\r\n  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n\r\n  --seed-bg-overlay: rgba(5, 10, 20, 0.8);\r\n  --seed-bg-overlay-2: rgba(0, 0, 0, 0.7);\r\n  --seed-bg-overlay-3: rgba(0, 0, 0, 0.5);\r\n\r\n  /* ═══ Borders ═══════════════════════════════════════════ */\r\n  --seed-border: #1a2332;\r\n  --seed-border-2: #253347;\r\n  --seed-border-3: #2f4055;\r\n  --seed-border-4: #3a4d66;\r\n  --seed-border-5: #455a75;\r\n  --seed-border-6: #4a5c78;\r\n\r\n  /* ═══ Text ══════════════════════════════════════════════ */\r\n  --seed-text: #f1f5f9;\r\n  --seed-text-2: #cbd5e1;\r\n  --seed-text-dim: #94a3b8;\r\n  --seed-text-mute: #64748b;\r\n  --seed-text-faint: #475569;\r\n\r\n  /* ═══ Accent (cyan) ═════════════════════════════════════ */\r\n  --seed-accent: #38bdf8;\r\n  --seed-accent-lo: #7dd3fc;\r\n  --seed-accent-hi: #0ea5e9;\r\n  --seed-accent-bg: rgba(56, 189, 248, 0.08);\r\n  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);\r\n  --seed-accent-brd: rgba(56, 189, 248, 0.3);\r\n  --seed-accent-glow: rgba(56, 189, 248, 0.12);\r\n\r\n  /* ═══ Info (blue — Silent Spy, Auto-Rename) ═════════════ */\r\n  --seed-info: #3b82f6;\r\n  --seed-info-lo: #60a5fa;\r\n  --seed-info-hi: #2563eb;\r\n  --seed-info-deep: #1e3a8a;\r\n  --seed-info-bg: rgba(59, 130, 246, 0.10);\r\n  --seed-info-bg-2: rgba(30, 58, 138, 0.20);\r\n  --seed-info-bg-3: rgba(30, 58, 138, 0.30);\r\n  --seed-info-brd: rgba(59, 130, 246, 0.30);\r\n  --seed-info-glow: rgba(59, 130, 246, 0.20);\r\n  --seed-info-header: #1a4a6b;\r\n  --seed-info-header-brd: #2a7abf;\r\n\r\n  /* ═══ Success ═══════════════════════════════════════════ */\r\n  --seed-ok: #34d399;\r\n  --seed-ok-lo: #a7f3d0;\r\n  --seed-ok-hi: #22c55e;\r\n  --seed-ok-bg: rgba(52, 211, 153, 0.08);\r\n  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);\r\n  --seed-ok-brd: rgba(52, 211, 153, 0.28);\r\n  --seed-ok-glow: rgba(52, 211, 153, 0.15);\r\n  --seed-ok-deep: #064e3b;\r\n\r\n  /* ═══ Error ═════════════════════════════════════════════ */\r\n  --seed-err: #f87171;\r\n  --seed-err-lo: #fca5a5;\r\n  --seed-err-bg: rgba(248, 113, 113, 0.08);\r\n  --seed-err-bg-2: rgba(248, 113, 113, 0.14);\r\n  --seed-err-brd: rgba(248, 113, 113, 0.28);\r\n  --seed-err-glow: rgba(248, 113, 113, 0.15);\r\n\r\n  /* ═══ Warning ═══════════════════════════════════════════ */\r\n  --seed-warn: #fbbf24;\r\n  --seed-warn-lo: #fde68a;\r\n  --seed-warn-2: #fb923c;\r\n  --seed-warn-3: #ff8c00;\r\n  --seed-warn-bg: rgba(251, 191, 36, 0.08);\r\n  --seed-warn-bg-2: rgba(251, 146, 60, 0.15);\r\n  --seed-warn-brd: rgba(251, 191, 36, 0.28);\r\n\r\n  /* ═══ Danger (deep red — Battle Mode) ═══════════════════ */\r\n  --seed-danger: #dc2626;\r\n  --seed-danger-lo: #ef4444;\r\n  --seed-danger-deep: #7f1d1d;\r\n  --seed-danger-bg: rgba(220, 38, 38, 0.10);\r\n  --seed-danger-bg-2: rgba(220, 38, 38, 0.18);\r\n  --seed-danger-brd: rgba(220, 38, 38, 0.35);\r\n\r\n  /* ═══ Brand — gold (Bob chapter) ════════════════════════ */\r\n  --seed-gold: #f9d423;\r\n  --seed-gold-2: #f4a460;\r\n  --seed-gold-deep: #4a2f0a;\r\n  --seed-gold-bg: rgba(249, 212, 35, 0.08);\r\n  --seed-gold-brd: rgba(249, 212, 35, 0.28);\r\n\r\n  /* ═══ Chapter signature gradients ═══════════════════════ */\r\n  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);\r\n  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);\r\n  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);\r\n  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);\r\n\r\n  /* ═══ Intel System — chips & tag types ══════════════════ */\r\n  --seed-bg-chip: rgba(22, 28, 36, 0.82);\r\n  --seed-bg-chip-hover: rgba(32, 40, 50, 0.95);\r\n  --seed-bg-chip-empty: rgba(70, 70, 70, 0.45);\r\n  --seed-bg-panel-tinted: rgba(42, 48, 58, 0.96);\r\n  --seed-bg-tag-input: rgba(20, 24, 31, 0.97);\r\n\r\n  --seed-tag-intel: #22d3ee;\r\n  --seed-tag-intel-glow: rgba(34, 211, 238, 0.9);\r\n  --seed-tag-enemy: #ff4d4d;\r\n  --seed-tag-ally: #3ddc84;\r\n  --seed-tag-neutral: #9aa4b2;\r\n  --seed-tag-default: #6aa9ff;\r\n  --seed-tag-orange: #fb923c;\r\n  --seed-tag-purple: #a78bfa;\r\n\r\n  /* ═══ Log / dev panel accents ═══════════════════════════ */\r\n  --seed-log-bg: rgba(0, 0, 0, 0.2);\r\n  --seed-log-bg-2: rgba(255, 255, 255, 0.04);\r\n  --seed-log-text: #bbb;\r\n  --seed-log-text-2: #aaa;\r\n  --seed-log-text-3: #ccc;\r\n  --seed-log-ts: #667;\r\n  --seed-log-ts-2: #567;\r\n\r\n  /* ═══ Game resource highlight (overview-production) ═════ */\r\n  --seed-res-hl-1: rgba(226, 195, 90, 0.65);\r\n  --seed-res-hl-2: rgba(229, 139, 42, 0.65);\r\n  --seed-res-hl-3: rgba(217, 75, 61, 0.70);\r\n  --seed-res-hl-4: rgba(142, 42, 90, 0.80);\r\n  --seed-res-hl-4-dim: rgba(142, 42, 90, 0.35);\r\n\r\n  /* ═══ Tower (medieval in-game column) ═══════════════════ */\r\n  --seed-tower-gold: #d4a840;\r\n  --seed-tower-gold-2: #c8a040;\r\n  --seed-tower-gold-3: #ffe8b0;\r\n  --seed-tower-dark: rgba(18, 10, 4, 0.92);\r\n  --seed-tower-brd: #7a5a18;\r\n\r\n  /* ═══ Radius ════════════════════════════════════════════ */\r\n  --seed-r-xs: 4px;\r\n  --seed-r-sm: 6px;\r\n  --seed-r: 10px;\r\n  --seed-r-lg: 14px;\r\n  --seed-r-xl: 18px;\r\n  --seed-r-pill: 999px;\r\n\r\n  /* ═══ Spacing ═══════════════════════════════════════════ */\r\n  --seed-s-xs: 4px;\r\n  --seed-s-sm: 8px;\r\n  --seed-s: 12px;\r\n  --seed-s-md: 16px;\r\n  --seed-s-lg: 20px;\r\n  --seed-s-xl: 28px;\r\n  --seed-s-2xl: 40px;\r\n\r\n  /* ═══ Typography ════════════════════════════════════════ */\r\n  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', Menlo, Monaco, monospace;\r\n\r\n  --seed-fs-xs: 10px;\r\n  --seed-fs-sm: 11px;\r\n  --seed-fs-base: 12px;\r\n  --seed-fs-md: 13px;\r\n  --seed-fs-lg: 15px;\r\n  --seed-fs-xl: 18px;\r\n  --seed-fs-2xl: 22px;\r\n\r\n  --seed-fw-normal: 400;\r\n  --seed-fw-medium: 500;\r\n  --seed-fw-semibold: 600;\r\n  --seed-fw-bold: 700;\r\n\r\n  /* ═══ Shadows ═══════════════════════════════════════════ */\r\n  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);\r\n  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\r\n  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);\r\n  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);\r\n  --seed-glow: 0 0 24px var(--seed-accent-glow);\r\n\r\n  /* ═══ Transitions ═══════════════════════════════════════ */\r\n  --seed-t-fast: 120ms ease;\r\n  --seed-t: 200ms ease;\r\n  --seed-t-slow: 320ms ease;\r\n  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);\r\n\r\n  /* ═══ Z-index ═══════════════════════════════════════════ */\r\n  --seed-z-fab: 999999;\r\n  --seed-z-panel: 999999;\r\n  --seed-z-overlay: 999998;\r\n  --seed-z-tower: 50;\r\n}\n\n/* ── base.css ────────────────────────────────────────── */\n\r\n#kes-fab,\r\n#kes-overlay,\r\n#kes-panel {\r\n    position: fixed !important;\r\n    isolation: isolate;\r\n}\r\n\r\n/* ─── Floating Action Button ────────────────────────────── */\r\n#kes-fab {\r\n    position: fixed;\r\n    bottom: 24px;\r\n    right: 24px;\r\n    width: 56px;\r\n    height: 56px;\r\n    border-radius: var(--seed-r-lg, 14px);\r\n    background: linear-gradient(145deg, #131c2e, #0a0f1a);\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    box-shadow:\r\n        0 16px 48px rgba(0, 0, 0, 0.45),\r\n        0 0 0 4px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n    z-index: 999999;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition:\r\n        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),\r\n        box-shadow 200ms ease,\r\n        border-color 200ms ease;\r\n}\r\n\r\n#kes-fab:hover {\r\n    transform: translateY(-3px) scale(1.02);\r\n    border-color: #38bdf8;\r\n    box-shadow:\r\n        0 24px 64px rgba(0, 0, 0, 0.55),\r\n        0 0 0 6px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#kes-fab:active {\r\n    transform: translateY(0) scale(0.96);\r\n}\r\n\r\n#kes-fab-icon {\r\n    font: 700 22px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #7dd3fc;\r\n    text-shadow: 0 0 20px rgba(56, 189, 248, 0.12);\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-pulse {\r\n    position: absolute;\r\n    inset: -6px;\r\n    border-radius: 18px;\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    opacity: 0;\r\n    animation: seed-pulse 3.5s ease-in-out infinite;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-warn {\r\n    position: absolute;\r\n    top: -3px;\r\n    right: -3px;\r\n    width: 16px;\r\n    height: 16px;\r\n    border-radius: 50%;\r\n    background: #f87171;\r\n    border: 2px solid #0a0f1a;\r\n    display: none;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n#kes-fab.warn #kes-fab-warn {\r\n    display: block;\r\n    animation: warn-pulse 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 0;\r\n        transform: scale(0.95);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.6;\r\n        transform: scale(1.05);\r\n    }\r\n}\r\n\r\n@keyframes warn-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 1;\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.7;\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n/* ─── Overlay ───────────────────────────────────────────── */\r\n#kes-overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    z-index: 999998;\r\n    display: none;\r\n    background: rgba(5, 10, 20, 0.8);\r\n    backdrop-filter: blur(8px) saturate(1.2);\r\n    -webkit-backdrop-filter: blur(8px) saturate(1.2);\r\n}\r\n\r\n/* ─── Main Panel — CENTERED MODAL ───────────────────────── */\r\n#kes-panel {\r\n    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n    position: fixed !important;\r\n    top: 50% !important;\r\n    left: 50% !important;\r\n    transform: translate(-50%, -50%) scale(0.94) translateY(10px);\r\n    z-index: 999999;\r\n    display: none;\r\n    width: 1125px;\r\n    max-width: 96vw;\r\n    max-height: 94vh;\r\n    opacity: 0;\r\n    transition:\r\n        opacity 320ms ease,\r\n        transform 320ms ease,\r\n        width 200ms ease;\r\n    filter: drop-shadow(0 24px 64px rgba(0, 0, 0, 0.55));\r\n}\r\n\r\n#kes-panel.seed-open {\r\n    opacity: 1;\r\n    transform: translate(-50%, -50%) scale(1) translateY(0);\r\n}\r\n\r\n#kes-panel.size-1080 {\r\n    width: 1125px;\r\n}\r\n\r\n#kes-panel.size-2k {\r\n    width: 1520px;\r\n}\r\n\r\n/* ─── ID Warning Banner ─────────────────────────────────── */\r\n#kes-id-warning {\r\n    display: none;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 12px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 10px;\r\n    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), #0f1624);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    font: 500 12px/1.5 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n}\r\n\r\n#kes-id-warning.visible {\r\n    display: flex;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-icon {\r\n    font-size: 20px;\r\n    line-height: 1;\r\n    flex-shrink: 0;\r\n    color: #fbbf24;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text {\r\n    flex: 1;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text strong {\r\n    display: block;\r\n    font: 600 13px/1.3 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #fde68a;\r\n    margin-bottom: 2px;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text span {\r\n    color: #94a3b8;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn {\r\n    padding: 8px 16px;\r\n    border-radius: 6px;\r\n    background: rgba(251, 191, 36, 0.08);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    color: #fde68a;\r\n    font: 600 11px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    cursor: pointer;\r\n    transition: all 120ms ease;\r\n    white-space: nowrap;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn:hover {\r\n    background: rgba(251, 191, 36, 0.18);\r\n    border-color: #fbbf24;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* ─── Buttons ───────────────────────────────────────────── */\r\n.sb-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 8px;\r\n    padding: 10px 18px;\r\n    border-radius: 10px;\r\n    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: #cbd5e1;\r\n    background: #162032;\r\n    border: 1px solid #3a4d66;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    outline: none;\r\n    transition:\r\n        background 120ms ease,\r\n        border-color 120ms ease,\r\n        color 120ms ease,\r\n        transform 120ms ease,\r\n        box-shadow 120ms ease;\r\n}\r\n\r\n.sb-btn:hover {\r\n    background: #1e2d45;\r\n    border-color: #38bdf8;\r\n    color: #f1f5f9;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.sb-btn:focus-visible {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:disabled,\r\n.sb-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n    transform: none;\r\n    box-shadow: none;\r\n}\r\n\r\n.sb-btn.is-primary {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));\r\n    border-color: rgba(56, 189, 248, 0.3);\r\n    color: #7dd3fc;\r\n}\r\n\r\n.sb-btn.is-primary:hover {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));\r\n    border-color: #38bdf8;\r\n    color: #ffffff;\r\n    box-shadow:\r\n        0 0 0 3px rgba(56, 189, 248, 0.12),\r\n        0 4px 16px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn.is-danger {\r\n    background: rgba(248, 113, 113, 0.08);\r\n    border-color: rgba(248, 113, 113, 0.28);\r\n    color: #fca5a5;\r\n}\r\n\r\n.sb-btn.is-danger:hover {\r\n    background: rgba(248, 113, 113, 0.14);\r\n    border-color: #f87171;\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n.sb-btn.is-sm {\r\n    padding: 8px 14px;\r\n    font-size: 11px;\r\n    border-radius: 6px;\r\n}\r\n\r\n/* ═══════════════════════════════════════════════════════════════\r\n   Shared module panel chrome\r\n   Every draggable adapter panel uses these base classes.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n.seed-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    flex-direction: column;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    overflow: hidden;\r\n}\r\n\r\n.seed-panel.is-open { display: flex; }\r\n\r\n.seed-panel__header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.seed-panel__title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    flex: 1;\r\n}\r\n\r\n.seed-panel__close {\r\n    width: 24px;\r\n    height: 24px;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n.seed-panel__close:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.seed-panel__body {\r\n    padding: var(--seed-s-md);\r\n    overflow-y: auto;\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n.seed-panel__footer {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: var(--seed-bg);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n}\r\n\r\n/* ─── Progress bar (shared) ────────────────────────────────── */\r\n.seed-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n.seed-progress__bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n/* ─── Status line ──────────────────────────────────────────── */\r\n.seed-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-dim);\r\n    min-height: 16px;\r\n    margin-top: var(--seed-s-sm);\r\n}\r\n.seed-status.is-ok { color: var(--seed-ok); }\r\n.seed-status.is-err { color: var(--seed-err); }\r\n\r\n/* ─── Log list ─────────────────────────────────────────────── */\r\n.seed-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n.seed-log__row {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n    color: var(--seed-log-text);\r\n}\r\n.seed-log__row:last-child { border-bottom: none; }\r\n.seed-log__ts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: var(--seed-s-xs);\r\n}\n\n/* ── book-shell.css ──────────────────────────────────── */\n\r\n.sb-book {\r\n    border-radius: var(--seed-r-xl);\r\n    overflow: hidden;\r\n    box-shadow:\r\n        0 0 0 1px rgba(148, 163, 184, 0.24),\r\n        0 18px 60px rgba(0, 0, 0, 0.28);\r\n}\r\n\r\n.sb-cover {\r\n    width: 18px !important;\r\n    border: 0 !important;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg)) !important;\r\n}\r\n\r\n.sb-cover::before,\r\n.sb-cover::after {\r\n    display: none;\r\n}\r\n\r\n.sb-cover-l,\r\n.sb-cover-r {\r\n    border-radius: 0 !important;\r\n}\r\n\r\n.sb-spine {\r\n    width: 1px !important;\r\n    padding: 0 !important;\r\n    border: 0 !important;\r\n    background: var(--seed-border-3) !important;\r\n}\r\n\r\n.sb-gem {\r\n    display: none;\r\n}\r\n\r\n.sb-pages {\r\n    height: min(74vh, 760px) !important;\r\n    min-height: 440px;\r\n    border: 0 !important;\r\n    background: var(--seed-bg);\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page,\r\n.sb-page-l,\r\n.sb-page-r {\r\n    padding: var(--seed-s-xl) var(--seed-s-xl) var(--seed-s-2xl) !important;\r\n    background: linear-gradient(145deg, var(--seed-bg-2), var(--seed-bg) 72%) !important;\r\n    border: 0 !important;\r\n    color: var(--seed-text);\r\n    flex: 1 1 auto;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page::before,\r\n.sb-page::after {\r\n    display: none !important;\r\n}\r\n\r\n.sb-page-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 16px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.3 !important;\r\n    letter-spacing: 0.01em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-page-sub {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-page-hdr {\r\n    text-align: left !important;\r\n    padding: 0 0 var(--seed-s-lg) !important;\r\n    margin-bottom: var(--seed-s-lg) !important;\r\n}\r\n\r\n.sb-page-hdr::after {\r\n    left: 0 !important;\r\n    right: 0 !important;\r\n    background: linear-gradient(90deg, var(--seed-accent), transparent) !important;\r\n}\r\n\r\n.sb-group-hdr {\r\n    border-color: var(--seed-border-2) !important;\r\n    margin-bottom: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-group-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.4 !important;\r\n    letter-spacing: 0.13em !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-group-rune {\r\n    color: var(--seed-accent) !important;\r\n    opacity: 1 !important;\r\n}\r\n\r\n.sb-group-ct {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.4 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-ok) !important;\r\n}\r\n\r\n.sb-grid {\r\n    gap: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-mod {\r\n    padding: var(--seed-s) !important;\r\n    gap: var(--seed-s-sm) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-radius: var(--seed-r) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    min-height: 40px;\r\n    transition:\r\n        transform var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        background var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast) !important;\r\n}\r\n\r\n.sb-mod:hover {\r\n    transform: translateY(-1px);\r\n    border-color: var(--seed-accent) !important;\r\n    background: var(--seed-bg-hover) !important;\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sb-mod-name,\r\n.sb-mod.is-on .sb-mod-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 12px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.35 !important;\r\n    color: var(--seed-text-2) !important;\r\n}\r\n\r\n.sb-mod.is-on {\r\n    border-color: var(--seed-ok-brd) !important;\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2)) !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-mod-name {\r\n    color: var(--seed-text) !important;\r\n}\r\n\r\n.sb-seal {\r\n    width: 18px !important;\r\n    height: 18px !important;\r\n    border-radius: var(--seed-r-sm) !important;\r\n    border: 1px solid var(--seed-border-5) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    color: var(--seed-text-mute) !important;\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-seal {\r\n    border-color: var(--seed-ok) !important;\r\n    background: var(--seed-ok-deep) !important;\r\n    color: var(--seed-ok-lo) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-note {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n.sb-nav {\r\n    padding: var(--seed-s) var(--seed-s-lg) !important;\r\n    background: var(--seed-bg) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-top: 1px solid var(--seed-border-2) !important;\r\n    border-radius: 0 0 var(--seed-r-lg) var(--seed-r-lg) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-nav-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 700 !important;\r\n    letter-spacing: 0.05em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-nav-page {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n/* ─── Nav buttons — smaller siblings of .sb-btn ───────── */\r\n.sb-nav-btn,\r\n.sb-size-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 6px;\r\n    padding: 8px 14px;\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: var(--seed-text-2);\r\n    background: var(--seed-bg-button);\r\n    border: 1px solid var(--seed-border-4);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    text-shadow: none;\r\n    outline: none;\r\n    transition:\r\n        background var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        color var(--seed-t-fast);\r\n}\r\n\r\n.sb-nav-btn:hover,\r\n.sb-size-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sb-nav-btn:disabled,\r\n.sb-nav-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.sb-nav-btn:disabled:hover,\r\n.sb-nav-btn[disabled]:hover {\r\n    background: var(--seed-bg-button);\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.sb-nav-btn.home,\r\n.sb-size-btn.active-2k {\r\n    background: var(--seed-accent-bg);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.sb-nav-btn.home:hover,\r\n.sb-size-btn.active-2k:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* ─── Responsive ──────────────────────────────────────── */\r\n@media (max-width: 760px) {\r\n    #kes-panel {\r\n        width: 98vw !important;\r\n        max-width: 98vw !important;\r\n    }\r\n\r\n    .sb-cover {\r\n        display: none !important;\r\n    }\r\n\r\n    .sb-pages {\r\n        height: 72vh !important;\r\n        min-height: 360px !important;\r\n    }\r\n\r\n    .sb-page,\r\n    .sb-page-l,\r\n    .sb-page-r {\r\n        padding: var(--seed-s-lg) var(--seed-s) var(--seed-s-2xl) !important;\r\n    }\r\n\r\n    .sb-grid {\r\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\r\n    }\r\n\r\n    .sb-nav {\r\n        padding: var(--seed-s-sm) !important;\r\n        gap: var(--seed-s-sm) !important;\r\n    }\r\n\r\n    .sb-nav-btn {\r\n        padding: var(--seed-s-sm) var(--seed-s) !important;\r\n    }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n\r\n    #kes-panel,\r\n    .sb-mod,\r\n    .sb-page,\r\n    #kes-fab {\r\n        transition: none !important;\r\n        animation: none !important;\r\n    }\r\n}\n\n/* ── sc-dashboard.css ────────────────────────────────── */\n.sc-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-lg);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.sc-logo {\r\n    width: 48px;\r\n    height: 48px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-ch1-grad);\r\n    border: 1px solid var(--seed-accent-brd);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.sc-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.sc-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1.2;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    line-height: 1.4;\r\n    letter-spacing: 0.12em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n.sc-online {\r\n    padding: 5px 12px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    box-shadow: 0 0 12px var(--seed-ok-glow);\r\n}\r\n\r\n/* ─── Stat cards ────────────────────────────────────────── */\r\n.sc-stats {\r\n    display: grid;\r\n    grid-template-columns: repeat(3, 1fr);\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-lg);\r\n}\r\n\r\n.sc-stat {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t);\r\n}\r\n\r\n.sc-stat:hover {\r\n    border-color: var(--seed-border-3);\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sc-stat.enabled {\r\n    background: linear-gradient(135deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.sc-stat.disabled {\r\n    background: linear-gradient(135deg, var(--seed-err-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n.sc-stat-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.1em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.sc-stat-value {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-2xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-stat.enabled .sc-stat-value {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-stat.disabled .sc-stat-value {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.sc-stat-foot {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Search ────────────────────────────────────────────── */\r\n.sc-search-wrap {\r\n    position: relative;\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.sc-search-icon {\r\n    position: absolute;\r\n    left: 14px;\r\n    font-size: 14px;\r\n    opacity: 0.5;\r\n    pointer-events: none;\r\n}\r\n\r\n.sc-search {\r\n    width: 100%;\r\n    padding: 12px 16px 12px 42px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.sc-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.sc-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.sc-search-hint {\r\n    position: absolute;\r\n    right: 14px;\r\n    padding: 4px 8px;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-faint);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border);\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Filter chips ──────────────────────────────────────── */\r\n.sc-chips {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: var(--seed-s-md);\r\n}\r\n\r\n.sc-chip {\r\n    padding: 7px 14px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-chip:hover {\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.sc-chip.active {\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Module list ───────────────────────────────────────── */\r\n.sc-list {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-xs);\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Module row ────────────────────────────────────────── */\r\n.sc-mod {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod:hover {\r\n    border-color: var(--seed-border-4);\r\n    background: var(--seed-bg-hover);\r\n    transform: translateX(2px);\r\n}\r\n\r\n.sc-mod.is-on {\r\n    border-color: var(--seed-ok-brd);\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n}\r\n\r\n.sc-mod.is-on:hover {\r\n    border-color: var(--seed-ok);\r\n    box-shadow: 0 0 0 3px var(--seed-ok-glow);\r\n}\r\n\r\n.sc-mod-icon {\r\n    width: 32px;\r\n    height: 32px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    font-size: 14px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-icon {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-mod-info {\r\n    flex: 1;\r\n    min-width: 0;\r\n}\r\n\r\n.sc-mod-name {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 1.3;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-mod-desc {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-normal);\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.sc-mod-badge {\r\n    flex-shrink: 0;\r\n    padding: 4px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.04em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-badge {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n/* ─── Empty state ───────────────────────────────────────── */\r\n.sc-empty {\r\n    padding: 60px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Responsive ────────────────────────────────────────── */\r\n@media (max-width: 700px) {\r\n    .sc-stats {\r\n        grid-template-columns: repeat(3, 1fr);\r\n    }\r\n\r\n    .sc-stat {\r\n        padding: var(--seed-s);\r\n    }\r\n\r\n    .sc-stat-value {\r\n        font-size: var(--seed-fs-xl);\r\n    }\r\n\r\n    .sc-mod-desc {\r\n        display: none;\r\n    }\r\n\r\n    .sc-mod-badge {\r\n        display: none;\r\n    }\r\n}\n\n/* ── data-mgmt.css ───────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   data-mgmt.css — Chapter IV: Data Management\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-xl);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: #a5b4fc;\r\n    background: var(--seed-ch4-grad);\r\n    border: 1px solid #4338ca;\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px rgba(99, 102, 241, 0.18),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 700;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.15em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.dm-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s);\r\n    padding-right: 4px;\r\n    overflow-y: auto;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Collapsible card ────────────────────────────────── */\r\n.dm-collapse {\r\n    flex-shrink: 0;\r\n    margin-bottom: 0;\r\n    overflow: hidden;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n}\r\n\r\n.dm-collapse>summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n    list-style: none;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    display: inline-block;\r\n    width: 12px;\r\n    font-size: 11px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    background: var(--seed-accent-bg);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: var(--seed-s-lg);\r\n    background: transparent;\r\n}\r\n\r\n/* ─── Sub-collapse ────────────────────────────────────── */\r\n.dm-subcollapse {\r\n    margin-top: var(--seed-s);\r\n    background: rgba(11, 22, 38, 0.6);\r\n    border-color: var(--seed-border);\r\n}\r\n\r\n/* ─── Advanced block ──────────────────────────────────── */\r\n.dm-advanced {\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n}\r\n\r\n.dm-advanced .dm-header {\r\n    margin-top: 0;\r\n}\r\n\r\n/* ─── Badge ───────────────────────────────────────────── */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    max-width: 260px;\r\n    padding: 5px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    font-style: normal;\r\n    letter-spacing: 0.05em;\r\n    color: var(--seed-text-dim);\r\n    background: rgba(100, 116, 139, 0.12);\r\n    border: 1px solid var(--seed-border);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: var(--seed-err);\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Info note ──────────────────────────────────────── */\r\n.dm-note {\r\n    margin-bottom: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 11.5px;\r\n    font-weight: 400;\r\n    line-height: 1.55;\r\n    font-style: normal;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n/* ─── Field row ──────────────────────────────────────── */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-field-lbl {\r\n    flex: 0 0 100px;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: 0.55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* ─── Button row ─────────────────────────────────────── */\r\n.dm-btn-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s);\r\n}\r\n\r\n/* Dark sb-btn overrides inside DM */\r\n.dm-collapse-body .sb-btn,\r\n.dm-btn-row .sb-btn {\r\n    font: 600 11px/1 var(--seed-font);\r\n    letter-spacing: 0.03em;\r\n    color: #c4d5e9;\r\n    background: #142237;\r\n    border: 1px solid #31445e;\r\n    border-radius: 7px;\r\n    padding: 8px 14px;\r\n    text-shadow: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse-body .sb-btn:hover,\r\n.dm-btn-row .sb-btn:hover {\r\n    background: #1b304a;\r\n    border-color: var(--seed-accent);\r\n    color: #f0f9ff;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:disabled,\r\n.dm-btn-row .sb-btn:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger {\r\n    color: var(--seed-err-lo);\r\n    border-color: var(--seed-err-brd);\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger:hover {\r\n    color: #fef2f2;\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent {\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent:hover {\r\n    color: #f0f9ff;\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n/* ─── Checkbox rows ──────────────────────────────────── */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-top: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    position: relative;\r\n    width: 18px;\r\n    height: 18px;\r\n    margin: 0;\r\n    flex-shrink: 0;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    appearance: none;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: 5px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: var(--seed-ok-deep);\r\n    border-color: var(--seed-ok);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n/* ─── Filter bar ─────────────────────────────────────── */\r\n.dm-header {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: 12px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px;\r\n    appearance: none;\r\n    cursor: pointer;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: right 10px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n}\r\n\r\n.dm-filter option {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n.dm-stats {\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    background: rgba(100, 116, 139, 0.10);\r\n    border: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Key accordion ──────────────────────────────────── */\r\n.dm-accordion {\r\n    margin-bottom: var(--seed-s-sm);\r\n    overflow: hidden;\r\n    background: rgba(17, 28, 45, 0.6);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n}\r\n\r\n.dm-accordion summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 11px 14px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-2);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0;\r\n}\r\n\r\n/* ─── Key row ────────────────────────────────────────── */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    flex-shrink: 0;\r\n    gap: 2px;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Full JSON preview ──────────────────────────────── */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Empty state ────────────────────────────────────── */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── bob.css ─────────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   bob.css — Chapter III: Bob the Builder settings panel\r\n   Scope: these rules live inside #kes-panel .sb-page.\r\n   In-game Bob widgets (icons, pills, tower button) are in\r\n   src/ui/styles/adapters/bob-the-builder.css\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.bob-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    margin-bottom: var(--seed-s-lg);\r\n    padding-bottom: var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-logo {\r\n    width: 44px;\r\n    height: 44px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-ch3-grad);\r\n    box-shadow: 0 4px 14px rgba(244, 164, 96, 0.25);\r\n    color: var(--seed-gold-deep);\r\n}\r\n\r\n.bob-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.01em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.bob-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-md);\r\n}\r\n\r\n/* ─── Settings sections ───────────────────────────────── */\r\n.bob-section {\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n    padding: var(--seed-s-md) var(--seed-s-lg) var(--seed-s);\r\n}\r\n\r\n.bob-section-title {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-accent-lo);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.bob-section-rune {\r\n    font-size: 13px;\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.bob-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.bob-row+.bob-row {\r\n    border-top: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.bob-label {\r\n    flex: 1;\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n/* ─── Toggle seal (settings panel) ────────────────────── */\r\n.bob-seal {\r\n    width: 22px;\r\n    height: 22px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-5);\r\n    color: var(--seed-text-mute);\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bob-seal:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bob-seal.on {\r\n    color: var(--seed-gold-deep);\r\n    background: var(--seed-ch3-grad);\r\n    border-color: var(--seed-gold-2);\r\n    box-shadow: 0 0 10px rgba(249, 212, 35, 0.3);\r\n}\r\n\r\n/* ─── Inputs ──────────────────────────────────────────── */\r\n.bob-num,\r\n.bob-sel {\r\n    min-width: 70px;\r\n    padding: 6px 10px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 500;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.bob-num:focus,\r\n.bob-sel:focus {\r\n    outline: none;\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bob-sel {\r\n    min-width: 160px;\r\n    cursor: pointer;\r\n}\r\n\r\n.bob-sel option {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-suffix {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    color: var(--seed-text-mute);\r\n    margin-left: -4px;\r\n}\r\n\r\n/* ─── Empty state ─────────────────────────────────────── */\r\n.bob-empty {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: var(--seed-s);\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n}\r\n\r\n.bob-empty-icon {\r\n    font-size: 52px;\r\n    opacity: 0.35;\r\n    filter: grayscale(0.6);\r\n}\r\n\r\n.bob-empty-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-empty-hint {\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-dim);\r\n    max-width: 340px;\r\n}\r\n\r\n/* ─── Footer note ─────────────────────────────────────── */\r\n.bob-footer-note {\r\n    flex-shrink: 0;\r\n    margin-top: var(--seed-s);\r\n    padding-top: var(--seed-s);\r\n    border-top: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── presets.css ─────────────────────────────────────── */\n.mp-page { display:flex; flex-direction:column; height:100%; }\r\n\r\n/* ── Topbar (mirrors chapter I) ─────────────────────────── */\r\n.mp-topbar {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding-bottom:18px; margin-bottom:22px;\r\n    border-bottom:1px solid var(--seed-border);\r\n}\r\n.mp-logo {\r\n    width:46px; height:46px; border-radius:12px;\r\n    background: linear-gradient(135deg,#1e3a5f,#0f1f38);\r\n    border:1px solid var(--seed-border-2);\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:22px; color: var(--seed-accent-lo);\r\n    box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);\r\n}\r\n.mp-title-block { flex:1; }\r\n.mp-title {\r\n    font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.4px; color:var(--seed-text);\r\n}\r\n.mp-subtitle {\r\n    font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:2px; color:var(--seed-text-mute); text-transform:uppercase; margin-top:2px;\r\n}\r\n\r\n/* ── Section label ─────────────────────────────────────── */\r\n.mp-section-label {\r\n    font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.5px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    margin-bottom:10px;\r\n}\r\n\r\n/* ── Scroll container ──────────────────────────────────── */\r\n.mp-scroll {\r\n    flex:1; overflow-y:auto; padding-right:4px;\r\n    scrollbar-width:thin; scrollbar-color:var(--seed-border-3) transparent;\r\n    display:flex; flex-direction:column; gap:10px;\r\n}\r\n.mp-scroll::-webkit-scrollbar { width:6px; }\r\n.mp-scroll::-webkit-scrollbar-thumb {\r\n    background:var(--seed-border-3); border-radius:3px;\r\n}\r\n\r\n/* ── Card ──────────────────────────────────────────────── */\r\n.mp-card {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding:14px 18px;\r\n    background: linear-gradient(180deg, var(--seed-bg-2),var(--seed-bg-3));\r\n    border:1px solid var(--seed-border); border-radius:12px;\r\n    transition:border-color .15s, background .15s;\r\n}\r\n.mp-card:hover { border-color:var(--seed-border-2); background: linear-gradient(180deg,var(--seed-bg-hover),var(--seed-bg-2)); }\r\n.mp-card.mp-disabled { opacity:.45; }\r\n\r\n/* ── Seal toggle (enable/disable) ──────────────────────── */\r\n.mp-seal {\r\n    width:20px; height:20px; border-radius:6px; flex-shrink:0;\r\n    border:1px solid var(--seed-border-2); background:#111c2d;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute); cursor:pointer;\r\n    transition:all .15s;\r\n}\r\n.mp-seal:hover { border-color:var(--seed-text-mute); }\r\n.mp-seal.on {\r\n    border-color:var(--seed-ok); background:#064e3b; color:var(--seed-ok);\r\n    box-shadow: 0 0 12px rgba(52,211,153,.15);\r\n}\r\n\r\n/* ── Name input ────────────────────────────────────────── */\r\n.mp-name {\r\n    width:90px; flex-shrink:0;\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-name:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n.mp-name::placeholder { color:var(--seed-text-faint); }\r\n\r\n/* ── Resource group ────────────────────────────────────── */\r\n.mp-res-group {\r\n    display:flex; gap:10px; flex:1; min-width:0;\r\n}\r\n.mp-res-wrap {\r\n    display:flex; flex-direction:column; gap:4px;\r\n    flex:1; min-width:0;\r\n}\r\n.mp-res-lbl {\r\n    font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.2px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    text-align:center;\r\n}\r\n.mp-res-inp {\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    min-width:0; box-sizing:border-box;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-res-inp:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n/* color accents per resource */\r\n.mp-res-wrap[data-res=\"stone\"] .mp-res-inp:focus { border-color:var(--seed-text-dim); box-shadow: 0 0 0 3px rgba(148,163,184,.15); }\r\n.mp-res-wrap[data-res=\"wood\"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }\r\n.mp-res-wrap[data-res=\"ore\"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }\r\n\r\n/* ── \"All resources\" label ─────────────────────────────── */\r\n.mp-all-lbl {\r\n    flex:1;\r\n    font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-dim);\r\n    padding:8px 12px;\r\n    background: rgba(56,189,248,.06);\r\n    border:1px dashed rgba(56,189,248,.25);\r\n    border-radius:8px;\r\n    text-align:center;\r\n}\r\n\r\n/* ── Delete button ─────────────────────────────────────── */\r\n.mp-del {\r\n    width:32px; height:32px; flex-shrink:0; cursor:pointer;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:14px; color:var(--seed-text-mute); border-radius:8px;\r\n    transition:all .15s;\r\n}\r\n.mp-del:hover { color:var(--seed-err); background: rgba(248,113,113,.1); }\r\n\r\n/* ── Add button ────────────────────────────────────────── */\r\n.mp-add-btn {\r\n    display:flex; align-items:center; justify-content:center; gap:8px;\r\n    padding:16px; margin-top:6px; cursor:pointer;\r\n    background: transparent;\r\n    border:1px dashed var(--seed-border-3); border-radius:12px;\r\n    color:var(--seed-text-dim);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.3px;\r\n    transition:all .15s;\r\n}\r\n.mp-add-btn:hover {\r\n    border-color:var(--seed-accent); color: var(--seed-accent-lo);\r\n    background: rgba(56,189,248,.06);\r\n}\r\n\r\n/* ── Footer note ──────────────────────────────────────── */\r\n.mp-footer-note {\r\n    font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute);\r\n    text-align:center;\r\n    padding:14px 0 2px;\r\n    flex-shrink:0;\r\n}\n\n/* ── tower.css ───────────────────────────────────────── */\n\r\n#am_fab,#seed_attackspam_toggle,#seed_spy_toggle,\r\n#fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,\r\n#kes-fab,#seed_CommandCenter_toggle,\r\n.tw-hide-fab{\r\n    display:none!important;\r\n}\r\n.tw-container{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    right:0;\r\n    bottom:0;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    padding-top:340px;\r\n    pointer-events:none;\r\n    z-index:50;\r\n}\r\n.tw-win{position:relative;\r\n    width:58px;\r\n    height:62px;\r\n    margin-bottom:4px;\r\n    pointer-events:auto;\r\n    cursor:default;\r\n    flex-shrink:0;\r\n}\r\n.tw-win.tw-on{\r\n    cursor:pointer;\r\n}\r\n.tw-win.tw-on:hover .tw-glow{\r\n    opacity:.7;\r\n}\r\n.tw-win.tw-on:hover .tw-lbl{\r\n    color:#ffe8b0;\r\n}\r\n.tw-win.tw-on:active{\r\n    transform:scale(.95);\r\n}\r\n.tw-svg{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    width:100%;\r\n    height:50px;\r\n    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));\r\n}\r\n.tw-glow{\r\n    position:absolute;\r\n    top:6px;\r\n    left:10px;\r\n    right:10px;\r\n    height:38px;\r\n    border-radius:50%;\r\n    background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);\r\n    opacity:.35;\r\n    pointer-events:none;\r\n    transition:opacity .25s;\r\n    animation:twGlow 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes twGlow{\r\n    0%{opacity:.28;}\r\n    50%{opacity:.42;}\r\n    100%{opacity:.32;}\r\n}\r\n.tw-ico{\r\n    position:absolute;\r\n    top:11px;\r\n    left:0;\r\n    right:0;\r\n    text-align:center;\r\n    font-size:16px;\r\n    line-height:1;\r\n    color:#fde8c0;\r\n    text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);\r\n    pointer-events:none;\r\n    z-index:2;\r\n}\r\n.tw-sill{\r\n    position:absolute;\r\n    top:48px;\r\n    left:2px;\r\n    right:2px;\r\n    height:5px;\r\n    background:linear-gradient(180deg,#908070,#68604e,#504838);\r\n    border-top:1px solid rgba(180,160,140,.35);\r\n    box-shadow:0 2px 3px rgba(0,0,0,.5);\r\n}\r\n.tw-lbl{\r\n    position:absolute;\r\n    top:54px;\r\n    left:-6px;\r\n    right:-6px;\r\n    text-align:center;\r\n    font:bold 10px/1 Georgia,serif;\r\n    color:#d4a840;\r\n    text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);\r\n    white-space:nowrap;\r\n    pointer-events:none;\r\n    transition:color .2s;\r\n}\r\n.tw-badge{\r\n    margin-top:auto;\r\n    margin-bottom:12px;\r\n    width:42px;\r\n    height:28px;\r\n    background:rgba(18,10,4,.92);\r\n    border:1.5px solid #7a5a18;\r\n    border-radius:5px;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    justify-content:center;\r\n    cursor:pointer;\r\n    pointer-events:auto;\r\n    transition:border-color .3s,box-shadow .3s;\r\n    flex-shrink:0;\r\n    box-shadow:0 2px 8px rgba(0,0,0,.6);\r\n}\r\n.tw-badge:hover{\r\n    border-color:#d4a840;\r\n    box-shadow:0 2px 14px rgba(200,160,64,.35);\r\n}\r\n.tw-badge-i{\r\n    font-size:12px;\r\n    line-height:1;\r\n}\r\n.tw-badge-t{\r\n    font:bold 5.5px/1 Georgia,serif;\r\n    color:#c8a040;\r\n    letter-spacing:.4px;\r\n    margin-top:1px;\r\n} \n\n/* ── adapters/silent-spy.css ──────────────────────────────── */\n/* src/ui/styles/adapters/silent-spy.css */\r\n#seed_spy_toggle {\r\n    position: fixed;\r\n    bottom: 80px;\r\n    right: 20px;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    padding: 10px;\r\n    border-radius: 50%;\r\n    width: 25px;\r\n    height: 25px;\r\n    text-align: center;\r\n    line-height: 25px;\r\n    font-size: 18px;\r\n    cursor: pointer;\r\n    z-index: 999998;\r\n    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);\r\n    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\r\n    user-select: none;\r\n    border: 2px solid rgba(147, 197, 253, 0.3);\r\n}\r\n\r\n#seed_spy_toggle:hover {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info-lo) 100%);\r\n    transform: scale(1.15) rotate(360deg);\r\n    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.6), 0 0 30px rgba(59, 130, 246, 0.5);\r\n}\r\n\r\n#seed_spy_toolbox {\r\n    position: fixed;\r\n    top: 100px;\r\n    right: 100px;\r\n    background: linear-gradient(135deg, var(--seed-bg) 0%, var(--seed-bg-2) 100%);\r\n    border: 2px solid var(--seed-info);\r\n    border-radius: 16px;\r\n    padding: 0;\r\n    z-index: 999999;\r\n    width: 450px;\r\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.2);\r\n    font-family: var(--seed-font);\r\n    overflow: hidden;\r\n    backdrop-filter: blur(10px);\r\n}\r\n\r\n#seed_spy_toolbox .spy_header {\r\n    cursor: move;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    padding: 16px;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-bottom: 2px solid rgba(59, 130, 246, 0.3);\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_toolbox .spy_header::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: -50%;\r\n    left: -50%;\r\n    width: 200%;\r\n    height: 200%;\r\n    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);\r\n    animation: spy_glow 3s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_glow {\r\n\r\n    0%,\r\n    100% {\r\n        transform: translate(0, 0);\r\n        opacity: 0.3;\r\n    }\r\n\r\n    50% {\r\n        transform: translate(10%, 10%);\r\n        opacity: 0.6;\r\n    }\r\n}\r\n\r\n#seed_spy_toolbox .spy_title {\r\n    font-weight: 900;\r\n    font-size: 18px;\r\n    color: #e0f2fe;\r\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);\r\n    letter-spacing: 1px;\r\n    z-index: 1;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_close {\r\n    cursor: pointer;\r\n    font-size: 24px;\r\n    color: #e0f2fe;\r\n    z-index: 1;\r\n    transition: all 0.2s;\r\n    width: 30px;\r\n    height: 30px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    border-radius: 50%;\r\n    background: rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#seed_spy_toolbox .spy_close:hover {\r\n    background: rgba(239, 68, 68, 0.3);\r\n    transform: rotate(90deg);\r\n}\r\n\r\n#seed_spy_toolbox .spy_content {\r\n    padding: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_hint {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 16px;\r\n    padding: 12px;\r\n    background: rgba(59, 130, 246, 0.1);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: 4px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section {\r\n    margin-bottom: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section_title {\r\n    font-weight: 700;\r\n    color: #93c5fd;\r\n    margin-bottom: 10px;\r\n    font-size: 14px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"] {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    color: #e0f2fe;\r\n    font-size: 14px;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"]:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 12px;\r\n    color: #e0f2fe;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 13px;\r\n    resize: vertical;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox textarea:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea::placeholder {\r\n    color: #64748b;\r\n}\r\n\r\n#seed_spy_toolbox button {\r\n    border-radius: 8px;\r\n    font-weight: 700;\r\n    transition: all 0.2s;\r\n    cursor: pointer;\r\n    border: 1px solid;\r\n    padding: 12px 16px;\r\n    font-size: 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.5px;\r\n}\r\n\r\n#seed_spy_toolbox button:hover:not(:disabled) {\r\n    transform: translateY(-2px);\r\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n#seed_spy_toolbox button:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.spy_progress_container {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border-radius: 12px;\r\n    padding: 16px;\r\n    margin-bottom: 20px;\r\n    border: 1px solid rgba(59, 130, 246, 0.3);\r\n}\r\n\r\n.spy_progress_text {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n    text-align: center;\r\n    font-weight: 600;\r\n}\r\n\r\n.spy_progress_bar_outer {\r\n    background: rgba(15, 23, 42, 0.5);\r\n    border-radius: 999px;\r\n    height: 8px;\r\n    overflow: hidden;\r\n    position: relative;\r\n}\r\n\r\n#seed_spy_progress_bar {\r\n    width: 0%;\r\n    height: 100%;\r\n    background: linear-gradient(90deg, var(--seed-info) 0%, var(--seed-info-lo) 100%);\r\n    transition: width 0.3s ease;\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_progress_bar::after {\r\n    content: '';\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);\r\n    animation: spy_shimmer 1.5s infinite;\r\n}\r\n\r\n@keyframes spy_shimmer {\r\n    0% {\r\n        transform: translateX(-100%);\r\n    }\r\n\r\n    100% {\r\n        transform: translateX(100%);\r\n    }\r\n}\r\n\r\n#seed_spy_status {\r\n    margin-bottom: 16px;\r\n    text-align: center;\r\n    font-style: italic;\r\n    min-height: 20px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n}\r\n\r\n.spy_button_container {\r\n    display: flex;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_start_btn {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    border-color: var(--seed-info-lo);\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_start_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, #2563eb 100%);\r\n}\r\n\r\n#seed_spy_pause_btn {\r\n    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);\r\n    color: #78350f;\r\n    border-color: #fcd34d;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_pause_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);\r\n}\r\n\r\n#seed_spy_stop_btn {\r\n    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);\r\n    color: #fef2f2;\r\n    border-color: #f87171;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_stop_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\r\n}\r\n\r\n.spy_emoji {\r\n    font-size: 20px;\r\n    animation: spy_pulse 2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_pulse {\r\n\r\n    0%,\r\n    100% {\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n.spy_filter_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.spy_filter_row input {\r\n    width: 80px;\r\n}\r\n\r\n#seed_spy_filter_label {\r\n    font-size: 12px;\r\n    opacity: 0.85;\r\n    white-space: nowrap;\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow {\r\n    box-shadow: 0 0 20px #22c55e, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow-red {\r\n    box-shadow: 0 0 18px #ff4444, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n.spy_burst_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.spy_burst_row input[type=\"number\"] {\r\n    width: 70px;\r\n}\r\n\r\n.spy_burst_row input[type=\"checkbox\"] {\r\n    width: auto;\r\n    margin: 0;\r\n}\n\n/* ── adapters/attack-planner.css ──────────────────────────── */\n/* src/ui/styles/adapters/attack-planner.css */\r\n\r\n#seed_ap2_panel.seed-ap-visible {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n#seed_ap2_panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    min-width: 320px;\r\n    min-height: 220px;\r\n    width: 430px;\r\n    height: 520px;\r\n    resize: both;\r\n    overflow: hidden;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n#seed_ap2_panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.ap2-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: var(--seed-text-mute);\r\n    padding: 0 var(--seed-s-xs);\r\n    line-height: 1;\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-close:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-tabs {\r\n    display: flex;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n    background: var(--seed-bg-2);\r\n    padding: 0 var(--seed-s-sm);\r\n    gap: 2px;\r\n}\r\n\r\n.ap2-tab {\r\n    flex: 1;\r\n    padding: 9px 0;\r\n    text-align: center;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-dim);\r\n    border-bottom: 2px solid transparent;\r\n    transition: all var(--seed-t-fast);\r\n    user-select: none;\r\n}\r\n\r\n.ap2-tab:hover {\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.ap2-tab.active {\r\n    color: var(--seed-accent-lo);\r\n    border-bottom-color: var(--seed-accent);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.ap2-body {\r\n    display: flex;\r\n    flex-direction: column;\r\n    height: calc(100% - 68px);\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-pane {\r\n    display: none;\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ap2-pane.active {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-track {\r\n    background: transparent;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n.ap2-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-input,\r\n.ap2-select,\r\n.ap2-ta {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 6px 9px;\r\n    font-size: var(--seed-fs-md);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-input:focus,\r\n.ap2-select:focus,\r\n.ap2-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-ta {\r\n    width: 100%;\r\n    min-height: 120px;\r\n    resize: vertical;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n}\r\n\r\n.ap2-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 7px 12px;\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.ap2-btn.primary {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.ap2-btn.primary:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: #ffffff;\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-btn.danger {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-btn.danger:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ap2-units {\r\n    display: grid;\r\n    grid-template-columns: repeat(6, 1fr);\r\n    gap: var(--seed-s-xs);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.ap2-unit-cell {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 2px;\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-unit-cell .ap2-ulbl {\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.02em;\r\n    text-align: center;\r\n    line-height: 1.1;\r\n}\r\n\r\n.ap2-unit-cell .ap2-input {\r\n    width: 100%;\r\n    text-align: center;\r\n    padding: 3px;\r\n    font-size: var(--seed-fs-base);\r\n    min-width: 0;\r\n}\r\n\r\n.ap2-arrival {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ap2-arrival .ap2-input {\r\n    width: 36px;\r\n    text-align: center;\r\n    padding: 4px;\r\n}\r\n\r\n.ap2-arrival .ap2-input.yr {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-arrival span {\r\n    color: var(--seed-text-mute);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ap2-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.ap2-slider-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-slider-row .ap2-lbl {\r\n    min-width: 68px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-slider-row input[type=range] {\r\n    flex: 1;\r\n    cursor: pointer;\r\n    accent-color: var(--seed-accent);\r\n    height: 16px;\r\n}\r\n\r\n.ap2-slider-val {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-family: var(--seed-font-mono);\r\n    min-width: 48px;\r\n    text-align: right;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n#seed_ap2_log {\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-sm);\r\n    line-height: 1.4;\r\n    min-height: 0;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n#seed_ap2_log .log-line {\r\n    padding: 3px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    color: var(--seed-log-text);\r\n}\r\n\r\n#seed_ap2_log .log-ts {\r\n    opacity: 0.4;\r\n    font-size: 10px;\r\n    margin-right: 5px;\r\n    color: var(--seed-log-ts-2);\r\n}\r\n\r\n#seed_ap2_log .log-err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-hl-row {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-swatch {\r\n    width: 20px;\r\n    height: 20px;\r\n    border-radius: var(--seed-r-xs);\r\n    cursor: pointer;\r\n    flex-shrink: 0;\r\n    border: 2px solid var(--seed-border-3);\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-swatch:hover,\r\n.ap2-swatch.sel {\r\n    border-color: var(--seed-text);\r\n}\r\n\r\n.ap2-hl-del {\r\n    cursor: pointer;\r\n    color: var(--seed-err);\r\n    font-size: 14px;\r\n    font-weight: var(--seed-fw-bold);\r\n    padding: 0 3px;\r\n}\r\n\r\n.ap2-hl-del:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-palette {\r\n    display: flex;\r\n    gap: 3px;\r\n    flex-wrap: wrap;\r\n    margin: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-multibox {\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    max-height: 200px;\r\n    overflow: auto;\r\n    display: none;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-multibox label {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    font-size: var(--seed-fs-base);\r\n    padding: 3px 0;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ap2-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-status.ok {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ap2-empty {\r\n    color: var(--seed-text-mute);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-base);\r\n    padding: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-xs);\r\n    font-style: italic;\r\n}\r\n\r\n.ap2-autoref {\r\n    padding: 7px 12px;\r\n    text-align: center;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-dim);\r\n    transition: all var(--seed-t-fast);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-autoref.on {\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n}\r\n\r\n.ap2-cleaner-info {\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text-2);\r\n    line-height: 1.5;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-cleaner-count {\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-accent-lo);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n/* Layout helpers */\r\n.ap2-count {\r\n    font-size: var(--seed-fs-xs);\r\n    opacity: 0.6;\r\n}\r\n\r\n.ap2-lbl.is-tiny {\r\n    min-width: 10px;\r\n}\r\n\r\n.ap2-input.is-coord {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-num-sm {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-hl-new {\r\n    width: 70px;\r\n}\r\n\r\n.ap2-input.is-hl-row {\r\n    width: 60px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-tiny {\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-right {\r\n    margin-left: auto;\r\n}\r\n\r\n.ap2-btn.is-full-lg {\r\n    width: 100%;\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-select.is-full {\r\n    width: 100%;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.ap2-select.is-md {\r\n    min-width: 80px;\r\n}\r\n\r\n.ap2-row.is-top {\r\n    align-items: flex-start;\r\n}\r\n\r\n.ap2-row.is-actions {\r\n    gap: 4px;\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-tight {\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.ap2-row.is-mt-sm {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-mt-xs {\r\n    margin-top: 3px;\r\n}\r\n\r\n.ap2-radio-label {\r\n    font-size: var(--seed-fs-xs);\r\n    cursor: pointer;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-kata-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    border-left: 1px solid var(--seed-border-2);\r\n    padding-left: 6px;\r\n    margin-left: 2px;\r\n}\r\n\r\n.ap2-kata-label {\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n}\r\n\r\n.ap2-kata-check {\r\n    margin: 0 4px 0 0;\r\n}\r\n\r\n.ap2-select.is-disabled {\r\n    opacity: 0.4;\r\n    pointer-events: none;\r\n}\r\n\r\n.ap2-progtxt {\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.ap2-log-wrap {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-status.is-mt-md {\r\n    margin-top: 8px;\r\n}\n\n/* ── adapters/battle-mode.css ─────────────────────────────── */\n/* src/ui/styles/adapters/battle-mode.css */\r\n\r\n#seed-bm-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    width: 380px;\r\n    min-height: 180px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    right: 60px;\r\n    top: 100px;\r\n}\r\n\r\n#seed-bm-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bm-row.is-actions {\r\n    gap: var(--seed-s-sm);\r\n}\r\n\r\n.bm-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-danger-deep), var(--seed-danger));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n}\r\n\r\n.bm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.bm-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    padding: 0 var(--seed-s-xs);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.bm-close:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.bm-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.bm-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n}\r\n\r\n.bm-input {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 7px 10px;\r\n    font-size: var(--seed-fs-md);\r\n    flex: 1;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-input:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bm-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 8px 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.03em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.bm-btn.danger {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-btn.danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n}\r\n\r\n.bm-btn.armed {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-btn.armed:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.bm-toggle-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    border-radius: var(--seed-r-sm);\r\n    border: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.bm-toggle-wrap.on {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n}\r\n\r\n.bm-toggle-wrap.off {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.bm-toggle-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    flex: 1;\r\n}\r\n\r\n.bm-toggle-label.on {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-toggle-label.off {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.bm-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-danger-deep), var(--seed-danger-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.bm-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bm-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.bm-log {\r\n    max-height: 100px;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n    margin-top: var(--seed-s-sm);\r\n    color: var(--seed-log-text);\r\n    line-height: 1.4;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.bm-log-line {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n}\r\n\r\n.bm-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-sm);\r\n    font-style: italic;\r\n    line-height: 1.4;\r\n}\n\n/* ── adapters/auto-rename-attacks.css ─────────────────────── */\n/* src/ui/styles/adapters/auto-rename-attacks.css */\r\n\r\n#ara_panel {\r\n    position: fixed;\r\n    left: 58px;\r\n    top: 165px;\r\n    z-index: var(--seed-z-panel);\r\n    width: 380px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    display: none;\r\n}\r\n\r\n.ara-bar {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg) var(--seed-r-lg) 0 0;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    user-select: none;\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ara-x {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    padding: 0 4px;\r\n    color: var(--seed-text-mute);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ara-x:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ara-info {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-info-bg);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: var(--seed-r-sm);\r\n    line-height: 1.5;\r\n}\r\n\r\n.ara-msg {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-log-bg-2);\r\n    border-radius: var(--seed-r-sm);\r\n    min-height: 16px;\r\n    line-height: 1.4;\r\n    word-break: break-word;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-btns {\r\n    display: flex;\r\n    gap: 6px;\r\n    margin-bottom: var(--seed-s-sm);\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ara-b {\r\n    padding: 7px 12px;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ara-bg {\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ara-bg:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.ara-by {\r\n    background: var(--seed-warn-bg);\r\n    border: 1px solid var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n.ara-by:hover {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\r\n\r\n.ara-br {\r\n    background: var(--seed-info-bg);\r\n    border: 1px solid var(--seed-info-brd);\r\n    color: var(--seed-info-lo);\r\n}\r\n\r\n.ara-br:hover {\r\n    background: var(--seed-info-bg-2);\r\n    border-color: var(--seed-info);\r\n    color: #ffffff;\r\n}\r\n\r\n.ara-bw {\r\n    background: var(--seed-err-bg);\r\n    border: 1px solid var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-bw:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ara-log-label {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-mute);\r\n    margin-bottom: var(--seed-s-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ara-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-lrow {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-log-text);\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n}\r\n\r\n.ara-lrow:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.ara-lts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: 5px;\r\n}\r\n\r\n.ara-empty-log {\r\n    color: var(--seed-text-mute);\r\n    text-align: left;\r\n    font-style: italic;\r\n}\n\n/* ── adapters/full-army-calc.css ──────────────────────────── */\n/* src/ui/styles/adapters/full-army-calc.css */\r\n\r\n#army-calculator-wrapper {\r\n    position: fixed;\r\n    top: 15px;\r\n    right: 25px;\r\n    z-index: 10000;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: flex-end;\r\n    pointer-events: none;\r\n}\r\n\r\n#army-points-calculator {\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-surface);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    width: 260px;\r\n    border-radius: var(--seed-r-lg);\r\n    user-select: none;\r\n    pointer-events: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ka-header-bar {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    padding: var(--seed-s-sm);\r\n    cursor: move;\r\n}\r\n\r\n.ka-header-bar:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.ka-title {\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text);\r\n    letter-spacing: 0.06em;\r\n    flex: 1;\r\n    text-align: center;\r\n    pointer-events: none;\r\n    font-size: var(--seed-fs-sm);\r\n    text-transform: uppercase;\r\n}\r\n\r\n.ka-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 3px 10px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ka-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ka-btn-reset:hover {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ka-btn-close:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-section {\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.acc-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.acc-header {\r\n    background: var(--seed-bg-2);\r\n    padding: 8px 12px;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    align-items: center;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.acc-header:hover {\r\n    background: var(--seed-bg-hover);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-icon {\r\n    display: inline-block;\r\n    width: 15px;\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.acc-body {\r\n    background: var(--seed-bg);\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n#army-points-calculator table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#army-points-calculator th {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-accent-lo);\r\n    padding: 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n}\r\n\r\n#army-points-calculator td {\r\n    padding: 3px 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    color: var(--seed-text-2);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"] {\r\n    padding: 3px 4px;\r\n    text-align: right;\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    border-radius: var(--seed-r-xs);\r\n    box-sizing: border-box;\r\n    width: 65px;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 2px var(--seed-accent-glow);\r\n}\r\n\r\n.unit-icon-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 2px;\r\n    width: 24px;\r\n    background: var(--seed-bg-2);\r\n    border: none;\r\n    margin: 0 auto;\r\n}\r\n\r\n.unit-icon-cell img {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n.total-row td {\r\n    font-weight: var(--seed-fw-bold);\r\n    background: var(--seed-bg-3);\r\n    color: var(--seed-accent-lo);\r\n    border-top: 2px solid var(--seed-accent-brd);\r\n}\r\n\r\n.custom-legend-box {\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    background: var(--seed-bg-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.legend-item {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: 3px;\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n#dyn-copy-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 2px 8px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    border-radius: var(--seed-r-sm);\r\n    margin-right: 5px;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#dyn-copy-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* Layout helpers */\r\n#army-points-calculator th.col-icon {\r\n    width: 25px;\r\n}\r\n\r\n#army-points-calculator td.cell-left {\r\n    text-align: left;\r\n}\r\n\r\n#army-points-calculator td.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n#army-points-calculator td.cell-right {\r\n    text-align: right;\r\n}\r\n\r\n#army-points-calculator th.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n.dyn-controls-row {\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.dyn-wall-icon {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n#dyn-wall-level {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    padding: 3px;\r\n    flex: 1;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    outline: none;\r\n}\r\n\r\n.dyn-monument-label {\r\n    color: var(--seed-text-2);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n#dyn-monument-toggle {\r\n    vertical-align: middle;\r\n    width: auto;\r\n}\r\n\r\n.dyn-bonus-display {\r\n    text-align: center;\r\n    color: var(--seed-accent-lo);\r\n    font-size: var(--seed-fs-xs);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    padding: 4px;\r\n    margin-bottom: var(--seed-s-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\n\n/* ── adapters/attacks-flag-banner.css ─────────────────────── */\n/* src/ui/styles/adapters/attacks-flag-banner.css */\r\n\r\n#kes_attacks_wrapper {\r\n    margin: 0;\r\n}\r\n\r\n#kes_attacks_header_table,\r\n#kes_attacks_table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#kes_attacks_header_table th,\r\n#kes_attacks_header_table td,\r\n#kes_attacks_table th,\r\n#kes_attacks_table td {\r\n    padding: 4px 8px;\r\n    font-size: 11px;\r\n    vertical-align: middle;\r\n}\r\n\r\n#kes_attacks_count {\r\n    font-size: 24px;\r\n    font-weight: bold;\r\n}\r\n\r\n.kes-filter-section {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 6px;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-filter-section input[type=\"text\"] {\r\n    width: 100px;\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes-filter-section label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-top-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 15px;\r\n    justify-content: flex-end;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-top-controls label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n    white-space: nowrap;\r\n}\r\n\r\n.kes-btn-small {\r\n    padding: 3px 10px;\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-unit-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n    vertical-align: middle;\r\n    margin-right: 4px;\r\n}\r\n\r\n.kes-attack-link {\r\n    text-decoration: none;\r\n    font-weight: bold;\r\n    font-size: 11px;\r\n}\r\n\r\n.kes-attack-link:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\ntr.kes-snob-row {\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\ntr.kes-snob-row:hover {\r\n    background: var(--seed-err-bg-2);\r\n}\r\n\r\ntr.kes-swapped-row td {\r\n    box-shadow: inset 0 0 0 2px var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:first-child {\r\n    box-shadow: inset 2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:last-child {\r\n    box-shadow: inset -2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\n.kes-swap-warning {\r\n    display: inline-block;\r\n    margin-right: 3px;\r\n    color: var(--seed-warn-3);\r\n    font-weight: bold;\r\n    cursor: help;\r\n}\r\n\r\n.kes-time-green {\r\n    background-color: rgba(144, 238, 144, 0.5);\r\n}\r\n\r\n.kes-time-yellow {\r\n    background-color: rgba(255, 255, 150, 0.6);\r\n}\r\n\r\n.kes-time-red {\r\n    background-color: rgba(255, 160, 160, 0.6);\r\n}\r\n\r\n#kes_loading_indicator {\r\n    padding: 20px;\r\n    text-align: center;\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_attacks_hoverbox {\r\n    position: fixed;\r\n    top: 56px;\r\n    right: 10px;\r\n    z-index: 999999;\r\n    width: 360px;\r\n    max-width: 40vw;\r\n    background: var(--seed-bg-overlay);\r\n    color: #fff;\r\n    border: 1px solid rgba(255, 255, 255, 0.2);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    font: var(--seed-fs-sm)/1.4 var(--seed-font);\r\n    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);\r\n    display: none;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes_attacks_hoverbox b {\r\n    font-weight: 900;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-dim {\r\n    opacity: 0.7;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep {\r\n    height: 1px;\r\n    background: rgba(255, 255, 255, 0.15);\r\n    margin: 6px 0;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-mono {\r\n    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-warn {\r\n    color: var(--seed-warn);\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_origins_overlay,\r\n#kes_extract_overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    background: rgba(0, 0, 0, 0.5);\r\n    z-index: 999998;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal,\r\n#kes_extract_modal {\r\n    position: fixed;\r\n    top: 50%;\r\n    left: 50%;\r\n    transform: translate(-50%, -50%);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: 6px;\r\n    padding: 15px;\r\n    z-index: 999999;\r\n    width: 350px;\r\n    max-width: 90vw;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal h3,\r\n#kes_extract_modal h3 {\r\n    margin: 0 0 10px 0;\r\n    font-size: 14px;\r\n}\r\n\r\n#kes_origins_modal textarea,\r\n#kes_extract_modal textarea {\r\n    width: 100%;\r\n    height: 120px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    resize: vertical;\r\n    box-sizing: border-box;\r\n}\r\n\r\n#kes_origins_modal .kes-modal-hint,\r\n#kes_extract_modal .kes-modal-hint {\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    margin: 5px 0 10px 0;\r\n}\r\n\r\n#kes_origins_modal button,\r\n#kes_extract_modal button {\r\n    margin-right: 8px;\r\n    padding: 5px 12px;\r\n    cursor: pointer;\r\n}\r\n\r\n#kes_attacks_footer {\r\n    padding: 6px 10px;\r\n    font-size: 11px;\r\n}\r\n\r\n#kes_attacks_footer span.kes-link {\r\n    cursor: pointer;\r\n    font-weight: bold;\r\n    text-decoration: underline;\r\n}\r\n\r\n/* ─── Header table alignment ──────────────────────────── */\r\n#kes_attacks_header_table th {\r\n    text-align: center;\r\n}\r\n\r\n#kes_attacks_header_table td {\r\n    vertical-align: middle;\r\n}\r\n\r\n/* ─── Scroll container ────────────────────────────────── */\r\n#kes_scroll_container {\r\n    max-height: 600px;\r\n    overflow-y: auto;\r\n    position: relative;\r\n}\r\n\r\n/* ─── Spacer (positioning only; height is set from JS) ── */\r\n#kes_scroll_spacer {\r\n    width: 1px;\r\n    height: 0;\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Main table relative positioning ─────────────────── */\r\n#kes_attacks_table {\r\n    position: relative;\r\n}\r\n\r\n/* ─── Select-all column width ─────────────────────────── */\r\n#kes_attacks_tbody>tr>th:first-child {\r\n    width: 25px;\r\n}\r\n\r\n/* ─── Hover box tiny text + top spacing ───────────────── */\r\n#kes_attacks_hoverbox .kes-dim-sm {\r\n    opacity: 0.7;\r\n    font-size: 10px;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep-top {\r\n    margin-top: 4px;\r\n}\r\n\r\n/* ─── Modal tweaks not covered by the shared rule ─────── */\r\n#kes_origins_modal .kes-btn-clear {\r\n    float: right;\r\n    background: var(--seed-err-bg-2);\r\n    color: var(--seed-err-lo);\r\n    border: 1px solid var(--seed-err-brd);\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n#kes_extract_modal textarea {\r\n    height: 200px;\r\n}\n\n/* ── adapters/market.css ──────────────────────────────────── */\n/* src/ui/styles/adapters/market.css */\r\n.kes_mark_wrap {\r\n    margin-top: 6px;\r\n}\r\n\r\n.kes_mark_btn {\r\n    cursor: pointer;\r\n    text-decoration: none !important;\r\n    font-weight: normal !important;\r\n    margin-right: 10px;\r\n    white-space: nowrap;\r\n    color: inherit;\r\n}\r\n\r\n.kes_mark_btn:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_btn.kes_active {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_row td {\r\n    padding: 6px;\r\n}\r\n\r\n#kes-fav-target-select {\r\n    margin-left: 8px;\r\n    min-width: 140px;\r\n}\n\n/* ── adapters/overview-production.css ─────────────────────── */\n/* src/ui/styles/adapters/overview-production.css */\r\n\r\n.seed-res-1 {\r\n    background: var(--seed-res-hl-1) !important;\r\n}\r\n\r\n.seed-res-2 {\r\n    background: var(--seed-res-hl-2) !important;\r\n}\r\n\r\n.seed-res-3 {\r\n    background: var(--seed-res-hl-3) !important;\r\n    font-weight: bold;\r\n}\r\n\r\n.seed-res-4 {\r\n    background: var(--seed-res-hl-4) !important;\r\n    font-weight: bold;\r\n    animation: seed-res-pulse-bg 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-res-pulse-bg {\r\n    0% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n\r\n    50% {\r\n        background: var(--seed-res-hl-4-dim);\r\n    }\r\n\r\n    100% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n}\n\n/* ── adapters/troop-points.css ────────────────────────────── */\n/* src/ui/styles/adapters/troop-points.css */\r\n.kes_progressOuter {\r\n    border: 1px solid var(--seed-accent-brd);\r\n    overflow: hidden;\r\n    width: 120px;\r\n    height: 10px;\r\n    background: var(--seed-accent-brd);\r\n    display: inline-block;\r\n    vertical-align: middle;\r\n    margin-left: 8px;\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n.kes_progressInner {\r\n    width: 0;\r\n    height: 10px;\r\n    background: var(--seed-accent-lo);\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.kes_tp_wrap {\r\n    margin-top: 10px;\r\n}\r\n\r\n.kes_tp_table td,\r\n.kes_tp_table th {\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes_tp_btnlike {\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.kes_tp_cancel {\r\n    margin-left: 10px;\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.kes_bbcode_box {\r\n    width: 98%;\r\n    height: 260px;\r\n    margin-top: 6px;\r\n    display: none;\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: 8px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n    resize: vertical;\r\n}\r\n\r\n/* ─── Progress row cells ─────────────────────────────────── */\r\n.kes_tp_cell-nowrap {\r\n    white-space: nowrap;\r\n}\r\n\r\n/* ─── Cancel link in \"pending\" state ─────────────────────── */\r\n.kes_tp_cancel.is-pending {\r\n    pointer-events: none;\r\n    opacity: 0.7;\r\n}\r\n\r\n/* ─── Alliance results table ─────────────────────────────── */\r\n.kes_tp_table.is-full {\r\n    width: 100%;\r\n}\n\n/* ── adapters/settlement-navigator.css ────────────────────── */\n/* src/ui/styles/adapters/settlement-navigator.css */\r\n\r\n#seed-nav-corridor {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s-sm);\r\n    margin: var(--seed-s-sm) auto;\r\n    padding: 0;\r\n    max-width: 820px;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.snc-door {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 7px 16px;\r\n    border: 1px solid var(--seed-border-5);\r\n    border-radius: var(--seed-r);\r\n    text-decoration: none;\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n    min-width: 120px;\r\n    box-shadow:\r\n        0 2px 8px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.snc-door:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-danger);\r\n    box-shadow:\r\n        0 4px 14px rgba(0, 0, 0, 0.45),\r\n        0 0 0 3px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n    transform: translateY(-1px);\r\n}\r\n\r\n.snc-door:active {\r\n    transform: translateY(0);\r\n    box-shadow:\r\n        0 1px 4px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.snc-prev {\r\n    justify-content: flex-start;\r\n}\r\n\r\n.snc-next {\r\n    justify-content: flex-end;\r\n}\r\n\r\n.snc-arrow {\r\n    font-size: 14px;\r\n    color: var(--seed-accent-lo);\r\n    /* ← brighter cyan */\r\n    line-height: 1;\r\n    font-weight: var(--seed-fw-bold);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.snc-door:hover .snc-arrow {\r\n    transform: scale(1.25);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.snc-label {\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    max-width: 180px;\r\n}\r\n\r\n.snc-current {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 4px 12px;\r\n    background: rgba(15, 22, 36, 0.7);\r\n    /* ← subtle dark chip */\r\n    border-radius: var(--seed-r-pill);\r\n    backdrop-filter: blur(4px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n}\r\n\r\n.snc-pos {\r\n    color: var(--seed-text-2);\r\n}\n\n/* ── adapters/message-center-pro.css ──────────────────────── */\n/* src/ui/styles/adapters/message-center-pro.css */\r\n\r\n#msg_pro_bar {\r\n    width: 100%;\r\n    max-width: 100%;\r\n    box-sizing: border-box;\r\n    margin: 2px auto;\r\n    padding: var(--seed-s-sm);\r\n    background-image: url(img/layout/lay_content_bg.png);\r\n}\r\n\r\n.mc-nav-disabled {\r\n    opacity: 0.45;\r\n    pointer-events: none;\r\n    text-decoration: none !important;\r\n}\r\n\r\n.mc-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 5px;\r\n    align-items: center;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mc-row:last-child {\r\n    margin-bottom: 0;\r\n    padding-top: 7px;\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.mc-btn {\r\n    min-width: 60px;\r\n    height: 28px;\r\n    padding: 0 12px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.mc-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.mc-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.mc-green {\r\n    border-bottom: 3px solid var(--seed-ok);\r\n}\r\n\r\n.mc-yellow {\r\n    border-bottom: 3px solid var(--seed-warn);\r\n}\r\n\r\n.mc-blue {\r\n    border-bottom: 3px solid var(--seed-info);\r\n}\r\n\r\n.mc-red {\r\n    border-bottom: 3px solid var(--seed-err);\r\n}\r\n\r\n.mc-orange {\r\n    border-bottom: 3px solid var(--seed-warn-2);\r\n}\r\n\r\n.mc-purple {\r\n    border-bottom: 3px solid var(--seed-tag-purple);\r\n}\r\n\r\n.mc-gold {\r\n    border-bottom: 3px solid var(--seed-gold);\r\n}\r\n\r\n.mc-gray {\r\n    border-bottom: 3px solid var(--seed-text-mute);\r\n}\r\n\r\n.mc-danger {\r\n    background: var(--seed-danger-bg);\r\n    color: #fef2f2;\r\n    border-color: var(--seed-danger-brd);\r\n    min-width: 80px;\r\n}\r\n\r\n.mc-danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger);\r\n}\n\n/* ── adapters/bob-the-builder.css ─────────────────────────── */\n/* src/ui/styles/adapters/bob-the-builder.css */\r\n/* ingame */\r\n.bob-icon,\r\n.bob-icon-link {\r\n    font-size: 16px;\r\n    line-height: 16px;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 20px;\r\n    height: 20px;\r\n    margin: 0;\r\n    color: #2a2a2a;\r\n    opacity: 0.85;\r\n    transition: opacity 0.15s ease, color 0.15s ease;\r\n    text-decoration: none;\r\n}\r\n\r\n.bob-icon-repeat-active {\r\n    background-color: #d4edda;\r\n    border-radius: 4px;\r\n    padding: 0 2px;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bob-icon:hover,\r\n.bob-icon-link:hover {\r\n    opacity: 1;\r\n}\r\n\r\n.bob-icon-group {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 2px;\r\n}\r\n\r\n.bob-icon-group>* {\r\n    flex: 1 1 0;\r\n    display: flex;\r\n    justify-content: center;\r\n    align-items: center;\r\n    min-width: 0;\r\n}\r\n\r\n.bob-icon-worker {\r\n    background: #ffe066 !important;\r\n    border-radius: 4px;\r\n    padding: 0 3px;\r\n}\r\n\r\n.bob-pill {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 20px;\r\n    height: 20px;\r\n    padding: 0 5px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    line-height: 1;\r\n    color: #2a2a2a;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all 0.15s ease;\r\n    box-sizing: border-box;\r\n    vertical-align: middle;\r\n}\r\n\r\n.bob-pill.lock-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.lock-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.lock-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.bob-pill.repeat-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.repeat-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"] {\r\n    background: linear-gradient(135deg, #f9d423, #f4a460) !important;\r\n    border-radius: 6px !important;\r\n    border: 1px solid #c98c3a !important;\r\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\r\n    font-weight: bold;\r\n    color: #4a2f0a;\r\n    transition: transform 0.1s, box-shadow 0.2s;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"]:hover {\r\n    transform: scale(1.02);\r\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\r\n}\n\n/* ── adapters/barracks-research.css ───────────────────────── */\n/* src/ui/styles/adapters/barracks-research.css */\r\n\r\n#seed-research-all-btn {\r\n    display: block;\r\n    margin: 0 0 var(--seed-s-sm);\r\n    padding: 10px 18px;\r\n    background: var(--seed-danger-bg);\r\n    border: 1px solid var(--seed-danger-brd);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-err-lo);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    text-align: center;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed-research-all-btn:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px var(--seed-danger-bg);\r\n}\r\n\r\n#seed-research-all-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n#seed-research-all-btn:disabled,\r\n#seed-research-all-btn[disabled] {\r\n    cursor: not-allowed;\r\n    opacity: 0.85;\r\n}\r\n\r\n/* Layout variants */\r\n#seed-research-all-btn[data-layout=\"modern\"] {\r\n    width: 100%;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicBox\"] {\r\n    width: calc(100% - 2px);\r\n    padding: 10px 14px;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicTable\"] {\r\n    display: inline-block;\r\n    padding: 10px 24px;\r\n}\r\n\r\n/* State variants */\r\n#seed-research-all-btn[data-state=\"running\"] {\r\n    background: var(--seed-warn-bg);\r\n    border-color: var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"done\"] {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    cursor: default;\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"partial\"] {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\n\n/* ── adapters/quick-notes-village.css ─────────────────────── */\n/* src/ui/styles/adapters/quick-notes-village.css */\r\n.seed-note-cell {\r\n    padding: 0 !important;\r\n    margin: 0 !important;\r\n    background: transparent !important;\r\n    border: none !important;\r\n}\r\n\r\n#seed-note-village-box {\r\n    margin: var(--seed-s-sm) 0;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    clear: both;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.seed-note-header {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border: 1px solid var(--seed-border-3);\r\n    border-bottom: none;\r\n    padding: 6px 10px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-radius: var(--seed-r-sm) var(--seed-r-sm) 0 0;\r\n}\r\n\r\n.seed-note-header:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.seed-note-body {\r\n    border: 1px solid var(--seed-border-3);\r\n    border-top: none;\r\n    background: var(--seed-bg-2);\r\n    padding: var(--seed-s-sm) var(--seed-s-sm) var(--seed-s);\r\n    border-radius: 0 0 var(--seed-r-sm) var(--seed-r-sm);\r\n}\r\n\r\n.seed-note-block {\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.seed-note-block:last-child {\r\n    margin-bottom: 0;\r\n}\r\n\r\n.seed-note-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    margin-bottom: 4px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.seed-note-wrap {\r\n    position: relative;\r\n}\r\n\r\n.seed-note-ta {\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    padding: 8px 10px 20px;\r\n    resize: vertical;\r\n    outline: none;\r\n    display: block;\r\n    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);\r\n    transition: all var(--seed-t-fast);\r\n    line-height: 1.4;\r\n}\r\n\r\n.seed-note-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    background: var(--seed-bg-input);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.seed-note-counter {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    right: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-text-faint);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.seed-note-saved {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    left: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-ok);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font);\r\n    opacity: 0;\r\n    transition: opacity 0.3s;\r\n}\r\n\r\n.seed-note-saved.show {\r\n    opacity: 1;\r\n}\r\n\r\n.seed-note-divider {\r\n    border: none;\r\n    border-top: 1px solid var(--seed-border-2);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.seed-note-chevron {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n}\n\n/* ── adapters/quick-notes-map.css ─────────────────────────── */\n/* src/ui/styles/adapters/quick-notes-map.css */\r\n.seed-note-chip {\r\n    position: absolute;\r\n    bottom: 1px;\r\n    left: 1px;\r\n    font-size: 7px;\r\n    line-height: 1;\r\n    padding: 1px 3px;\r\n    border-radius: 3px;\r\n    background: var(--seed-bg-chip);\r\n    color: var(--seed-accent-lo);\r\n    z-index: 19;\r\n    pointer-events: none;\r\n    white-space: nowrap;\r\n    max-width: 52px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-medium);\r\n}\n\n/* ── adapters/intel-system.css ────────────────────────────── */\n/* src/ui/styles/adapters/intel-system.css */\r\n\r\n.seed-tag-chip {\r\n    position: absolute;\r\n    top: 10px;\r\n    left: -2px;\r\n    display: flex;\r\n    align-items: center;\r\n    height: 16px;\r\n    max-width: 85px;\r\n    padding: 0 6px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 16px;\r\n    color: #ffffff;\r\n    background: var(--seed-bg-chip);\r\n    backdrop-filter: blur(5px);\r\n    border-radius: var(--seed-r-pill);\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow:\r\n        0 2px 6px rgba(0, 0, 0, 0.25),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n    cursor: pointer;\r\n    z-index: 20;\r\n    pointer-events: all;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.seed-tag-chip:hover {\r\n    transform: translateY(-1px);\r\n    background: var(--seed-bg-chip-hover);\r\n    box-shadow:\r\n        0 4px 12px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.seed-tag-chip.empty {\r\n    background: var(--seed-bg-chip-empty);\r\n    color: rgba(255, 255, 255, 0.65);\r\n}\r\n\r\n.seed-tag-chip::before {\r\n    content: none;\r\n}\r\n\r\n.seed-tag-chip:not(.empty)::before {\r\n    content: '';\r\n    width: 6px;\r\n    height: 6px;\r\n    border-radius: 50%;\r\n    margin-right: 4px;\r\n    flex-shrink: 0;\r\n    box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.seed-tag-chip.intel::before {\r\n    background: var(--seed-tag-intel);\r\n    box-shadow: 0 0 8px var(--seed-tag-intel-glow);\r\n}\r\n\r\n.seed-tag-chip.intel {\r\n    border: 1px solid rgba(34, 211, 238, 0.35);\r\n    box-shadow:\r\n        0 0 0 1px rgba(34, 211, 238, 0.15),\r\n        0 2px 8px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.enemy::before {\r\n    background: var(--seed-tag-enemy);\r\n}\r\n\r\n.seed-tag-chip.ally::before {\r\n    background: var(--seed-tag-ally);\r\n}\r\n\r\n.seed-tag-chip.neutral::before {\r\n    background: var(--seed-tag-neutral);\r\n}\r\n\r\n.seed-tag-chip.default::before {\r\n    background: var(--seed-tag-default);\r\n    opacity: 0.85;\r\n}\r\n\r\n.seed-tag-chip.orange::before {\r\n    background: var(--seed-tag-orange);\r\n}\r\n\r\n.seed-tag-chip.purple::before {\r\n    background: var(--seed-tag-purple);\r\n}\r\n\r\n.seed-tag-chip.has-intel {\r\n    border: 1px solid rgba(45, 212, 191, 0.25);\r\n    box-shadow:\r\n        0 0 0 1px rgba(45, 212, 191, 0.12),\r\n        0 2px 6px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.not-exported {\r\n    border: 1px solid rgba(250, 204, 21, 0.7) !important;\r\n    box-shadow:\r\n        0 0 0 1px rgba(250, 204, 21, 0.3),\r\n        0 2px 6px rgba(0, 0, 0, 0.3) !important;\r\n}\r\n\r\n#seed-intel-panel {\r\n    position: fixed;\r\n    z-index: 9999;\r\n    min-width: 220px;\r\n    max-width: 300px;\r\n    background: var(--seed-bg-panel-tinted);\r\n    color: #eef2f7;\r\n    border-radius: var(--seed-r-lg);\r\n    overflow: hidden;\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);\r\n    backdrop-filter: blur(12px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    pointer-events: none;\r\n}\r\n\r\n#seed-intel-panel .sip-header {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    padding: 10px 12px;\r\n    background: rgba(255, 255, 255, 0.10);\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-size: var(--seed-fs-md);\r\n}\r\n\r\n#seed-intel-panel .sip-header-name {\r\n    flex: 1;\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n#seed-intel-panel .sip-age {\r\n    font-size: var(--seed-fs-xs);\r\n    color: rgba(255, 255, 255, 0.55);\r\n}\r\n\r\n#seed-intel-panel .sip-section {\r\n    padding: 10px 12px;\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n}\r\n\r\n#seed-intel-panel .sip-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n#seed-intel-panel .sip-units-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-res-row {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell,\r\n#seed-intel-panel .sip-res-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: 3px 6px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell img,\r\n#seed-intel-panel .sip-res-cell img {\r\n    width: 20px;\r\n    height: 20px;\r\n    padding: 3px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.22);\r\n    border: 1px solid rgba(255, 255, 255, 0.12);\r\n    object-fit: contain;\r\n    object-position: center;\r\n    filter: brightness(1.35) contrast(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));\r\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-val,\r\n#seed-intel-panel .sip-res-val {\r\n    color: #f8fafc;\r\n    font-size: var(--seed-fs-base);\r\n    font-weight: var(--seed-fw-bold);\r\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);\r\n}\r\n\r\n#seed-intel-panel .sip-empty {\r\n    color: rgba(255, 255, 255, 0.5);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#seed-intel-panel .sip-export-info {\r\n    font-size: var(--seed-fs-sm);\r\n    padding: 8px 12px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    background: rgba(0, 0, 0, 0.15);\r\n}\r\n\r\n.seed-tag-input {\r\n    position: fixed;\r\n    z-index: 10000;\r\n    width: 100px;\r\n    padding: 5px 8px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: #ffffff;\r\n    background: var(--seed-bg-tag-input);\r\n    border: 1px solid var(--seed-info-brd);\r\n    border-radius: var(--seed-r-sm);\r\n    outline: none;\r\n    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\r\n\r\n.seed-tag-input:focus {\r\n    border-color: var(--seed-info);\r\n    box-shadow:\r\n        0 0 0 2px var(--seed-info-glow),\r\n        0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\n\n/* ── adapters/arrival-time.css ────────────────────────────── */\n/* src/ui/styles/adapters/arrival-time.css */\r\n\r\n/* NO CSS FOR RHIS */";
+    window.__SEED_CSS_ADAPTERS__ = {};
 
 
     // ════════════════════════════════════════════════════════════
@@ -28,6 +28,7 @@
 // packages/core/src/seed.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/seed.js
     (function () {
       "use strict";
       const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -67,6 +68,7 @@
 // packages/core/src/semaphore.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/semaphore.js
     (function () {
       "use strict";
       const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -101,6 +103,7 @@
 // packages/core/src/identity.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/identity.js
     (function () {
       "use strict";
       const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -190,6 +193,7 @@
 // packages/core/src/storage.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/storage.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -322,6 +326,7 @@
 // packages/core/src/entity-sync.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/entity-sync.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -468,6 +473,7 @@
 // packages/core/src/sync-service.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/sync-service.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -668,6 +674,7 @@
 // packages/core/src/sync-scheduler.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/sync-scheduler.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -807,6 +814,7 @@
 // packages/core/src/modules.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/core/src/modules.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -969,6 +977,7 @@
 // packages/adapter-kingsage/src/market.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/market.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -1027,25 +1036,6 @@
             return Number(String(m[1]).replace(/\./g, "")) || 0;
         }
     
-        // ── Button bar injection ──────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById("seed-market-inpage-style")) return;
-            const st = document.createElement("style");
-            st.id = "seed-market-inpage-style";
-            st.textContent = `
-          .kes_mark_wrap { margin-top:6px; }
-          .kes_mark_btn {
-            cursor:pointer; text-decoration:none !important; font-weight:normal !important;
-            margin-right:10px; white-space:nowrap; color:inherit;
-          }
-          .kes_mark_btn:hover { text-decoration:underline; }
-          .kes_mark_btn.kes_active { text-decoration:underline; }
-          .kes_mark_row td { padding:6px; }
-          #kes-fav-target-select { margin-left:8px; min-width:140px; }
-        `;
-            document.head.appendChild(st);
-        }
-    
         /**
          * Mount the preset button row into the market page.
          * Returns an unmount function.
@@ -1054,8 +1044,6 @@
          * @param {Function} onApply - called with the preset id
          */
         function mountButtonBar(presets, onApply) {
-            ensureStyles();
-    
             const inputs = findSendInputs();
             if (inputs.length !== 3) return () => { };
     
@@ -1207,12 +1195,14 @@
 // packages/adapter-kingsage/src/barracks-research.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/src/barracks-research.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const BTN_ID = "seed-research-all-btn";
     
+        // ── Page layout detection ──────────────────────────────────────
         function detectStyle() {
             if (document.querySelector("div.mainBuildModern")) return "modern";
             if (document.querySelector("div.mainBuildList")) return "classicBox";
@@ -1241,40 +1231,10 @@
             return Array.from(links).map(a => a.getAttribute("href")).filter(Boolean);
         }
     
-        function applyStyle(btn, style) {
-            if (style === "modern") {
-                btn.style.cssText = `
-            display:block;width:100%;margin:0 0 10px 0;padding:8px 18px;
-            background:linear-gradient(180deg,#8b1a1a,#6a1010);
-            border:1px solid #5a0808;border-radius:4px;
-            color:#f5e8ce;font-family:Garamond,"Times New Roman",serif;
-            font-size:14px;font-weight:bold;cursor:pointer;
-            box-shadow:0 2px 6px rgba(139,26,26,.4);
-          `;
-            } else if (style === "classicBox") {
-                btn.style.cssText = `
-            display:block;width:calc(100% - 2px);margin:0 0 10px 0;padding:8px 12px;
-            background:linear-gradient(180deg,#8b1a1a,#6a1010);
-            border:1px solid #5a0808;border-radius:4px;
-            color:#f5e8ce;font-family:Arial,sans-serif;
-            font-size:14px;font-weight:bold;cursor:pointer;
-            text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.3);
-          `;
-            } else if (style === "classicTable") {
-                btn.style.cssText = `
-            display:inline-block;padding:8px 24px;
-            background:linear-gradient(180deg,#8b1a1a,#6a1010);
-            border:1px solid #5a0808;border-radius:4px;
-            color:#f5e8ce;font-family:Arial,sans-serif;
-            font-size:14px;font-weight:bold;cursor:pointer;
-            text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.3);
-          `;
-            }
-        }
-    
+        // ── Button mount / unmount ─────────────────────────────────────
         /**
-         * Inject the button. Returns true if inserted, false if the DOM isn't
-         * ready yet (the router will retry).
+         * Inject the button. Returns true if inserted, false if the DOM
+         * isn't ready yet (the router will retry).
          */
         function mountButton(onClick) {
             if (document.getElementById(BTN_ID)) return true;
@@ -1285,18 +1245,12 @@
             const btn = document.createElement("button");
             btn.id = BTN_ID;
             btn.type = "button";
+            btn.dataset.layout = style;
             btn.textContent = "⚗ Research All";
-            applyStyle(btn, style);
     
-            btn.addEventListener("mouseover", () => {
-                btn.style.background = "linear-gradient(180deg,#a01e1e,#8b1a1a)";
-            });
-            btn.addEventListener("mouseout", () => {
-                btn.style.background = "linear-gradient(180deg,#8b1a1a,#6a1010)";
-            });
             btn.addEventListener("click", () => onClick(btn));
     
-            // Insert based on style — same logic as the old code.
+            // Insert based on layout — same logic as the old code.
             if (style === "modern") {
                 const modern = document.querySelector("div.mainBuildModern");
                 if (!modern) return false;
@@ -1332,6 +1286,7 @@
             }
         }
     
+        // ── State ──────────────────────────────────────────────────────
         /**
          * Update button visual state.
          * state: "idle" | "running" | "done" | "partial"
@@ -1341,23 +1296,26 @@
             if (state === "running") {
                 btn.disabled = true;
                 btn.textContent = `Researching ${done} / ${total}...`;
-                btn.style.background = "linear-gradient(180deg,#6a5010,#4a3a08)";
+                btn.dataset.state = "running";
             } else if (state === "done") {
                 btn.disabled = true;
                 btn.textContent = total > 0
                     ? `✓ Queued ${total} research${total !== 1 ? "es" : ""}`
                     : "✓ Nothing to research";
-                btn.style.background = "linear-gradient(180deg,#2d5a1e,#1a3d0f)";
-                btn.style.borderColor = "#1a3d0f";
-                btn.style.cursor = "default";
+                btn.dataset.state = "done";
             } else if (state === "partial") {
                 btn.disabled = false;
                 btn.textContent = `⚠ Queued ${done} / ${total} (some failed)`;
-                btn.style.background = "linear-gradient(180deg,#8b6d1a,#6a5010)";
-                btn.style.borderColor = "#6a5010";
+                btn.dataset.state = "partial";
+            } else {
+                // "idle"
+                btn.disabled = false;
+                btn.textContent = "⚗ Research All";
+                delete btn.dataset.state;
             }
         }
     
+        // ── Exports ────────────────────────────────────────────────────
         Core.Adapter = Core.Adapter || {};
         Core.Adapter.KingAge = Core.Adapter.KingAge || {};
         Core.Adapter.KingAge.barracksResearch = {
@@ -1372,6 +1330,7 @@
 // packages/adapter-kingsage/src/market-accept.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/market-accept.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -1475,37 +1434,13 @@
 // packages/adapter-kingsage/src/overview-production.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/overview-production.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const STYLE_ID = "seed-res-warn-style";
         const ALL_CLASSES = ["seed-res-1", "seed-res-2", "seed-res-3", "seed-res-4"];
-    
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_ID;
-            s.textContent = `
-          .seed-res-1 { background: rgba(226, 195, 90, 0.65) !important; }
-          .seed-res-2 { background: rgba(229, 139, 42, 0.65) !important; }
-          .seed-res-3 {
-            background: rgba(217, 75, 61, 0.70) !important;
-            font-weight: bold;
-          }
-          .seed-res-4 {
-            background: rgba(142, 42, 90, 0.80) !important;
-            font-weight: bold;
-            animation: seed-res-pulse-bg 1.5s ease-in-out infinite;
-          }
-          @keyframes seed-res-pulse-bg {
-            0%   { background: rgba(142, 42, 90, 0.80); }
-            50%  { background: rgba(142, 42, 90, 0.35); }
-            100% { background: rgba(142, 42, 90, 0.80); }
-          }
-        `;
-            document.head.appendChild(s);
-        }
     
         function parseRes(text) {
             if (!text) return NaN;
@@ -1559,7 +1494,6 @@
         Core.Adapter = Core.Adapter || {};
         Core.Adapter.KingAge = Core.Adapter.KingAge || {};
         Core.Adapter.KingAge.overviewProduction = {
-            ensureStyles,
             highlight,
             cleanup,
         };
@@ -1568,6 +1502,7 @@
 // packages/adapter-kingsage/src/header-links.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/header-links.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -1637,112 +1572,12 @@
 // packages/adapter-kingsage/src/quick-notes-village.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/quick-notes-village.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    
         const NOTE_ID = "seed-note-village-box";
-        const STYLE_ID = "seed-note-village-style";
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const st = document.createElement("style");
-            st.id = STYLE_ID;
-            st.textContent = `
-                #seed-note-village-box {
-                    margin-top: 10px;
-                    width: 420px;
-                    clear: both;
-                    font-family: serif;
-                }
-                .seed-note-header {
-                    background: #b8893a;
-                    border: 1px solid #7a5a1a;
-                    border-bottom: none;
-                    padding: 3px 8px;
-                    font-size: 11px;
-                    font-weight: bold;
-                    color: #1a0a00;
-                    cursor: pointer;
-                    user-select: none;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    border-radius: 2px 2px 0 0;
-                }
-                .seed-note-header:hover { background: #c8993a; }
-                .seed-note-body {
-                    border: 1px solid #7a5a1a;
-                    border-top: none;
-                    background: #f5e9c8;
-                    padding: 6px 8px 8px 8px;
-                    border-radius: 0 0 2px 2px;
-                }
-                .seed-note-block { margin-bottom: 8px; }
-                .seed-note-block:last-child { margin-bottom: 0; }
-                .seed-note-label {
-                    font-size: 10px;
-                    font-weight: bold;
-                    color: #5a3a00;
-                    margin-bottom: 3px;
-                    display: flex;
-                    align-items: center;
-                    gap: 4px;
-                }
-                .seed-note-wrap { position: relative; }
-                .seed-note-ta {
-                    width: 100%;
-                    box-sizing: border-box;
-                    background: #fdf5e0;
-                    border: 1px solid #c8a030;
-                    border-radius: 2px;
-                    color: #2a1a00;
-                    font-family: serif;
-                    font-size: 12px;
-                    padding: 5px 7px 16px 7px;
-                    resize: vertical;
-                    outline: none;
-                    display: block;
-                    box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
-                    transition: border-color 0.2s;
-                    line-height: 1.4;
-                }
-                .seed-note-ta:focus {
-                    border-color: #8a6a10;
-                    background: #fffbf0;
-                }
-                .seed-note-counter {
-                    position: absolute;
-                    bottom: 4px;
-                    right: 6px;
-                    font-size: 9px;
-                    color: #b09040;
-                    pointer-events: none;
-                    font-family: serif;
-                }
-                .seed-note-saved {
-                    position: absolute;
-                    bottom: 4px;
-                    left: 6px;
-                    font-size: 9px;
-                    color: #4a8a4a;
-                    pointer-events: none;
-                    font-family: serif;
-                    opacity: 0;
-                    transition: opacity 0.3s;
-                }
-                .seed-note-saved.show { opacity: 1; }
-                .seed-note-divider {
-                    border: none;
-                    border-top: 1px solid #d8c070;
-                    margin: 6px 0;
-                }
-            `;
-            document.head.appendChild(st);
-        }
-    
-        // ── Village context extraction ─────────────────────────────────
         /**
          * Extract village & player identity from the info_village page.
          * Returns null if the DOM isn't ready yet.
@@ -1776,17 +1611,27 @@
     
         // ── Find insertion point ───────────────────────────────────────
         function findInsertionPoint(anchorNode) {
+            // Walk past any <br> siblings
             let node = anchorNode;
             while (node.nextSibling && node.nextSibling.nodeName === "BR") {
                 node = node.nextSibling;
             }
-            if (node.closest("table")) {
-                const tr = node.closest("tr");
-                if (tr) node = tr;
-            }
-            return node;
-        }
     
+            // Preferred: append to the content pane (holds all the actual village info)
+            const contentPane = node.closest(".contentpane");
+            if (contentPane) {
+                return { kind: "contentpane", node: contentPane };
+            }
+    
+            // Fallback 1: if we're inside a table row, insert after it as a sibling <tr>
+            const tr = node.closest("tr");
+            if (tr && tr.parentNode) {
+                return { kind: "row", row: tr };
+            }
+    
+            // Fallback 2: inline insert
+            return { kind: "inline", node };
+        }
         // ── Note block factory ─────────────────────────────────────────
         function makeNoteBlock({ icon, label, initialValue, maxLen, onSave }) {
             const block = document.createElement("div");
@@ -1856,7 +1701,6 @@
          * @returns {Function} unmount
          */
         function mount(ctx, data) {
-            ensureStyles();
             if (document.getElementById(NOTE_ID)) return () => { };
     
             const { villageId, playerId, playerName, anchorNode } = ctx;
@@ -1868,13 +1712,12 @@
     
             const header = document.createElement("div");
             header.className = "seed-note-header";
-            header.innerHTML = `<span>📝 Notes</span><span class="seed-note-chevron" style="font-size:9px;">▼</span>`;
+            header.innerHTML = `<span>📝 Notes</span><span class="seed-note-chevron">▼</span>`;
     
             const body = document.createElement("div");
             body.className = "seed-note-body";
             body.style.display = "none";
     
-            // Auto-expand if either note already has content
             const hasAny = !!(data.villageNote || data.playerNote);
             let expanded = hasAny;
             body.style.display = expanded ? "block" : "none";
@@ -1886,7 +1729,6 @@
                 header.querySelector(".seed-note-chevron").textContent = expanded ? "▲" : "▼";
             });
     
-            // Village note
             body.appendChild(makeNoteBlock({
                 icon: "🏰",
                 label: "Village note",
@@ -1895,7 +1737,6 @@
                 onSave: (val) => data.onSaveVillage(villageId, val),
             }));
     
-            // Player note (only if we have a valid player ID)
             if (playerId) {
                 const divider = document.createElement("hr");
                 divider.className = "seed-note-divider";
@@ -1912,9 +1753,30 @@
     
             container.appendChild(header);
             container.appendChild(body);
-            insertionPoint.after(container);
+    
+            // ── Insert properly into the DOM ──────────────────────────
+            if (insertionPoint.kind === "contentpane") {
+                // Append inside the content pane — same container as the game's
+                // own village info table and action links.
+                insertionPoint.node.appendChild(container);
+            } else if (insertionPoint.kind === "row") {
+                const newTr = document.createElement("tr");
+                const newTd = document.createElement("td");
+                newTd.colSpan = 100;
+                newTd.className = "seed-note-cell";
+                newTd.appendChild(container);
+                newTr.appendChild(newTd);
+                insertionPoint.row.parentNode.insertBefore(
+                    newTr,
+                    insertionPoint.row.nextSibling,
+                );
+            } else {
+                insertionPoint.node.after(container);
+            }
     
             return function unmount() {
+                // Simple removal — no wrapper cleanup needed since the container
+                // is now a direct child of `.contentpane`.
                 container.remove();
             };
         }
@@ -1925,7 +1787,6 @@
     
         function cleanup() {
             unmount();
-            document.getElementById(STYLE_ID)?.remove();
         }
     
         Core.Adapter = Core.Adapter || {};
@@ -1935,38 +1796,18 @@
             mount,
             unmount,
             cleanup,
-            ensureStyles,
         };
     })();
 // ═══════════════════════════════════════════════════════════
 // packages/adapter-kingsage/src/quick-notes-map.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/quick-notes-map.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    
-        const STYLE_ID = "seed-note-map-style";
         const CHIP_CLASS = "seed-note-chip";
         const INIT_ATTR = "data-seed-note-init";
-    
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_ID;
-            s.textContent = `
-                .${CHIP_CLASS} {
-                    position: absolute; bottom: 1px; left: 1px;
-                    font-size: 7px; line-height: 1;
-                    padding: 1px 2px; border-radius: 2px;
-                    background: rgba(60,40,0,0.7); color: #f5d87a;
-                    z-index: 19; pointer-events: none;
-                    white-space: nowrap; max-width: 52px;
-                    overflow: hidden; text-overflow: ellipsis;
-                }
-            `;
-            document.head.appendChild(s);
-        }
     
         /**
          * Extract the village ID from a map tile.
@@ -1989,7 +1830,6 @@
          * @returns {Function} unmount
          */
         function mount(getNote) {
-            ensureStyles();
     
             const touched = [];
     
@@ -2035,7 +1875,6 @@
                     td.style.position = "";
                 }
             });
-            document.getElementById(STYLE_ID)?.remove();
         }
     
         Core.Adapter = Core.Adapter || {};
@@ -2043,13 +1882,13 @@
         Core.Adapter.KingAge.quickNotesMap = {
             mount,
             cleanup,
-            ensureStyles,
         };
     })();
 // ═══════════════════════════════════════════════════════════
 // packages/adapter-kingsage/src/group-membership.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/group-membership.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -2228,6 +2067,7 @@
 // packages/adapter-kingsage/src/forum-village-fix.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/forum-village-fix.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -2378,11 +2218,10 @@
 // packages/adapter-kingsage/src/troop-points.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/troop-points.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    
-        const STYLE_ID = "kes-tp-style";
         const WRAP_CLASS = "kes_tp_wrap";
         const TP_ROW_ATTR = "data-kes-tp";
         const TP_ROW_ID = "kes_getAllyTroopPoints";
@@ -2400,23 +2239,6 @@
     
         function textNum(s) {
             return Number(String(s || "0").replace(/[.,]/g, "").trim()) || 0;
-        }
-    
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const st = document.createElement("style");
-            st.id = STYLE_ID;
-            st.textContent = `
-                .kes_progressOuter{border:1px solid #CFAB65;overflow:hidden;width:120px;height:10px;background:#CFAB65;display:inline-block;vertical-align:middle;margin-left:8px;}
-                .kes_progressInner{width:0;height:10px;background:#FFCC6E;}
-                .kes_tp_wrap{margin-top:10px;}
-                .kes_tp_table td,.kes_tp_table th{padding:2px 6px;}
-                .kes_tp_btnlike{cursor:pointer;text-decoration:underline;}
-                .kes_tp_cancel{margin-left:10px;cursor:pointer;text-decoration:underline;}
-                .kes_bbcode_box{width:98%;height:260px;margin-top:6px;display:none;}
-            `;
-            document.head.appendChild(st);
         }
     
         // ── Table detection (local + remote docs) ──────────────────────
@@ -2649,7 +2471,6 @@
     
         // ── Local DOM: player info page ────────────────────────────────
         function injectPlayerLine() {
-            ensureStyles();
             const table = findPropertiesTable();
             if (!table) return;
             if (table.querySelector(`[${TP_ROW_ATTR}="1"]`)) return;
@@ -2689,7 +2510,6 @@
          * Returns handles with setOnClick / setProgress / setCancelPending / remove.
         */
         function injectAllianceLine() {
-            ensureStyles();
             const table = findPropertiesTable();
             if (!table) return null;
             if (table.querySelector(`#${TP_ROW_ID}`)) return null;
@@ -2711,7 +2531,7 @@
                 },
     
                 setProgress(done, total) {
-                    tr.innerHTML = `<td style="white-space:nowrap;">Loading: ${done}/${total}</td><td style="white-space:nowrap;">
+                    tr.innerHTML = `<td class="kes_tp_cell-nowrap">Loading: ${done}/${total}</td><td class="kes_tp_cell-nowrap">
                     <span class="kes_progressOuter"><span id="kes_progress" class="kes_progressInner"></span></span>
                     <span id="kes_cancel" class="kes_tp_cancel">Cancel</span></td>`;
                     const bar = tr.querySelector("#kes_progress");
@@ -2722,8 +2542,7 @@
                     const el = tr.querySelector("#kes_cancel");
                     if (!el) return;
                     el.textContent = "Canceling…";
-                    el.style.pointerEvents = "none";
-                    el.style.opacity = "0.7";
+                    el.classList.add("is-pending");
                 },
     
                 getCancelButton() {
@@ -2744,7 +2563,6 @@
          * @param {Array<[string, [number, number]]>} allyTroopPoints
          */
         function showAllianceData(allyName, allyTroopPoints) {
-            ensureStyles();
             document.querySelectorAll(`.${WRAP_CLASS}`).forEach(n => n.remove());
             document.querySelectorAll(".seed_coords_wrap").forEach(n => n.remove());
             document.querySelectorAll(".seed_coords_wrap_player").forEach(n => n.remove());
@@ -2766,7 +2584,6 @@
     
             const table = document.createElement("table");
             table.className = "borderlist kes_tp_table";
-            table.style.width = "100%";
     
             const head = document.createElement("tr");
             head.innerHTML = `<th>Player</th><th>Trooppoints</th>`;
@@ -2812,14 +2629,12 @@
             document.querySelectorAll(`#${TP_ROW_ID}`).forEach(el => el.remove());
             document.querySelectorAll(`.${WRAP_CLASS}`).forEach(el => el.remove());
             document.querySelectorAll(".seed_coords_wrap, .seed_coords_wrap_player").forEach(el => el.remove());
-            document.getElementById(STYLE_ID)?.remove();
         }
     
         // ── Exports ────────────────────────────────────────────────────
         Core.Adapter = Core.Adapter || {};
         Core.Adapter.KingAge = Core.Adapter.KingAge || {};
         Core.Adapter.KingAge.troopPoints = {
-            ensureStyles,
             prettyNumber,
     
             // local page scraping
@@ -2841,12 +2656,12 @@
 // packages/adapter-kingsage/src/settlement-navigator.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/settlement-navigator.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const NAV_BAR_ID = "seed-nav-corridor";
-        const STYLE_ID = "seed-nav-corridor-style";
     
         // ── URL helpers ────────────────────────────────────────────────
         function getCurrentVid() {
@@ -2872,44 +2687,6 @@
             return out.length ? "&" + out.join("&") : "";
         }
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const cs = document.createElement("style");
-            cs.id = STYLE_ID;
-            cs.textContent = `
-                #${NAV_BAR_ID}{
-                    display:flex; align-items:center; justify-content:space-between;
-                    margin:0 auto 4px; padding:0; max-width:820px;
-                    font-family:'Almendra',Georgia,serif;
-                }
-                .snc-door{
-                    display:flex; align-items:center; gap:6px;
-                    padding:4px 14px;
-                    background:linear-gradient(180deg,rgba(92,51,16,.08),rgba(92,51,16,.15));
-                    border:1px solid rgba(139,90,43,.25); border-radius:3px;
-                    text-decoration:none; color:#5a3810;
-                    font:bold 12px 'Almendra',Georgia,serif;
-                    transition:all .2s; min-width:120px;
-                }
-                .snc-door:hover{
-                    background:linear-gradient(180deg,rgba(184,134,11,.15),rgba(184,134,11,.25));
-                    border-color:#b8860b; color:#3e1a08;
-                }
-                .snc-prev{ justify-content:flex-start; }
-                .snc-next{ justify-content:flex-end; }
-                .snc-arrow{ font-size:16px; color:#b8860b; line-height:1; transition:transform .2s; }
-                .snc-door:hover .snc-arrow{ transform:scale(1.3); }
-                .snc-label{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:180px; }
-                .snc-current{
-                    font:11px 'Almendra',Georgia,serif; color:#8a6830; letter-spacing:.5px;
-                }
-                .snc-pos{ opacity:.7; }
-            `;
-            document.head.appendChild(cs);
-        }
-    
-        // ── Game's own arrow links ─────────────────────────────────────
         /**
          * Rewrite the game's left/right village arrows in `.villageName`
          * to point at our custom prev/next hrefs.
@@ -2959,8 +2736,6 @@
          *   }
          */
         function mountNavBar(info) {
-            ensureStyles();
-    
             let bar = document.getElementById(NAV_BAR_ID);
             if (!bar) {
                 bar = document.createElement("div");
@@ -3027,7 +2802,6 @@
         // ── Cleanup ────────────────────────────────────────────────────
         function cleanup() {
             removeNavBar();
-            document.getElementById(STYLE_ID)?.remove();
         }
     
         Core.Adapter = Core.Adapter || {};
@@ -3042,7 +2816,6 @@
             patchGameArrows,
     
             // custom nav bar
-            ensureStyles,
             mountNavBar,
             removeNavBar,
     
@@ -3058,6 +2831,7 @@
 // packages/adapter-kingsage/src/silent-spy-sender.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/silent-spy-sender.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -3220,61 +2994,6 @@
             return null;
         }
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const st = document.createElement("style");
-            st.id = STYLE_ID;
-            st.textContent = `
-                #${IDS.toggle}{position:fixed;bottom:80px;right:20px;background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%);color:#e0f2fe;padding:10px;border-radius:50%;width:25px;height:25px;text-align:center;line-height:25px;font-size:18px;cursor:pointer;z-index:999998;box-shadow:0 4px 12px rgba(30,58,138,0.5),0 0 20px rgba(59,130,246,0.3);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);user-select:none;border:2px solid rgba(147,197,253,0.3);}
-                #${IDS.toggle}:hover{background:linear-gradient(135deg,#1e40af 0%,#60a5fa 100%);transform:scale(1.15) rotate(360deg);box-shadow:0 6px 16px rgba(30,58,138,0.6),0 0 30px rgba(59,130,246,0.5);}
-                #${IDS.toolbox}{position:fixed;top:100px;right:100px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:2px solid #3b82f6;border-radius:16px;padding:0;z-index:999999;width:450px;box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(59,130,246,0.2);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow:hidden;backdrop-filter:blur(10px);}
-                #${IDS.toolbox} .spy_header{cursor:move;background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%);padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(59,130,246,0.3);position:relative;overflow:hidden;}
-                #${IDS.toolbox} .spy_header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);animation:spy_glow 3s ease-in-out infinite;}
-                @keyframes spy_glow{0%,100%{transform:translate(0,0);opacity:0.3;}50%{transform:translate(10%,10%);opacity:0.6;}}
-                #${IDS.toolbox} .spy_title{font-weight:900;font-size:18px;color:#e0f2fe;text-shadow:0 2px 8px rgba(0,0,0,0.5);letter-spacing:1px;z-index:1;display:flex;align-items:center;gap:10px;}
-                #${IDS.toolbox} .spy_close{cursor:pointer;font-size:24px;color:#e0f2fe;z-index:1;transition:all 0.2s;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.1);}
-                #${IDS.toolbox} .spy_close:hover{background:rgba(239,68,68,0.3);transform:rotate(90deg);}
-                #${IDS.toolbox} .spy_content{padding:20px;}
-                #${IDS.toolbox} .spy_hint{font-size:13px;color:#93c5fd;margin-bottom:16px;padding:12px;background:rgba(59,130,246,0.1);border-left:3px solid #3b82f6;border-radius:4px;}
-                #${IDS.toolbox} .spy_section{margin-bottom:20px;}
-                #${IDS.toolbox} .spy_section_title{font-weight:700;color:#93c5fd;margin-bottom:10px;font-size:14px;display:flex;align-items:center;gap:8px;}
-                #${IDS.toolbox} input[type="number"]{background:rgba(30,58,138,0.2);border:1px solid #3b82f6;border-radius:8px;padding:10px 12px;width:100%;box-sizing:border-box;color:#e0f2fe;font-size:14px;transition:all 0.2s;}
-                #${IDS.toolbox} input[type="number"]:focus{border-color:#60a5fa;outline:none;background:rgba(30,58,138,0.3);box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
-                #${IDS.toolbox} textarea{background:rgba(30,58,138,0.2);border:1px solid #3b82f6;border-radius:8px;padding:12px;color:#e0f2fe;width:100%;box-sizing:border-box;font-family:'Consolas','Monaco',monospace;font-size:13px;resize:vertical;transition:all 0.2s;}
-                #${IDS.toolbox} textarea:focus{border-color:#60a5fa;outline:none;background:rgba(30,58,138,0.3);box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
-                #${IDS.toolbox} textarea::placeholder{color:#64748b;}
-                #${IDS.toolbox} button{border-radius:8px;font-weight:700;transition:all 0.2s;cursor:pointer;border:1px solid;padding:12px 16px;font-size:14px;text-transform:uppercase;letter-spacing:0.5px;}
-                #${IDS.toolbox} button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.3);}
-                #${IDS.toolbox} button:disabled{opacity:0.5;cursor:not-allowed;}
-                .spy_progress_container{background:rgba(30,58,138,0.2);border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid rgba(59,130,246,0.3);}
-                .spy_progress_text{font-size:13px;color:#93c5fd;margin-bottom:8px;text-align:center;font-weight:600;}
-                .spy_progress_bar_outer{background:rgba(15,23,42,0.5);border-radius:999px;height:8px;overflow:hidden;position:relative;}
-                #${IDS.progressBar}{width:0%;height:100%;background:linear-gradient(90deg,#3b82f6 0%,#60a5fa 100%);transition:width 0.3s ease;position:relative;overflow:hidden;}
-                #${IDS.progressBar}::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:spy_shimmer 1.5s infinite;}
-                @keyframes spy_shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
-                #${IDS.status}{margin-bottom:16px;text-align:center;font-style:italic;min-height:20px;font-size:13px;color:#93c5fd;}
-                .spy_button_container{display:flex;gap:10px;}
-                #${IDS.btnStart}{background:linear-gradient(135deg,#1e40af 0%,#3b82f6 100%);color:#e0f2fe;border-color:#60a5fa;flex:1;}
-                #${IDS.btnStart}:hover:not(:disabled){background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);}
-                #${IDS.btnPause}{background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%);color:#78350f;border-color:#fcd34d;flex:1;}
-                #${IDS.btnPause}:hover:not(:disabled){background:linear-gradient(135deg,#d97706 0%,#f59e0b 100%);}
-                #${IDS.btnStop}{background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);color:#fef2f2;border-color:#f87171;flex:1;}
-                #${IDS.btnStop}:hover:not(:disabled){background:linear-gradient(135deg,#b91c1c 0%,#dc2626 100%);}
-                .spy_emoji{font-size:20px;animation:spy_pulse 2s ease-in-out infinite;}
-                @keyframes spy_pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
-                .spy_filter_row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #93c5fd; margin-bottom: 8px; }
-                .spy_filter_row input { width: 80px; }
-                #${IDS.filterLabel} { font-size: 12px; opacity: 0.85; white-space: nowrap; }
-                #${IDS.toolbox}.capture-glow { box-shadow: 0 0 20px #22c55e, 0 20px 60px rgba(0,0,0,0.6); }
-                #${IDS.toolbox}.capture-glow-red { box-shadow: 0 0 18px #ff4444, 0 20px 60px rgba(0,0,0,0.6); }
-                .spy_burst_row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #93c5fd; margin-bottom: 12px; }
-                .spy_burst_row input[type="number"] { width: 70px; }
-                .spy_burst_row input[type="checkbox"] { width: auto; margin: 0; }
-            `;
-            document.head.appendChild(st);
-        }
-    
         // ── Feedback ───────────────────────────────────────────────────
         function updateStatus(message, isError = false) {
             const el = ID(IDS.status);
@@ -3427,7 +3146,6 @@
          * @returns {Object|null} handles
          */
         function mountToolbox(handlers) {
-            ensureStyles();
             if (ID(IDS.toolbox)) return null;
     
             const container = document.createElement("div");
@@ -3693,7 +3411,6 @@
             detachHover,
     
             // UI
-            ensureStyles,
             mountToolbox,
             removeToolbox,
             ensureToggle,
@@ -3707,6 +3424,7 @@
 // packages/adapter-kingsage/src/intel-system.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/intel-system.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -3738,7 +3456,6 @@
         ];
         const RES_IMGS = ["/img/res2.png", "/img/res1.png", "/img/res3.png"];
     
-        const STYLE_OVERLAY_ID = "seed-enemy-overlay-style";
         const PANEL_ID = "seed-intel-panel";
         const TAG_ATTR = "data-seed-tag-init";
         const CHIP_CLASS = "seed-tag-chip";
@@ -3959,210 +3676,6 @@
             panel.style.display = "none";
         }
     
-        // ── Styles (single monolithic block) ───────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_OVERLAY_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_OVERLAY_ID;
-            s.textContent = `
-                .${CHIP_CLASS} {
-                    position: absolute;
-                    top: 10px;
-                    left: -2px;
-                    display: flex;
-                    align-items: center;
-                    height: 16px;
-                    max-width: 85px;
-                    padding: 0 6px;
-                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                    font-size: 10px;
-                    font-weight: 600;
-                    line-height: 16px;
-                    color: #ffffff;
-                    background: rgba(22, 28, 36, 0.82);
-                    backdrop-filter: blur(5px);
-                    border-radius: 999px;
-                    border: 1px solid rgba(255,255,255,0.08);
-                    box-shadow:
-                        0 2px 6px rgba(0,0,0,0.25),
-                        inset 0 1px 0 rgba(255,255,255,0.08);
-                    overflow: hidden;
-                    white-space: nowrap;
-                    text-overflow: ellipsis;
-                    cursor: pointer;
-                    z-index: 20;
-                    pointer-events: all;
-                    transition: all 0.15s ease;
-                }
-                .${CHIP_CLASS}:hover {
-                    transform: translateY(-1px);
-                    background: rgba(32, 40, 50, 0.95);
-                    box-shadow:
-                        0 4px 12px rgba(0,0,0,0.35),
-                        inset 0 1px 0 rgba(255,255,255,0.08);
-                }
-                .${CHIP_CLASS}.empty {
-                    background: rgba(70,70,70,0.45);
-                    color: rgba(255,255,255,0.65);
-                }
-                .${CHIP_CLASS}.intel::before {
-                    background: #22d3ee;
-                    box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
-                }
-                .${CHIP_CLASS}.intel {
-                    border: 1px solid rgba(34, 211, 238, 0.35);
-                    box-shadow:
-                        0 0 0 1px rgba(34, 211, 238, 0.15),
-                        0 2px 8px rgba(0,0,0,0.25);
-                }
-                .${CHIP_CLASS}.enemy::before { background: #ff4d4d; }
-                .${CHIP_CLASS}.ally::before { background: #3ddc84; }
-                .${CHIP_CLASS}.neutral::before { background: #9aa4b2; }
-                .${CHIP_CLASS}.default::before {
-                    background: #6aa9ff;
-                    opacity: 0.85;
-                }
-                .${CHIP_CLASS}.orange::before { background: #fb923c; }
-                .${CHIP_CLASS}.purple::before { background: #a78bfa; }
-                .${CHIP_CLASS}::before { content: none; }
-                .${CHIP_CLASS}:not(.empty)::before {
-                    content: '';
-                    width: 6px;
-                    height: 6px;
-                    border-radius: 50%;
-                    margin-right: 4px;
-                    flex-shrink: 0;
-                    box-shadow: 0 0 6px rgba(0,0,0,0.4);
-                }
-                .${CHIP_CLASS}.has-intel {
-                    border: 1px solid rgba(45,212,191,0.25);
-                    box-shadow:
-                        0 0 0 1px rgba(45,212,191,0.12),
-                        0 2px 6px rgba(0,0,0,0.25);
-                }
-                .${CHIP_CLASS}.not-exported {
-                    border: 1px solid rgba(250, 204, 21, 0.7) !important;
-                    box-shadow:
-                        0 0 0 1px rgba(250, 204, 21, 0.3),
-                        0 2px 6px rgba(0,0,0,0.3) !important;
-                }
-                #${PANEL_ID} {
-                    position: fixed;
-                    z-index: 9999;
-                    min-width: 220px;
-                    max-width: 300px;
-                    background: rgba(42,48,58,0.96);
-                    color: #eef2f7;
-                    border-radius: 14px;
-                    overflow: hidden;
-                    border: 1px solid rgba(255,255,255,0.08);
-                    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-                    backdrop-filter: blur(12px);
-                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                    font-size: 12px;
-                    pointer-events: none;
-                }
-                #${PANEL_ID} .sip-header {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 10px 12px;
-                    background: rgba(255,255,255,0.10);
-                    border-bottom: 1px solid rgba(255,255,255,0.06);
-                    font-weight: 700;
-                    font-size: 13px;
-                }
-                #${PANEL_ID} .sip-header-name {
-                    flex: 1;
-                    overflow: hidden;
-                    white-space: nowrap;
-                    text-overflow: ellipsis;
-                }
-                #${PANEL_ID} .sip-age {
-                    font-size: 10px;
-                    color: rgba(255,255,255,0.55);
-                }
-                #${PANEL_ID} .sip-section {
-                    padding: 10px 12px;
-                    border-bottom: 1px solid rgba(255,255,255,0.05);
-                }
-                #${PANEL_ID} .sip-section:last-child { border-bottom: none; }
-                #${PANEL_ID} .sip-units-row {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 8px 10px;
-                    align-items: center;
-                }
-                #${PANEL_ID} .sip-res-row {
-                    display: flex;
-                    flex-wrap: nowrap;
-                    gap: 8px 10px;
-                    align-items: center;
-                }
-                #${PANEL_ID} .sip-unit-cell,
-                #${PANEL_ID} .sip-res-cell {
-                    display: flex;
-                    align-items: center;
-                    gap: 4px;
-                    padding: 3px 6px;
-                    border-radius: 6px;
-                    background: rgba(255,255,255,0.06);
-                }
-                #${PANEL_ID} .sip-unit-cell img,
-                #${PANEL_ID} .sip-res-cell img {
-                    width: 20px;
-                    height: 20px;
-                    padding: 3px;
-                    border-radius: 6px;
-                    background: rgba(255,255,255,0.22);
-                    border: 1px solid rgba(255,255,255,0.12);
-                    object-fit: contain;
-                    object-position: center;
-                    filter: brightness(1.35) contrast(1.15) drop-shadow(0 1px 2px rgba(0,0,0,0.35));
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
-                }
-                #${PANEL_ID} .sip-unit-val,
-                #${PANEL_ID} .sip-res-val {
-                    color: #f8fafc;
-                    font-size: 12px;
-                    font-weight: 700;
-                    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-                }
-                #${PANEL_ID} .sip-empty {
-                    color: rgba(255,255,255,0.5);
-                    font-style: italic;
-                    font-size: 11px;
-                }
-                #${PANEL_ID} .sip-export-info {
-                    font-size: 11px;
-                    padding: 8px 12px;
-                    color: rgba(255,255,255,0.75);
-                    background: rgba(0,0,0,0.15);
-                }
-                .${INPUT_CLASS} {
-                    position: fixed;
-                    z-index: 10000;
-                    width: 100px;
-                    padding: 5px 8px;
-                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-                    font-size: 12px;
-                    color: #ffffff;
-                    background: rgba(20,24,31,0.97);
-                    border: 1px solid rgba(74,158,255,0.5);
-                    border-radius: 8px;
-                    outline: none;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-                }
-                .${INPUT_CLASS}:focus {
-                    border-color: #4a9eff;
-                    box-shadow:
-                        0 0 0 2px rgba(74,158,255,0.25),
-                        0 8px 20px rgba(0,0,0,0.35);
-                }
-            `;
-            document.head.appendChild(s);
-        }
-    
         // ── Map tile scraping ──────────────────────────────────────────
         function getVillageIdFromTd(td) {
             const a = td.querySelector("a[href*='info_village']");
@@ -4273,58 +3786,33 @@
         function openExportModal({ reportCount, chunks }) {
             const modal = document.createElement("div");
             modal.id = "seed-bb-export-modal";
-            modal.style.cssText = `
-                position: fixed; inset: 0; z-index: 99999;
-                background: rgba(0,0,0,0.7);
-                display: flex; align-items: center; justify-content: center;
-                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            `;
     
             const box = document.createElement("div");
-            box.style.cssText = `
-                background: #1e2530; color: #eef2f7;
-                border-radius: 12px; padding: 16px;
-                width: min(900px, 92vw); max-height: 88vh;
-                display: flex; flex-direction: column;
-                box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-                border: 1px solid rgba(255,255,255,0.08);
-            `;
+            box.className = "bb-box";
     
             const header = document.createElement("div");
-            header.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;";
-            header.innerHTML = `<b style="font-size:15px;">BBCode Export — ${reportCount} reportů / ${chunks.length} zpráv (limit ${BB_MAX_CHARS})</b>`;
+            header.className = "bb-header";
+            header.innerHTML = `<b>BBCode Export — ${reportCount} reportů / ${chunks.length} zpráv (limit ${BB_MAX_CHARS})</b>`;
     
             const closeBtn = document.createElement("button");
+            closeBtn.className = "bb-close";
             closeBtn.textContent = "✕";
-            closeBtn.style.cssText = "background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;";
             closeBtn.onclick = () => modal.remove();
             header.appendChild(closeBtn);
     
             const tabs = document.createElement("div");
-            tabs.style.cssText = "display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;";
+            tabs.className = "bb-tabs";
     
             const ta = document.createElement("textarea");
-            ta.style.cssText = `
-                flex: 1; min-height: 300px;
-                background: #0f141a; color: #d4e0ec;
-                border: 1px solid rgba(255,255,255,0.1);
-                border-radius: 8px; padding: 10px;
-                font-family: ui-monospace, Menlo, Consolas, monospace;
-                font-size: 11px; line-height: 1.4; resize: vertical;
-                white-space: pre; overflow: auto;
-            `;
     
             const copyBtn = document.createElement("button");
+            copyBtn.className = "bb-copy-btn";
             copyBtn.textContent = "📋 Kopírovat tuto zprávu";
-            copyBtn.style.cssText = `
-                margin-top:8px;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;
-                background:#3b82f6;color:#fff;font-weight:600;align-self:flex-start;
-            `;
     
             function selectChunk(i) {
                 ta.value = chunks[i];
                 [...tabs.children].forEach((b, idx) => {
-                    b.style.background = idx === i ? "#3b82f6" : "rgba(255,255,255,0.08)";
+                    b.classList.toggle("is-active", idx === i);
                 });
             }
     
@@ -4332,12 +3820,8 @@
                 const b = document.createElement("button");
                 const len = chunk.length;
                 const over = len > BB_MAX_CHARS;
+                b.className = "bb-chunk-tab" + (over ? " is-over" : "");
                 b.textContent = `Zpráva ${i + 1} (${len}/${BB_MAX_CHARS})`;
-                b.style.cssText = `
-                    padding:5px 10px;border-radius:6px;border:none;cursor:pointer;
-                    color:#fff;font-size:11px;font-weight:600;
-                    background: ${over ? "#dc2626" : "rgba(255,255,255,0.08)"};
-                `;
                 b.onclick = () => selectChunk(i);
                 tabs.appendChild(b);
             });
@@ -4367,14 +3851,6 @@
                 const btn = document.createElement("div");
                 btn.id = "seed-bb-export-btn";
                 btn.textContent = "📋 Export BBCode";
-                btn.style.cssText = `
-                    position: fixed; right: 12px; bottom: 12px; z-index: 9998;
-                    padding: 8px 14px; border-radius: 8px; cursor: pointer;
-                    background: #3b82f6; color: #fff; font-weight: 700;
-                    font-family: system-ui, -apple-system, sans-serif;
-                    font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-                    user-select: none;
-                `;
                 btn.addEventListener("click", onExport);
                 document.body.appendChild(btn);
             }
@@ -4383,14 +3859,6 @@
                 const btn = document.createElement("div");
                 btn.id = "seed-bb-reset-btn";
                 btn.textContent = "↺ Reset export flagů";
-                btn.style.cssText = `
-                    position: fixed; right: 12px; bottom: 52px; z-index: 9998;
-                    padding: 6px 12px; border-radius: 8px; cursor: pointer;
-                    background: rgba(100,100,100,0.85); color: #fff; font-weight: 600;
-                    font-family: system-ui, -apple-system, sans-serif;
-                    font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-                    user-select: none;
-                `;
                 btn.addEventListener("click", onReset);
                 document.body.appendChild(btn);
             }
@@ -4531,7 +3999,7 @@
     
         /**
          * Insert a "Save to Map" button next to the spy report.
-         * Returns an unmount function, or null if the anchor isn't present.
+         * Returns an unmount function, or null if the anchor isn't present.f
          */
         function injectSaveButton(anchorTable, onSave) {
             const BTN_ID = "seed-spy-save-btn";
@@ -4542,7 +4010,6 @@
             const a = document.createElement("a");
             a.id = BTN_ID;
             a.href = "#";
-            a.style.cursor = "pointer";
             const span = document.createElement("span");
             span.textContent = "Save to Map";
             a.appendChild(span);
@@ -4655,7 +4122,6 @@
             );
             document.getElementById(PANEL_ID)?.remove();
             document.querySelectorAll(`.${INPUT_CLASS}`).forEach((el) => el.remove());
-            document.getElementById(STYLE_OVERLAY_ID)?.remove();
             document.getElementById("seed-bb-export-btn")?.remove();
             document.getElementById("seed-bb-reset-btn")?.remove();
             document.getElementById("seed-bb-export-modal")?.remove();
@@ -4707,9 +4173,6 @@
             // export modal
             ensureExportButtons,
             openExportModal,
-    
-            // styles + lifecycle
-            ensureStyles,
             cleanup,
         };
     })();
@@ -4717,12 +4180,11 @@
 // packages/adapter-kingsage/src/battle-mode.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/battle-mode.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    
         const PANEL_ID = "seed-bm-panel";
-        const STYLE_ID = "seed-bm-style";
     
         // ── Small helpers ──────────────────────────────────────────────
         function elById(id) { return document.getElementById(id); }
@@ -4800,89 +4262,23 @@
             return villages;
         }
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (elById(STYLE_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_ID;
-            s.textContent = `
-                #${PANEL_ID} {
-                    position:fixed; z-index:999999; display:none;
-                    width:380px; min-height:180px;
-                    background:linear-gradient(170deg,#faf3e3 0%,#f0e4c8 40%,#e8d5aa 100%);
-                    border:2px solid #b8860b; border-radius:6px;
-                    box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 1px rgba(255,240,200,.3) inset;
-                    font-family:'IM Fell English',Georgia,serif; color:#3e2723;
-                    right:60px; top:100px;
-                }
-                #${PANEL_ID} * { box-sizing:border-box; }
-                .bm-hdr {
-                    display:flex; align-items:center; justify-content:space-between;
-                    padding:8px 12px; background:linear-gradient(180deg,#8b0000,#b22222);
-                    border-bottom:2px solid #5a0000; cursor:move; user-select:none;
-                }
-                .bm-title { font:bold 14px 'Almendra',Georgia,serif; letter-spacing:.6px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.4); }
-                .bm-close { cursor:pointer; font-size:16px; color:rgba(255,255,255,.7); padding:0 4px; }
-                .bm-close:hover { color:#fff; }
-                .bm-body { padding:12px; }
-                .bm-row { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
-                .bm-lbl { font:bold 12px 'Almendra',Georgia,serif; color:#5a3810; min-width:56px; }
-                .bm-input {
-                    background:#fdf8ef; border:1px solid #c8a060; border-radius:3px;
-                    color:#3e2723; font-family:'IM Fell English',serif; padding:5px 8px; font-size:13px; flex:1;
-                }
-                .bm-input:focus { outline:none; border-color:#8a5a20; box-shadow:0 0 4px rgba(139,90,43,.2); }
-                .bm-btn {
-                    cursor:pointer; border:1px solid #b8860b; border-radius:4px;
-                    background:linear-gradient(180deg,#f5e6c8,#e0d0a0);
-                    color:#5a3810; font-family:'Almendra',serif; font-size:12px; font-weight:700;
-                    padding:6px 14px; text-transform:uppercase; letter-spacing:.3px; transition:all .15s;
-                }
-                .bm-btn:hover { background:linear-gradient(180deg,#ffe8b0,#f0d890); border-color:#8a5a20; color:#3e1a08; }
-                .bm-btn:disabled { opacity:.4; cursor:not-allowed; }
-                .bm-btn.danger { border-color:#8b0000; background:linear-gradient(180deg,#ffebee,#ffcdd2); color:#8b0000; }
-                .bm-btn.danger:hover { background:linear-gradient(180deg,#ffcdd2,#ef9a9a); }
-                .bm-btn.armed { border-color:#2e7d32; background:linear-gradient(180deg,#e8f5e9,#c8e6c9); color:#1b5e20; }
-                .bm-btn.armed:hover { background:linear-gradient(180deg,#c8e6c9,#a5d6a7); }
-                .bm-toggle-wrap {
-                    display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:8px;
-                    border-radius:4px; border:1px solid rgba(139,90,43,.3);
-                }
-                .bm-toggle-wrap.on { background:rgba(139,0,0,.08); border-color:rgba(139,0,0,.3); }
-                .bm-toggle-wrap.off { background:rgba(46,125,50,.05); border-color:rgba(46,125,50,.2); }
-                .bm-toggle-label { font:bold 13px 'Almendra',Georgia,serif; flex:1; }
-                .bm-toggle-label.on { color:#8b0000; }
-                .bm-toggle-label.off { color:#2e7d32; }
-                .bm-progress { height:6px; background:#e8d5aa; border:1px solid #c8a060; border-radius:3px; margin:6px 0; overflow:hidden; }
-                .bm-progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#8b0000,#e83030); transition:width .3s; }
-                .bm-status { font-size:12px; font-weight:700; margin-top:4px; min-height:16px; color:#5a3810; }
-                .bm-status.err { color:#c62828; }
-                .bm-log { max-height:100px; overflow-y:auto; font-size:11px; margin-top:6px; color:#8a6830; line-height:1.4; }
-                .bm-log-line { padding:2px 0; border-bottom:1px solid rgba(139,90,43,.1); }
-                .bm-hint {
-                    font-size:11px; color:#8a6830; margin-top:6px; font-style:italic; line-height:1.4;
-                }
-            `;
-            document.head.appendChild(s);
-        }
-    
-        // ── Panel ──────────────────────────────────────────────────────
         /**
-         * Build the panel once.
-         *
-         * @param {Object} opts
-         *   {
-         *     isActive: () => boolean,
-         *     decoy: string,
-         *     onActivate: (decoyName) => Promise<void>,
-         *     onDeactivate: () => Promise<void>,
-         *     onClose: () => void,
-         *   }
-         * @returns {Object|null} handles or null if already built
-         */
+        * Build the panel once.
+        *
+        * @param {Object} opts
+        *   {
+        *     isActive: () => boolean,
+        *     decoy: string,
+        *     onActivate: (decoyName) => Promise<void>,
+        *     onDeactivate: () => Promise<void>,
+        *     onClose: () => void,
+        *     loadPosition: () => ({ left: string, top: string } | null),
+        *     savePosition: (left: string, top: string) => void,
+        *   }
+        * @returns {Object|null} handles or null if already built
+        */
         function mountPanel(opts) {
             if (elById(PANEL_ID)) return null;
-            ensureStyles();
     
             const active = opts.isActive();
             const decoy = opts.decoy || "";
@@ -4905,7 +4301,7 @@
                         <span class="bm-lbl">Decoy</span>
                         <input id="bm_decoy" class="bm-input" value="${esc(decoy)}" placeholder="Enter fake name…" maxlength="25" ${active ? "disabled" : ""}>
                     </div>
-                    <div class="bm-row" style="gap:8px;">
+                    <div class="bm-row is-actions">
                         <button class="bm-btn ${active ? "" : "armed"}" id="bm_activate" ${active ? "disabled" : ""}>⚔ Activate</button>
                         <button class="bm-btn ${active ? "danger" : ""}" id="bm_deactivate" ${active ? "" : "disabled"}>🛡 Deactivate</button>
                     </div>
@@ -4918,6 +4314,15 @@
                     </div>
                 </div>`;
             document.body.appendChild(panel);
+            if (typeof opts.loadPosition === "function") {
+                const pos = opts.loadPosition();
+                if (pos && pos.left && pos.top) {
+                    panel.style.left = pos.left;
+                    panel.style.top = pos.top;
+                    panel.style.right = "auto";
+                    panel.style.bottom = "auto";
+                }
+            }
     
             // ── Dragging ───────────────────────────────────────────────
             const hdr = panel.querySelector(".bm-hdr");
@@ -4936,7 +4341,13 @@
                 panel.style.top = e.clientY - oy + "px";
                 panel.style.right = "auto";
             };
-            const onUp = () => { dragging = false; };
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                if (typeof opts.savePosition === "function") {
+                    opts.savePosition(panel.style.left, panel.style.top);
+                }
+            };
             hdr.addEventListener("mousedown", onDown);
             document.addEventListener("mousemove", onMove);
             document.addEventListener("mouseup", onUp);
@@ -5038,7 +4449,6 @@
                 _activeHandles = null;
             }
             elById(PANEL_ID)?.remove();
-            elById(STYLE_ID)?.remove();
         }
     
         // ── Exports ────────────────────────────────────────────────────
@@ -5047,7 +4457,6 @@
         Core.Adapter.KingAge.battleMode = {
             PANEL_ID,
             discoverVillages,
-            ensureStyles,
             mountPanel,
             setActiveHandles,
             getActiveHandles,
@@ -5058,12 +4467,12 @@
 // packages/adapter-kingsage/src/auto-rename-attacks.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/auto-rename-attacks.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const PANEL_ID = "ara_panel";
-        const STYLE_ID = "ara_style";
         const STATUS_ID = "ara_status";
         const LOG_ID = "ara_log";
     
@@ -5248,32 +4657,6 @@
                 encodeURIComponent(commandId) + "&type=2" + getAvSuffix();
         }
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_ID;
-            s.textContent = `
-                #${PANEL_ID}{position:fixed;left:58px;top:165px;z-index:99999;width:380px;background:#1c2230;border:1px solid #2a7abf;border-radius:8px;font:12px Verdana,Arial,sans-serif;color:#eee;box-shadow:0 8px 30px rgba(0,0,0,.6);display:none;}
-                .ara-bar{background:#1a4a6b;padding:8px 12px;border-radius:7px 7px 0 0;cursor:move;display:flex;align-items:center;justify-content:space-between;user-select:none;font-weight:700;font-size:13px;}
-                .ara-x{cursor:pointer;font-size:16px;line-height:1;padding:0 2px}.ara-x:hover{color:#aaddff}
-                .ara-body{padding:10px 12px}
-                .ara-info{font-size:11px;color:#8ab;margin-bottom:8px;padding:6px 8px;background:rgba(42,122,191,.10);border-radius:4px;line-height:1.5;}
-                .ara-msg{font-size:11px;color:#aaa;margin-bottom:10px;padding:6px 8px;background:rgba(255,255,255,.04);border-radius:4px;min-height:16px;line-height:1.4;word-break:break-word;}
-                .ara-btns{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
-                .ara-b{padding:6px 10px;border-radius:5px;cursor:pointer;font:700 11px Verdana,Arial,sans-serif;user-select:none;}
-                .ara-bg{background:#1a6b3a;border:1px solid #22c55e;color:#fff}.ara-bg:hover{background:#1e854a}
-                .ara-by{background:#6b5c1a;border:1px solid #d4aa00;color:#fff}.ara-by:hover{background:#856e1e}
-                .ara-br{background:#1a4a6b;border:1px solid #2a7abf;color:#fff}.ara-br:hover{background:#1e5a85}
-                .ara-bw{background:#3a1a1a;border:1px solid #6b2a2a;color:#ccc}.ara-bw:hover{background:#4a2020}
-                .ara-log-label{font-size:10px;color:#667;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
-                .ara-log{max-height:160px;overflow-y:auto;background:rgba(0,0,0,.2);border-radius:4px;padding:6px;}
-                .ara-lrow{font-size:10px;color:#bbb;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.4}.ara-lrow:last-child{border-bottom:none}
-                .ara-lts{color:#567;margin-right:5px}
-            `;
-            document.head.appendChild(s);
-        }
-    
         // ── Panel ──────────────────────────────────────────────────────
         /**
          * Mount the panel.
@@ -5291,8 +4674,6 @@
          * @returns {Object} handles
          */
         function mountPanel(opts) {
-            ensureStyles();
-    
             document.getElementById(PANEL_ID)?.remove();
     
             const panel = document.createElement("div");
@@ -5426,7 +4807,7 @@
                                 .toLocaleTimeString("en-GB", { hour12: false });
                             return `<div class="ara-lrow"><span class="ara-lts">${ts}</span> ${entry.m}</div>`;
                         }).join("") ||
-                            `<div style="color:#555">${opts.strings.noRenames}</div>`;
+                            `<div class="ara-empty-log">${opts.strings.noRenames}</div>`;
                     } catch {
                         e.innerHTML = "";
                     }
@@ -5452,7 +4833,6 @@
                 _activeHandles = null;
             }
             document.getElementById(PANEL_ID)?.remove();
-            document.getElementById(STYLE_ID)?.remove();
         }
     
         // ── Exports ────────────────────────────────────────────────────
@@ -5481,7 +4861,6 @@
             parseExactArrival,
     
             // UI
-            ensureStyles,
             mountPanel,
             setActiveHandles,
             getActiveHandles,
@@ -5492,13 +4871,13 @@
 // packages/adapter-kingsage/src/full-army-calc.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/full-army-calc.js.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const WRAPPER_ID = "army-calculator-wrapper";
         const CONTAINER_ID = "army-points-calculator";
-        const STYLE_ID = "ka-fullcalc-style";
     
         // ── Pure data tables (presentation-adjacent, adapter-owned) ────
         const UNIT_IMAGE_FILES = {
@@ -5552,43 +4931,7 @@
             return `${window.location.origin}/img/units/`;
         }
     
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const style = document.createElement("style");
-            style.id = STYLE_ID;
-            style.textContent = `
-                #${WRAPPER_ID} { position: fixed; z-index:10000; font-size:11px; font-family: Arial, sans-serif; display:flex; flex-direction:column; align-items:flex-end; pointer-events: none; }
-                #${CONTAINER_ID} { border:2px solid #543725; background-color:#241710; box-shadow:0 4px 12px rgba(0,0,0,0.8); width: 255px; border-radius: 3px; user-select: none; pointer-events: auto; display:flex; flex-direction:column; }
-                .ka-header-bar { display:flex; justify-content:space-between; align-items:center; background-color:#362318; border-bottom:2px solid #543725; padding:6px; cursor:move; border-radius:1px 1px 0 0; }
-                .ka-header-bar:hover { background-color:#40291c; }
-                .ka-title { font-weight:bold; color:#ffdf9e; letter-spacing: 1px; flex:1; text-align:center; pointer-events:none; }
-                .ka-btn { background: #422a1d !important; color:#f7e6c4 !important; border:1px solid #7c5a43 !important; padding:2px 8px !important; cursor:pointer !important; font-weight:bold !important; font-size:11px !important; border-radius:2px !important; display:inline-block !important; }
-                .ka-btn-reset:hover { background: #993333 !important; color:white !important; }
-                .ka-btn-close:hover { background: #573929 !important; color:white !important; }
-                .acc-section { border-bottom: 1px dashed #422a1d; }
-                .acc-section:last-child { border-bottom: none; }
-                .acc-header { background-color:#1c120c; padding:5px 8px; cursor:pointer; color:#ffdf9e; font-weight:bold; display:flex; align-items:center; transition: background 0.2s; }
-                .acc-header:hover { background-color:#2e1d13; }
-                .acc-icon { display:inline-block; width:15px; font-size:10px; color:#a68962; }
-                .acc-body { background-color:#140d09; padding:5px; border-top: 1px solid #362318; }
-                #${CONTAINER_ID} table { width:100%; border-collapse:collapse; }
-                #${CONTAINER_ID} th { background-color: #362318; color: #ffdf9e; padding:3px; border:1px solid #543725; font-weight: bold; text-align: center; }
-                #${CONTAINER_ID} td { padding:2px 3px; border:1px solid #422a1d; color:#e1d2b7; text-align:center; }
-                #${CONTAINER_ID} input[type="number"] { padding:2px; text-align:right; border:1px solid #543725; background-color: #000000; color: #ffffff; font-size:11px; border-radius: 2px; box-sizing: border-box; width: 65px; }
-                #${CONTAINER_ID} input[type="number"]:focus { border-color: #8a6148; outline: none; }
-                .unit-icon-cell { display:flex; align-items:center; justify-content:center; padding:1px; width:22px; background-color: #1c120c; border:none; margin:0 auto; }
-                .unit-icon-cell img { width:16px; height:16px; }
-                .total-row td { font-weight:bold; background-color:#362318; color: #ffdf9e; border-top: 2px solid #543725; }
-                .custom-legend-box { padding: 5px; border-top: 2px solid #543725; background-color: #140d09; font-weight: bold; }
-                .legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 10px; color: #d1c2a5; }
-                #dyn-copy-btn { background-color: #422a1d; color: #ffdf9e; border: 1px solid #7c5a43; padding: 1px 4px; cursor: pointer; font-size: 10px; font-weight: bold; border-radius: 2px; margin-right:5px; }
-                #dyn-copy-btn:hover { background-color: #573929; color: #ffffff; }
-            `;
-            document.head.appendChild(style);
-        }
     
-        // ── Accordion ──────────────────────────────────────────────────
         /**
          * Create an accordion section.
          *
@@ -5630,107 +4973,106 @@
     
         // ── Table HTML builders ────────────────────────────────────────
         function buildBodyTableHTML(savedCounts, unitData) {
-            let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Body/ks</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+            let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Body/ks</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
             for (const unit in unitData) {
                 const val = savedCounts[unit] !== undefined ? savedCounts[unit] : 0;
                 html += `<tr data-unit-name="${unit}">
-                    <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                    <td style="text-align:right;">${unitData[unit].toFixed(2)}</td>
-                    <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]}"></td>
-                    <td style="text-align:right;" class="unit-total">0.00</td>
-                </tr>`;
+                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+                <td class="cell-right">${unitData[unit].toFixed(2)}</td>
+                <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]}"></td>
+                <td class="unit-total cell-right">0.00</td>
+            </tr>`;
             }
             html += `</tbody><tfoot>
-                <tr class="total-row">
-                    <td colspan="3" style="text-align:right;">CELKEM BODŮ:</td>
-                    <td id="grand-total" style="text-align:right;">0.00</td>
-                </tr>
-            </tfoot></table>`;
+            <tr class="total-row">
+                <td colspan="3" class="cell-right">CELKEM BODŮ:</td>
+                <td id="grand-total" class="cell-right">0.00</td>
+            </tr>
+        </tfoot></table>`;
             return html;
         }
     
         function buildCargoTableHTML(savedCargo, cargoUnits) {
-            let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Nosnost</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+            let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Nosnost</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
             for (const unit in cargoUnits) {
                 const val = savedCargo[unit] !== undefined ? savedCargo[unit] : 0;
                 html += `<tr data-unit-name="${unit}">
-                    <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                    <td style="text-align:center;">${cargoUnits[unit]}</td>
-                    <td><input type="number" min="0" value="${val}" class="cargo-count" data-capacity="${cargoUnits[unit]}"></td>
-                    <td class="cargo-total" style="text-align:right;">0</td>
-                </tr>`;
+                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+                <td class="cell-center">${cargoUnits[unit]}</td>
+                <td><input type="number" min="0" value="${val}" class="cargo-count" data-capacity="${cargoUnits[unit]}"></td>
+                <td class="cargo-total cell-right">0</td>
+            </tr>`;
             }
             html += `</tbody><tfoot>
-                <tr class="total-row">
-                    <td colspan="2" style="text-align:right;">CELKEM:</td>
-                    <td id="grand-cargo-count">0</td>
-                    <td id="grand-cargo-total" style="text-align:right;">0</td>
-                </tr>
-            </tfoot></table>`;
+            <tr class="total-row">
+                <td colspan="2" class="cell-right">CELKEM:</td>
+                <td id="grand-cargo-count">0</td>
+                <td id="grand-cargo-total" class="cell-right">0</td>
+            </tr>
+        </tfoot></table>`;
             return html;
         }
     
         function buildAttackTableHTML(savedAttack, attackUnits) {
-            let html = `<table><thead><tr><th style="width:25px;">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+            let html = `<table><thead><tr><th class="col-icon">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
             for (const unit in attackUnits) {
                 const val = savedAttack[unit] !== undefined ? savedAttack[unit] : 0;
                 html += `<tr data-unit-name="${unit}">
-                    <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-                    <td><input type="number" min="0" value="${val}" class="attack-count" data-attack="${attackUnits[unit]}"></td>
-                    <td class="attack-total" style="text-align:right;">0</td>
-                </tr>`;
+                <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
+                <td><input type="number" min="0" value="${val}" class="attack-count" data-attack="${attackUnits[unit]}"></td>
+                <td class="attack-total cell-right">0</td>
+            </tr>`;
             }
             html += `</tbody><tfoot>
-                <tr class="total-row">
-                    <td style="text-align:center;">CEL:</td>
-                    <td id="grand-attack-count">0</td>
-                    <td id="grand-attack-total" style="text-align:right;">0</td>
-                </tr>
-            </tfoot></table>`;
+            <tr class="total-row">
+                <td class="cell-center">CEL:</td>
+                <td id="grand-attack-count">0</td>
+                <td id="grand-attack-total" class="cell-right">0</td>
+            </tr>
+        </tfoot></table>`;
             return html;
         }
     
         function buildDynTableHTML(savedDyn, savedWall, savedMon) {
             let html = `
-                <div style="display:flex; align-items:center; margin-bottom:4px; gap:4px;">
-                    <button id="dyn-copy-btn">COPY</button>
-                    <img src="${window.location.origin}/img/buildings/wall.png" style="width:16px; height:16px;">
-                    <select id="dyn-wall-level" style="background:#000; color:#fff; border:1px solid #543725; padding:2px; flex:1;">`;
+            <div class="dyn-controls-row">
+                <button id="dyn-copy-btn">COPY</button>
+                <img src="${window.location.origin}/img/buildings/wall.png" class="dyn-wall-icon" alt="">
+                <select id="dyn-wall-level">`;
     
             for (let i = 0; i <= 20; i++) {
                 html += `<option value="${i}" ${i == savedWall ? "selected" : ""}>Lv ${i}</option>`;
             }
     
             html += `</select>
-                    <label style="color:#ffdf9e; font-size:10px;">
-                        <input type="checkbox" id="dyn-monument-toggle" style="vertical-align:middle; width:auto;" ${savedMon ? "checked" : ""}> +110%
-                    </label>
-                </div>
-                <div style="text-align:center; color:#ffdf9e; font-size:10px; background:#000; border:1px solid #422a1d; padding:2px; margin-bottom:4px;">
-                    Celkový bonus: <span id="dyn-total-bonus-pct">100</span> %
-                </div>
-                <table><thead><tr><th style="width:25px;">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
+                <label class="dyn-monument-label">
+                    <input type="checkbox" id="dyn-monument-toggle" ${savedMon ? "checked" : ""}> +110%
+                </label>
+            </div>
+            <div class="dyn-bonus-display">
+                Celkový bonus: <span id="dyn-total-bonus-pct">100</span> %
+            </div>
+            <table><thead><tr><th class="col-icon">Icon</th><th>Počet</th><th>Celkem</th></tr></thead><tbody>`;
     
             DYNAMIC_UNITS.forEach((u, idx) => {
                 const val = savedDyn[u.name] !== undefined ? savedDyn[u.name] : 0;
                 html += `<tr data-idx="${idx}" data-unit-name="${u.name}">
-                    <td class="unit-icon-cell"><img src="${getBaseUrl()}${u.file}"></td>
-                    <td><input type="number" min="0" value="${val}" class="dyn-unit-count"></td>
-                    <td class="dyn-unit-total" style="text-align:right;">0</td>
-                </tr>`;
+                <td class="unit-icon-cell"><img src="${getBaseUrl()}${u.file}" alt=""></td>
+                <td><input type="number" min="0" value="${val}" class="dyn-unit-count"></td>
+                <td class="dyn-unit-total cell-right">0</td>
+            </tr>`;
             });
     
             html += `</tbody><tfoot>
-                <tr class="total-row">
-                    <td style="text-align:center;">CEL:</td>
-                    <td id="dyn-grand-count">0</td>
-                    <td id="dyn-grand-total" style="text-align:right;">0</td>
-                </tr>
-            </tfoot></table>`;
+            <tr class="total-row">
+                <td class="cell-center">CEL:</td>
+                <td id="dyn-grand-count">0</td>
+                <td id="dyn-grand-total" class="cell-right">0</td>
+            </tr>
+        </tfoot></table>`;
             return html;
         }
     
-        // ── Calculation (pure DOM pass — read inputs, write outputs) ──
         /**
          * Read every input in the panel, compute totals, write outputs.
          * Returns the raw numeric state — the feature uses this to persist.
@@ -5878,15 +5220,12 @@
          * @returns {Object} handles
          */
         function mountPanel(opts) {
-            ensureStyles();
     
             // Remove any stale panel first.
             document.getElementById(WRAPPER_ID)?.remove();
     
             const wrapper = document.createElement("div");
             wrapper.id = WRAPPER_ID;
-            wrapper.style.top = "15px";
-            wrapper.style.right = "25px";
     
             const container = document.createElement("div");
             container.id = CONTAINER_ID;
@@ -6052,9 +5391,6 @@
             // constants (feature reuses for table-building)
             DYNAMIC_UNITS,
             WALL_BONUSES,
-    
-            // panel
-            ensureStyles,
             mountPanel,
     
             // computation
@@ -6073,12 +5409,12 @@
 // packages/adapter-kingsage/src/attacks-flag-banner.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/attacks-flag-banner.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         // ── Element IDs ────────────────────────────────────────────────
-        const STYLE_ID = "kes-attacks-banner-style-v2";
         const WRAPPER_ID = "kes_attacks_wrapper";
         const HOVERBOX_ID = "kes_attacks_hoverbox";
         const ORIGINS_OVERLAY_ID = "kes_origins_overlay";
@@ -6202,54 +5538,6 @@
             if (minutes > 60) return "kes-time-green";
             if (minutes > 30) return "kes-time-yellow";
             return "kes-time-red";
-        }
-    
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById(STYLE_ID)) return;
-            const st = document.createElement("style");
-            st.id = STYLE_ID;
-            st.textContent = `
-                #${WRAPPER_ID} { margin: 0; }
-                #kes_attacks_header_table, #kes_attacks_table { width: 100%; border-collapse: collapse; }
-                #kes_attacks_header_table th, #kes_attacks_header_table td,
-                #kes_attacks_table th, #kes_attacks_table td { padding: 4px 8px; font-size: 11px; vertical-align: middle; }
-                #kes_attacks_count { font-size: 24px; font-weight: bold; }
-                .kes-filter-section { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-                .kes-filter-section input[type="text"] { width: 100px; padding: 2px 6px; }
-                .kes-filter-section label { font-size: 11px; cursor: pointer; }
-                .kes-top-controls { display: flex; align-items: center; gap: 15px; justify-content: flex-end; flex-wrap: wrap; }
-                .kes-top-controls label { font-size: 11px; cursor: pointer; white-space: nowrap; }
-                .kes-btn-small { padding: 3px 10px; font-size: 11px; cursor: pointer; }
-                .kes-unit-icon { width: 18px; height: 18px; vertical-align: middle; margin-right: 4px; }
-                .kes-attack-link { text-decoration: none; font-weight: bold; font-size: 11px; }
-                .kes-attack-link:hover { text-decoration: underline; }
-                tr.kes-snob-row { background: rgba(220, 38, 38, 0.18) !important; }
-                tr.kes-snob-row:hover { background: rgba(220, 38, 38, 0.28) !important; }
-                tr.kes-swapped-row td { box-shadow: inset 0 0 0 2px #ff8c00; }
-                tr.kes-swapped-row td:first-child { box-shadow: inset 2px 0 0 #ff8c00, inset 0 2px 0 #ff8c00, inset 0 -2px 0 #ff8c00; }
-                tr.kes-swapped-row td:last-child  { box-shadow: inset -2px 0 0 #ff8c00, inset 0 2px 0 #ff8c00, inset 0 -2px 0 #ff8c00; }
-                .kes-swap-warning { display: inline-block; margin-right: 3px; color: #ff8c00; font-weight: bold; cursor: help; }
-                .kes-time-green { background-color: rgba(144, 238, 144, 0.5) !important; }
-                .kes-time-yellow { background-color: rgba(255, 255, 150, 0.6) !important; }
-                .kes-time-red { background-color: rgba(255, 160, 160, 0.6) !important; }
-                #${LOADING_INDICATOR_ID} { padding: 20px; text-align: center; font-size: 14px; font-weight: bold; }
-                #${HOVERBOX_ID} { position: fixed; top: 56px; right: 10px; z-index: 999999; width: 360px; max-width: 40vw; background: rgba(0,0,0,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px 12px; font: 11px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; pointer-events: none; }
-                #${HOVERBOX_ID} b { font-weight: 900; }
-                #${HOVERBOX_ID} .kes-dim { opacity: 0.7; }
-                #${HOVERBOX_ID} .kes-sep { height: 1px; background: rgba(255,255,255,0.15); margin: 6px 0; }
-                #${HOVERBOX_ID} .kes-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-                #${HOVERBOX_ID} .kes-warn { color: #ffb347; font-weight: bold; }
-                #${ORIGINS_OVERLAY_ID}, #${EXTRACT_OVERLAY_ID} { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999998; display: none; }
-                #${ORIGINS_MODAL_ID}, #${EXTRACT_MODAL_ID} { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #f5f0e1; border: 2px solid #7d510f; border-radius: 6px; padding: 15px; z-index: 999999; width: 350px; max-width: 90vw; display: none; }
-                #${ORIGINS_MODAL_ID} h3, #${EXTRACT_MODAL_ID} h3 { margin: 0 0 10px 0; font-size: 14px; }
-                #${ORIGINS_MODAL_ID} textarea, #${EXTRACT_MODAL_ID} textarea { width: 100%; height: 120px; font-family: monospace; font-size: 11px; resize: vertical; box-sizing: border-box; }
-                #${ORIGINS_MODAL_ID} .kes-modal-hint, #${EXTRACT_MODAL_ID} .kes-modal-hint { font-size: 10px; color: #666; margin: 5px 0 10px 0; }
-                #${ORIGINS_MODAL_ID} button, #${EXTRACT_MODAL_ID} button { margin-right: 8px; padding: 5px 12px; cursor: pointer; }
-                #kes_attacks_footer { padding: 6px 10px; font-size: 11px; }
-                #kes_attacks_footer span.kes-link { cursor: pointer; font-weight: bold; text-decoration: underline; }
-            `;
-            document.head.appendChild(st);
         }
     
         // ── Hover box ──────────────────────────────────────────────────
@@ -6538,12 +5826,12 @@
                     ? `"${entry.previousRenameText}"`
                     : "rename";
                 html += `<div class="kes-warn">⚠ SWAP DETECTED — defender's ${escapeHtml(prev)} was lost, slot was relaunched.</div>`;
-                html += `<div class="kes-dim" style="font-size:10px;">Original count was cancelled and replaced. Treat with suspicion.</div>`;
+                html += `<div class="kes-dim-sm">Original count was cancelled and replaced. Treat with suspicion.</div>`;
                 html += `<div class="kes-sep"></div>`;
             }
     
             html += `<div><b>Detected Unit:</b> <span class="kes-mono">${UNITS_DISPLAY[entry.unit] || entry.unit}</span></div>`;
-            html += `<div class="kes-dim" style="font-size:10px;">First seen: ${formatDuration(entry.firstSeenTimeRemaining)} remaining</div>`;
+            html += `<div class="kes-dim-sm">First seen: ${formatDuration(entry.firstSeenTimeRemaining)} remaining</div>`;
             html += `<div class="kes-sep"></div>`;
     
             if (entry.sentAt) {
@@ -6560,7 +5848,7 @@
     
             html += `<div><b>Travel to attacker (${entry.source}):</b></div>`;
             html += unitLines(own, entry.source, attacking_units);
-            html += `<div style="margin-top:4px"><b>Travel to defender (${entry.target}):</b></div>`;
+            html += `<div class="kes-sep-top"><b>Travel to defender (${entry.target}):</b></div>`;
             html += unitLines(own, entry.target, defending_units);
     
             return html;
@@ -6579,8 +5867,6 @@
          * @returns {HTMLElement} wrapper element
          */
         function mountCustomUI(originalTable, opts) {
-            ensureStyles();
-    
             originalTable.style.display = "none";
             const paginationRow = originalTable.querySelector("tr:first-child td[colspan]");
             if (paginationRow) paginationRow.style.display = "none";
@@ -6595,17 +5881,17 @@
     
             const headerRow1 = document.createElement("tr");
             headerRow1.innerHTML = `
-                <th colspan="2" style="text-align:center;">Attacks</th>
-                <th colspan="2" style="text-align:center;">Filter</th>
-                <th colspan="2" style="text-align:center;">Controls</th>
+                <th colspan="2">Attacks</th>
+                <th colspan="2">Filter</th>
+                <th colspan="2">Controls</th>
             `;
     
             const headerRow2 = document.createElement("tr");
             headerRow2.innerHTML = `
-                <td colspan="2" style="text-align:center;vertical-align:middle;">
+                <td colspan="2">
                     <span id="kes_attacks_count">0</span>
                 </td>
-                <td colspan="2" style="vertical-align:middle;">
+                <td colspan="2">
                     <div class="kes-filter-section">
                         <span>Coordinates:</span>
                         <input type="text" id="kes_filter_text" placeholder="">
@@ -6615,7 +5901,7 @@
                         </div>
                     </div>
                 </td>
-                <td colspan="2" style="vertical-align:middle;">
+                <td colspan="2">
                     <div class="kes-top-controls">
                         <label><input type="checkbox" id="kes_alarm_checkbox"> Alarm</label>
                         <label><input type="checkbox" id="kes_counts_only"> Counts only</label>
@@ -6634,26 +5920,22 @@
             // ── Scroll container ───────────────────────────────────────
             const scrollContainer = document.createElement("div");
             scrollContainer.id = "kes_scroll_container";
-            scrollContainer.style.cssText = "max-height:600px; overflow-y:auto; position:relative;";
     
             const spacer = document.createElement("div");
             spacer.id = "kes_scroll_spacer";
-            spacer.style.cssText =
-                "height:0; width:1px; position:absolute; top:0; left:0; pointer-events:none;";
             scrollContainer.appendChild(spacer);
     
             // ── Main table ─────────────────────────────────────────────
             const mainTable = document.createElement("table");
             mainTable.id = "kes_attacks_table";
             mainTable.className = "borderlist";
-            mainTable.style.cssText = "position:relative;";
     
             const mainTbody = document.createElement("tbody");
             mainTbody.id = "kes_attacks_tbody";
     
             const mainHeader = document.createElement("tr");
             mainHeader.innerHTML = `
-                <th style="width:25px;"><input type="checkbox" id="kes_select_all" title="Select all visible"></th>
+                <th><input type="checkbox" id="kes_select_all" title="Select all visible"></th>
                 <th>Order</th>
                 <th>Target</th>
                 <th>Origin</th>
@@ -6946,12 +6228,12 @@
                 const modal = document.createElement("div");
                 modal.id = ORIGINS_MODAL_ID;
                 modal.innerHTML = `
-                    <h3 style="margin:0 0 10px 0;font-size:14px;">Ignore Origins</h3>
+                    <h3>Ignore Origins</h3>
                     <textarea id="kes_origins_textarea" placeholder="Enter coordinates to ignore, one per line:&#10;494|506&#10;507|519&#10;..."></textarea>
                     <div class="kes-modal-hint">All attacks from these villages will be automatically hidden.<br>Accepts formats: 494|506, (494|506), etc.</div>
                     <button id="kes_origins_save">Save</button>
                     <button id="kes_origins_cancel">Cancel</button>
-                    <button id="kes_origins_clear" style="float:right;background:#ffcccc;">Clear All Ignored</button>
+                    <button id="kes_origins_clear" class="kes-btn-clear">Clear All Ignored</button>
                 `;
                 modal.addEventListener("click", (e) => e.stopPropagation());
                 document.body.appendChild(modal);
@@ -7006,8 +6288,8 @@
                 const modal = document.createElement("div");
                 modal.id = EXTRACT_MODAL_ID;
                 modal.innerHTML = `
-                    <h3 style="margin:0 0 10px 0;font-size:14px;">Extract Origins</h3>
-                    <textarea id="kes_extract_textarea" readonly style="height:200px;"></textarea>
+                    <h3>Extract Origins</h3>
+                    <textarea id="kes_extract_textarea" readonly></textarea>
                     <div class="kes-modal-hint">Unique origin coordinates of all loaded attacks (one per line).</div>
                     <button id="kes_extract_close">Close</button>
                 `;
@@ -7100,7 +6382,6 @@
                 EXTRACT_OVERLAY_ID,
                 EXTRACT_MODAL_ID,
                 LOADING_INDICATOR_ID,
-                STYLE_ID,
             ].forEach((id) => document.getElementById(id)?.remove());
     
             // Restore original table
@@ -7147,7 +6428,6 @@
             buildHoverHtml,
     
             // UI
-            ensureStyles,
             mountCustomUI,
             applySettings,
             showLoadingIndicator,
@@ -7183,12 +6463,12 @@
 // packages/adapter-kingsage/src/attack-planner.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/attack-planner.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     
         const PANEL_ID = "seed_ap2_panel";
-        const STYLE_ID = "seed_ap2_style";
         const LOG_ID = "seed_ap2_log";
     
         // ── Shared UI constants ────────────────────────────────────────
@@ -7222,81 +6502,6 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
-        }
-    
-        // ── Styles ─────────────────────────────────────────────────────
-        function ensureStyles() {
-            if (el(STYLE_ID)) return;
-            const s = document.createElement("style");
-            s.id = STYLE_ID;
-            s.textContent = `
-                @import url('https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap');
-                #${PANEL_ID}.seed-ap-visible{display:flex;flex-direction:column;}
-                #${PANEL_ID}{position:fixed;z-index:999999;display:none;min-width:320px;min-height:220px;width:430px;height:520px;resize:both;overflow:hidden;background:linear-gradient(170deg,#faf3e3 0%,#f0e4c8 40%,#e8d5aa 100%);border:2px solid #b8860b;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 1px rgba(255,240,200,.3) inset;font-family:'IM Fell English',Georgia,serif;color:#3e2723;}
-                #${PANEL_ID} *{box-sizing:border-box;}
-                .ap2-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(180deg,#c8903a,#a06820);border-bottom:2px solid #8a5a20;cursor:move;user-select:none;flex-shrink:0;}
-                .ap2-title{font:bold 14px 'Almendra',Georgia,serif;letter-spacing:.6px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);}
-                .ap2-close{cursor:pointer;font-size:16px;color:rgba(255,255,255,.7);padding:0 4px;line-height:1;}
-                .ap2-close:hover{color:#fff;}
-                .ap2-tabs{display:flex;border-bottom:2px solid #c8903a;flex-shrink:0;background:linear-gradient(180deg,#f5e6c8,#e8d5aa);}
-                .ap2-tab{flex:1;padding:7px 0;text-align:center;cursor:pointer;font:bold 11px 'Almendra',Georgia,serif;letter-spacing:.4px;text-transform:uppercase;color:#8a6830;border-bottom:2px solid transparent;transition:color .15s,border-color .15s,background .15s;user-select:none;}
-                .ap2-tab:hover{color:#5a3810;background:rgba(200,144,58,.1);}
-                .ap2-tab.active{color:#3e1a08;border-bottom-color:#8a5a20;background:rgba(200,144,58,.15);}
-                .ap2-body{display:flex;flex-direction:column;height:calc(100% - 68px);overflow:hidden;}
-                .ap2-pane{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 12px;}
-                .ap2-pane.active{display:flex;flex-direction:column;}
-                .ap2-pane::-webkit-scrollbar{width:6px;}
-                .ap2-pane::-webkit-scrollbar-track{background:transparent;}
-                .ap2-pane::-webkit-scrollbar-thumb{background:rgba(139,90,43,.3);border-radius:3px;}
-                .ap2-lbl{font:bold 12px 'Almendra',Georgia,serif;color:#5a3810;text-transform:uppercase;letter-spacing:.3px;min-width:56px;flex-shrink:0;}
-                .ap2-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
-                .ap2-input,.ap2-select,.ap2-ta{background:#fdf8ef;border:1px solid #c8a060;border-radius:3px;color:#3e2723;font-family:'IM Fell English',serif;padding:4px 7px;font-size:13px;}
-                .ap2-input:focus,.ap2-select:focus,.ap2-ta:focus{outline:none;border-color:#8a5a20;box-shadow:0 0 4px rgba(139,90,43,.2);}
-                .ap2-ta{width:100%;min-height:120px;resize:vertical;font-family:monospace;font-size:12px;}
-                .ap2-btn{cursor:pointer;border:1px solid #b8860b;border-radius:4px;background:linear-gradient(180deg,#f5e6c8,#e0d0a0);color:#5a3810;font-family:'Almendra',serif;font-size:12px;font-weight:700;padding:5px 12px;text-transform:uppercase;letter-spacing:.3px;transition:all .15s;}
-                .ap2-btn:hover{background:linear-gradient(180deg,#ffe8b0,#f0d890);border-color:#8a5a20;color:#3e1a08;}
-                .ap2-btn:disabled{opacity:.4;cursor:not-allowed;}
-                .ap2-btn.primary{border-color:#2e7d32;background:linear-gradient(180deg,#e8f5e9,#c8e6c9);color:#1b5e20;}
-                .ap2-btn.primary:hover{background:linear-gradient(180deg,#c8e6c9,#a5d6a7);}
-                .ap2-btn.danger{border-color:#c62828;background:linear-gradient(180deg,#ffebee,#ffcdd2);color:#b71c1c;}
-                .ap2-btn.danger:hover{background:linear-gradient(180deg,#ffcdd2,#ef9a9a);}
-                .ap2-units{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0;}
-                .ap2-unit-cell{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(200,160,96,.1);border:1px solid rgba(200,160,96,.2);border-radius:3px;padding:3px 2px;}
-                .ap2-unit-cell .ap2-ulbl{font:bold 9px 'Almendra',serif;color:#8a6830;text-transform:uppercase;letter-spacing:.2px;text-align:center;line-height:1.1;}
-                .ap2-unit-cell .ap2-input{width:100%;text-align:center;padding:2px 3px;font-size:12px;min-width:0;}
-                .ap2-arrival{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
-                .ap2-arrival .ap2-input{width:34px;text-align:center;padding:3px;}
-                .ap2-arrival .ap2-input.yr{width:48px;}
-                .ap2-arrival span{color:#8a6830;font-size:13px;font-weight:700;}
-                .ap2-progress{height:6px;background:#e8d5aa;border:1px solid #c8a060;border-radius:3px;margin:5px 0;overflow:hidden;}
-                .ap2-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#c8903a,#e8c860);transition:width .3s;}
-                .ap2-slider-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
-                .ap2-slider-row .ap2-lbl{min-width:68px;font-size:11px;}
-                .ap2-slider-row input[type=range]{flex:1;cursor:pointer;accent-color:#b8860b;height:16px;}
-                .ap2-slider-val{font-size:11px;font-weight:700;font-family:monospace;min-width:48px;text-align:right;color:#8a5a20;}
-                #${LOG_ID}{flex:1;overflow-y:auto;font-size:12px;line-height:1.4;min-height:0;}
-                #${LOG_ID} .log-line{padding:3px 0;border-bottom:1px solid rgba(139,90,43,.12);}
-                #${LOG_ID} .log-ts{opacity:.4;font-size:10px;margin-right:5px;}
-                #${LOG_ID} .log-err{color:#c62828;}
-                .ap2-hl-row{display:flex;gap:5px;align-items:center;margin-bottom:5px;}
-                .ap2-swatch{width:20px;height:20px;border-radius:3px;cursor:pointer;flex-shrink:0;border:2px solid #c8a060;transition:border-color .15s;}
-                .ap2-swatch:hover,.ap2-swatch.sel{border-color:#5a3810;}
-                .ap2-hl-del{cursor:pointer;color:#c62828;font-size:14px;font-weight:700;padding:0 3px;}
-                .ap2-hl-del:hover{color:#e53935;}
-                .ap2-palette{display:flex;gap:3px;flex-wrap:wrap;margin:5px 0;}
-                .ap2-multibox{border:1px solid #c8a060;background:#fdf8ef;border-radius:3px;padding:5px;max-height:200px;overflow:auto;display:none;margin-bottom:5px;}
-                .ap2-multibox label{display:flex;gap:5px;align-items:center;font-size:12px;padding:2px 0;cursor:pointer;}
-                .ap2-status{font-size:12px;font-weight:700;margin-top:4px;min-height:16px;}
-                .ap2-status.err{color:#c62828;}
-                .ap2-status.ok{color:#2e7d32;}
-                .ap2-empty{color:#8a6830;font-style:italic;font-size:12px;padding:5px 0;}
-                .ap2-hint{font-size:11px;color:#8a6830;margin-top:4px;font-style:italic;}
-                .ap2-autoref{padding:5px 10px;text-align:center;border-radius:4px;cursor:pointer;font:bold 12px 'Almendra',serif;text-transform:uppercase;letter-spacing:.3px;border:1px solid #c8a060;background:#fdf8ef;color:#8a6830;transition:all .15s;margin-bottom:6px;}
-                .ap2-autoref.on{border-color:#2e7d32;color:#1b5e20;background:#e8f5e9;}
-                .ap2-cleaner-info{font-size:13px;color:#5a3810;line-height:1.5;margin-bottom:10px;}
-                .ap2-cleaner-count{font-size:16px;font-weight:700;color:#8a5a20;margin:10px 0;}
-            `;
-            document.head.appendChild(s);
         }
     
         // ── Game-form reader ───────────────────────────────────────────
@@ -7358,7 +6563,6 @@
          * @returns {Object} handles
          */
         function mountPanel(opts) {
-            ensureStyles();
             if (el(PANEL_ID)) return null;
     
             const { defaults, savedState } = opts;
@@ -7417,124 +6621,124 @@
             const multiOn = savedState.multi === "1";
     
             panel.innerHTML = `
-            <div class="ap2-hdr">
-                <span class="ap2-title">⚔ Attack Planner</span>
-                <span id="ap2_count" style="font-size:8px;opacity:.6;"></span>
-                <span class="ap2-close" id="ap2_close">✕</span>
+    <div class="ap2-hdr">
+        <span class="ap2-title">⚔ Attack Planner</span>
+        <span id="ap2_count" class="ap2-count"></span>
+        <span class="ap2-close" id="ap2_close">✕</span>
+    </div>
+    <div class="ap2-tabs">
+        <div class="ap2-tab${activeTab === "planner" ? " active" : ""}" data-tab="planner">Planner</div>
+        <div class="ap2-tab${activeTab === "executor" ? " active" : ""}" data-tab="executor">Executor</div>
+        <div class="ap2-tab${activeTab === "highlight" ? " active" : ""}" data-tab="highlight">Highlight</div>
+        <div class="ap2-tab${activeTab === "cleaner" ? " active" : ""}" data-tab="cleaner">Cleaner</div>
+    </div>
+    <div class="ap2-body">
+        <div class="ap2-pane${activeTab === "planner" ? " active" : ""}" data-pane="planner">
+            <div class="ap2-row">
+                <span class="ap2-lbl">Start</span>
+                <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_dd" ${useDD ? "checked" : ""}> Drop</label>
+                <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_co" ${!useDD ? "checked" : ""}> Coords</label>
+                <label class="ap2-radio-label"><input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi</label>
             </div>
-            <div class="ap2-tabs">
-                <div class="ap2-tab${activeTab === "planner" ? " active" : ""}" data-tab="planner">Planner</div>
-                <div class="ap2-tab${activeTab === "executor" ? " active" : ""}" data-tab="executor">Executor</div>
-                <div class="ap2-tab${activeTab === "highlight" ? " active" : ""}" data-tab="highlight">Highlight</div>
-                <div class="ap2-tab${activeTab === "cleaner" ? " active" : ""}" data-tab="cleaner">Cleaner</div>
+            <select id="ap2_startsel" class="ap2-select is-full">${ownOpts}</select>
+            <div id="ap2_multibox" class="ap2-multibox" style="display:none;">${ownChecks}</div>
+            <div class="ap2-row">
+                <span class="ap2-lbl is-tiny">x</span>
+                <input id="ap2_sx" class="ap2-input is-coord" value="${esc(defaults.start_x)}">
+                <span class="ap2-lbl is-tiny">y</span>
+                <input id="ap2_sy" class="ap2-input is-coord" value="${esc(defaults.start_y)}">
+                <button class="ap2-btn is-tiny" id="ap2_copyfp">Copy page</button>
             </div>
-            <div class="ap2-body">
-                <div class="ap2-pane${activeTab === "planner" ? " active" : ""}" data-pane="planner">
-                    <div class="ap2-row">
-                        <span class="ap2-lbl">Start</span>
-                        <label style="font-size:9px;cursor:pointer;"><input type="radio" name="ap2_sm" id="ap2_sm_dd" ${useDD ? "checked" : ""}> Drop</label>
-                        <label style="font-size:9px;cursor:pointer;"><input type="radio" name="ap2_sm" id="ap2_sm_co" ${!useDD ? "checked" : ""}> Coords</label>
-                        <label style="font-size:9px;cursor:pointer;"><input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi</label>
-                    </div>
-                    <select id="ap2_startsel" class="ap2-select" style="width:100%;margin-bottom:3px;">${ownOpts}</select>
-                    <div id="ap2_multibox" class="ap2-multibox" style="display:none;">${ownChecks}</div>
-                    <div class="ap2-row">
-                        <span class="ap2-lbl" style="min-width:10px;">x</span>
-                        <input id="ap2_sx" class="ap2-input" style="width:50px;" value="${esc(defaults.start_x)}">
-                        <span class="ap2-lbl" style="min-width:10px;">y</span>
-                        <input id="ap2_sy" class="ap2-input" style="width:50px;" value="${esc(defaults.start_y)}">
-                        <button class="ap2-btn" id="ap2_copyfp" style="font-size:8px;">Copy page</button>
-                    </div>
-                    <div class="ap2-row" style="align-items:flex-start;">
-                        <span class="ap2-lbl">Targets</span>
-                        <textarea id="ap2_targets" class="ap2-ta" placeholder="514|517&#10;520|520">${esc(savedState.targets || "")}</textarea>
-                    </div>
-                    <div class="ap2-row">
-                        <span class="ap2-lbl">Arrival</span>
-                        <div class="ap2-arrival">
-                            <input id="ap2_day" class="ap2-input" value="${esc(defaults.day)}"><span>.</span>
-                            <input id="ap2_month" class="ap2-input" value="${esc(defaults.month)}"><span>.</span>
-                            <input id="ap2_year" class="ap2-input yr" value="${esc(defaults.year)}"><span>–</span>
-                            <input id="ap2_hour" class="ap2-input" value="${esc(defaults.hour)}"><span>:</span>
-                            <input id="ap2_min" class="ap2-input" value="${esc(defaults.minute)}"><span>:</span>
-                            <input id="ap2_sec" class="ap2-input" value="${esc(defaults.second)}">
-                        </div>
-                    </div>
-                    <div class="ap2-row">
-                        <span class="ap2-lbl">Delay</span>
-                        <input id="ap2_delay" class="ap2-input" type="number" min="0" value="${esc(savedState.delay || "80")}" style="width:50px;">
-                    </div>
-                    <div class="ap2-row">
-                        <span class="ap2-lbl">Send as</span>
-                        <select id="ap2_sendmode" class="ap2-select" style="min-width:80px;">
-                            <option value="attack" ${smDef === "attack" ? "selected" : ""}>⚔ Attack</option>
-                            <option value="support" ${smDef === "support" ? "selected" : ""}>🛡 Support</option>
-                            <option value="silentspy" ${smDef === "silentspy" ? "selected" : ""}>👁 Silent Spy</option>
-                        </select>
-                        <div style="display:flex;align-items:center;gap:4px;border-left:1px solid rgba(200,160,96,.5);padding-left:6px;margin-left:2px;">
-                            <label style="cursor:pointer;display:flex;align-items:center;" title="Enable Trebuchet Target">
-                                <input type="checkbox" id="ap2_use_kata" ${useKataDef ? "checked" : ""} style="margin:0 4px 0 0;">🎯
-                            </label>
-                            <select id="ap2_katatarget" class="ap2-select" style="min-width:90px;${useKataDef ? "" : "opacity:0.4;pointer-events:none;"}">
-                                ${Object.entries(KATA_TARGETS)
+            <div class="ap2-row is-top">
+                <span class="ap2-lbl">Targets</span>
+                <textarea id="ap2_targets" class="ap2-ta" placeholder="514|517&#10;520|520">${esc(savedState.targets || "")}</textarea>
+            </div>
+            <div class="ap2-row">
+                <span class="ap2-lbl">Arrival</span>
+                <div class="ap2-arrival">
+                    <input id="ap2_day" class="ap2-input" value="${esc(defaults.day)}"><span>.</span>
+                    <input id="ap2_month" class="ap2-input" value="${esc(defaults.month)}"><span>.</span>
+                    <input id="ap2_year" class="ap2-input yr" value="${esc(defaults.year)}"><span>–</span>
+                    <input id="ap2_hour" class="ap2-input" value="${esc(defaults.hour)}"><span>:</span>
+                    <input id="ap2_min" class="ap2-input" value="${esc(defaults.minute)}"><span>:</span>
+                    <input id="ap2_sec" class="ap2-input" value="${esc(defaults.second)}">
+                </div>
+            </div>
+            <div class="ap2-row">
+                <span class="ap2-lbl">Delay</span>
+                <input id="ap2_delay" class="ap2-input is-num-sm" type="number" min="0" value="${esc(savedState.delay || "80")}">
+            </div>
+            <div class="ap2-row">
+                <span class="ap2-lbl">Send as</span>
+                <select id="ap2_sendmode" class="ap2-select is-md">
+                    <option value="attack" ${smDef === "attack" ? "selected" : ""}>⚔ Attack</option>
+                    <option value="support" ${smDef === "support" ? "selected" : ""}>🛡 Support</option>
+                    <option value="silentspy" ${smDef === "silentspy" ? "selected" : ""}>👁 Silent Spy</option>
+                </select>
+                <div class="ap2-kata-wrap">
+                    <label class="ap2-kata-label" title="Enable Trebuchet Target">
+                        <input type="checkbox" id="ap2_use_kata" class="ap2-kata-check" ${useKataDef ? "checked" : ""}>🎯
+                    </label>
+                    <select id="ap2_katatarget" class="ap2-select${useKataDef ? "" : " is-disabled"}" style="min-width:90px;">
+                        ${Object.entries(KATA_TARGETS)
                     .map(([val, label]) =>
                         `<option value="${val}" ${val === ktDef ? "selected" : ""}>${label}</option>`
                     )
                     .join("")}
-                            </select>
-                        </div>
-                    </div>
-                    <div class="ap2-units">
-                        ${TROOP_KEYS.map((k) => `
-                            <div class="ap2-unit-cell">
-                                <span class="ap2-ulbl">${TROOP_LABELS[k]}</span>
-                                <input id="ap2_t_${k}" class="ap2-input" type="number" min="0" value="${esc(defaults.troops[k])}">
-                            </div>`).join("")}
-                    </div>
-                    <div class="ap2-row" style="gap:4px;margin-top:4px;">
-                        <button class="ap2-btn" id="ap2_test1">Plan 1</button>
-                        <button class="ap2-btn primary" id="ap2_planall">Plan All</button>
-                        <button class="ap2-btn" id="ap2_stop" disabled>Stop</button>
-                    </div>
-                    <div class="ap2-progress"><div id="ap2_progbar" class="ap2-progress-bar"></div></div>
-                    <div id="ap2_progtxt" style="font-size:8px;font-weight:700;color:#8b7a50;">0 / 0</div>
-                    <div id="ap2_status" class="ap2-status"></div>
+                    </select>
                 </div>
-                <div class="ap2-pane${activeTab === "executor" ? " active" : ""}" data-pane="executor">
-                    <div id="ap2_autoref" class="ap2-autoref">Auto-Refresh: OFF</div>
-                    <div class="ap2-slider-row"><span class="ap2-lbl">Lead (Ping)</span><input id="ap2_sl_early" type="range" min="0" max="2000" step="50"><span id="ap2_v_early" class="ap2-slider-val"></span></div>
-                    <div class="ap2-slider-row"><span class="ap2-lbl">Pre-fetch</span><input id="ap2_sl_pf" type="range" min="1000" max="10000" step="500"><span id="ap2_v_pf" class="ap2-slider-val"></span></div>
-                    <div class="ap2-slider-row"><span class="ap2-lbl">Stagger</span><input id="ap2_sl_st" type="range" min="0" max="200" step="5"><span id="ap2_v_st" class="ap2-slider-val"></span></div>
-                    <div class="ap2-slider-row"><span class="ap2-lbl">Refresh ></span><input id="ap2_sl_ar" type="range" min="5" max="300" step="5"><span id="ap2_v_ar" class="ap2-slider-val"></span></div>
-                    <div id="${LOG_ID}" style="margin-top:4px;"><div class="ap2-empty">Scanning planner…</div></div>
-                </div>
-                <div class="ap2-pane${activeTab === "highlight" ? " active" : ""}" data-pane="highlight">
-                    <div class="ap2-row" style="margin-bottom:6px;">
-                        <span class="ap2-lbl">Match</span>
-                        <label style="font-size:9px;cursor:pointer;">
-                            <input type="radio" name="ap2_hlm" value="target" ${(savedState.hlMode || "target") === "target" ? "checked" : ""}> Target
-                        </label>
-                        <label style="font-size:9px;cursor:pointer;">
-                            <input type="radio" name="ap2_hlm" value="start" ${(savedState.hlMode || "target") === "start" ? "checked" : ""}> Start
-                        </label>
-                    </div>
-                    <div id="ap2_hlrows"></div>
-                    <div class="ap2-row" style="margin-top:4px;">
-                        <input id="ap2_hlnew" class="ap2-input" placeholder="xxx|xxx" style="width:70px;">
-                        <div class="ap2-palette" id="ap2_hlpal"></div>
-                    </div>
-                    <div class="ap2-row" style="margin-top:3px;">
-                        <button class="ap2-btn" id="ap2_hladd">+ Add</button>
-                        <button class="ap2-btn" id="ap2_hlclear" style="margin-left:auto;">Clear</button>
-                    </div>
-                    <div class="ap2-hint">Rows matching coords get coloured backgrounds.</div>
-                </div>
-                <div class="ap2-pane${activeTab === "cleaner" ? " active" : ""}" data-pane="cleaner">
-                    <div class="ap2-cleaner-info">Deletes all planned entries from the Attack Planner. Handles pagination automatically.</div>
-                    <div id="ap2_cleaner_count" class="ap2-cleaner-count"></div>
-                    <button class="ap2-btn danger" id="ap2_clearall" style="width:100%;padding:8px;">🗑 Clear All Attacks</button>
-                    <div id="ap2_cleaner_status" class="ap2-status" style="margin-top:8px;"></div>
-                </div>
+            </div>
+            <div class="ap2-units">
+                ${TROOP_KEYS.map((k) => `
+                    <div class="ap2-unit-cell">
+                        <span class="ap2-ulbl">${TROOP_LABELS[k]}</span>
+                        <input id="ap2_t_${k}" class="ap2-input" type="number" min="0" value="${esc(defaults.troops[k])}">
+                    </div>`).join("")}
+            </div>
+            <div class="ap2-row is-actions">
+                <button class="ap2-btn" id="ap2_test1">Plan 1</button>
+                <button class="ap2-btn primary" id="ap2_planall">Plan All</button>
+                <button class="ap2-btn" id="ap2_stop" disabled>Stop</button>
+            </div>
+            <div class="ap2-progress"><div id="ap2_progbar" class="ap2-progress-bar"></div></div>
+            <div id="ap2_progtxt" class="ap2-progtxt">0 / 0</div>
+            <div id="ap2_status" class="ap2-status"></div>
+        </div>
+        <div class="ap2-pane${activeTab === "executor" ? " active" : ""}" data-pane="executor">
+            <div id="ap2_autoref" class="ap2-autoref">Auto-Refresh: OFF</div>
+            <div class="ap2-slider-row"><span class="ap2-lbl">Lead (Ping)</span><input id="ap2_sl_early" type="range" min="0" max="2000" step="50"><span id="ap2_v_early" class="ap2-slider-val"></span></div>
+            <div class="ap2-slider-row"><span class="ap2-lbl">Pre-fetch</span><input id="ap2_sl_pf" type="range" min="1000" max="10000" step="500"><span id="ap2_v_pf" class="ap2-slider-val"></span></div>
+            <div class="ap2-slider-row"><span class="ap2-lbl">Stagger</span><input id="ap2_sl_st" type="range" min="0" max="200" step="5"><span id="ap2_v_st" class="ap2-slider-val"></span></div>
+            <div class="ap2-slider-row"><span class="ap2-lbl">Refresh ></span><input id="ap2_sl_ar" type="range" min="5" max="300" step="5"><span id="ap2_v_ar" class="ap2-slider-val"></span></div>
+            <div id="${LOG_ID}" class="ap2-log-wrap"><div class="ap2-empty">Scanning planner…</div></div>
+        </div>
+        <div class="ap2-pane${activeTab === "highlight" ? " active" : ""}" data-pane="highlight">
+            <div class="ap2-row is-tight">
+                <span class="ap2-lbl">Match</span>
+                <label class="ap2-radio-label">
+                    <input type="radio" name="ap2_hlm" value="target" ${(savedState.hlMode || "target") === "target" ? "checked" : ""}> Target
+                </label>
+                <label class="ap2-radio-label">
+                    <input type="radio" name="ap2_hlm" value="start" ${(savedState.hlMode || "target") === "start" ? "checked" : ""}> Start
+                </label>
+            </div>
+            <div id="ap2_hlrows"></div>
+            <div class="ap2-row is-mt-sm">
+                <input id="ap2_hlnew" class="ap2-input is-hl-new" placeholder="xxx|xxx">
+                <div class="ap2-palette" id="ap2_hlpal"></div>
+            </div>
+            <div class="ap2-row is-mt-xs">
+                <button class="ap2-btn" id="ap2_hladd">+ Add</button>
+                <button class="ap2-btn is-right" id="ap2_hlclear">Clear</button>
+            </div>
+            <div class="ap2-hint">Rows matching coords get coloured backgrounds.</div>
+        </div>
+        <div class="ap2-pane${activeTab === "cleaner" ? " active" : ""}" data-pane="cleaner">
+            <div class="ap2-cleaner-info">Deletes all planned entries from the Attack Planner. Handles pagination automatically.</div>
+            <div id="ap2_cleaner_count" class="ap2-cleaner-count"></div>
+            <button class="ap2-btn danger is-full-lg" id="ap2_clearall">🗑 Clear All Attacks</button>
+            <div id="ap2_cleaner_status" class="ap2-status is-mt-md"></div>
+        </div>
             </div>`;
             document.body.appendChild(panel);
     
@@ -7713,8 +6917,7 @@
                 ukCheck.addEventListener("change", () => {
                     const on = ukCheck.checked;
                     opts.onSaveSetting("useKata", on ? "1" : "0");
-                    ktSel.style.opacity = on ? "1" : "0.4";
-                    ktSel.style.pointerEvents = on ? "auto" : "none";
+                    ktSel.classList.toggle("is-disabled", !on);
                 });
             }
     
@@ -7831,11 +7034,11 @@
             if (!c) return;
             c.innerHTML = rules
                 .map((r, i) => `
-                    <div class="ap2-hl-row" data-idx="${i}">
-                        <input class="ap2-input" value="${esc(r.coord)}" readonly style="width:60px;font-size:9px;">
-                        <div class="ap2-swatch" style="background:${r.colour};"></div>
-                        <span class="ap2-hl-del">✕</span>
-                    </div>`)
+            <div class="ap2-hl-row" data-idx="${i}">
+                <input class="ap2-input is-hl-row" value="${esc(r.coord)}" readonly>
+                <div class="ap2-swatch" style="background:${r.colour};"></div>
+                <span class="ap2-hl-del">✕</span>
+            </div>`)
                 .join("");
         }
     
@@ -8101,7 +7304,6 @@
         // ── Full cleanup ───────────────────────────────────────────────
         function cleanup() {
             el(PANEL_ID)?.remove();
-            el(STYLE_ID)?.remove();
             clearHighlights();
         }
     
@@ -8121,7 +7323,6 @@
             readFormDefaults,
     
             // panel
-            ensureStyles,
             mountPanel,
     
             // child wiring exposed for feature callbacks
@@ -8152,6 +7353,7 @@
 // packages/adapter-kingsage/src/bob-the-builder.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/adapter-kingsage/scr/bob-the-builder.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -8218,69 +7420,6 @@
         const NO_SETT = -1;
         const MS_OF_DAY = 86400000;
         const BUILD_PARAM = "BUILD";
-    
-        // ── Style injection ────────────────────────────────────────────
-        function ensureStyles() {
-            if (document.getElementById("bob-icon-style")) return;
-            const style = document.createElement("style");
-            style.id = "bob-icon-style";
-            style.textContent = `
-                .bob-icon, .bob-icon-link {
-                    font-size: 16px;
-                    line-height: 16px;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 20px;
-                    height: 20px;
-                    margin: 0;
-                    color: #2a2a2a;
-                    opacity: 0.85;
-                    transition: opacity 0.15s ease, color 0.15s ease;
-                    text-decoration: none;
-                }
-                .bob-icon-repeat-active {
-                    background-color: #d4edda;
-                    border-radius: 4px;
-                    padding: 0 2px;
-                    box-sizing: border-box;
-                }
-                .bob-icon:hover, .bob-icon-link:hover { opacity: 1; }
-                .bob-icon-group {
-                    display: flex;
-                    flex-wrap: nowrap;
-                    justify-content: center;
-                    align-items: center;
-                    gap: 2px;
-                }
-                .bob-icon-group > * {
-                    flex: 1 1 0;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    min-width: 0;
-                }
-                .bob-icon-worker {
-                    background: #ffe066 !important;
-                    border-radius: 4px;
-                    padding: 0 3px;
-                }
-                .tower[data-module="bobTheBuilder"] {
-                    background: linear-gradient(135deg, #f9d423, #f4a460) !important;
-                    border-radius: 6px !important;
-                    border: 1px solid #c98c3a !important;
-                    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-                    font-weight: bold;
-                    color: #4a2f0a;
-                    transition: transform 0.1s, box-shadow 0.2s;
-                }
-                .tower[data-module="bobTheBuilder"]:hover {
-                    transform: scale(1.02);
-                    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-                }
-            `;
-            document.head.appendChild(style);
-        }
     
         // ── XPath + tree-walk helpers ──────────────────────────────────
         function xpath(node, query) {
@@ -9267,7 +8406,7 @@
                     const stopSpan = document.createElement("span");
                     stopSpan.textContent = wb.isOvertakeble() ? ICON_UNLOCK : ICON_LOCK;
                     stopSpan.title = wb.isOvertakeble() ? "Unlocked – click to lock" : "Locked – click to unlock";
-                    stopSpan.className = "bob-inline-pill " + (wb.isOvertakeble() ? "lock-on" : "lock-off");
+                    stopSpan.className = "bob-pill " + (wb.isOvertakeble() ? "lock-off" : "lock-on");
                     aNode.appendChild(stopSpan);
                     aNode.addEventListener("click", function () {
                         const n = 1 * this.id.replace(RxR_overtake, "");
@@ -9282,7 +8421,7 @@
                     aNode.id = RxR_repeat + i;
                     const repSpan = document.createElement("span");
                     repSpan.textContent = ICON_REPEAT;
-                    repSpan.className = "bob-inline-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
+                    repSpan.className = "bob-pill " + (wb.buildAutomatically() ? "repeat-on" : "repeat-off");
                     repSpan.title = wb.buildAutomatically()
                         ? "Repeat active – click to disable"
                         : "Repeat inactive – click to enable";
@@ -9349,8 +8488,6 @@
             EXCL, NO_EXCL, SPRTR, ITEM_SPRTR, SETT_SPRTR, TIME_SEP,
             AT_END, NO_SETT, MS_OF_DAY, BUILD_PARAM,
     
-            // styles
-            ensureStyles,
             cleanup,
     
             // xpath + tree
@@ -9389,6 +8526,477 @@
             getStructure: () => STRUCTURE,
         };
     })();
+// ═══════════════════════════════════════════════════════════
+// packages/adapter-kingsage/src/message-center-pro.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/adapter-kingsage/src/message-center-pro.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const BAR_ID = "msg_pro_bar";
+        const SINGLE_BAR_ID = "msg_single_bar";
+        const STYLE_ID = "seed-msgpro-css";
+        const NAV_BTN_CLASS = "mc-nav-btn";
+    
+        // ── DOM helpers ────────────────────────────────────────────────
+        function el(id) { return document.getElementById(id); }
+    
+        function findMessageForm() {
+            const all = document.querySelectorAll("form");
+            for (const f of all) {
+                if (f.querySelector('input[name="mid[]"]')) return f;
+            }
+            return document.querySelector('form[name="kingsage"]') || all[0] || null;
+        }
+    
+        function getRows() {
+            const form = findMessageForm();
+            return form ? form.querySelectorAll("tr") : [];
+        }
+    
+        function getId(row) {
+            return row.querySelector('input[name="mid[]"]')?.value;
+        }
+    
+        // ── Type detection ─────────────────────────────────────────────
+        const TYPE_MAP = [
+            ["mail_unread", "unread"],
+            ["mail_read", "mailRead"],
+            ["mailRead", "mailRead"],
+            ["dots/green", "green"],
+            ["dots/yellow", "yellow"],
+            ["dots/blue", "blue"],
+            ["dots/red", "red"],
+            ["trade", "trade"],
+            ["support", "support"],
+            ["misc", "misc"],
+        ];
+    
+        function detectType(row) {
+            const imgs = row.querySelectorAll("img");
+            for (const img of imgs) {
+                const src = img.getAttribute("src") || "";
+                for (const [key, type] of TYPE_MAP) {
+                    if (src.includes(key)) return type;
+                }
+            }
+            return "other";
+        }
+    
+        // ── Checkbox sync ──────────────────────────────────────────────
+        function getCheckbox(row) {
+            return row.querySelector('input[name="mid[]"]');
+        }
+    
+        function setCheckbox(row, checked) {
+            const cb = getCheckbox(row);
+            if (cb) cb.checked = !!checked;
+        }
+    
+        function applyCheckboxes(selectedSet) {
+            getRows().forEach((row) => {
+                const id = getId(row);
+                if (!id) return;
+                setCheckbox(row, selectedSet.has(id));
+            });
+        }
+    
+        function checkCheckboxForIds(ids) {
+            document.querySelectorAll('input[name="mid[]"]').forEach((cb) => {
+                cb.checked = ids.includes(cb.value);
+            });
+        }
+    
+        // ── UI construction ────────────────────────────────────────────
+        function createRow(buttons) {
+            const row = document.createElement("div");
+            row.className = "mc-row";
+            buttons.forEach(([text, fn, theme]) => {
+                const b = document.createElement("button");
+                b.className = "mc-btn";
+                b.textContent = text;
+                b.onclick = fn;
+                if (theme) b.classList.add(`mc-${theme}`);
+                if (theme === "danger") b.classList.add("mc-danger");
+                row.appendChild(b);
+            });
+            return row;
+        }
+    
+        /**
+         * Mount the bulk-action toolbar (only when the message list form exists).
+         *
+         * @param {Object} handlers - {
+         *   onSelectByType, onSelectAll, onClearSelection, onBulkDelete
+         * }
+         * @returns {HTMLElement|null}
+         */
+        function mountBulkBar(handlers) {
+            const form = findMessageForm();
+            if (!form) return null;
+            if (el(BAR_ID)) return el(BAR_ID);
+    
+            const ROW_COLORS = [
+                ["🟢 Green", () => handlers.onSelectByType("green"), "green"],
+                ["🟡 Yellow", () => handlers.onSelectByType("yellow"), "yellow"],
+                ["🔵 Blue", () => handlers.onSelectByType("blue"), "blue"],
+                ["🔴 Red", () => handlers.onSelectByType("red"), "red"],
+            ];
+            const ROW_TYPES = [
+                ["⚠️ Warning", () => handlers.onSelectByType("misc"), "orange"],
+                ["📨 Read", () => handlers.onSelectByType("mailRead"), "purple"],
+                ["💰 Trade", () => handlers.onSelectByType("trade"), "gold"],
+                ["⚔ Support", () => handlers.onSelectByType("support"), "gray"],
+            ];
+            const ROW_ACTIONS = [
+                ["📥 All", () => handlers.onSelectAll(), "all"],
+                ["🧹 Clear", () => handlers.onClearSelection(), "clear"],
+                ["💀 DELETE", () => handlers.onBulkDelete(), "danger"],
+            ];
+    
+            const bar = document.createElement("div");
+            bar.id = BAR_ID;
+            bar.appendChild(createRow(ROW_COLORS));
+            bar.appendChild(createRow(ROW_TYPES));
+            bar.appendChild(createRow(ROW_ACTIONS));
+            form.parentNode.insertBefore(bar, form);
+    
+            return bar;
+        }
+    
+        /**
+         * Mount the single-message toolbar (only on message detail view).
+         *
+         * @param {Object} handlers - { onSingleDelete }
+         * @returns {HTMLElement|null}
+         */
+        function mountSingleBar(handlers) {
+            const deleteLink = document.querySelector(
+                'div.smallButton a[href*="delete=1"], div.smallButton a[href*="delete="]'
+            );
+            if (!deleteLink) return null;
+            if (el(SINGLE_BAR_ID)) return el(SINGLE_BAR_ID);
+    
+            const deleteWrapper = deleteLink.closest("div.smallButton");
+            if (!deleteWrapper) return null;
+            const actionRow = deleteWrapper.parentNode;
+            if (!actionRow) return null;
+    
+            const bar = document.createElement("div");
+            bar.id = SINGLE_BAR_ID;
+            bar.appendChild(createRow([
+                ["🗑️ Delete msg", () => handlers.onSingleDelete(), "danger"],
+            ]));
+            actionRow.parentNode.insertBefore(bar, actionRow);
+            return bar;
+        }
+    
+        /**
+         * Add Previous / Next navigation buttons to the message detail view.
+         * Idempotent.
+         */
+        function addNavigationButtons() {
+            const params = new URLSearchParams(location.search);
+            if (params.get("s") !== "messages") return;
+            if (document.querySelector("." + NAV_BTN_CLASS)) return;
+    
+            const leftImg = document.querySelector('td.left img[src*="arrow_left"]');
+            const rightImg = document.querySelector('td.right img[src*="arrow_right"]');
+            if (!rightImg) return;
+    
+            const rightTd = rightImg.closest("td.right");
+            const rightLink = rightTd ? rightTd.querySelector("a[href]") : null;
+            const nextHref = rightLink ? rightLink.getAttribute("href") : null;
+    
+            let prevHref = null;
+            if (leftImg) {
+                const leftTd = leftImg.closest("td.left");
+                const leftLink = leftTd ? leftTd.querySelector("a[href]") : null;
+                prevHref = leftLink ? leftLink.getAttribute("href") : null;
+            }
+    
+            const predatBtn = document.querySelector('div.smallButton a[href*="forward_report"]');
+            if (!predatBtn) return;
+            const buttonRow = predatBtn.closest("div.smallButton").parentNode;
+            if (!buttonRow) return;
+    
+            const saveBtn = document.getElementById("seed-spy-save-btn")?.closest("div.smallButton");
+    
+            function makeNavButton(label, href) {
+                const container = document.createElement("div");
+                container.className = "smallButton " + NAV_BTN_CLASS;
+                const a = document.createElement("a");
+                a.href = href || "#";
+                a.style.cursor = href ? "pointer" : "default";
+                const span = document.createElement("span");
+                span.textContent = label;
+                a.appendChild(span);
+                container.appendChild(a);
+                if (!href) {
+                    a.classList.add("mc-nav-disabled");
+                    a.addEventListener("click", (e) => e.preventDefault());
+                }
+                return container;
+            }
+    
+            const prevBtn = makeNavButton("◀ Previous", prevHref);
+            predatBtn.closest("div.smallButton").before(prevBtn);
+    
+            const nextBtn = makeNavButton("Next ▶", nextHref);
+            if (saveBtn) saveBtn.after(nextBtn);
+            else buttonRow.appendChild(nextBtn);
+        }
+    
+        // ── Delete ─────────────────────────────────────────────────────
+        function clickDeleteInForm() {
+            const form = findMessageForm();
+            if (!form) return false;
+            const btn = form.querySelector('input[name="delete"]');
+            if (!btn) return false;
+            btn.click();
+            return true;
+        }
+    
+        function clickSingleDelete() {
+            const deleteLink = document.querySelector(
+                'div.smallButton a[href*="delete=1"], div.smallButton a[href*="delete="]'
+            );
+            if (!deleteLink) return false;
+            deleteLink.click();
+            return true;
+        }
+    
+        // ── Cleanup ────────────────────────────────────────────────────
+        function cleanup() {
+            el(BAR_ID)?.remove();
+            el(SINGLE_BAR_ID)?.remove();
+            document.querySelectorAll("." + NAV_BTN_CLASS).forEach((el) => el.remove());
+            el(STYLE_ID)?.remove();
+        }
+    
+        // ── Exports ────────────────────────────────────────────────────
+        Core.Adapter = Core.Adapter || {};
+        Core.Adapter.KingAge = Core.Adapter.KingAge || {};
+        Core.Adapter.KingAge.messageCenterPro = {
+            // DOM
+            findMessageForm,
+            getRows,
+            getId,
+            getCheckbox,
+            setCheckbox,
+            applyCheckboxes,
+            checkCheckboxForIds,
+    
+            // type detection
+            detectType,
+    
+            // UI
+            mountBulkBar,
+            mountSingleBar,
+            addNavigationButtons,
+    
+            // delete
+            clickDeleteInForm,
+            clickSingleDelete,
+    
+            // lifecycle
+            cleanup,
+        };
+    })();
+// ═══════════════════════════════════════════════════════════
+// packages/adapter-kingsage/src/arrival-time.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/adapter-kingsage/src/arrival-time.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const ATTR_DONE = "data-act-done";
+        const ATTR_ORIG = "data-act-orig";
+    
+        // ── Row detection ─────────────────────────────────────────────
+        function findArrivalCell(row) {
+            const tds = row.querySelectorAll("td");
+            if (tds.length < 5) return null;
+    
+            const cmdLink = row.querySelector('a[href*="s=info_command"]');
+            if (!cmdLink) return null;
+    
+            const dateTimeRegex =
+                /(today|tomorrow|dnes|zítra|dne\s+\d{1,2}\.\d{1,2}\.|on\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?)\s+(at|v)\s+\d{1,2}:\d{2}(\s+(O'Clock|hodin))?/i;
+    
+            for (const td of tds) {
+                if (dateTimeRegex.test(td.textContent)) return td;
+            }
+            return null;
+        }
+    
+        function extractCommandId(row) {
+            const cmdLink = row.querySelector('a[href*="s=info_command"]');
+            if (!cmdLink) return null;
+            const m = cmdLink.href.match(/[?&]id=(\d+)/);
+            return m ? m[1] : null;
+        }
+    
+        /**
+         * Enumerate rows that have not been processed yet.
+         * Marks them with ATTR_DONE = "pending" and saves original text.
+         * Returns an array of { cmdId, url, cell, row }.
+         */
+        function collectPendingRows(alreadyQueued) {
+            const out = [];
+            const tables = document.querySelectorAll("table.borderlist");
+    
+            for (const table of tables) {
+                for (const tr of table.querySelectorAll("tr")) {
+                    if (tr.hasAttribute(ATTR_DONE)) continue;
+                    if (tr.querySelectorAll("td").length < 5) continue;
+    
+                    const cell = findArrivalCell(tr);
+                    if (!cell) continue;
+    
+                    const cmdId = extractCommandId(tr);
+                    if (!cmdId) continue;
+                    if (alreadyQueued.has(cmdId)) continue;
+    
+                    const cmdLink = tr.querySelector('a[href*="s=info_command"]');
+                    const url = cmdLink.href;
+    
+                    tr.setAttribute(ATTR_DONE, "pending");
+                    cell.setAttribute(ATTR_ORIG, cell.textContent.trim());
+                    cell.style.opacity = "0.5";
+    
+                    out.push({ cmdId, url, cell, row: tr });
+                }
+            }
+            return out;
+        }
+    
+        // ── Fetch ─────────────────────────────────────────────────────
+        async function fetchCommandHtml(url) {
+            const res = await fetch(url, { credentials: "include" });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return await res.text();
+        }
+    
+        // ── Parse the fetched HTML ────────────────────────────────────
+        /**
+         * Extract a displayable arrival string from a command detail page.
+         * Returns a string like "24.5.2025 14:23:07", "14:23:07", or null.
+         */
+        function parseArrivalFromHtml(html) {
+            let arrivalText = null;
+    
+            // 1) Look for the "Příjezd:" / "Arrival:" row
+            const labelRegex =
+                /<td[^>]*>(Příjezd|Arrival)[^<]*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i;
+            const labelMatch = html.match(labelRegex);
+            if (labelMatch) {
+                arrivalText = labelMatch[2].replace(/<[^>]+>/g, "").trim();
+            }
+    
+            // 2) Fallback: anchored regex over the whole HTML
+            if (!arrivalText) {
+                const anchoredRegex =
+                    /(?:dnes|zítra|dne\s+\d{1,2}\.\d{1,2}\.|today|tomorrow|on\s+\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s+(?:at\s+|v\s+)?(\d{1,2}:\d{2}:\d{2})(?:\s+(?:O'Clock|hodin))?/i;
+                const m = html.match(anchoredRegex);
+                if (m) arrivalText = m[0];
+            }
+    
+            // Safety: reject absurdly long matches
+            if (arrivalText && arrivalText.length > 100) {
+                Core.SEED.warn("[ArrivalTime] arrivalText too long, ignoring");
+                arrivalText = null;
+            }
+    
+            if (!arrivalText) return null;
+    
+            // Extract time with seconds and optional date
+            const timeMatch = arrivalText.match(/(\d{1,2}:\d{2}:\d{2})/);
+            const dateMatch = arrivalText.match(
+                /(?:dne\s+|on\s+)?(\d{1,2}\.\d{1,2}\.\d{4}|\d{1,2}\.\d{1,2}\.|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/i,
+            );
+    
+            if (timeMatch) {
+                const [h, m, s] = timeMatch[1].split(":");
+                const formattedTime =
+                    String(parseInt(h, 10)).padStart(2, "0") + ":" + m + ":" + s;
+    
+                if (dateMatch && dateMatch[1]) {
+                    let dateStr = dateMatch[1]
+                        .replace(/\//g, ".")
+                        .replace(/\.\s*$/, "")
+                        .trim();
+                    if (!dateStr.endsWith(".")) dateStr += ".";
+                    return dateStr + " " + formattedTime;
+                }
+                return formattedTime;
+            }
+    
+            return arrivalText;
+        }
+    
+        // ── Apply result / restore ────────────────────────────────────
+        function setCellSuccess(cell, row, displayText) {
+            cell.textContent = displayText;
+            cell.style.opacity = "";
+            cell.style.fontFamily = "monospace";
+            cell.title = cell.getAttribute(ATTR_ORIG) || "";
+            row.setAttribute(ATTR_DONE, "done");
+        }
+    
+        function setCellFailure(cell, row) {
+            cell.textContent = cell.getAttribute(ATTR_ORIG) || cell.textContent;
+            cell.style.opacity = "";
+            row.setAttribute(ATTR_DONE, "failed");
+        }
+    
+        function restoreOriginals() {
+            document.querySelectorAll("[" + ATTR_ORIG + "]").forEach((cell) => {
+                cell.textContent = cell.getAttribute(ATTR_ORIG);
+                cell.removeAttribute(ATTR_ORIG);
+                cell.style.fontFamily = "";
+                cell.style.opacity = "";
+                cell.title = "";
+            });
+            document.querySelectorAll("[" + ATTR_DONE + "]").forEach((tr) => {
+                tr.removeAttribute(ATTR_DONE);
+            });
+        }
+    
+        // ── Cleanup ───────────────────────────────────────────────────
+        function cleanup() {
+            restoreOriginals();
+        }
+    
+        // ── Exports ───────────────────────────────────────────────────
+        Core.Adapter = Core.Adapter || {};
+        Core.Adapter.KingAge = Core.Adapter.KingAge || {};
+        Core.Adapter.KingAge.arrivalTime = {
+            ATTR_DONE,
+            ATTR_ORIG,
+    
+            // row discovery
+            collectPendingRows,
+            findArrivalCell,
+            extractCommandId,
+    
+            // fetch + parse
+            fetchCommandHtml,
+            parseArrivalFromHtml,
+    
+            // result application
+            setCellSuccess,
+            setCellFailure,
+            restoreOriginals,
+    
+            // lifecycle
+            cleanup,
+        };
+    })();
     // ════════════════════════════════════════════════════════════
     // §features
     // ════════════════════════════════════════════════════════════
@@ -9397,6 +9005,7 @@
 // packages/features/market-presets/domain.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/market-presets/domain.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9532,6 +9141,7 @@
 // packages/features/market-presets/editor.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/market-presets/editor.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9699,6 +9309,7 @@
 // packages/features/market-presets/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/market-presets/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9792,6 +9403,7 @@
 // packages/features/research-all/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/research-all/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9859,6 +9471,7 @@
 // packages/features/market-accept-total/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/market-accept-total/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9894,6 +9507,7 @@
 // packages/features/resource-warning/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/resource-warning/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9904,7 +9518,6 @@
             function tick() {
                 if (started) return;
                 started = true;
-                adapter.ensureStyles();
                 adapter.highlight();
             }
     
@@ -9923,6 +9536,7 @@
 // packages/features/default-tab/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/default-tab/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -9953,6 +9567,7 @@
 // packages/features/quick-notes/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/quick-notes/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10053,6 +9668,7 @@
 // packages/features/group-membership/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/group-membership/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10160,6 +9776,7 @@
 // packages/features/forum-village-fix/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/forum-village-fix/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10228,6 +9845,7 @@
 // packages/features/troop-points/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/troop-points/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10414,6 +10032,7 @@
 // packages/features/settlement-navigator/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/settlement-navigator/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10616,6 +10235,7 @@
 // packages/features/silent-spy-sender/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/silent-spy-sender/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -10741,7 +10361,6 @@
             }
     
             function ensureUI() {
-                adapter.ensureStyles();
                 if (isClosed()) {
                     adapter.ensureToggle(() => openToolbox());
                     return;
@@ -11059,6 +10678,7 @@
 // packages/features/intel-system/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/intel-system/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -11310,7 +10930,6 @@
     
             // ── Map page ───────────────────────────────────────────────
             function runMapPage() {
-                adapter.ensureStyles();
                 adapter.ensureExportButtons({
                     onExport: exportAllBBCode,
                     onReset: resetExportFlags,
@@ -11384,6 +11003,7 @@
 // packages/features/battle-mode/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/battle-mode/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -11660,6 +11280,15 @@
                     onActivate: (decoyName) => activate(decoyName),
                     onDeactivate: () => deactivate(),
                     onClose: () => { /* UI hides itself */ },
+    
+                    // ── Position persistence ───────────────────────────────
+                    loadPosition: () => {
+                        const pos = modules.getModuleData(MOD_ID, "panelPos", null);
+                        return pos && typeof pos === "object" ? pos : null;
+                    },
+                    savePosition: (left, top) => {
+                        modules.setModuleData(MOD_ID, "panelPos", { left, top });
+                    },
                 });
     
                 adapter.setActiveHandles(panelHandles);
@@ -11710,6 +11339,7 @@
 // packages/features/auto-rename-attacks/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/auto-rename-attacks/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -12041,7 +11671,6 @@
             // ── Panel ──────────────────────────────────────────────────
             function ensurePanel() {
                 if (panelHandles) return;
-                adapter.ensureStyles();
     
                 panelHandles = adapter.mountPanel({
                     strings: {
@@ -12125,6 +11754,7 @@
 // packages/features/full-army-calc/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/full-army-calc/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -12309,6 +11939,7 @@
 // packages/features/attacks-flag-banner/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/attack-flag-banner/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -13133,7 +12764,6 @@
             // ── Module init ────────────────────────────────────────────
             async function initModule() {
                 initServerUtcOffset();
-                adapter.ensureStyles();
                 adapter.ensureHoverBox();
     
                 const originalTable = adapter.findAttacksTable();
@@ -13195,7 +12825,6 @@
     
                 if (isRuntimeCalc) {
                     stopLoop(false);
-                    adapter.ensureStyles();
                     setTimeout(prefillRuntimeCalculator, 400);
                     return;
                 }
@@ -13239,6 +12868,7 @@
 // packages/features/attack-planner/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/attack-planner/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -14440,7 +14070,6 @@
     
                 if (!started) {
                     started = true;
-                    adapter.ensureStyles();
                     ensurePanel();
                     addLog("🚀 Attack Planner started");
                     debugLog("INIT", "Module started");
@@ -14505,6 +14134,7 @@
 // packages/features/bob-the-builder/structure.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/bob-the-builder/structure.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -15504,6 +15134,7 @@
 // packages/features/bob-the-builder/translations.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/bob-the-builder/translations.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -15693,11 +15324,10 @@
 // packages/features/bob-the-builder/index.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/features/bob-the-builder/index.js
     (function () {
         "use strict";
         const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    
-        const MOD_ID = "bobTheBuilder";
         const SPEED_KEY = "bobTheBuilder.worldSpeed";
         const SPEED_FETCHED_KEY = "bobTheBuilder.speedFetched";
         const OPTS_KEY = "bobTheBuilder.opts";
@@ -16539,6 +16169,242 @@
         Core.Features = Core.Features || {};
         Core.Features.createBobTheBuilderFeature = createBobTheBuilderFeature;
     })();
+// ═══════════════════════════════════════════════════════════
+// packages/features/message-center-pro/index.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/features/message-center-pro/index.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const MOD_ID = "messageCenterPRO";
+        const SELECTED_KEY = "messageCenterPRO.selected";
+    
+        /**
+         * Message Center PRO — single-adapter feature.
+         *
+         * Owns the persistent "selected" set of message IDs and all the
+         * action handlers (select-by-type, select-all, clear, bulk delete,
+         * single delete).
+         *
+         * The adapter owns DOM scraping and UI construction.
+         */
+        function createMessageCenterProFeature({ adapter, storage }) {
+            let selected = new Set(storage.get(SELECTED_KEY, []) || []);
+            let lastUrl = null;
+    
+            // ── Persistence ────────────────────────────────────────────
+            function saveSelected() {
+                try {
+                    storage.set(SELECTED_KEY, [...selected]);
+                } catch (e) {
+                    Core.SEED.warn("[MsgPro] saveSelected failed:", e);
+                }
+            }
+    
+            // ── Selection ──────────────────────────────────────────────
+            function syncRowFromState(row) {
+                const id = adapter.getId(row);
+                if (!id) return;
+                adapter.setCheckbox(row, selected.has(id));
+            }
+    
+            function renderAll() {
+                adapter.getRows().forEach(syncRowFromState);
+            }
+    
+            function selectByType(type) {
+                adapter.getRows().forEach((row) => {
+                    const id = adapter.getId(row);
+                    if (!id) return;
+                    if (adapter.detectType(row) === type) selected.add(id);
+                });
+                saveSelected();
+                renderAll();
+            }
+    
+            function selectAll() {
+                selected.clear();
+                adapter.getRows().forEach((row) => {
+                    const id = adapter.getId(row);
+                    if (id) selected.add(id);
+                });
+                saveSelected();
+                renderAll();
+            }
+    
+            function clearSelection() {
+                selected.clear();
+                saveSelected();
+                renderAll();
+            }
+    
+            // ── Delete ─────────────────────────────────────────────────
+            async function bulkDelete() {
+                const ids = [...selected];
+                adapter.checkCheckboxForIds(ids);
+                selected.clear();
+                saveSelected();
+                adapter.clickDeleteInForm();
+            }
+    
+            function singleDelete() {
+                adapter.clickSingleDelete();
+            }
+    
+            // ── Bulk checkbox binding ──────────────────────────────────
+            function bindCheckboxes() {
+                adapter.getRows().forEach((row) => {
+                    const cb = adapter.getCheckbox(row);
+                    if (!cb || cb._seedMcBound) return;
+                    cb._seedMcBound = true;
+                    const id = adapter.getId(row);
+                    if (!id) return;
+                    cb.addEventListener("change", () => {
+                        if (cb.checked) selected.add(id);
+                        else selected.delete(id);
+                        saveSelected();
+                    });
+                });
+            }
+    
+            // ── UI mount ───────────────────────────────────────────────
+            function ensureBulkBar() {
+                adapter.mountBulkBar({
+                    onSelectByType: selectByType,
+                    onSelectAll: selectAll,
+                    onClearSelection: clearSelection,
+                    onBulkDelete: bulkDelete,
+                });
+            }
+    
+            function ensureSingleBar() {
+                adapter.mountSingleBar({
+                    onSingleDelete: singleDelete,
+                });
+            }
+    
+            // ── Tick ───────────────────────────────────────────────────
+            function tick(ctx) {
+                const currentUrl = location.href;
+                if (currentUrl !== lastUrl) {
+                    lastUrl = currentUrl;
+                    ensureBulkBar();
+                    ensureSingleBar();
+                } else {
+                    if (!document.getElementById("msg_pro_bar")
+                        && !document.getElementById("msg_single_bar")) {
+                        ensureBulkBar();
+                        ensureSingleBar();
+                    }
+                }
+    
+                if (adapter.findMessageForm()) {
+                    bindCheckboxes();
+                    renderAll();
+                }
+    
+                adapter.addNavigationButtons();
+            }
+    
+            // ── Destroy ────────────────────────────────────────────────
+            function destroy() {
+                selected.clear();
+                adapter.cleanup();
+                lastUrl = null;
+            }
+    
+            return { tick, destroy };
+        }
+    
+        Core.Features = Core.Features || {};
+        Core.Features.createMessageCenterProFeature = createMessageCenterProFeature;
+    })();
+// ═══════════════════════════════════════════════════════════
+// packages/features/arrival-time/index.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/features/arrival-time/index.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const MOD_ID = "arrivalCountdown";
+        const RATE_LIMIT_MS = 200;
+    
+        /**
+         * Arrival Time — single-adapter feature.
+         *
+         * For each Commands row that shows a coarse "today/tomorrow … at HH:MM"
+         * label, fetch the command detail page and replace the cell with the
+         * exact HH:MM:SS (plus date if known).
+         *
+         * Network calls are throttled with a Semaphore and a fixed inter-request
+         * delay so the server isn't hammered.
+         */
+        function createArrivalTimeFeature({ adapter, modules, semaphoreCls }) {
+            const semaphore = new semaphoreCls(6);
+            const queued = new Set();
+            let destroyed = false;
+    
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    
+            // ── Single command processing ──────────────────────────────
+            async function processCommand(entry) {
+                await semaphore.acquire();
+                try {
+                    if (destroyed) return;
+                    if (!modules.isEnabled(MOD_ID)) return;
+    
+                    const html = await adapter.fetchCommandHtml(entry.url);
+                    if (destroyed) return;
+    
+                    const display = adapter.parseArrivalFromHtml(html);
+                    if (display) {
+                        adapter.setCellSuccess(entry.cell, entry.row, display);
+                    } else {
+                        adapter.setCellFailure(entry.cell, entry.row);
+                    }
+                } catch (e) {
+                    adapter.setCellFailure(entry.cell, entry.row);
+                    Core.SEED.warn("[ArrivalTime] cmd " + entry.cmdId + ":", e.message);
+                } finally {
+                    if (!destroyed) await sleep(RATE_LIMIT_MS);
+                    semaphore.release();
+                }
+            }
+    
+            // ── Row sweep ──────────────────────────────────────────────
+            function enrichRows() {
+                if (destroyed) return;
+    
+                const pending = adapter.collectPendingRows(queued);
+                for (const entry of pending) {
+                    queued.add(entry.cmdId);
+                    processCommand(entry);
+                }
+            }
+    
+            // ── Tick ───────────────────────────────────────────────────
+            function tick() {
+                if (destroyed) return;
+                enrichRows();
+            }
+    
+            // ── Destroy ────────────────────────────────────────────────
+            function destroy() {
+                destroyed = true;
+                adapter.cleanup();
+                queued.clear();
+            }
+    
+            return { tick, destroy };
+        }
+    
+        Core.Features = Core.Features || {};
+        Core.Features.createArrivalTimeFeature = createArrivalTimeFeature;
+    })();
     // ════════════════════════════════════════════════════════════
     // §modules
     // ════════════════════════════════════════════════════════════
@@ -16547,13 +16413,14 @@
 // packages/modules/market-presets.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/market-presets.js
     let _marketPresetsFeature = null;
     
     Modules.register({
-        id: "marketPresets",
+        id: "market-presets",
         title: "Market Presets (in-game)",
         group: "other",
-        description: "One-click market presets injected on the market page. Editor is in Chapter II.",
+        description: "One-click market presets. Editor is in Chapter II.",
         defaultEnabled: true,
     
         when(ctx) {
@@ -16579,10 +16446,11 @@
 // packages/modules/research-all.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/research-all.js
     let _researchAllFeature = null;
     
     Modules.register({
-        id: "researchAll",
+        id: "research-all",
         title: "Research All",
         group: "other",
         description: "Adds a 'Research All' button to the barracks",
@@ -16610,10 +16478,11 @@
 // packages/modules/market-accept-total.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/market-accept-total.js
     let _marketAcceptTotalFeature = null;
     
     Modules.register({
-        id: "marketAcceptTotal",
+        id: "market-accept-total",
         title: "Market Accept Totals",
         group: "other",
         description: "Displays totals on the market accept page.",
@@ -16641,6 +16510,7 @@
 // packages/modules/resource-warning.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/bob-the-builder.js
     let _resourceWarningFeature = null;
     
     Modules.register({
@@ -16672,10 +16542,11 @@
 // packages/modules/default-tab.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/default-tab.js
     let _defaultTabFeature = null;
     
     Modules.register({
-        id: "defaultTab",
+        id: "default-tab",
         title: "Default Tab",
         group: "standard",
         description: "Forces the Overviews link to open the Production tab (m=2)",
@@ -16699,14 +16570,14 @@
 // packages/modules/quick-notes.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/quick-notes.js
     let _quickNotesFeature = null;
     
     Modules.register({
-        id: "quickNotes",
+        id: "quick-notes",
         title: "Quick Notes",
         group: "other",
         description:
-            "Freeform notes on village pages, saved locally per account. " +
             "Player notes are shared across all of a player's villages.",
         defaultEnabled: false,
     
@@ -16736,15 +16607,15 @@
 // packages/modules/group-membership.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/group-membership.js
     let _groupMembershipFeature = null;
     
     Modules.register({
-        id: "groupMembership",
+        id: "group-membership",
         title: "Group Membership",
         group: "standard",
         description:
-            "On the Settlement view, replaces the group membership popup link " +
-            "with inline checkboxes that save instantly.",
+            "Displays checkbox to set groups for villages",
         defaultEnabled: true,
     
         when(ctx) {
@@ -16771,10 +16642,11 @@
 // packages/modules/forum-village-fix.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/forum-village-fix.js
     let _forumVillageFixFeature = null;
     
     Modules.register({
-        id: "forumVillageFix",
+        id: "forum-village-fix",
         title: "Forum Village Fix",
         group: "other",
         description:
@@ -16806,13 +16678,14 @@
 // packages/modules/trooppoints-calc.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/trooppoints-calc.js
     let _troopPointsFeature = null;
     
     Modules.register({
-        id: "trooppointsCalc",
+        id: "trooppoints-calc",
         title: "Trooppoints Calculation",
         group: "combat",
-        description: "Player + alliance trooppoints calculation.",
+        description: "Trooppoints calculation.",
         defaultEnabled: true,
     
         run(ctx) {
@@ -16838,10 +16711,11 @@
 // packages/modules/settlement-navigator.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/settlement-navigator.js
     let _settlementNavigatorFeature = null;
     
     Modules.register({
-        id: "settlementNavigator",
+        id: "settlement-navigator",
         title: "Settlement Navigator",
         group: "standard",
         description: "Prev/next settlement navigation bar",
@@ -16870,10 +16744,11 @@
 // packages/modules/silent-spy-sender.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/silent-spy-sender.js
     let _silentSpySenderFeature = null;
     
     Modules.register({
-        id: "silentSpySender",
+        id: "silent-spy-sender",
         title: "Silent Spy Sender",
         group: "map",
         description: "Mass silent spy sender.",
@@ -16917,10 +16792,11 @@
 // packages/modules/intel-system.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/intel-system.js
     let _intelSystemFeature = null;
     
     Modules.register({
-        id: "intelSystem",
+        id: "intel-system",
         title: "Intel System",
         group: "map",
         description: "Spy report capture + map overlay with enemy tags.",
@@ -16972,10 +16848,11 @@
 // packages/modules/battle-mode.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/battle-mode.js
     let _battleModeFeature = null;
     
     Modules.register({
-        id: "battleMode",
+        id: "battle-mode",
         title: "Battle Mode",
         group: "standard",
         description:
@@ -17015,10 +16892,11 @@
 // packages/modules/auto-rename-attacks.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/auto-rename-attacks.js
     let _autoRenameAttacksFeature = null;
     
     Modules.register({
-        id: "autoRenameAttacks",
+        id: "auto-rename-attacks",
         title: "Auto-Rename Attacks",
         group: "premium",
         description:
@@ -17067,13 +16945,14 @@
 // packages/modules/full-army-calc.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/full-army-calc.js
     let _fullArmyCalcFeature = null;
     
     Modules.register({
-        id: "fullArmyCalc",
+        id: "full-army-calc",
         title: "Full Army Calculator",
         group: "combat",
-        description: "Kompletní kalkulačka bodů, nosnosti, útoku a dynamické obrany",
+        description: "calculator for points, load capacity, attack, and dynamic defense",
         defaultEnabled: true,
     
         tower: {
@@ -17106,10 +16985,11 @@
 // packages/modules/attacks-flag-banner.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/attack-flag-banner.js
     let _attacksFlagBannerFeature = null;
     
     Modules.register({
-        id: "attacksFlagBanner",
+        id: "attacks-flag-banner",
         title: "Banner",
         group: "combat",
         description: "Full KES‑style attack banner",
@@ -17146,10 +17026,11 @@
 // packages/modules/attack-planner.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/attack-planner.js
     let _attackPlannerFeature = null;
     
     Modules.register({
-        id: "attackPlanner",
+        id: "attack-planner",
         title: "Attack Planner",
         group: "premium",
         description: "Mass plan attacks/supports, auto-execute on schedule",
@@ -17198,10 +17079,11 @@
 // packages/modules/bob-the-builder.js
 // ═══════════════════════════════════════════════════════════
 
+    // packages/modules/bob-the-builder.js
     let _bobTheBuilderFeature = null;
     
     Modules.register({
-        id: "bobTheBuilder",
+        id: "bob-the-builder",
         title: "Bob the Builder",
         group: "other",
         description: "Virtual auto-build queue",
@@ -17254,7 +17136,7 @@
     
                 _bobTheBuilderFeature.setStructure(STRUCTURE);
     
-           
+    
                 if (typeof Core.Features.setBobBuilderTranslations === "function") {
                     Core.Features.setBobBuilderTranslations(TRANSLATIONS);
                 }
@@ -17300,7 +17182,7 @@
                     return;
                 }
             }
-          
+    
             if (!_bobTheBuilderFeature) return;
     
             try {
@@ -17316,6 +17198,80 @@
                 _bobTheBuilderFeature = null;
             }
             delete window.__SEED_BobBuilder_Opts;
+        },
+    });
+// ═══════════════════════════════════════════════════════════
+// packages/modules/message-center-pro.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/modules/message-center-pro.js
+    let _msgCenterProFeature = null;
+    
+    Modules.register({
+        id: "message-center-pro",
+        title: "Message Center PRO",
+        group: "other",
+        description: "Selects message type and then bulk delete them",
+        defaultEnabled: true,
+    
+        when(ctx) {
+            if (ctx.s !== "messages") return false;
+            const excludedModes = ["forward_report", "new", "in", "forward"];
+            if (excludedModes.includes(ctx.m)) return false;
+            return true;
+        },
+    
+        run(ctx) {
+            if (!_msgCenterProFeature) {
+                _msgCenterProFeature = Core.Features.createMessageCenterProFeature({
+                    adapter: Core.Adapter.KingAge.messageCenterPro,
+                    storage: Storage,
+                });
+            }
+            _msgCenterProFeature.tick(ctx);
+        },
+    
+        onDisable() {
+            if (_msgCenterProFeature) {
+                _msgCenterProFeature.destroy();
+                _msgCenterProFeature = null;
+            }
+        },
+    });
+// ═══════════════════════════════════════════════════════════
+// packages/modules/arrival-time.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/modules/arrival-time.js
+    let _arrivalTimeFeature = null;
+    
+    Modules.register({
+        id: "arrival-time",
+        title: "Arrival Time",
+        group: "premium",
+        description: "Show full date + HH:MM:SS arrival times in the Commands.",
+        defaultEnabled: false,
+    
+        when(ctx) {
+            return ctx.s === "overview_villages" && ctx.m === "5";
+        },
+    
+        run(ctx) {
+            if (!_arrivalTimeFeature) {
+                _arrivalTimeFeature = Core.Features.createArrivalTimeFeature({
+                    adapter: Core.Adapter.KingAge.arrivalTime,
+                    modules: Modules,
+                    semaphoreCls: Core.Semaphore,
+                });
+            }
+            _arrivalTimeFeature.tick(ctx);
+        },
+    
+        onDisable() {
+            if (_arrivalTimeFeature) {
+                _arrivalTimeFeature.destroy();
+                _arrivalTimeFeature = null;
+            }
         },
     });
     // ════════════════════════════════════════════════════════════
@@ -17657,6 +17613,7 @@
 // src/ui/book-shell/shell.js
 // ═══════════════════════════════════════════════════════════
 
+    //
     "use strict";
     
     const BookShell = {

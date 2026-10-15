@@ -1,0 +1,180 @@
+/* src/ui/styles/adapters/auto-rename-attacks.css */
+
+#ara_panel {
+    position: fixed;
+    left: 58px;
+    top: 165px;
+    z-index: var(--seed-z-panel);
+    width: 380px;
+    background: var(--seed-surface);
+    border: 1px solid var(--seed-border-4);
+    border-radius: var(--seed-r-lg);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-base);
+    color: var(--seed-text-2);
+    box-shadow: var(--seed-shadow-lg);
+    display: none;
+}
+
+.ara-bar {
+    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));
+    padding: var(--seed-s) var(--seed-s-md);
+    border-radius: var(--seed-r-lg) var(--seed-r-lg) 0 0;
+    border-bottom: 1px solid var(--seed-border-2);
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    font-weight: var(--seed-fw-semibold);
+    font-size: var(--seed-fs-md);
+    color: var(--seed-text);
+}
+
+.ara-x {
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 4px;
+    color: var(--seed-text-mute);
+    transition: color var(--seed-t-fast);
+}
+
+.ara-x:hover {
+    color: var(--seed-err-lo);
+}
+
+.ara-body {
+    padding: var(--seed-s-md);
+}
+
+.ara-info {
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-dim);
+    margin-bottom: var(--seed-s-sm);
+    padding: var(--seed-s-sm);
+    background: var(--seed-info-bg);
+    border-left: 3px solid var(--seed-info);
+    border-radius: var(--seed-r-sm);
+    line-height: 1.5;
+}
+
+.ara-msg {
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-dim);
+    margin-bottom: var(--seed-s-sm);
+    padding: var(--seed-s-sm);
+    background: var(--seed-log-bg-2);
+    border-radius: var(--seed-r-sm);
+    min-height: 16px;
+    line-height: 1.4;
+    word-break: break-word;
+    font-family: var(--seed-font-mono);
+}
+
+.ara-btns {
+    display: flex;
+    gap: 6px;
+    margin-bottom: var(--seed-s-sm);
+    flex-wrap: wrap;
+}
+
+.ara-b {
+    padding: 7px 12px;
+    border-radius: var(--seed-r-sm);
+    cursor: pointer;
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-sm);
+    font-weight: var(--seed-fw-semibold);
+    user-select: none;
+    transition: all var(--seed-t-fast);
+}
+
+.ara-bg {
+    background: var(--seed-ok-bg);
+    border: 1px solid var(--seed-ok-brd);
+    color: var(--seed-ok);
+}
+
+.ara-bg:hover {
+    background: var(--seed-ok-bg-2);
+    border-color: var(--seed-ok);
+    color: var(--seed-ok-lo);
+}
+
+.ara-by {
+    background: var(--seed-warn-bg);
+    border: 1px solid var(--seed-warn-brd);
+    color: var(--seed-warn);
+}
+
+.ara-by:hover {
+    background: var(--seed-warn-bg-2);
+    border-color: var(--seed-warn);
+    color: var(--seed-warn-lo);
+}
+
+.ara-br {
+    background: var(--seed-info-bg);
+    border: 1px solid var(--seed-info-brd);
+    color: var(--seed-info-lo);
+}
+
+.ara-br:hover {
+    background: var(--seed-info-bg-2);
+    border-color: var(--seed-info);
+    color: #ffffff;
+}
+
+.ara-bw {
+    background: var(--seed-err-bg);
+    border: 1px solid var(--seed-err-brd);
+    color: var(--seed-err-lo);
+}
+
+.ara-bw:hover {
+    background: var(--seed-err-bg-2);
+    border-color: var(--seed-err);
+    color: #fef2f2;
+}
+
+.ara-log-label {
+    font-size: var(--seed-fs-xs);
+    color: var(--seed-text-mute);
+    margin-bottom: var(--seed-s-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: var(--seed-fw-semibold);
+}
+
+.ara-log {
+    max-height: 160px;
+    overflow-y: auto;
+    background: var(--seed-log-bg);
+    border-radius: var(--seed-r-sm);
+    padding: var(--seed-s-sm);
+    font-family: var(--seed-font-mono);
+}
+
+.ara-lrow {
+    font-size: var(--seed-fs-xs);
+    color: var(--seed-log-text);
+    padding: 2px 0;
+    border-bottom: 1px solid var(--seed-log-bg-2);
+    line-height: 1.4;
+}
+
+.ara-lrow:last-child {
+    border-bottom: none;
+}
+
+.ara-lts {
+    color: var(--seed-log-ts-2);
+    margin-right: 5px;
+}
+
+.ara-empty-log {
+    color: var(--seed-text-mute);
+    text-align: left;
+    font-style: italic;
+}

@@ -2,28 +2,8 @@
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-
-    const STYLE_ID = "seed-note-map-style";
     const CHIP_CLASS = "seed-note-chip";
     const INIT_ATTR = "data-seed-note-init";
-
-    function ensureStyles() {
-        if (document.getElementById(STYLE_ID)) return;
-        const s = document.createElement("style");
-        s.id = STYLE_ID;
-        s.textContent = `
-            .${CHIP_CLASS} {
-                position: absolute; bottom: 1px; left: 1px;
-                font-size: 7px; line-height: 1;
-                padding: 1px 2px; border-radius: 2px;
-                background: rgba(60,40,0,0.7); color: #f5d87a;
-                z-index: 19; pointer-events: none;
-                white-space: nowrap; max-width: 52px;
-                overflow: hidden; text-overflow: ellipsis;
-            }
-        `;
-        document.head.appendChild(s);
-    }
 
     /**
      * Extract the village ID from a map tile.
@@ -46,7 +26,6 @@
      * @returns {Function} unmount
      */
     function mount(getNote) {
-        ensureStyles();
 
         const touched = [];
 
@@ -92,7 +71,6 @@
                 td.style.position = "";
             }
         });
-        document.getElementById(STYLE_ID)?.remove();
     }
 
     Core.Adapter = Core.Adapter || {};
@@ -100,6 +78,5 @@
     Core.Adapter.KingAge.quickNotesMap = {
         mount,
         cleanup,
-        ensureStyles,
     };
 })();

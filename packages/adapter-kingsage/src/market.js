@@ -57,25 +57,6 @@
         return Number(String(m[1]).replace(/\./g, "")) || 0;
     }
 
-    // ── Button bar injection ──────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById("seed-market-inpage-style")) return;
-        const st = document.createElement("style");
-        st.id = "seed-market-inpage-style";
-        st.textContent = `
-      .kes_mark_wrap { margin-top:6px; }
-      .kes_mark_btn {
-        cursor:pointer; text-decoration:none !important; font-weight:normal !important;
-        margin-right:10px; white-space:nowrap; color:inherit;
-      }
-      .kes_mark_btn:hover { text-decoration:underline; }
-      .kes_mark_btn.kes_active { text-decoration:underline; }
-      .kes_mark_row td { padding:6px; }
-      #kes-fav-target-select { margin-left:8px; min-width:140px; }
-    `;
-        document.head.appendChild(st);
-    }
-
     /**
      * Mount the preset button row into the market page.
      * Returns an unmount function.
@@ -84,8 +65,6 @@
      * @param {Function} onApply - called with the preset id
      */
     function mountButtonBar(presets, onApply) {
-        ensureStyles();
-
         const inputs = findSendInputs();
         if (inputs.length !== 3) return () => { };
 

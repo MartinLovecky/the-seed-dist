@@ -1200,7 +1200,6 @@
 
             if (!started) {
                 started = true;
-                adapter.ensureStyles();
                 ensurePanel();
                 addLog("🚀 Attack Planner started");
                 debugLog("INIT", "Module started");

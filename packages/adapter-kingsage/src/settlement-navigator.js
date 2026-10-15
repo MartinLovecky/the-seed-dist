@@ -4,7 +4,6 @@
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const NAV_BAR_ID = "seed-nav-corridor";
-    const STYLE_ID = "seed-nav-corridor-style";
 
     // ── URL helpers ────────────────────────────────────────────────
     function getCurrentVid() {
@@ -30,44 +29,6 @@
         return out.length ? "&" + out.join("&") : "";
     }
 
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (document.getElementById(STYLE_ID)) return;
-        const cs = document.createElement("style");
-        cs.id = STYLE_ID;
-        cs.textContent = `
-            #${NAV_BAR_ID}{
-                display:flex; align-items:center; justify-content:space-between;
-                margin:0 auto 4px; padding:0; max-width:820px;
-                font-family:'Almendra',Georgia,serif;
-            }
-            .snc-door{
-                display:flex; align-items:center; gap:6px;
-                padding:4px 14px;
-                background:linear-gradient(180deg,rgba(92,51,16,.08),rgba(92,51,16,.15));
-                border:1px solid rgba(139,90,43,.25); border-radius:3px;
-                text-decoration:none; color:#5a3810;
-                font:bold 12px 'Almendra',Georgia,serif;
-                transition:all .2s; min-width:120px;
-            }
-            .snc-door:hover{
-                background:linear-gradient(180deg,rgba(184,134,11,.15),rgba(184,134,11,.25));
-                border-color:#b8860b; color:#3e1a08;
-            }
-            .snc-prev{ justify-content:flex-start; }
-            .snc-next{ justify-content:flex-end; }
-            .snc-arrow{ font-size:16px; color:#b8860b; line-height:1; transition:transform .2s; }
-            .snc-door:hover .snc-arrow{ transform:scale(1.3); }
-            .snc-label{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:180px; }
-            .snc-current{
-                font:11px 'Almendra',Georgia,serif; color:#8a6830; letter-spacing:.5px;
-            }
-            .snc-pos{ opacity:.7; }
-        `;
-        document.head.appendChild(cs);
-    }
-
-    // ── Game's own arrow links ─────────────────────────────────────
     /**
      * Rewrite the game's left/right village arrows in `.villageName`
      * to point at our custom prev/next hrefs.
@@ -117,8 +78,6 @@
      *   }
      */
     function mountNavBar(info) {
-        ensureStyles();
-
         let bar = document.getElementById(NAV_BAR_ID);
         if (!bar) {
             bar = document.createElement("div");
@@ -185,7 +144,6 @@
     // ── Cleanup ────────────────────────────────────────────────────
     function cleanup() {
         removeNavBar();
-        document.getElementById(STYLE_ID)?.remove();
     }
 
     Core.Adapter = Core.Adapter || {};
@@ -200,7 +158,6 @@
         patchGameArrows,
 
         // custom nav bar
-        ensureStyles,
         mountNavBar,
         removeNavBar,
 

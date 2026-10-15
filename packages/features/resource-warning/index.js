@@ -9,7 +9,6 @@
         function tick() {
             if (started) return;
             started = true;
-            adapter.ensureStyles();
             adapter.highlight();
         }
 

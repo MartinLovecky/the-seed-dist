@@ -9,41 +9,66 @@ const STYLES_DIR = path.join(ROOT, "src", "ui", "styles");
 const ADAPTERS_DIR = path.join(STYLES_DIR, "adapters");
 
 // ── Manifest: THE ONLY PLACE ORDER MATTERS ───────────────────────
-const GLOBAL_ORDER = [
+const CORE_ORDER = [
     "tokens.css",
     "base.css",
     "book-shell.css",
     "sc-dashboard.css",
-    "modules.css",
     "data-mgmt.css",
     "bob.css",
     "presets.css",
     "tower.css",
 ];
 
-const ADAPTERS = {
-    attackPlanner: "attack-planner.css",
-    silentSpy: "silent-spy.css",
-    battleMode: "battle-mode.css",
-    fullArmyCalc: "full-army-calc.css",
-    autoRename: "auto-rename.css",
-};
+const ADAPTER_ORDER = [
+    // Panels (fixed-position draggable toolboxes)
+    "silent-spy.css",
+    "attack-planner.css",
+    "battle-mode.css",
+    "auto-rename-attacks.css",
+    "full-army-calc.css",
 
-// Guard: any .css in the styles dir that isn't in GLOBAL_ORDER
-const known = new Set([
-    ...GLOBAL_ORDER,
-    ...Object.values(ADAPTERS),
-]);
+    // In-page widgets (injected into game tables)
+    "attacks-flag-banner.css",
+    "market.css",
+    "overview-production.css",
+    "troop-points.css",
+    "settlement-navigator.css",
+    "message-center-pro.css",
+    "bob-the-builder.css",
+    "barracks-research.css",
 
-const found = fs.readdirSync(STYLES_DIR)
-    .filter(f => f.endsWith(".css"));
+    // Notes
+    "quick-notes-village.css",
+    "quick-notes-map.css",
+    "intel-system.css",
 
-const stray = found.filter(f => !known.has(f));
+    // No-op stub (kept so missing-file warnings stay quiet)
+    "arrival-time.css",
+];
 
-if (stray.length) {
+const knownCore = new Set(CORE_ORDER);
+const knownAdapters = new Set(ADAPTER_ORDER);
+function findOrphans(dir, knownSet) {
+    if (!fs.existsSync(dir)) return [];
+    return fs.readdirSync(dir)
+        .filter((f) => f.endsWith(".css"))
+        .filter((f) => !knownSet.has(f));
+}
+
+const orphanCore = findOrphans(STYLES_DIR, knownCore);
+if (orphanCore.length) {
     console.warn(
-        `[css-bundle] ⚠️  Orphan .css file(s) not in GLOBAL_ORDER: ${stray.join(", ")}\n` +
-        `           → They will NOT be bundled. Add them to build/css-bundle.js.`
+        `[css-bundle] ⚠️  Orphan core .css file(s): ${orphanCore.join(", ")}\n` +
+        `           → Add to CORE_ORDER in build/css-bundle.js or they will NOT be bundled.`
+    );
+}
+
+const orphanAdapters = findOrphans(ADAPTERS_DIR, knownAdapters);
+if (orphanAdapters.length) {
+    console.warn(
+        `[css-bundle] ⚠️  Orphan adapter .css file(s): ${orphanAdapters.join(", ")}\n` +
+        `           → Add to ADAPTER_ORDER in build/css-bundle.js or they will NOT be bundled.`
     );
 }
 
@@ -75,8 +100,8 @@ function resolveImports(css, baseDir, seen = new Set()) {
 function bundleCSS() {
     const missing = [];
     const parts = [];
-
-    for (const file of GLOBAL_ORDER) {
+    // 1) Core styles
+    for (const file of CORE_ORDER) {
         const abs = path.join(STYLES_DIR, file);
         const content = readIfExists(abs);
         if (content === null) { missing.push(file); continue; }
@@ -86,22 +111,27 @@ function bundleCSS() {
         );
     }
 
+    for (const file of ADAPTER_ORDER) {
+        const abs = path.join(ADAPTERS_DIR, file);
+        const content = readIfExists(abs);
+        if (content === null) {
+            // Adapters that haven't been migrated yet — skip silently.
+            // (Delete this "continue" once all adapters are extracted.)
+            continue;
+        }
+        parts.push(
+            `/* ── adapters/${file} ${"─".repeat(Math.max(4, 46 - file.length))} */\n` +
+            resolveImports(stripBom(content), ADAPTERS_DIR),
+        );
+    }
+
     if (missing.length) {
         console.warn(
             `[css-bundle] ${missing.length} file(s) not yet present: ${missing.join(", ")}`
         );
     }
 
-    const adapters = {};
-    for (const [key, file] of Object.entries(ADAPTERS)) {
-        const abs = path.join(ADAPTERS_DIR, file);
-        const content = readIfExists(abs);
-        adapters[key] = content
-            ? resolveImports(stripBom(content), ADAPTERS_DIR)
-            : "";
-    }
-
-    return { raw: parts.join("\n\n"), adapters };
+    return { raw: parts.join("\n\n"), adapters: {} };
 }
 
 /**

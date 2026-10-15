@@ -124,7 +124,6 @@
         }
 
         function ensureUI() {
-            adapter.ensureStyles();
             if (isClosed()) {
                 adapter.ensureToggle(() => openToolbox());
                 return;

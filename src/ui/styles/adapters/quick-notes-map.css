@@ -1,0 +1,20 @@
+/* src/ui/styles/adapters/quick-notes-map.css */
+.seed-note-chip {
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    font-size: 7px;
+    line-height: 1;
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: var(--seed-bg-chip);
+    color: var(--seed-accent-lo);
+    z-index: 19;
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: 52px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--seed-font);
+    font-weight: var(--seed-fw-medium);
+}

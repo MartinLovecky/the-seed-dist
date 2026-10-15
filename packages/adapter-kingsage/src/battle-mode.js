@@ -2,9 +2,7 @@
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-
     const PANEL_ID = "seed-bm-panel";
-    const STYLE_ID = "seed-bm-style";
 
     // ── Small helpers ──────────────────────────────────────────────
     function elById(id) { return document.getElementById(id); }
@@ -82,89 +80,23 @@
         return villages;
     }
 
-    // ── Styles ─────────────────────────────────────────────────────
-    function ensureStyles() {
-        if (elById(STYLE_ID)) return;
-        const s = document.createElement("style");
-        s.id = STYLE_ID;
-        s.textContent = `
-            #${PANEL_ID} {
-                position:fixed; z-index:999999; display:none;
-                width:380px; min-height:180px;
-                background:linear-gradient(170deg,#faf3e3 0%,#f0e4c8 40%,#e8d5aa 100%);
-                border:2px solid #b8860b; border-radius:6px;
-                box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 1px rgba(255,240,200,.3) inset;
-                font-family:'IM Fell English',Georgia,serif; color:#3e2723;
-                right:60px; top:100px;
-            }
-            #${PANEL_ID} * { box-sizing:border-box; }
-            .bm-hdr {
-                display:flex; align-items:center; justify-content:space-between;
-                padding:8px 12px; background:linear-gradient(180deg,#8b0000,#b22222);
-                border-bottom:2px solid #5a0000; cursor:move; user-select:none;
-            }
-            .bm-title { font:bold 14px 'Almendra',Georgia,serif; letter-spacing:.6px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.4); }
-            .bm-close { cursor:pointer; font-size:16px; color:rgba(255,255,255,.7); padding:0 4px; }
-            .bm-close:hover { color:#fff; }
-            .bm-body { padding:12px; }
-            .bm-row { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
-            .bm-lbl { font:bold 12px 'Almendra',Georgia,serif; color:#5a3810; min-width:56px; }
-            .bm-input {
-                background:#fdf8ef; border:1px solid #c8a060; border-radius:3px;
-                color:#3e2723; font-family:'IM Fell English',serif; padding:5px 8px; font-size:13px; flex:1;
-            }
-            .bm-input:focus { outline:none; border-color:#8a5a20; box-shadow:0 0 4px rgba(139,90,43,.2); }
-            .bm-btn {
-                cursor:pointer; border:1px solid #b8860b; border-radius:4px;
-                background:linear-gradient(180deg,#f5e6c8,#e0d0a0);
-                color:#5a3810; font-family:'Almendra',serif; font-size:12px; font-weight:700;
-                padding:6px 14px; text-transform:uppercase; letter-spacing:.3px; transition:all .15s;
-            }
-            .bm-btn:hover { background:linear-gradient(180deg,#ffe8b0,#f0d890); border-color:#8a5a20; color:#3e1a08; }
-            .bm-btn:disabled { opacity:.4; cursor:not-allowed; }
-            .bm-btn.danger { border-color:#8b0000; background:linear-gradient(180deg,#ffebee,#ffcdd2); color:#8b0000; }
-            .bm-btn.danger:hover { background:linear-gradient(180deg,#ffcdd2,#ef9a9a); }
-            .bm-btn.armed { border-color:#2e7d32; background:linear-gradient(180deg,#e8f5e9,#c8e6c9); color:#1b5e20; }
-            .bm-btn.armed:hover { background:linear-gradient(180deg,#c8e6c9,#a5d6a7); }
-            .bm-toggle-wrap {
-                display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:8px;
-                border-radius:4px; border:1px solid rgba(139,90,43,.3);
-            }
-            .bm-toggle-wrap.on { background:rgba(139,0,0,.08); border-color:rgba(139,0,0,.3); }
-            .bm-toggle-wrap.off { background:rgba(46,125,50,.05); border-color:rgba(46,125,50,.2); }
-            .bm-toggle-label { font:bold 13px 'Almendra',Georgia,serif; flex:1; }
-            .bm-toggle-label.on { color:#8b0000; }
-            .bm-toggle-label.off { color:#2e7d32; }
-            .bm-progress { height:6px; background:#e8d5aa; border:1px solid #c8a060; border-radius:3px; margin:6px 0; overflow:hidden; }
-            .bm-progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#8b0000,#e83030); transition:width .3s; }
-            .bm-status { font-size:12px; font-weight:700; margin-top:4px; min-height:16px; color:#5a3810; }
-            .bm-status.err { color:#c62828; }
-            .bm-log { max-height:100px; overflow-y:auto; font-size:11px; margin-top:6px; color:#8a6830; line-height:1.4; }
-            .bm-log-line { padding:2px 0; border-bottom:1px solid rgba(139,90,43,.1); }
-            .bm-hint {
-                font-size:11px; color:#8a6830; margin-top:6px; font-style:italic; line-height:1.4;
-            }
-        `;
-        document.head.appendChild(s);
-    }
-
-    // ── Panel ──────────────────────────────────────────────────────
     /**
-     * Build the panel once.
-     *
-     * @param {Object} opts
-     *   {
-     *     isActive: () => boolean,
-     *     decoy: string,
-     *     onActivate: (decoyName) => Promise<void>,
-     *     onDeactivate: () => Promise<void>,
-     *     onClose: () => void,
-     *   }
-     * @returns {Object|null} handles or null if already built
-     */
+    * Build the panel once.
+    *
+    * @param {Object} opts
+    *   {
+    *     isActive: () => boolean,
+    *     decoy: string,
+    *     onActivate: (decoyName) => Promise<void>,
+    *     onDeactivate: () => Promise<void>,
+    *     onClose: () => void,
+    *     loadPosition: () => ({ left: string, top: string } | null),
+    *     savePosition: (left: string, top: string) => void,
+    *   }
+    * @returns {Object|null} handles or null if already built
+    */
     function mountPanel(opts) {
         if (elById(PANEL_ID)) return null;
-        ensureStyles();
 
         const active = opts.isActive();
         const decoy = opts.decoy || "";
@@ -187,7 +119,7 @@
                     <span class="bm-lbl">Decoy</span>
                     <input id="bm_decoy" class="bm-input" value="${esc(decoy)}" placeholder="Enter fake name…" maxlength="25" ${active ? "disabled" : ""}>
                 </div>
-                <div class="bm-row" style="gap:8px;">
+                <div class="bm-row is-actions">
                     <button class="bm-btn ${active ? "" : "armed"}" id="bm_activate" ${active ? "disabled" : ""}>⚔ Activate</button>
                     <button class="bm-btn ${active ? "danger" : ""}" id="bm_deactivate" ${active ? "" : "disabled"}>🛡 Deactivate</button>
                 </div>
@@ -200,6 +132,15 @@
                 </div>
             </div>`;
         document.body.appendChild(panel);
+        if (typeof opts.loadPosition === "function") {
+            const pos = opts.loadPosition();
+            if (pos && pos.left && pos.top) {
+                panel.style.left = pos.left;
+                panel.style.top = pos.top;
+                panel.style.right = "auto";
+                panel.style.bottom = "auto";
+            }
+        }
 
         // ── Dragging ───────────────────────────────────────────────
         const hdr = panel.querySelector(".bm-hdr");
@@ -218,7 +159,13 @@
             panel.style.top = e.clientY - oy + "px";
             panel.style.right = "auto";
         };
-        const onUp = () => { dragging = false; };
+        const onUp = () => {
+            if (!dragging) return;
+            dragging = false;
+            if (typeof opts.savePosition === "function") {
+                opts.savePosition(panel.style.left, panel.style.top);
+            }
+        };
         hdr.addEventListener("mousedown", onDown);
         document.addEventListener("mousemove", onMove);
         document.addEventListener("mouseup", onUp);
@@ -320,7 +267,6 @@
             _activeHandles = null;
         }
         elById(PANEL_ID)?.remove();
-        elById(STYLE_ID)?.remove();
     }
 
     // ── Exports ────────────────────────────────────────────────────
@@ -329,7 +275,6 @@
     Core.Adapter.KingAge.battleMode = {
         PANEL_ID,
         discoverVillages,
-        ensureStyles,
         mountPanel,
         setActiveHandles,
         getActiveHandles,

@@ -1,0 +1,292 @@
+/* src/ui/styles/adapters/attacks-flag-banner.css */
+
+#kes_attacks_wrapper {
+    margin: 0;
+}
+
+#kes_attacks_header_table,
+#kes_attacks_table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#kes_attacks_header_table th,
+#kes_attacks_header_table td,
+#kes_attacks_table th,
+#kes_attacks_table td {
+    padding: 4px 8px;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+#kes_attacks_count {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.kes-filter-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.kes-filter-section input[type="text"] {
+    width: 100px;
+    padding: 2px 6px;
+}
+
+.kes-filter-section label {
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.kes-top-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.kes-top-controls label {
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.kes-btn-small {
+    padding: 3px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.kes-unit-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+.kes-attack-link {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.kes-attack-link:hover {
+    text-decoration: underline;
+}
+
+tr.kes-snob-row {
+    background: var(--seed-err-bg);
+}
+
+tr.kes-snob-row:hover {
+    background: var(--seed-err-bg-2);
+}
+
+tr.kes-swapped-row td {
+    box-shadow: inset 0 0 0 2px var(--seed-warn-3);
+}
+
+tr.kes-swapped-row td:first-child {
+    box-shadow: inset 2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);
+}
+
+tr.kes-swapped-row td:last-child {
+    box-shadow: inset -2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);
+}
+
+.kes-swap-warning {
+    display: inline-block;
+    margin-right: 3px;
+    color: var(--seed-warn-3);
+    font-weight: bold;
+    cursor: help;
+}
+
+.kes-time-green {
+    background-color: rgba(144, 238, 144, 0.5);
+}
+
+.kes-time-yellow {
+    background-color: rgba(255, 255, 150, 0.6);
+}
+
+.kes-time-red {
+    background-color: rgba(255, 160, 160, 0.6);
+}
+
+#kes_loading_indicator {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#kes_attacks_hoverbox {
+    position: fixed;
+    top: 56px;
+    right: 10px;
+    z-index: 999999;
+    width: 360px;
+    max-width: 40vw;
+    background: var(--seed-bg-overlay);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: var(--seed-fs-sm)/1.4 var(--seed-font);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    display: none;
+    pointer-events: none;
+}
+
+#kes_attacks_hoverbox b {
+    font-weight: 900;
+}
+
+#kes_attacks_hoverbox .kes-dim {
+    opacity: 0.7;
+}
+
+#kes_attacks_hoverbox .kes-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 6px 0;
+}
+
+#kes_attacks_hoverbox .kes-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#kes_attacks_hoverbox .kes-warn {
+    color: var(--seed-warn);
+    font-weight: bold;
+}
+
+#kes_origins_overlay,
+#kes_extract_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999998;
+    display: none;
+}
+
+#kes_origins_modal,
+#kes_extract_modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--seed-bg-2);
+    border: 1px solid var(--seed-border-4);
+    border-radius: 6px;
+    padding: 15px;
+    z-index: 999999;
+    width: 350px;
+    max-width: 90vw;
+    display: none;
+}
+
+#kes_origins_modal h3,
+#kes_extract_modal h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+#kes_origins_modal textarea,
+#kes_extract_modal textarea {
+    width: 100%;
+    height: 120px;
+    font-family: var(--seed-font-mono);
+    font-size: 11px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#kes_origins_modal .kes-modal-hint,
+#kes_extract_modal .kes-modal-hint {
+    font-size: 10px;
+    color: var(--seed-text-mute);
+    margin: 5px 0 10px 0;
+}
+
+#kes_origins_modal button,
+#kes_extract_modal button {
+    margin-right: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+#kes_attacks_footer {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+#kes_attacks_footer span.kes-link {
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ─── Header table alignment ──────────────────────────── */
+#kes_attacks_header_table th {
+    text-align: center;
+}
+
+#kes_attacks_header_table td {
+    vertical-align: middle;
+}
+
+/* ─── Scroll container ────────────────────────────────── */
+#kes_scroll_container {
+    max-height: 600px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* ─── Spacer (positioning only; height is set from JS) ── */
+#kes_scroll_spacer {
+    width: 1px;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* ─── Main table relative positioning ─────────────────── */
+#kes_attacks_table {
+    position: relative;
+}
+
+/* ─── Select-all column width ─────────────────────────── */
+#kes_attacks_tbody>tr>th:first-child {
+    width: 25px;
+}
+
+/* ─── Hover box tiny text + top spacing ───────────────── */
+#kes_attacks_hoverbox .kes-dim-sm {
+    opacity: 0.7;
+    font-size: 10px;
+}
+
+#kes_attacks_hoverbox .kes-sep-top {
+    margin-top: 4px;
+}
+
+/* ─── Modal tweaks not covered by the shared rule ─────── */
+#kes_origins_modal .kes-btn-clear {
+    float: right;
+    background: var(--seed-err-bg-2);
+    color: var(--seed-err-lo);
+    border: 1px solid var(--seed-err-brd);
+    border-radius: var(--seed-r-sm);
+}
+
+#kes_extract_modal textarea {
+    height: 200px;
+}
