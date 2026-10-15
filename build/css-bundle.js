@@ -27,7 +27,9 @@ const ADAPTER_ORDER = [
     "battle-mode.css",
     "auto-rename-attacks.css",
     "full-army-calc.css",
-
+    "attack-spam.css",
+    "copy-coordinates.css",
+    "local-aliases.css",
     // In-page widgets (injected into game tables)
     "attacks-flag-banner.css",
     "market.css",

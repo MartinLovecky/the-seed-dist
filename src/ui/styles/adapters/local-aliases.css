@@ -1,0 +1,234 @@
+/* ═══════════════════════════════════════════════════════════════
+   adapters/local-aliases.css
+   Styles for the Local Aliases panel, drag handles, and sort bar.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Settings panel (modern dark) ──────────────────────────── */
+#seed-alias-panel {
+    position: fixed;
+    z-index: var(--seed-z-panel);
+    width: 420px;
+    max-height: 70vh;
+    right: 60px;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    background: var(--seed-surface);
+    border: 1px solid var(--seed-border-4);
+    border-radius: var(--seed-r-lg);
+    box-shadow: var(--seed-shadow-xl);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-base);
+    color: var(--seed-text-2);
+    overflow: hidden;
+}
+
+#seed-alias-panel * {
+    box-sizing: border-box;
+}
+
+#seed-alias-panel .sa-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--seed-s);
+    padding: var(--seed-s) var(--seed-s-md);
+    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));
+    border-bottom: 1px solid var(--seed-border-2);
+    cursor: move;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+#seed-alias-panel .sa-title {
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-md);
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text);
+}
+
+#seed-alias-panel .sa-close {
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--seed-text-mute);
+    padding: 0 var(--seed-s-xs);
+    line-height: 1;
+    transition: color var(--seed-t-fast);
+}
+
+#seed-alias-panel .sa-close:hover {
+    color: var(--seed-err-lo);
+}
+
+#seed-alias-panel .sa-body {
+    padding: var(--seed-s-sm);
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+#seed-alias-panel .sa-filter {
+    width: 100%;
+    padding: var(--seed-s-sm) 10px;
+    margin-bottom: var(--seed-s-sm);
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-input);
+    color: var(--seed-text);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-md);
+    outline: none;
+    transition: all var(--seed-t-fast);
+}
+
+#seed-alias-panel .sa-filter:focus {
+    border-color: var(--seed-accent);
+    box-shadow: 0 0 0 3px var(--seed-accent-glow);
+}
+
+#seed-alias-panel .sa-filter::placeholder {
+    color: var(--seed-text-faint);
+}
+
+#seed-alias-panel .sa-row {
+    display: flex;
+    align-items: center;
+    gap: var(--seed-s-sm);
+    padding: var(--seed-s-sm) var(--seed-s-xs);
+    border-radius: var(--seed-r-sm);
+    transition: background var(--seed-t-fast);
+}
+
+#seed-alias-panel .sa-row:hover {
+    background: var(--seed-bg-hover);
+}
+
+#seed-alias-panel .sa-real {
+    flex: 1;
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--seed-font);
+}
+
+#seed-alias-panel .sa-input {
+    flex: 1.4;
+    padding: 5px 8px;
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-input);
+    color: var(--seed-text);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-sm);
+    outline: none;
+    transition: all var(--seed-t-fast);
+}
+
+#seed-alias-panel .sa-input:focus {
+    border-color: var(--seed-accent);
+    box-shadow: 0 0 0 3px var(--seed-accent-glow);
+}
+
+#seed-alias-panel .sa-input::placeholder {
+    color: var(--seed-text-faint);
+}
+
+#seed-alias-panel .sa-save-btn {
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid var(--seed-border-4);
+    background: var(--seed-bg-button);
+    border-radius: var(--seed-r-sm);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-xs);
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text-2);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all var(--seed-t-fast);
+    user-select: none;
+    flex-shrink: 0;
+}
+
+#seed-alias-panel .sa-save-btn:hover {
+    background: var(--seed-bg-button-h);
+    border-color: var(--seed-accent);
+    color: var(--seed-text);
+}
+
+#seed-alias-panel .sa-save-btn.is-saved {
+    background: var(--seed-ok-bg);
+    border-color: var(--seed-ok-brd);
+    color: var(--seed-ok);
+}
+
+#seed-alias-panel .sa-empty {
+    padding: 40px 20px;
+    text-align: center;
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-md);
+    color: var(--seed-text-mute);
+}
+
+/* ─── Drag handle (blends into game table) ──────────────────── */
+.sa-drag-handle {
+    cursor: grab;
+    font-size: 16px;
+    margin-right: 6px;
+    user-select: none;
+    color: #8a5a20;
+    display: inline-block;
+    vertical-align: middle;
+    transition: color 0.2s;
+}
+
+.sa-drag-handle:hover {
+    color: #5a3810;
+}
+
+.sa-drag-handle:active {
+    cursor: grabbing;
+}
+
+.sa-dragging {
+    opacity: 0.35;
+    outline: 2px dashed #b8860b;
+}
+
+.sa-drag-over {
+    background: rgba(46, 125, 50, 0.15) !important;
+    outline: 2px solid #2e7d32;
+}
+
+/* ─── Sort bar (modern dark, thin strip above table) ────────── */
+.sa-sort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding: 5px 10px;
+    background: var(--seed-bg-2);
+    border: 1px solid var(--seed-border-2);
+    border-radius: var(--seed-r-sm);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-xs);
+    color: var(--seed-text-dim);
+}
+
+.sa-sort-bar .sa-sort-hint {
+    font-style: italic;
+}
+
+.sa-sort-bar .sa-sort-btn {
+    cursor: pointer;
+    color: var(--seed-err-lo);
+    text-decoration: underline;
+    font-weight: var(--seed-fw-semibold);
+    transition: color var(--seed-t-fast);
+}
+
+.sa-sort-bar .sa-sort-btn:hover {
+    color: var(--seed-err);
+}

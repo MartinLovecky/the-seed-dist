@@ -62,6 +62,9 @@ module.exports = {
         "packages/adapter-kingsage/src/bob-the-builder.js",
         "packages/adapter-kingsage/src/message-center-pro.js",
         "packages/adapter-kingsage/src/arrival-time.js",
+        "packages/adapter-kingsage/src/attack-spam.js",
+        "packages/adapter-kingsage/src/copy-coordinates.js",
+        "packages/adapter-kingsage/src/local-aliases.js",
     ],
 
     features: [
@@ -84,13 +87,15 @@ module.exports = {
         "packages/features/full-army-calc/index.js",
         "packages/features/attacks-flag-banner/index.js",
         "packages/features/attack-planner/index.js",
-
+        "packages/features/copy-coordinates/index.js",
         // Bob the Builder — order matters (structure → translations → index)
         "packages/features/bob-the-builder/structure.js",
         "packages/features/bob-the-builder/translations.js",
         "packages/features/bob-the-builder/index.js",
         "packages/features/message-center-pro/index.js",
         "packages/features/arrival-time/index.js",
+        "packages/features/attack-spam/index.js",
+        "packages/features/local-aliases/index.js",
     ],
 
     modules: [
@@ -113,7 +118,10 @@ module.exports = {
         "packages/modules/attack-planner.js",
         "packages/modules/bob-the-builder.js",
         "packages/modules/message-center-pro.js",
-        "packages/modules/arrival-time.js"
+        "packages/modules/arrival-time.js",
+        "packages/modules/attack-spam.js",
+        "packages/modules/copy-coordinates.js",
+        "packages/modules/local-aliases.js",
     ],
 
     ui: [

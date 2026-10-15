@@ -1,0 +1,256 @@
+/* ═══════════════════════════════════════════════════════════════
+   adapters/attack-spam.css — attackSpam toolbox
+   All rules scoped to #seed_attackSpam_toolbox.
+   ═══════════════════════════════════════════════════════════════ */
+
+#seed_attackSpam_toolbox {
+    position: fixed;
+    top: 120px;
+    right: 120px;
+    width: 340px;
+    z-index: var(--seed-z-panel);
+    border: 1px solid var(--seed-border-4);
+    border-radius: var(--seed-r-lg);
+    background: var(--seed-surface);
+    box-shadow: var(--seed-shadow-xl);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-base);
+    color: var(--seed-text-2);
+    display: none;
+    overflow: hidden;
+}
+
+#seed_attackSpam_toolbox.seed-cc-visible {
+    display: block;
+}
+
+/* ─── Header (drag handle) ─────────────────────────────── */
+#seed_attackSpam_toolbox .hdr {
+    cursor: move;
+    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));
+    padding: var(--seed-s) var(--seed-s-md);
+    border-bottom: 1px solid var(--seed-border-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+#seed_attackSpam_toolbox .hdr .title {
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-md);
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text);
+}
+
+#seed_attackSpam_toolbox .close {
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--seed-text-mute);
+    padding: 0 var(--seed-s-xs);
+    line-height: 1;
+    transition: color var(--seed-t-fast);
+}
+
+#seed_attackSpam_toolbox .close:hover {
+    color: var(--seed-err-lo);
+}
+
+/* ─── Content area ─────────────────────────────────────── */
+#seed_attackSpam_toolbox .content {
+    padding: var(--seed-s-sm) var(--seed-s-md) var(--seed-s-md);
+}
+
+#seed_attackSpam_toolbox .hint {
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-mute);
+    margin-bottom: var(--seed-s-sm);
+}
+
+#seed_attackSpam_toolbox .section-label {
+    font-size: var(--seed-fs-xs);
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--seed-s-xs);
+}
+
+/* ─── Inputs ───────────────────────────────────────────── */
+#seed_attackSpam_toolbox textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 90px;
+    resize: vertical;
+    padding: var(--seed-s-sm);
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-input);
+    color: var(--seed-text);
+    font-family: var(--seed-font-mono);
+    font-size: var(--seed-fs-base);
+    outline: none;
+    transition: all var(--seed-t-fast);
+}
+
+#seed_attackSpam_toolbox textarea:focus {
+    border-color: var(--seed-accent);
+    box-shadow: 0 0 0 3px var(--seed-accent-glow);
+}
+
+#seed_attackSpam_toolbox input[type="number"] {
+    width: 60px;
+    padding: var(--seed-s-xs) var(--seed-s-sm);
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-input);
+    color: var(--seed-text);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-base);
+    outline: none;
+    transition: all var(--seed-t-fast);
+}
+
+#seed_attackSpam_toolbox input[type="number"]:focus {
+    border-color: var(--seed-accent);
+    box-shadow: 0 0 0 3px var(--seed-accent-glow);
+}
+
+#seed_attackSpam_toolbox input[type="checkbox"] {
+    accent-color: var(--seed-accent);
+    width: 14px;
+    height: 14px;
+    margin: 0;
+}
+
+/* ─── Inline rows ──────────────────────────────────────── */
+#seed_attackSpam_toolbox .inline {
+    display: flex;
+    align-items: center;
+    gap: var(--seed-s-sm);
+    margin-bottom: var(--seed-s-sm);
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-2);
+}
+
+#seed_attackSpam_toolbox .inline>span {
+    color: var(--seed-text-mute);
+}
+
+#seed_attackSpam_toolbox .inline label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* ─── Troop grid ───────────────────────────────────────── */
+#seed_attackSpam_toolbox .units {
+    display: grid;
+    grid-template-columns: 1fr 64px;
+    gap: 6px 8px;
+    margin-top: var(--seed-s-sm);
+    align-items: center;
+    font-size: var(--seed-fs-sm);
+    color: var(--seed-text-2);
+}
+
+#seed_attackSpam_toolbox .units input {
+    width: 64px;
+}
+
+/* ─── Buttons ──────────────────────────────────────────── */
+#seed_attackSpam_toolbox .btnrow {
+    display: flex;
+    gap: var(--seed-s-sm);
+    margin-top: var(--seed-s-sm);
+}
+
+#seed_attackSpam_toolbox button {
+    flex: 1;
+    cursor: pointer;
+    border: 1px solid var(--seed-border-4);
+    background: var(--seed-bg-button);
+    color: var(--seed-text-2);
+    padding: var(--seed-s-sm) 10px;
+    border-radius: var(--seed-r-sm);
+    font-family: var(--seed-font);
+    font-size: var(--seed-fs-sm);
+    font-weight: var(--seed-fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all var(--seed-t-fast);
+}
+
+#seed_attackSpam_toolbox button:hover:not(:disabled) {
+    background: var(--seed-bg-button-h);
+    border-color: var(--seed-accent);
+    color: var(--seed-text);
+}
+
+#seed_attackSpam_toolbox button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+#seed_attackSpam_toolbox button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Specific button variants (match by ID if you want precise styling) */
+#seed_attackSpam_attack_btn:not(:disabled) {
+    background: var(--seed-ok-bg);
+    border-color: var(--seed-ok-brd);
+    color: var(--seed-ok);
+}
+
+#seed_attackSpam_attack_btn:hover:not(:disabled) {
+    background: var(--seed-ok-bg-2);
+    border-color: var(--seed-ok);
+    color: var(--seed-ok-lo);
+}
+
+#seed_attackSpam_stop_btn:not(:disabled) {
+    background: var(--seed-err-bg);
+    border-color: var(--seed-err-brd);
+    color: var(--seed-err-lo);
+}
+
+#seed_attackSpam_stop_btn:hover:not(:disabled) {
+    background: var(--seed-err-bg-2);
+    border-color: var(--seed-err);
+    color: #fef2f2;
+}
+
+/* ─── Status + progress ────────────────────────────────── */
+#seed_attackSpam_status {
+    margin-top: var(--seed-s-sm);
+    min-height: 16px;
+    font-size: var(--seed-fs-sm);
+    font-weight: var(--seed-fw-medium);
+    color: var(--seed-text-dim);
+}
+
+#seed_attackSpam_status.is-err {
+    color: var(--seed-err);
+}
+
+#seed_attackSpam_status.is-ok {
+    color: var(--seed-ok);
+}
+
+#seed_attackSpam_toolbox .barOuter {
+    height: 6px;
+    background: var(--seed-bg-input);
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-sm);
+    overflow: hidden;
+    margin-top: var(--seed-s-sm);
+}
+
+#seed_attackSpam_progress_bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));
+    transition: width 0.3s ease;
+}

@@ -16,7 +16,7 @@
     const __SEED_NS__ = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     // ── CSS bundle (auto-generated) ──
-    window.__SEED_CSS_RAW__ = "/* ── tokens.css ──────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   tokens.css — The Seed Modern design system\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n:root {\r\n  /* ═══ Surfaces ═══════════════════════════════════════════ */\r\n  --seed-bg: #0a0f1a;\r\n  --seed-bg-2: #0f1624;\r\n  --seed-bg-3: #131c2e;\r\n  --seed-bg-4: #182338;\r\n  --seed-bg-input: #0d1420;\r\n  --seed-bg-hover: #1a2740;\r\n  --seed-bg-button: #162032;\r\n  --seed-bg-button-h: #1e2d45;\r\n\r\n  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));\r\n  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n\r\n  --seed-bg-overlay: rgba(5, 10, 20, 0.8);\r\n  --seed-bg-overlay-2: rgba(0, 0, 0, 0.7);\r\n  --seed-bg-overlay-3: rgba(0, 0, 0, 0.5);\r\n\r\n  /* ═══ Borders ═══════════════════════════════════════════ */\r\n  --seed-border: #1a2332;\r\n  --seed-border-2: #253347;\r\n  --seed-border-3: #2f4055;\r\n  --seed-border-4: #3a4d66;\r\n  --seed-border-5: #455a75;\r\n  --seed-border-6: #4a5c78;\r\n\r\n  /* ═══ Text ══════════════════════════════════════════════ */\r\n  --seed-text: #f1f5f9;\r\n  --seed-text-2: #cbd5e1;\r\n  --seed-text-dim: #94a3b8;\r\n  --seed-text-mute: #64748b;\r\n  --seed-text-faint: #475569;\r\n\r\n  /* ═══ Accent (cyan) ═════════════════════════════════════ */\r\n  --seed-accent: #38bdf8;\r\n  --seed-accent-lo: #7dd3fc;\r\n  --seed-accent-hi: #0ea5e9;\r\n  --seed-accent-bg: rgba(56, 189, 248, 0.08);\r\n  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);\r\n  --seed-accent-brd: rgba(56, 189, 248, 0.3);\r\n  --seed-accent-glow: rgba(56, 189, 248, 0.12);\r\n\r\n  /* ═══ Info (blue — Silent Spy, Auto-Rename) ═════════════ */\r\n  --seed-info: #3b82f6;\r\n  --seed-info-lo: #60a5fa;\r\n  --seed-info-hi: #2563eb;\r\n  --seed-info-deep: #1e3a8a;\r\n  --seed-info-bg: rgba(59, 130, 246, 0.10);\r\n  --seed-info-bg-2: rgba(30, 58, 138, 0.20);\r\n  --seed-info-bg-3: rgba(30, 58, 138, 0.30);\r\n  --seed-info-brd: rgba(59, 130, 246, 0.30);\r\n  --seed-info-glow: rgba(59, 130, 246, 0.20);\r\n  --seed-info-header: #1a4a6b;\r\n  --seed-info-header-brd: #2a7abf;\r\n\r\n  /* ═══ Success ═══════════════════════════════════════════ */\r\n  --seed-ok: #34d399;\r\n  --seed-ok-lo: #a7f3d0;\r\n  --seed-ok-hi: #22c55e;\r\n  --seed-ok-bg: rgba(52, 211, 153, 0.08);\r\n  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);\r\n  --seed-ok-brd: rgba(52, 211, 153, 0.28);\r\n  --seed-ok-glow: rgba(52, 211, 153, 0.15);\r\n  --seed-ok-deep: #064e3b;\r\n\r\n  /* ═══ Error ═════════════════════════════════════════════ */\r\n  --seed-err: #f87171;\r\n  --seed-err-lo: #fca5a5;\r\n  --seed-err-bg: rgba(248, 113, 113, 0.08);\r\n  --seed-err-bg-2: rgba(248, 113, 113, 0.14);\r\n  --seed-err-brd: rgba(248, 113, 113, 0.28);\r\n  --seed-err-glow: rgba(248, 113, 113, 0.15);\r\n\r\n  /* ═══ Warning ═══════════════════════════════════════════ */\r\n  --seed-warn: #fbbf24;\r\n  --seed-warn-lo: #fde68a;\r\n  --seed-warn-2: #fb923c;\r\n  --seed-warn-3: #ff8c00;\r\n  --seed-warn-bg: rgba(251, 191, 36, 0.08);\r\n  --seed-warn-bg-2: rgba(251, 146, 60, 0.15);\r\n  --seed-warn-brd: rgba(251, 191, 36, 0.28);\r\n\r\n  /* ═══ Danger (deep red — Battle Mode) ═══════════════════ */\r\n  --seed-danger: #dc2626;\r\n  --seed-danger-lo: #ef4444;\r\n  --seed-danger-deep: #7f1d1d;\r\n  --seed-danger-bg: rgba(220, 38, 38, 0.10);\r\n  --seed-danger-bg-2: rgba(220, 38, 38, 0.18);\r\n  --seed-danger-brd: rgba(220, 38, 38, 0.35);\r\n\r\n  /* ═══ Brand — gold (Bob chapter) ════════════════════════ */\r\n  --seed-gold: #f9d423;\r\n  --seed-gold-2: #f4a460;\r\n  --seed-gold-deep: #4a2f0a;\r\n  --seed-gold-bg: rgba(249, 212, 35, 0.08);\r\n  --seed-gold-brd: rgba(249, 212, 35, 0.28);\r\n\r\n  /* ═══ Chapter signature gradients ═══════════════════════ */\r\n  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);\r\n  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);\r\n  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);\r\n  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);\r\n\r\n  /* ═══ Intel System — chips & tag types ══════════════════ */\r\n  --seed-bg-chip: rgba(22, 28, 36, 0.82);\r\n  --seed-bg-chip-hover: rgba(32, 40, 50, 0.95);\r\n  --seed-bg-chip-empty: rgba(70, 70, 70, 0.45);\r\n  --seed-bg-panel-tinted: rgba(42, 48, 58, 0.96);\r\n  --seed-bg-tag-input: rgba(20, 24, 31, 0.97);\r\n\r\n  --seed-tag-intel: #22d3ee;\r\n  --seed-tag-intel-glow: rgba(34, 211, 238, 0.9);\r\n  --seed-tag-enemy: #ff4d4d;\r\n  --seed-tag-ally: #3ddc84;\r\n  --seed-tag-neutral: #9aa4b2;\r\n  --seed-tag-default: #6aa9ff;\r\n  --seed-tag-orange: #fb923c;\r\n  --seed-tag-purple: #a78bfa;\r\n\r\n  /* ═══ Log / dev panel accents ═══════════════════════════ */\r\n  --seed-log-bg: rgba(0, 0, 0, 0.2);\r\n  --seed-log-bg-2: rgba(255, 255, 255, 0.04);\r\n  --seed-log-text: #bbb;\r\n  --seed-log-text-2: #aaa;\r\n  --seed-log-text-3: #ccc;\r\n  --seed-log-ts: #667;\r\n  --seed-log-ts-2: #567;\r\n\r\n  /* ═══ Game resource highlight (overview-production) ═════ */\r\n  --seed-res-hl-1: rgba(226, 195, 90, 0.65);\r\n  --seed-res-hl-2: rgba(229, 139, 42, 0.65);\r\n  --seed-res-hl-3: rgba(217, 75, 61, 0.70);\r\n  --seed-res-hl-4: rgba(142, 42, 90, 0.80);\r\n  --seed-res-hl-4-dim: rgba(142, 42, 90, 0.35);\r\n\r\n  /* ═══ Tower (medieval in-game column) ═══════════════════ */\r\n  --seed-tower-gold: #d4a840;\r\n  --seed-tower-gold-2: #c8a040;\r\n  --seed-tower-gold-3: #ffe8b0;\r\n  --seed-tower-dark: rgba(18, 10, 4, 0.92);\r\n  --seed-tower-brd: #7a5a18;\r\n\r\n  /* ═══ Radius ════════════════════════════════════════════ */\r\n  --seed-r-xs: 4px;\r\n  --seed-r-sm: 6px;\r\n  --seed-r: 10px;\r\n  --seed-r-lg: 14px;\r\n  --seed-r-xl: 18px;\r\n  --seed-r-pill: 999px;\r\n\r\n  /* ═══ Spacing ═══════════════════════════════════════════ */\r\n  --seed-s-xs: 4px;\r\n  --seed-s-sm: 8px;\r\n  --seed-s: 12px;\r\n  --seed-s-md: 16px;\r\n  --seed-s-lg: 20px;\r\n  --seed-s-xl: 28px;\r\n  --seed-s-2xl: 40px;\r\n\r\n  /* ═══ Typography ════════════════════════════════════════ */\r\n  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', Menlo, Monaco, monospace;\r\n\r\n  --seed-fs-xs: 10px;\r\n  --seed-fs-sm: 11px;\r\n  --seed-fs-base: 12px;\r\n  --seed-fs-md: 13px;\r\n  --seed-fs-lg: 15px;\r\n  --seed-fs-xl: 18px;\r\n  --seed-fs-2xl: 22px;\r\n\r\n  --seed-fw-normal: 400;\r\n  --seed-fw-medium: 500;\r\n  --seed-fw-semibold: 600;\r\n  --seed-fw-bold: 700;\r\n\r\n  /* ═══ Shadows ═══════════════════════════════════════════ */\r\n  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);\r\n  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\r\n  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);\r\n  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);\r\n  --seed-glow: 0 0 24px var(--seed-accent-glow);\r\n\r\n  /* ═══ Transitions ═══════════════════════════════════════ */\r\n  --seed-t-fast: 120ms ease;\r\n  --seed-t: 200ms ease;\r\n  --seed-t-slow: 320ms ease;\r\n  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);\r\n\r\n  /* ═══ Z-index ═══════════════════════════════════════════ */\r\n  --seed-z-fab: 999999;\r\n  --seed-z-panel: 999999;\r\n  --seed-z-overlay: 999998;\r\n  --seed-z-tower: 50;\r\n}\n\n/* ── base.css ────────────────────────────────────────── */\n\r\n#kes-fab,\r\n#kes-overlay,\r\n#kes-panel {\r\n    position: fixed !important;\r\n    isolation: isolate;\r\n}\r\n\r\n/* ─── Floating Action Button ────────────────────────────── */\r\n#kes-fab {\r\n    position: fixed;\r\n    bottom: 24px;\r\n    right: 24px;\r\n    width: 56px;\r\n    height: 56px;\r\n    border-radius: var(--seed-r-lg, 14px);\r\n    background: linear-gradient(145deg, #131c2e, #0a0f1a);\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    box-shadow:\r\n        0 16px 48px rgba(0, 0, 0, 0.45),\r\n        0 0 0 4px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n    z-index: 999999;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition:\r\n        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),\r\n        box-shadow 200ms ease,\r\n        border-color 200ms ease;\r\n}\r\n\r\n#kes-fab:hover {\r\n    transform: translateY(-3px) scale(1.02);\r\n    border-color: #38bdf8;\r\n    box-shadow:\r\n        0 24px 64px rgba(0, 0, 0, 0.55),\r\n        0 0 0 6px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#kes-fab:active {\r\n    transform: translateY(0) scale(0.96);\r\n}\r\n\r\n#kes-fab-icon {\r\n    font: 700 22px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #7dd3fc;\r\n    text-shadow: 0 0 20px rgba(56, 189, 248, 0.12);\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-pulse {\r\n    position: absolute;\r\n    inset: -6px;\r\n    border-radius: 18px;\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    opacity: 0;\r\n    animation: seed-pulse 3.5s ease-in-out infinite;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-warn {\r\n    position: absolute;\r\n    top: -3px;\r\n    right: -3px;\r\n    width: 16px;\r\n    height: 16px;\r\n    border-radius: 50%;\r\n    background: #f87171;\r\n    border: 2px solid #0a0f1a;\r\n    display: none;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n#kes-fab.warn #kes-fab-warn {\r\n    display: block;\r\n    animation: warn-pulse 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 0;\r\n        transform: scale(0.95);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.6;\r\n        transform: scale(1.05);\r\n    }\r\n}\r\n\r\n@keyframes warn-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 1;\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.7;\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n/* ─── Overlay ───────────────────────────────────────────── */\r\n#kes-overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    z-index: 999998;\r\n    display: none;\r\n    background: rgba(5, 10, 20, 0.8);\r\n    backdrop-filter: blur(8px) saturate(1.2);\r\n    -webkit-backdrop-filter: blur(8px) saturate(1.2);\r\n}\r\n\r\n/* ─── Main Panel — CENTERED MODAL ───────────────────────── */\r\n#kes-panel {\r\n    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n    position: fixed !important;\r\n    top: 50% !important;\r\n    left: 50% !important;\r\n    transform: translate(-50%, -50%) scale(0.94) translateY(10px);\r\n    z-index: 999999;\r\n    display: none;\r\n    width: 1125px;\r\n    max-width: 96vw;\r\n    max-height: 94vh;\r\n    opacity: 0;\r\n    transition:\r\n        opacity 320ms ease,\r\n        transform 320ms ease,\r\n        width 200ms ease;\r\n    filter: drop-shadow(0 24px 64px rgba(0, 0, 0, 0.55));\r\n}\r\n\r\n#kes-panel.seed-open {\r\n    opacity: 1;\r\n    transform: translate(-50%, -50%) scale(1) translateY(0);\r\n}\r\n\r\n#kes-panel.size-1080 {\r\n    width: 1125px;\r\n}\r\n\r\n#kes-panel.size-2k {\r\n    width: 1520px;\r\n}\r\n\r\n/* ─── ID Warning Banner ─────────────────────────────────── */\r\n#kes-id-warning {\r\n    display: none;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 12px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 10px;\r\n    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), #0f1624);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    font: 500 12px/1.5 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n}\r\n\r\n#kes-id-warning.visible {\r\n    display: flex;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-icon {\r\n    font-size: 20px;\r\n    line-height: 1;\r\n    flex-shrink: 0;\r\n    color: #fbbf24;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text {\r\n    flex: 1;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text strong {\r\n    display: block;\r\n    font: 600 13px/1.3 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #fde68a;\r\n    margin-bottom: 2px;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text span {\r\n    color: #94a3b8;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn {\r\n    padding: 8px 16px;\r\n    border-radius: 6px;\r\n    background: rgba(251, 191, 36, 0.08);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    color: #fde68a;\r\n    font: 600 11px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    cursor: pointer;\r\n    transition: all 120ms ease;\r\n    white-space: nowrap;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn:hover {\r\n    background: rgba(251, 191, 36, 0.18);\r\n    border-color: #fbbf24;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* ─── Buttons ───────────────────────────────────────────── */\r\n.sb-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 8px;\r\n    padding: 10px 18px;\r\n    border-radius: 10px;\r\n    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: #cbd5e1;\r\n    background: #162032;\r\n    border: 1px solid #3a4d66;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    outline: none;\r\n    transition:\r\n        background 120ms ease,\r\n        border-color 120ms ease,\r\n        color 120ms ease,\r\n        transform 120ms ease,\r\n        box-shadow 120ms ease;\r\n}\r\n\r\n.sb-btn:hover {\r\n    background: #1e2d45;\r\n    border-color: #38bdf8;\r\n    color: #f1f5f9;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.sb-btn:focus-visible {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:disabled,\r\n.sb-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n    transform: none;\r\n    box-shadow: none;\r\n}\r\n\r\n.sb-btn.is-primary {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));\r\n    border-color: rgba(56, 189, 248, 0.3);\r\n    color: #7dd3fc;\r\n}\r\n\r\n.sb-btn.is-primary:hover {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));\r\n    border-color: #38bdf8;\r\n    color: #ffffff;\r\n    box-shadow:\r\n        0 0 0 3px rgba(56, 189, 248, 0.12),\r\n        0 4px 16px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn.is-danger {\r\n    background: rgba(248, 113, 113, 0.08);\r\n    border-color: rgba(248, 113, 113, 0.28);\r\n    color: #fca5a5;\r\n}\r\n\r\n.sb-btn.is-danger:hover {\r\n    background: rgba(248, 113, 113, 0.14);\r\n    border-color: #f87171;\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n.sb-btn.is-sm {\r\n    padding: 8px 14px;\r\n    font-size: 11px;\r\n    border-radius: 6px;\r\n}\r\n\r\n/* ═══════════════════════════════════════════════════════════════\r\n   Shared module panel chrome\r\n   Every draggable adapter panel uses these base classes.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n.seed-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    flex-direction: column;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    overflow: hidden;\r\n}\r\n\r\n.seed-panel.is-open { display: flex; }\r\n\r\n.seed-panel__header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.seed-panel__title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    flex: 1;\r\n}\r\n\r\n.seed-panel__close {\r\n    width: 24px;\r\n    height: 24px;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n.seed-panel__close:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.seed-panel__body {\r\n    padding: var(--seed-s-md);\r\n    overflow-y: auto;\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n.seed-panel__footer {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: var(--seed-bg);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n}\r\n\r\n/* ─── Progress bar (shared) ────────────────────────────────── */\r\n.seed-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n.seed-progress__bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n/* ─── Status line ──────────────────────────────────────────── */\r\n.seed-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-dim);\r\n    min-height: 16px;\r\n    margin-top: var(--seed-s-sm);\r\n}\r\n.seed-status.is-ok { color: var(--seed-ok); }\r\n.seed-status.is-err { color: var(--seed-err); }\r\n\r\n/* ─── Log list ─────────────────────────────────────────────── */\r\n.seed-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n.seed-log__row {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n    color: var(--seed-log-text);\r\n}\r\n.seed-log__row:last-child { border-bottom: none; }\r\n.seed-log__ts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: var(--seed-s-xs);\r\n}\n\n/* ── book-shell.css ──────────────────────────────────── */\n\r\n.sb-book {\r\n    border-radius: var(--seed-r-xl);\r\n    overflow: hidden;\r\n    box-shadow:\r\n        0 0 0 1px rgba(148, 163, 184, 0.24),\r\n        0 18px 60px rgba(0, 0, 0, 0.28);\r\n}\r\n\r\n.sb-cover {\r\n    width: 18px !important;\r\n    border: 0 !important;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg)) !important;\r\n}\r\n\r\n.sb-cover::before,\r\n.sb-cover::after {\r\n    display: none;\r\n}\r\n\r\n.sb-cover-l,\r\n.sb-cover-r {\r\n    border-radius: 0 !important;\r\n}\r\n\r\n.sb-spine {\r\n    width: 1px !important;\r\n    padding: 0 !important;\r\n    border: 0 !important;\r\n    background: var(--seed-border-3) !important;\r\n}\r\n\r\n.sb-gem {\r\n    display: none;\r\n}\r\n\r\n.sb-pages {\r\n    height: min(74vh, 760px) !important;\r\n    min-height: 440px;\r\n    border: 0 !important;\r\n    background: var(--seed-bg);\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page,\r\n.sb-page-l,\r\n.sb-page-r {\r\n    padding: var(--seed-s-xl) var(--seed-s-xl) var(--seed-s-2xl) !important;\r\n    background: linear-gradient(145deg, var(--seed-bg-2), var(--seed-bg) 72%) !important;\r\n    border: 0 !important;\r\n    color: var(--seed-text);\r\n    flex: 1 1 auto;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page::before,\r\n.sb-page::after {\r\n    display: none !important;\r\n}\r\n\r\n.sb-page-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 16px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.3 !important;\r\n    letter-spacing: 0.01em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-page-sub {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-page-hdr {\r\n    text-align: left !important;\r\n    padding: 0 0 var(--seed-s-lg) !important;\r\n    margin-bottom: var(--seed-s-lg) !important;\r\n}\r\n\r\n.sb-page-hdr::after {\r\n    left: 0 !important;\r\n    right: 0 !important;\r\n    background: linear-gradient(90deg, var(--seed-accent), transparent) !important;\r\n}\r\n\r\n.sb-group-hdr {\r\n    border-color: var(--seed-border-2) !important;\r\n    margin-bottom: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-group-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.4 !important;\r\n    letter-spacing: 0.13em !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-group-rune {\r\n    color: var(--seed-accent) !important;\r\n    opacity: 1 !important;\r\n}\r\n\r\n.sb-group-ct {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.4 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-ok) !important;\r\n}\r\n\r\n.sb-grid {\r\n    gap: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-mod {\r\n    padding: var(--seed-s) !important;\r\n    gap: var(--seed-s-sm) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-radius: var(--seed-r) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    min-height: 40px;\r\n    transition:\r\n        transform var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        background var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast) !important;\r\n}\r\n\r\n.sb-mod:hover {\r\n    transform: translateY(-1px);\r\n    border-color: var(--seed-accent) !important;\r\n    background: var(--seed-bg-hover) !important;\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sb-mod-name,\r\n.sb-mod.is-on .sb-mod-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 12px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.35 !important;\r\n    color: var(--seed-text-2) !important;\r\n}\r\n\r\n.sb-mod.is-on {\r\n    border-color: var(--seed-ok-brd) !important;\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2)) !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-mod-name {\r\n    color: var(--seed-text) !important;\r\n}\r\n\r\n.sb-seal {\r\n    width: 18px !important;\r\n    height: 18px !important;\r\n    border-radius: var(--seed-r-sm) !important;\r\n    border: 1px solid var(--seed-border-5) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    color: var(--seed-text-mute) !important;\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-seal {\r\n    border-color: var(--seed-ok) !important;\r\n    background: var(--seed-ok-deep) !important;\r\n    color: var(--seed-ok-lo) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-note {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n.sb-nav {\r\n    padding: var(--seed-s) var(--seed-s-lg) !important;\r\n    background: var(--seed-bg) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-top: 1px solid var(--seed-border-2) !important;\r\n    border-radius: 0 0 var(--seed-r-lg) var(--seed-r-lg) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-nav-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 700 !important;\r\n    letter-spacing: 0.05em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-nav-page {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n/* ─── Nav buttons — smaller siblings of .sb-btn ───────── */\r\n.sb-nav-btn,\r\n.sb-size-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 6px;\r\n    padding: 8px 14px;\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: var(--seed-text-2);\r\n    background: var(--seed-bg-button);\r\n    border: 1px solid var(--seed-border-4);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    text-shadow: none;\r\n    outline: none;\r\n    transition:\r\n        background var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        color var(--seed-t-fast);\r\n}\r\n\r\n.sb-nav-btn:hover,\r\n.sb-size-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sb-nav-btn:disabled,\r\n.sb-nav-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.sb-nav-btn:disabled:hover,\r\n.sb-nav-btn[disabled]:hover {\r\n    background: var(--seed-bg-button);\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.sb-nav-btn.home,\r\n.sb-size-btn.active-2k {\r\n    background: var(--seed-accent-bg);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.sb-nav-btn.home:hover,\r\n.sb-size-btn.active-2k:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* ─── Responsive ──────────────────────────────────────── */\r\n@media (max-width: 760px) {\r\n    #kes-panel {\r\n        width: 98vw !important;\r\n        max-width: 98vw !important;\r\n    }\r\n\r\n    .sb-cover {\r\n        display: none !important;\r\n    }\r\n\r\n    .sb-pages {\r\n        height: 72vh !important;\r\n        min-height: 360px !important;\r\n    }\r\n\r\n    .sb-page,\r\n    .sb-page-l,\r\n    .sb-page-r {\r\n        padding: var(--seed-s-lg) var(--seed-s) var(--seed-s-2xl) !important;\r\n    }\r\n\r\n    .sb-grid {\r\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\r\n    }\r\n\r\n    .sb-nav {\r\n        padding: var(--seed-s-sm) !important;\r\n        gap: var(--seed-s-sm) !important;\r\n    }\r\n\r\n    .sb-nav-btn {\r\n        padding: var(--seed-s-sm) var(--seed-s) !important;\r\n    }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n\r\n    #kes-panel,\r\n    .sb-mod,\r\n    .sb-page,\r\n    #kes-fab {\r\n        transition: none !important;\r\n        animation: none !important;\r\n    }\r\n}\n\n/* ── sc-dashboard.css ────────────────────────────────── */\n.sc-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-lg);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.sc-logo {\r\n    width: 48px;\r\n    height: 48px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-ch1-grad);\r\n    border: 1px solid var(--seed-accent-brd);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.sc-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.sc-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1.2;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    line-height: 1.4;\r\n    letter-spacing: 0.12em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n.sc-online {\r\n    padding: 5px 12px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    box-shadow: 0 0 12px var(--seed-ok-glow);\r\n}\r\n\r\n/* ─── Stat cards ────────────────────────────────────────── */\r\n.sc-stats {\r\n    display: grid;\r\n    grid-template-columns: repeat(3, 1fr);\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-lg);\r\n}\r\n\r\n.sc-stat {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t);\r\n}\r\n\r\n.sc-stat:hover {\r\n    border-color: var(--seed-border-3);\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sc-stat.enabled {\r\n    background: linear-gradient(135deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.sc-stat.disabled {\r\n    background: linear-gradient(135deg, var(--seed-err-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n.sc-stat-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.1em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.sc-stat-value {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-2xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-stat.enabled .sc-stat-value {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-stat.disabled .sc-stat-value {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.sc-stat-foot {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Search ────────────────────────────────────────────── */\r\n.sc-search-wrap {\r\n    position: relative;\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.sc-search-icon {\r\n    position: absolute;\r\n    left: 14px;\r\n    font-size: 14px;\r\n    opacity: 0.5;\r\n    pointer-events: none;\r\n}\r\n\r\n.sc-search {\r\n    width: 100%;\r\n    padding: 12px 16px 12px 42px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.sc-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.sc-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.sc-search-hint {\r\n    position: absolute;\r\n    right: 14px;\r\n    padding: 4px 8px;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-faint);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border);\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Filter chips ──────────────────────────────────────── */\r\n.sc-chips {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: var(--seed-s-md);\r\n}\r\n\r\n.sc-chip {\r\n    padding: 7px 14px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-chip:hover {\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.sc-chip.active {\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Module list ───────────────────────────────────────── */\r\n.sc-list {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-xs);\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Module row ────────────────────────────────────────── */\r\n.sc-mod {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod:hover {\r\n    border-color: var(--seed-border-4);\r\n    background: var(--seed-bg-hover);\r\n    transform: translateX(2px);\r\n}\r\n\r\n.sc-mod.is-on {\r\n    border-color: var(--seed-ok-brd);\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n}\r\n\r\n.sc-mod.is-on:hover {\r\n    border-color: var(--seed-ok);\r\n    box-shadow: 0 0 0 3px var(--seed-ok-glow);\r\n}\r\n\r\n.sc-mod-icon {\r\n    width: 32px;\r\n    height: 32px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    font-size: 14px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-icon {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-mod-info {\r\n    flex: 1;\r\n    min-width: 0;\r\n}\r\n\r\n.sc-mod-name {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 1.3;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-mod-desc {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-normal);\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.sc-mod-badge {\r\n    flex-shrink: 0;\r\n    padding: 4px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.04em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-badge {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n/* ─── Empty state ───────────────────────────────────────── */\r\n.sc-empty {\r\n    padding: 60px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Responsive ────────────────────────────────────────── */\r\n@media (max-width: 700px) {\r\n    .sc-stats {\r\n        grid-template-columns: repeat(3, 1fr);\r\n    }\r\n\r\n    .sc-stat {\r\n        padding: var(--seed-s);\r\n    }\r\n\r\n    .sc-stat-value {\r\n        font-size: var(--seed-fs-xl);\r\n    }\r\n\r\n    .sc-mod-desc {\r\n        display: none;\r\n    }\r\n\r\n    .sc-mod-badge {\r\n        display: none;\r\n    }\r\n}\n\n/* ── data-mgmt.css ───────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   data-mgmt.css — Chapter IV: Data Management\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-xl);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: #a5b4fc;\r\n    background: var(--seed-ch4-grad);\r\n    border: 1px solid #4338ca;\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px rgba(99, 102, 241, 0.18),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 700;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.15em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.dm-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s);\r\n    padding-right: 4px;\r\n    overflow-y: auto;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Collapsible card ────────────────────────────────── */\r\n.dm-collapse {\r\n    flex-shrink: 0;\r\n    margin-bottom: 0;\r\n    overflow: hidden;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n}\r\n\r\n.dm-collapse>summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n    list-style: none;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    display: inline-block;\r\n    width: 12px;\r\n    font-size: 11px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    background: var(--seed-accent-bg);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: var(--seed-s-lg);\r\n    background: transparent;\r\n}\r\n\r\n/* ─── Sub-collapse ────────────────────────────────────── */\r\n.dm-subcollapse {\r\n    margin-top: var(--seed-s);\r\n    background: rgba(11, 22, 38, 0.6);\r\n    border-color: var(--seed-border);\r\n}\r\n\r\n/* ─── Advanced block ──────────────────────────────────── */\r\n.dm-advanced {\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n}\r\n\r\n.dm-advanced .dm-header {\r\n    margin-top: 0;\r\n}\r\n\r\n/* ─── Badge ───────────────────────────────────────────── */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    max-width: 260px;\r\n    padding: 5px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    font-style: normal;\r\n    letter-spacing: 0.05em;\r\n    color: var(--seed-text-dim);\r\n    background: rgba(100, 116, 139, 0.12);\r\n    border: 1px solid var(--seed-border);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: var(--seed-err);\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Info note ──────────────────────────────────────── */\r\n.dm-note {\r\n    margin-bottom: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 11.5px;\r\n    font-weight: 400;\r\n    line-height: 1.55;\r\n    font-style: normal;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n/* ─── Field row ──────────────────────────────────────── */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-field-lbl {\r\n    flex: 0 0 100px;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: 0.55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* ─── Button row ─────────────────────────────────────── */\r\n.dm-btn-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s);\r\n}\r\n\r\n/* Dark sb-btn overrides inside DM */\r\n.dm-collapse-body .sb-btn,\r\n.dm-btn-row .sb-btn {\r\n    font: 600 11px/1 var(--seed-font);\r\n    letter-spacing: 0.03em;\r\n    color: #c4d5e9;\r\n    background: #142237;\r\n    border: 1px solid #31445e;\r\n    border-radius: 7px;\r\n    padding: 8px 14px;\r\n    text-shadow: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse-body .sb-btn:hover,\r\n.dm-btn-row .sb-btn:hover {\r\n    background: #1b304a;\r\n    border-color: var(--seed-accent);\r\n    color: #f0f9ff;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:disabled,\r\n.dm-btn-row .sb-btn:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger {\r\n    color: var(--seed-err-lo);\r\n    border-color: var(--seed-err-brd);\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger:hover {\r\n    color: #fef2f2;\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent {\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent:hover {\r\n    color: #f0f9ff;\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n/* ─── Checkbox rows ──────────────────────────────────── */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-top: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    position: relative;\r\n    width: 18px;\r\n    height: 18px;\r\n    margin: 0;\r\n    flex-shrink: 0;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    appearance: none;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: 5px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: var(--seed-ok-deep);\r\n    border-color: var(--seed-ok);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n/* ─── Filter bar ─────────────────────────────────────── */\r\n.dm-header {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: 12px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px;\r\n    appearance: none;\r\n    cursor: pointer;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: right 10px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n}\r\n\r\n.dm-filter option {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n.dm-stats {\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    background: rgba(100, 116, 139, 0.10);\r\n    border: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Key accordion ──────────────────────────────────── */\r\n.dm-accordion {\r\n    margin-bottom: var(--seed-s-sm);\r\n    overflow: hidden;\r\n    background: rgba(17, 28, 45, 0.6);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n}\r\n\r\n.dm-accordion summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 11px 14px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-2);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0;\r\n}\r\n\r\n/* ─── Key row ────────────────────────────────────────── */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    flex-shrink: 0;\r\n    gap: 2px;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Full JSON preview ──────────────────────────────── */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Empty state ────────────────────────────────────── */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── bob.css ─────────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   bob.css — Chapter III: Bob the Builder settings panel\r\n   Scope: these rules live inside #kes-panel .sb-page.\r\n   In-game Bob widgets (icons, pills, tower button) are in\r\n   src/ui/styles/adapters/bob-the-builder.css\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.bob-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    margin-bottom: var(--seed-s-lg);\r\n    padding-bottom: var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-logo {\r\n    width: 44px;\r\n    height: 44px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-ch3-grad);\r\n    box-shadow: 0 4px 14px rgba(244, 164, 96, 0.25);\r\n    color: var(--seed-gold-deep);\r\n}\r\n\r\n.bob-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.01em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.bob-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-md);\r\n}\r\n\r\n/* ─── Settings sections ───────────────────────────────── */\r\n.bob-section {\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n    padding: var(--seed-s-md) var(--seed-s-lg) var(--seed-s);\r\n}\r\n\r\n.bob-section-title {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-accent-lo);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.bob-section-rune {\r\n    font-size: 13px;\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.bob-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.bob-row+.bob-row {\r\n    border-top: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.bob-label {\r\n    flex: 1;\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n/* ─── Toggle seal (settings panel) ────────────────────── */\r\n.bob-seal {\r\n    width: 22px;\r\n    height: 22px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-5);\r\n    color: var(--seed-text-mute);\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bob-seal:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bob-seal.on {\r\n    color: var(--seed-gold-deep);\r\n    background: var(--seed-ch3-grad);\r\n    border-color: var(--seed-gold-2);\r\n    box-shadow: 0 0 10px rgba(249, 212, 35, 0.3);\r\n}\r\n\r\n/* ─── Inputs ──────────────────────────────────────────── */\r\n.bob-num,\r\n.bob-sel {\r\n    min-width: 70px;\r\n    padding: 6px 10px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 500;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.bob-num:focus,\r\n.bob-sel:focus {\r\n    outline: none;\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bob-sel {\r\n    min-width: 160px;\r\n    cursor: pointer;\r\n}\r\n\r\n.bob-sel option {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-suffix {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    color: var(--seed-text-mute);\r\n    margin-left: -4px;\r\n}\r\n\r\n/* ─── Empty state ─────────────────────────────────────── */\r\n.bob-empty {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: var(--seed-s);\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n}\r\n\r\n.bob-empty-icon {\r\n    font-size: 52px;\r\n    opacity: 0.35;\r\n    filter: grayscale(0.6);\r\n}\r\n\r\n.bob-empty-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-empty-hint {\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-dim);\r\n    max-width: 340px;\r\n}\r\n\r\n/* ─── Footer note ─────────────────────────────────────── */\r\n.bob-footer-note {\r\n    flex-shrink: 0;\r\n    margin-top: var(--seed-s);\r\n    padding-top: var(--seed-s);\r\n    border-top: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── presets.css ─────────────────────────────────────── */\n.mp-page { display:flex; flex-direction:column; height:100%; }\r\n\r\n/* ── Topbar (mirrors chapter I) ─────────────────────────── */\r\n.mp-topbar {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding-bottom:18px; margin-bottom:22px;\r\n    border-bottom:1px solid var(--seed-border);\r\n}\r\n.mp-logo {\r\n    width:46px; height:46px; border-radius:12px;\r\n    background: linear-gradient(135deg,#1e3a5f,#0f1f38);\r\n    border:1px solid var(--seed-border-2);\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:22px; color: var(--seed-accent-lo);\r\n    box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);\r\n}\r\n.mp-title-block { flex:1; }\r\n.mp-title {\r\n    font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.4px; color:var(--seed-text);\r\n}\r\n.mp-subtitle {\r\n    font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:2px; color:var(--seed-text-mute); text-transform:uppercase; margin-top:2px;\r\n}\r\n\r\n/* ── Section label ─────────────────────────────────────── */\r\n.mp-section-label {\r\n    font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.5px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    margin-bottom:10px;\r\n}\r\n\r\n/* ── Scroll container ──────────────────────────────────── */\r\n.mp-scroll {\r\n    flex:1; overflow-y:auto; padding-right:4px;\r\n    scrollbar-width:thin; scrollbar-color:var(--seed-border-3) transparent;\r\n    display:flex; flex-direction:column; gap:10px;\r\n}\r\n.mp-scroll::-webkit-scrollbar { width:6px; }\r\n.mp-scroll::-webkit-scrollbar-thumb {\r\n    background:var(--seed-border-3); border-radius:3px;\r\n}\r\n\r\n/* ── Card ──────────────────────────────────────────────── */\r\n.mp-card {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding:14px 18px;\r\n    background: linear-gradient(180deg, var(--seed-bg-2),var(--seed-bg-3));\r\n    border:1px solid var(--seed-border); border-radius:12px;\r\n    transition:border-color .15s, background .15s;\r\n}\r\n.mp-card:hover { border-color:var(--seed-border-2); background: linear-gradient(180deg,var(--seed-bg-hover),var(--seed-bg-2)); }\r\n.mp-card.mp-disabled { opacity:.45; }\r\n\r\n/* ── Seal toggle (enable/disable) ──────────────────────── */\r\n.mp-seal {\r\n    width:20px; height:20px; border-radius:6px; flex-shrink:0;\r\n    border:1px solid var(--seed-border-2); background:#111c2d;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute); cursor:pointer;\r\n    transition:all .15s;\r\n}\r\n.mp-seal:hover { border-color:var(--seed-text-mute); }\r\n.mp-seal.on {\r\n    border-color:var(--seed-ok); background:#064e3b; color:var(--seed-ok);\r\n    box-shadow: 0 0 12px rgba(52,211,153,.15);\r\n}\r\n\r\n/* ── Name input ────────────────────────────────────────── */\r\n.mp-name {\r\n    width:90px; flex-shrink:0;\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-name:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n.mp-name::placeholder { color:var(--seed-text-faint); }\r\n\r\n/* ── Resource group ────────────────────────────────────── */\r\n.mp-res-group {\r\n    display:flex; gap:10px; flex:1; min-width:0;\r\n}\r\n.mp-res-wrap {\r\n    display:flex; flex-direction:column; gap:4px;\r\n    flex:1; min-width:0;\r\n}\r\n.mp-res-lbl {\r\n    font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.2px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    text-align:center;\r\n}\r\n.mp-res-inp {\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    min-width:0; box-sizing:border-box;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-res-inp:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n/* color accents per resource */\r\n.mp-res-wrap[data-res=\"stone\"] .mp-res-inp:focus { border-color:var(--seed-text-dim); box-shadow: 0 0 0 3px rgba(148,163,184,.15); }\r\n.mp-res-wrap[data-res=\"wood\"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }\r\n.mp-res-wrap[data-res=\"ore\"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }\r\n\r\n/* ── \"All resources\" label ─────────────────────────────── */\r\n.mp-all-lbl {\r\n    flex:1;\r\n    font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-dim);\r\n    padding:8px 12px;\r\n    background: rgba(56,189,248,.06);\r\n    border:1px dashed rgba(56,189,248,.25);\r\n    border-radius:8px;\r\n    text-align:center;\r\n}\r\n\r\n/* ── Delete button ─────────────────────────────────────── */\r\n.mp-del {\r\n    width:32px; height:32px; flex-shrink:0; cursor:pointer;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:14px; color:var(--seed-text-mute); border-radius:8px;\r\n    transition:all .15s;\r\n}\r\n.mp-del:hover { color:var(--seed-err); background: rgba(248,113,113,.1); }\r\n\r\n/* ── Add button ────────────────────────────────────────── */\r\n.mp-add-btn {\r\n    display:flex; align-items:center; justify-content:center; gap:8px;\r\n    padding:16px; margin-top:6px; cursor:pointer;\r\n    background: transparent;\r\n    border:1px dashed var(--seed-border-3); border-radius:12px;\r\n    color:var(--seed-text-dim);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.3px;\r\n    transition:all .15s;\r\n}\r\n.mp-add-btn:hover {\r\n    border-color:var(--seed-accent); color: var(--seed-accent-lo);\r\n    background: rgba(56,189,248,.06);\r\n}\r\n\r\n/* ── Footer note ──────────────────────────────────────── */\r\n.mp-footer-note {\r\n    font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute);\r\n    text-align:center;\r\n    padding:14px 0 2px;\r\n    flex-shrink:0;\r\n}\n\n/* ── tower.css ───────────────────────────────────────── */\n\r\n#am_fab,#seed_attackspam_toggle,#seed_spy_toggle,\r\n#fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,\r\n#kes-fab,#seed_CommandCenter_toggle,\r\n.tw-hide-fab{\r\n    display:none!important;\r\n}\r\n.tw-container{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    right:0;\r\n    bottom:0;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    padding-top:340px;\r\n    pointer-events:none;\r\n    z-index:50;\r\n}\r\n.tw-win{position:relative;\r\n    width:58px;\r\n    height:62px;\r\n    margin-bottom:4px;\r\n    pointer-events:auto;\r\n    cursor:default;\r\n    flex-shrink:0;\r\n}\r\n.tw-win.tw-on{\r\n    cursor:pointer;\r\n}\r\n.tw-win.tw-on:hover .tw-glow{\r\n    opacity:.7;\r\n}\r\n.tw-win.tw-on:hover .tw-lbl{\r\n    color:#ffe8b0;\r\n}\r\n.tw-win.tw-on:active{\r\n    transform:scale(.95);\r\n}\r\n.tw-svg{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    width:100%;\r\n    height:50px;\r\n    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));\r\n}\r\n.tw-glow{\r\n    position:absolute;\r\n    top:6px;\r\n    left:10px;\r\n    right:10px;\r\n    height:38px;\r\n    border-radius:50%;\r\n    background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);\r\n    opacity:.35;\r\n    pointer-events:none;\r\n    transition:opacity .25s;\r\n    animation:twGlow 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes twGlow{\r\n    0%{opacity:.28;}\r\n    50%{opacity:.42;}\r\n    100%{opacity:.32;}\r\n}\r\n.tw-ico{\r\n    position:absolute;\r\n    top:11px;\r\n    left:0;\r\n    right:0;\r\n    text-align:center;\r\n    font-size:16px;\r\n    line-height:1;\r\n    color:#fde8c0;\r\n    text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);\r\n    pointer-events:none;\r\n    z-index:2;\r\n}\r\n.tw-sill{\r\n    position:absolute;\r\n    top:48px;\r\n    left:2px;\r\n    right:2px;\r\n    height:5px;\r\n    background:linear-gradient(180deg,#908070,#68604e,#504838);\r\n    border-top:1px solid rgba(180,160,140,.35);\r\n    box-shadow:0 2px 3px rgba(0,0,0,.5);\r\n}\r\n.tw-lbl{\r\n    position:absolute;\r\n    top:54px;\r\n    left:-6px;\r\n    right:-6px;\r\n    text-align:center;\r\n    font:bold 10px/1 Georgia,serif;\r\n    color:#d4a840;\r\n    text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);\r\n    white-space:nowrap;\r\n    pointer-events:none;\r\n    transition:color .2s;\r\n}\r\n.tw-badge{\r\n    margin-top:auto;\r\n    margin-bottom:12px;\r\n    width:42px;\r\n    height:28px;\r\n    background:rgba(18,10,4,.92);\r\n    border:1.5px solid #7a5a18;\r\n    border-radius:5px;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    justify-content:center;\r\n    cursor:pointer;\r\n    pointer-events:auto;\r\n    transition:border-color .3s,box-shadow .3s;\r\n    flex-shrink:0;\r\n    box-shadow:0 2px 8px rgba(0,0,0,.6);\r\n}\r\n.tw-badge:hover{\r\n    border-color:#d4a840;\r\n    box-shadow:0 2px 14px rgba(200,160,64,.35);\r\n}\r\n.tw-badge-i{\r\n    font-size:12px;\r\n    line-height:1;\r\n}\r\n.tw-badge-t{\r\n    font:bold 5.5px/1 Georgia,serif;\r\n    color:#c8a040;\r\n    letter-spacing:.4px;\r\n    margin-top:1px;\r\n} \n\n/* ── adapters/silent-spy.css ──────────────────────────────── */\n/* src/ui/styles/adapters/silent-spy.css */\r\n#seed_spy_toggle {\r\n    position: fixed;\r\n    bottom: 80px;\r\n    right: 20px;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    padding: 10px;\r\n    border-radius: 50%;\r\n    width: 25px;\r\n    height: 25px;\r\n    text-align: center;\r\n    line-height: 25px;\r\n    font-size: 18px;\r\n    cursor: pointer;\r\n    z-index: 999998;\r\n    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);\r\n    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\r\n    user-select: none;\r\n    border: 2px solid rgba(147, 197, 253, 0.3);\r\n}\r\n\r\n#seed_spy_toggle:hover {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info-lo) 100%);\r\n    transform: scale(1.15) rotate(360deg);\r\n    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.6), 0 0 30px rgba(59, 130, 246, 0.5);\r\n}\r\n\r\n#seed_spy_toolbox {\r\n    position: fixed;\r\n    top: 100px;\r\n    right: 100px;\r\n    background: linear-gradient(135deg, var(--seed-bg) 0%, var(--seed-bg-2) 100%);\r\n    border: 2px solid var(--seed-info);\r\n    border-radius: 16px;\r\n    padding: 0;\r\n    z-index: 999999;\r\n    width: 450px;\r\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.2);\r\n    font-family: var(--seed-font);\r\n    overflow: hidden;\r\n    backdrop-filter: blur(10px);\r\n}\r\n\r\n#seed_spy_toolbox .spy_header {\r\n    cursor: move;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    padding: 16px;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-bottom: 2px solid rgba(59, 130, 246, 0.3);\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_toolbox .spy_header::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: -50%;\r\n    left: -50%;\r\n    width: 200%;\r\n    height: 200%;\r\n    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);\r\n    animation: spy_glow 3s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_glow {\r\n\r\n    0%,\r\n    100% {\r\n        transform: translate(0, 0);\r\n        opacity: 0.3;\r\n    }\r\n\r\n    50% {\r\n        transform: translate(10%, 10%);\r\n        opacity: 0.6;\r\n    }\r\n}\r\n\r\n#seed_spy_toolbox .spy_title {\r\n    font-weight: 900;\r\n    font-size: 18px;\r\n    color: #e0f2fe;\r\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);\r\n    letter-spacing: 1px;\r\n    z-index: 1;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_close {\r\n    cursor: pointer;\r\n    font-size: 24px;\r\n    color: #e0f2fe;\r\n    z-index: 1;\r\n    transition: all 0.2s;\r\n    width: 30px;\r\n    height: 30px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    border-radius: 50%;\r\n    background: rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#seed_spy_toolbox .spy_close:hover {\r\n    background: rgba(239, 68, 68, 0.3);\r\n    transform: rotate(90deg);\r\n}\r\n\r\n#seed_spy_toolbox .spy_content {\r\n    padding: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_hint {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 16px;\r\n    padding: 12px;\r\n    background: rgba(59, 130, 246, 0.1);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: 4px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section {\r\n    margin-bottom: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section_title {\r\n    font-weight: 700;\r\n    color: #93c5fd;\r\n    margin-bottom: 10px;\r\n    font-size: 14px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"] {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    color: #e0f2fe;\r\n    font-size: 14px;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"]:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 12px;\r\n    color: #e0f2fe;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 13px;\r\n    resize: vertical;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox textarea:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea::placeholder {\r\n    color: #64748b;\r\n}\r\n\r\n#seed_spy_toolbox button {\r\n    border-radius: 8px;\r\n    font-weight: 700;\r\n    transition: all 0.2s;\r\n    cursor: pointer;\r\n    border: 1px solid;\r\n    padding: 12px 16px;\r\n    font-size: 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.5px;\r\n}\r\n\r\n#seed_spy_toolbox button:hover:not(:disabled) {\r\n    transform: translateY(-2px);\r\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n#seed_spy_toolbox button:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.spy_progress_container {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border-radius: 12px;\r\n    padding: 16px;\r\n    margin-bottom: 20px;\r\n    border: 1px solid rgba(59, 130, 246, 0.3);\r\n}\r\n\r\n.spy_progress_text {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n    text-align: center;\r\n    font-weight: 600;\r\n}\r\n\r\n.spy_progress_bar_outer {\r\n    background: rgba(15, 23, 42, 0.5);\r\n    border-radius: 999px;\r\n    height: 8px;\r\n    overflow: hidden;\r\n    position: relative;\r\n}\r\n\r\n#seed_spy_progress_bar {\r\n    width: 0%;\r\n    height: 100%;\r\n    background: linear-gradient(90deg, var(--seed-info) 0%, var(--seed-info-lo) 100%);\r\n    transition: width 0.3s ease;\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_progress_bar::after {\r\n    content: '';\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);\r\n    animation: spy_shimmer 1.5s infinite;\r\n}\r\n\r\n@keyframes spy_shimmer {\r\n    0% {\r\n        transform: translateX(-100%);\r\n    }\r\n\r\n    100% {\r\n        transform: translateX(100%);\r\n    }\r\n}\r\n\r\n#seed_spy_status {\r\n    margin-bottom: 16px;\r\n    text-align: center;\r\n    font-style: italic;\r\n    min-height: 20px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n}\r\n\r\n.spy_button_container {\r\n    display: flex;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_start_btn {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    border-color: var(--seed-info-lo);\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_start_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, #2563eb 100%);\r\n}\r\n\r\n#seed_spy_pause_btn {\r\n    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);\r\n    color: #78350f;\r\n    border-color: #fcd34d;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_pause_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);\r\n}\r\n\r\n#seed_spy_stop_btn {\r\n    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);\r\n    color: #fef2f2;\r\n    border-color: #f87171;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_stop_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\r\n}\r\n\r\n.spy_emoji {\r\n    font-size: 20px;\r\n    animation: spy_pulse 2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_pulse {\r\n\r\n    0%,\r\n    100% {\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n.spy_filter_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.spy_filter_row input {\r\n    width: 80px;\r\n}\r\n\r\n#seed_spy_filter_label {\r\n    font-size: 12px;\r\n    opacity: 0.85;\r\n    white-space: nowrap;\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow {\r\n    box-shadow: 0 0 20px #22c55e, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow-red {\r\n    box-shadow: 0 0 18px #ff4444, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n.spy_burst_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.spy_burst_row input[type=\"number\"] {\r\n    width: 70px;\r\n}\r\n\r\n.spy_burst_row input[type=\"checkbox\"] {\r\n    width: auto;\r\n    margin: 0;\r\n}\n\n/* ── adapters/attack-planner.css ──────────────────────────── */\n/* src/ui/styles/adapters/attack-planner.css */\r\n\r\n#seed_ap2_panel.seed-ap-visible {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n#seed_ap2_panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    min-width: 320px;\r\n    min-height: 220px;\r\n    width: 430px;\r\n    height: 520px;\r\n    resize: both;\r\n    overflow: hidden;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n#seed_ap2_panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.ap2-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: var(--seed-text-mute);\r\n    padding: 0 var(--seed-s-xs);\r\n    line-height: 1;\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-close:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-tabs {\r\n    display: flex;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n    background: var(--seed-bg-2);\r\n    padding: 0 var(--seed-s-sm);\r\n    gap: 2px;\r\n}\r\n\r\n.ap2-tab {\r\n    flex: 1;\r\n    padding: 9px 0;\r\n    text-align: center;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-dim);\r\n    border-bottom: 2px solid transparent;\r\n    transition: all var(--seed-t-fast);\r\n    user-select: none;\r\n}\r\n\r\n.ap2-tab:hover {\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.ap2-tab.active {\r\n    color: var(--seed-accent-lo);\r\n    border-bottom-color: var(--seed-accent);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.ap2-body {\r\n    display: flex;\r\n    flex-direction: column;\r\n    height: calc(100% - 68px);\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-pane {\r\n    display: none;\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ap2-pane.active {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-track {\r\n    background: transparent;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n.ap2-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-input,\r\n.ap2-select,\r\n.ap2-ta {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 6px 9px;\r\n    font-size: var(--seed-fs-md);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-input:focus,\r\n.ap2-select:focus,\r\n.ap2-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-ta {\r\n    width: 100%;\r\n    min-height: 120px;\r\n    resize: vertical;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n}\r\n\r\n.ap2-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 7px 12px;\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.ap2-btn.primary {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.ap2-btn.primary:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: #ffffff;\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-btn.danger {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-btn.danger:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ap2-units {\r\n    display: grid;\r\n    grid-template-columns: repeat(6, 1fr);\r\n    gap: var(--seed-s-xs);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.ap2-unit-cell {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 2px;\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-unit-cell .ap2-ulbl {\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.02em;\r\n    text-align: center;\r\n    line-height: 1.1;\r\n}\r\n\r\n.ap2-unit-cell .ap2-input {\r\n    width: 100%;\r\n    text-align: center;\r\n    padding: 3px;\r\n    font-size: var(--seed-fs-base);\r\n    min-width: 0;\r\n}\r\n\r\n.ap2-arrival {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ap2-arrival .ap2-input {\r\n    width: 36px;\r\n    text-align: center;\r\n    padding: 4px;\r\n}\r\n\r\n.ap2-arrival .ap2-input.yr {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-arrival span {\r\n    color: var(--seed-text-mute);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ap2-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.ap2-slider-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-slider-row .ap2-lbl {\r\n    min-width: 68px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-slider-row input[type=range] {\r\n    flex: 1;\r\n    cursor: pointer;\r\n    accent-color: var(--seed-accent);\r\n    height: 16px;\r\n}\r\n\r\n.ap2-slider-val {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-family: var(--seed-font-mono);\r\n    min-width: 48px;\r\n    text-align: right;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n#seed_ap2_log {\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-sm);\r\n    line-height: 1.4;\r\n    min-height: 0;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n#seed_ap2_log .log-line {\r\n    padding: 3px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    color: var(--seed-log-text);\r\n}\r\n\r\n#seed_ap2_log .log-ts {\r\n    opacity: 0.4;\r\n    font-size: 10px;\r\n    margin-right: 5px;\r\n    color: var(--seed-log-ts-2);\r\n}\r\n\r\n#seed_ap2_log .log-err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-hl-row {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-swatch {\r\n    width: 20px;\r\n    height: 20px;\r\n    border-radius: var(--seed-r-xs);\r\n    cursor: pointer;\r\n    flex-shrink: 0;\r\n    border: 2px solid var(--seed-border-3);\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-swatch:hover,\r\n.ap2-swatch.sel {\r\n    border-color: var(--seed-text);\r\n}\r\n\r\n.ap2-hl-del {\r\n    cursor: pointer;\r\n    color: var(--seed-err);\r\n    font-size: 14px;\r\n    font-weight: var(--seed-fw-bold);\r\n    padding: 0 3px;\r\n}\r\n\r\n.ap2-hl-del:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-palette {\r\n    display: flex;\r\n    gap: 3px;\r\n    flex-wrap: wrap;\r\n    margin: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-multibox {\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    max-height: 200px;\r\n    overflow: auto;\r\n    display: none;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-multibox label {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    font-size: var(--seed-fs-base);\r\n    padding: 3px 0;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ap2-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-status.ok {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ap2-empty {\r\n    color: var(--seed-text-mute);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-base);\r\n    padding: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-xs);\r\n    font-style: italic;\r\n}\r\n\r\n.ap2-autoref {\r\n    padding: 7px 12px;\r\n    text-align: center;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-dim);\r\n    transition: all var(--seed-t-fast);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-autoref.on {\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n}\r\n\r\n.ap2-cleaner-info {\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text-2);\r\n    line-height: 1.5;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-cleaner-count {\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-accent-lo);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n/* Layout helpers */\r\n.ap2-count {\r\n    font-size: var(--seed-fs-xs);\r\n    opacity: 0.6;\r\n}\r\n\r\n.ap2-lbl.is-tiny {\r\n    min-width: 10px;\r\n}\r\n\r\n.ap2-input.is-coord {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-num-sm {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-hl-new {\r\n    width: 70px;\r\n}\r\n\r\n.ap2-input.is-hl-row {\r\n    width: 60px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-tiny {\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-right {\r\n    margin-left: auto;\r\n}\r\n\r\n.ap2-btn.is-full-lg {\r\n    width: 100%;\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-select.is-full {\r\n    width: 100%;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.ap2-select.is-md {\r\n    min-width: 80px;\r\n}\r\n\r\n.ap2-row.is-top {\r\n    align-items: flex-start;\r\n}\r\n\r\n.ap2-row.is-actions {\r\n    gap: 4px;\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-tight {\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.ap2-row.is-mt-sm {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-mt-xs {\r\n    margin-top: 3px;\r\n}\r\n\r\n.ap2-radio-label {\r\n    font-size: var(--seed-fs-xs);\r\n    cursor: pointer;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-kata-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    border-left: 1px solid var(--seed-border-2);\r\n    padding-left: 6px;\r\n    margin-left: 2px;\r\n}\r\n\r\n.ap2-kata-label {\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n}\r\n\r\n.ap2-kata-check {\r\n    margin: 0 4px 0 0;\r\n}\r\n\r\n.ap2-select.is-disabled {\r\n    opacity: 0.4;\r\n    pointer-events: none;\r\n}\r\n\r\n.ap2-progtxt {\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.ap2-log-wrap {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-status.is-mt-md {\r\n    margin-top: 8px;\r\n}\n\n/* ── adapters/battle-mode.css ─────────────────────────────── */\n/* src/ui/styles/adapters/battle-mode.css */\r\n\r\n#seed-bm-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    width: 380px;\r\n    min-height: 180px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    right: 60px;\r\n    top: 100px;\r\n}\r\n\r\n#seed-bm-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bm-row.is-actions {\r\n    gap: var(--seed-s-sm);\r\n}\r\n\r\n.bm-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-danger-deep), var(--seed-danger));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n}\r\n\r\n.bm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.bm-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    padding: 0 var(--seed-s-xs);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.bm-close:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.bm-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.bm-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n}\r\n\r\n.bm-input {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 7px 10px;\r\n    font-size: var(--seed-fs-md);\r\n    flex: 1;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-input:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bm-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 8px 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.03em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.bm-btn.danger {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-btn.danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n}\r\n\r\n.bm-btn.armed {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-btn.armed:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.bm-toggle-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    border-radius: var(--seed-r-sm);\r\n    border: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.bm-toggle-wrap.on {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n}\r\n\r\n.bm-toggle-wrap.off {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.bm-toggle-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    flex: 1;\r\n}\r\n\r\n.bm-toggle-label.on {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-toggle-label.off {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.bm-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-danger-deep), var(--seed-danger-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.bm-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bm-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.bm-log {\r\n    max-height: 100px;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n    margin-top: var(--seed-s-sm);\r\n    color: var(--seed-log-text);\r\n    line-height: 1.4;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.bm-log-line {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n}\r\n\r\n.bm-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-sm);\r\n    font-style: italic;\r\n    line-height: 1.4;\r\n}\n\n/* ── adapters/auto-rename-attacks.css ─────────────────────── */\n/* src/ui/styles/adapters/auto-rename-attacks.css */\r\n\r\n#ara_panel {\r\n    position: fixed;\r\n    left: 58px;\r\n    top: 165px;\r\n    z-index: var(--seed-z-panel);\r\n    width: 380px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    display: none;\r\n}\r\n\r\n.ara-bar {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg) var(--seed-r-lg) 0 0;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    user-select: none;\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ara-x {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    padding: 0 4px;\r\n    color: var(--seed-text-mute);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ara-x:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ara-info {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-info-bg);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: var(--seed-r-sm);\r\n    line-height: 1.5;\r\n}\r\n\r\n.ara-msg {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-log-bg-2);\r\n    border-radius: var(--seed-r-sm);\r\n    min-height: 16px;\r\n    line-height: 1.4;\r\n    word-break: break-word;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-btns {\r\n    display: flex;\r\n    gap: 6px;\r\n    margin-bottom: var(--seed-s-sm);\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ara-b {\r\n    padding: 7px 12px;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ara-bg {\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ara-bg:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.ara-by {\r\n    background: var(--seed-warn-bg);\r\n    border: 1px solid var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n.ara-by:hover {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\r\n\r\n.ara-br {\r\n    background: var(--seed-info-bg);\r\n    border: 1px solid var(--seed-info-brd);\r\n    color: var(--seed-info-lo);\r\n}\r\n\r\n.ara-br:hover {\r\n    background: var(--seed-info-bg-2);\r\n    border-color: var(--seed-info);\r\n    color: #ffffff;\r\n}\r\n\r\n.ara-bw {\r\n    background: var(--seed-err-bg);\r\n    border: 1px solid var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-bw:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ara-log-label {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-mute);\r\n    margin-bottom: var(--seed-s-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ara-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-lrow {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-log-text);\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n}\r\n\r\n.ara-lrow:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.ara-lts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: 5px;\r\n}\r\n\r\n.ara-empty-log {\r\n    color: var(--seed-text-mute);\r\n    text-align: left;\r\n    font-style: italic;\r\n}\n\n/* ── adapters/full-army-calc.css ──────────────────────────── */\n/* src/ui/styles/adapters/full-army-calc.css */\r\n\r\n#army-calculator-wrapper {\r\n    position: fixed;\r\n    top: 15px;\r\n    right: 25px;\r\n    z-index: 10000;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: flex-end;\r\n    pointer-events: none;\r\n}\r\n\r\n#army-points-calculator {\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-surface);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    width: 260px;\r\n    border-radius: var(--seed-r-lg);\r\n    user-select: none;\r\n    pointer-events: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ka-header-bar {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    padding: var(--seed-s-sm);\r\n    cursor: move;\r\n}\r\n\r\n.ka-header-bar:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.ka-title {\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text);\r\n    letter-spacing: 0.06em;\r\n    flex: 1;\r\n    text-align: center;\r\n    pointer-events: none;\r\n    font-size: var(--seed-fs-sm);\r\n    text-transform: uppercase;\r\n}\r\n\r\n.ka-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 3px 10px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ka-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ka-btn-reset:hover {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ka-btn-close:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-section {\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.acc-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.acc-header {\r\n    background: var(--seed-bg-2);\r\n    padding: 8px 12px;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    align-items: center;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.acc-header:hover {\r\n    background: var(--seed-bg-hover);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-icon {\r\n    display: inline-block;\r\n    width: 15px;\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.acc-body {\r\n    background: var(--seed-bg);\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n#army-points-calculator table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#army-points-calculator th {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-accent-lo);\r\n    padding: 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n}\r\n\r\n#army-points-calculator td {\r\n    padding: 3px 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    color: var(--seed-text-2);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"] {\r\n    padding: 3px 4px;\r\n    text-align: right;\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    border-radius: var(--seed-r-xs);\r\n    box-sizing: border-box;\r\n    width: 65px;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 2px var(--seed-accent-glow);\r\n}\r\n\r\n.unit-icon-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 2px;\r\n    width: 24px;\r\n    background: var(--seed-bg-2);\r\n    border: none;\r\n    margin: 0 auto;\r\n}\r\n\r\n.unit-icon-cell img {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n.total-row td {\r\n    font-weight: var(--seed-fw-bold);\r\n    background: var(--seed-bg-3);\r\n    color: var(--seed-accent-lo);\r\n    border-top: 2px solid var(--seed-accent-brd);\r\n}\r\n\r\n.custom-legend-box {\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    background: var(--seed-bg-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.legend-item {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: 3px;\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n#dyn-copy-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 2px 8px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    border-radius: var(--seed-r-sm);\r\n    margin-right: 5px;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#dyn-copy-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* Layout helpers */\r\n#army-points-calculator th.col-icon {\r\n    width: 25px;\r\n}\r\n\r\n#army-points-calculator td.cell-left {\r\n    text-align: left;\r\n}\r\n\r\n#army-points-calculator td.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n#army-points-calculator td.cell-right {\r\n    text-align: right;\r\n}\r\n\r\n#army-points-calculator th.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n.dyn-controls-row {\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.dyn-wall-icon {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n#dyn-wall-level {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    padding: 3px;\r\n    flex: 1;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    outline: none;\r\n}\r\n\r\n.dyn-monument-label {\r\n    color: var(--seed-text-2);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n#dyn-monument-toggle {\r\n    vertical-align: middle;\r\n    width: auto;\r\n}\r\n\r\n.dyn-bonus-display {\r\n    text-align: center;\r\n    color: var(--seed-accent-lo);\r\n    font-size: var(--seed-fs-xs);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    padding: 4px;\r\n    margin-bottom: var(--seed-s-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\n\n/* ── adapters/attacks-flag-banner.css ─────────────────────── */\n/* src/ui/styles/adapters/attacks-flag-banner.css */\r\n\r\n#kes_attacks_wrapper {\r\n    margin: 0;\r\n}\r\n\r\n#kes_attacks_header_table,\r\n#kes_attacks_table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#kes_attacks_header_table th,\r\n#kes_attacks_header_table td,\r\n#kes_attacks_table th,\r\n#kes_attacks_table td {\r\n    padding: 4px 8px;\r\n    font-size: 11px;\r\n    vertical-align: middle;\r\n}\r\n\r\n#kes_attacks_count {\r\n    font-size: 24px;\r\n    font-weight: bold;\r\n}\r\n\r\n.kes-filter-section {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 6px;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-filter-section input[type=\"text\"] {\r\n    width: 100px;\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes-filter-section label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-top-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 15px;\r\n    justify-content: flex-end;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-top-controls label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n    white-space: nowrap;\r\n}\r\n\r\n.kes-btn-small {\r\n    padding: 3px 10px;\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-unit-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n    vertical-align: middle;\r\n    margin-right: 4px;\r\n}\r\n\r\n.kes-attack-link {\r\n    text-decoration: none;\r\n    font-weight: bold;\r\n    font-size: 11px;\r\n}\r\n\r\n.kes-attack-link:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\ntr.kes-snob-row {\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\ntr.kes-snob-row:hover {\r\n    background: var(--seed-err-bg-2);\r\n}\r\n\r\ntr.kes-swapped-row td {\r\n    box-shadow: inset 0 0 0 2px var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:first-child {\r\n    box-shadow: inset 2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:last-child {\r\n    box-shadow: inset -2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\n.kes-swap-warning {\r\n    display: inline-block;\r\n    margin-right: 3px;\r\n    color: var(--seed-warn-3);\r\n    font-weight: bold;\r\n    cursor: help;\r\n}\r\n\r\n.kes-time-green {\r\n    background-color: rgba(144, 238, 144, 0.5);\r\n}\r\n\r\n.kes-time-yellow {\r\n    background-color: rgba(255, 255, 150, 0.6);\r\n}\r\n\r\n.kes-time-red {\r\n    background-color: rgba(255, 160, 160, 0.6);\r\n}\r\n\r\n#kes_loading_indicator {\r\n    padding: 20px;\r\n    text-align: center;\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_attacks_hoverbox {\r\n    position: fixed;\r\n    top: 56px;\r\n    right: 10px;\r\n    z-index: 999999;\r\n    width: 360px;\r\n    max-width: 40vw;\r\n    background: var(--seed-bg-overlay);\r\n    color: #fff;\r\n    border: 1px solid rgba(255, 255, 255, 0.2);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    font: var(--seed-fs-sm)/1.4 var(--seed-font);\r\n    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);\r\n    display: none;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes_attacks_hoverbox b {\r\n    font-weight: 900;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-dim {\r\n    opacity: 0.7;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep {\r\n    height: 1px;\r\n    background: rgba(255, 255, 255, 0.15);\r\n    margin: 6px 0;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-mono {\r\n    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-warn {\r\n    color: var(--seed-warn);\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_origins_overlay,\r\n#kes_extract_overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    background: rgba(0, 0, 0, 0.5);\r\n    z-index: 999998;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal,\r\n#kes_extract_modal {\r\n    position: fixed;\r\n    top: 50%;\r\n    left: 50%;\r\n    transform: translate(-50%, -50%);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: 6px;\r\n    padding: 15px;\r\n    z-index: 999999;\r\n    width: 350px;\r\n    max-width: 90vw;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal h3,\r\n#kes_extract_modal h3 {\r\n    margin: 0 0 10px 0;\r\n    font-size: 14px;\r\n}\r\n\r\n#kes_origins_modal textarea,\r\n#kes_extract_modal textarea {\r\n    width: 100%;\r\n    height: 120px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    resize: vertical;\r\n    box-sizing: border-box;\r\n}\r\n\r\n#kes_origins_modal .kes-modal-hint,\r\n#kes_extract_modal .kes-modal-hint {\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    margin: 5px 0 10px 0;\r\n}\r\n\r\n#kes_origins_modal button,\r\n#kes_extract_modal button {\r\n    margin-right: 8px;\r\n    padding: 5px 12px;\r\n    cursor: pointer;\r\n}\r\n\r\n#kes_attacks_footer {\r\n    padding: 6px 10px;\r\n    font-size: 11px;\r\n}\r\n\r\n#kes_attacks_footer span.kes-link {\r\n    cursor: pointer;\r\n    font-weight: bold;\r\n    text-decoration: underline;\r\n}\r\n\r\n/* ─── Header table alignment ──────────────────────────── */\r\n#kes_attacks_header_table th {\r\n    text-align: center;\r\n}\r\n\r\n#kes_attacks_header_table td {\r\n    vertical-align: middle;\r\n}\r\n\r\n/* ─── Scroll container ────────────────────────────────── */\r\n#kes_scroll_container {\r\n    max-height: 600px;\r\n    overflow-y: auto;\r\n    position: relative;\r\n}\r\n\r\n/* ─── Spacer (positioning only; height is set from JS) ── */\r\n#kes_scroll_spacer {\r\n    width: 1px;\r\n    height: 0;\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Main table relative positioning ─────────────────── */\r\n#kes_attacks_table {\r\n    position: relative;\r\n}\r\n\r\n/* ─── Select-all column width ─────────────────────────── */\r\n#kes_attacks_tbody>tr>th:first-child {\r\n    width: 25px;\r\n}\r\n\r\n/* ─── Hover box tiny text + top spacing ───────────────── */\r\n#kes_attacks_hoverbox .kes-dim-sm {\r\n    opacity: 0.7;\r\n    font-size: 10px;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep-top {\r\n    margin-top: 4px;\r\n}\r\n\r\n/* ─── Modal tweaks not covered by the shared rule ─────── */\r\n#kes_origins_modal .kes-btn-clear {\r\n    float: right;\r\n    background: var(--seed-err-bg-2);\r\n    color: var(--seed-err-lo);\r\n    border: 1px solid var(--seed-err-brd);\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n#kes_extract_modal textarea {\r\n    height: 200px;\r\n}\n\n/* ── adapters/market.css ──────────────────────────────────── */\n/* src/ui/styles/adapters/market.css */\r\n.kes_mark_wrap {\r\n    margin-top: 6px;\r\n}\r\n\r\n.kes_mark_btn {\r\n    cursor: pointer;\r\n    text-decoration: none !important;\r\n    font-weight: normal !important;\r\n    margin-right: 10px;\r\n    white-space: nowrap;\r\n    color: inherit;\r\n}\r\n\r\n.kes_mark_btn:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_btn.kes_active {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_row td {\r\n    padding: 6px;\r\n}\r\n\r\n#kes-fav-target-select {\r\n    margin-left: 8px;\r\n    min-width: 140px;\r\n}\n\n/* ── adapters/overview-production.css ─────────────────────── */\n/* src/ui/styles/adapters/overview-production.css */\r\n\r\n.seed-res-1 {\r\n    background: var(--seed-res-hl-1) !important;\r\n}\r\n\r\n.seed-res-2 {\r\n    background: var(--seed-res-hl-2) !important;\r\n}\r\n\r\n.seed-res-3 {\r\n    background: var(--seed-res-hl-3) !important;\r\n    font-weight: bold;\r\n}\r\n\r\n.seed-res-4 {\r\n    background: var(--seed-res-hl-4) !important;\r\n    font-weight: bold;\r\n    animation: seed-res-pulse-bg 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-res-pulse-bg {\r\n    0% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n\r\n    50% {\r\n        background: var(--seed-res-hl-4-dim);\r\n    }\r\n\r\n    100% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n}\n\n/* ── adapters/troop-points.css ────────────────────────────── */\n/* src/ui/styles/adapters/troop-points.css */\r\n.kes_progressOuter {\r\n    border: 1px solid var(--seed-accent-brd);\r\n    overflow: hidden;\r\n    width: 120px;\r\n    height: 10px;\r\n    background: var(--seed-accent-brd);\r\n    display: inline-block;\r\n    vertical-align: middle;\r\n    margin-left: 8px;\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n.kes_progressInner {\r\n    width: 0;\r\n    height: 10px;\r\n    background: var(--seed-accent-lo);\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.kes_tp_wrap {\r\n    margin-top: 10px;\r\n}\r\n\r\n.kes_tp_table td,\r\n.kes_tp_table th {\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes_tp_btnlike {\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.kes_tp_cancel {\r\n    margin-left: 10px;\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.kes_bbcode_box {\r\n    width: 98%;\r\n    height: 260px;\r\n    margin-top: 6px;\r\n    display: none;\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: 8px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n    resize: vertical;\r\n}\r\n\r\n/* ─── Progress row cells ─────────────────────────────────── */\r\n.kes_tp_cell-nowrap {\r\n    white-space: nowrap;\r\n}\r\n\r\n/* ─── Cancel link in \"pending\" state ─────────────────────── */\r\n.kes_tp_cancel.is-pending {\r\n    pointer-events: none;\r\n    opacity: 0.7;\r\n}\r\n\r\n/* ─── Alliance results table ─────────────────────────────── */\r\n.kes_tp_table.is-full {\r\n    width: 100%;\r\n}\n\n/* ── adapters/settlement-navigator.css ────────────────────── */\n/* src/ui/styles/adapters/settlement-navigator.css */\r\n\r\n#seed-nav-corridor {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s-sm);\r\n    margin: var(--seed-s-sm) auto;\r\n    padding: 0;\r\n    max-width: 820px;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.snc-door {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 7px 16px;\r\n    border: 1px solid var(--seed-border-5);\r\n    border-radius: var(--seed-r);\r\n    text-decoration: none;\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n    min-width: 120px;\r\n    box-shadow:\r\n        0 2px 8px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.snc-door:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-danger);\r\n    box-shadow:\r\n        0 4px 14px rgba(0, 0, 0, 0.45),\r\n        0 0 0 3px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n    transform: translateY(-1px);\r\n}\r\n\r\n.snc-door:active {\r\n    transform: translateY(0);\r\n    box-shadow:\r\n        0 1px 4px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.snc-prev {\r\n    justify-content: flex-start;\r\n}\r\n\r\n.snc-next {\r\n    justify-content: flex-end;\r\n}\r\n\r\n.snc-arrow {\r\n    font-size: 14px;\r\n    color: var(--seed-accent-lo);\r\n    /* ← brighter cyan */\r\n    line-height: 1;\r\n    font-weight: var(--seed-fw-bold);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.snc-door:hover .snc-arrow {\r\n    transform: scale(1.25);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.snc-label {\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    max-width: 180px;\r\n}\r\n\r\n.snc-current {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 4px 12px;\r\n    background: rgba(15, 22, 36, 0.7);\r\n    /* ← subtle dark chip */\r\n    border-radius: var(--seed-r-pill);\r\n    backdrop-filter: blur(4px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n}\r\n\r\n.snc-pos {\r\n    color: var(--seed-text-2);\r\n}\n\n/* ── adapters/message-center-pro.css ──────────────────────── */\n/* src/ui/styles/adapters/message-center-pro.css */\r\n\r\n#msg_pro_bar {\r\n    width: 100%;\r\n    max-width: 100%;\r\n    box-sizing: border-box;\r\n    margin: 2px auto;\r\n    padding: var(--seed-s-sm);\r\n    background-image: url(img/layout/lay_content_bg.png);\r\n}\r\n\r\n.mc-nav-disabled {\r\n    opacity: 0.45;\r\n    pointer-events: none;\r\n    text-decoration: none !important;\r\n}\r\n\r\n.mc-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 5px;\r\n    align-items: center;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mc-row:last-child {\r\n    margin-bottom: 0;\r\n    padding-top: 7px;\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.mc-btn {\r\n    min-width: 60px;\r\n    height: 28px;\r\n    padding: 0 12px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.mc-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.mc-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.mc-green {\r\n    border-bottom: 3px solid var(--seed-ok);\r\n}\r\n\r\n.mc-yellow {\r\n    border-bottom: 3px solid var(--seed-warn);\r\n}\r\n\r\n.mc-blue {\r\n    border-bottom: 3px solid var(--seed-info);\r\n}\r\n\r\n.mc-red {\r\n    border-bottom: 3px solid var(--seed-err);\r\n}\r\n\r\n.mc-orange {\r\n    border-bottom: 3px solid var(--seed-warn-2);\r\n}\r\n\r\n.mc-purple {\r\n    border-bottom: 3px solid var(--seed-tag-purple);\r\n}\r\n\r\n.mc-gold {\r\n    border-bottom: 3px solid var(--seed-gold);\r\n}\r\n\r\n.mc-gray {\r\n    border-bottom: 3px solid var(--seed-text-mute);\r\n}\r\n\r\n.mc-danger {\r\n    background: var(--seed-danger-bg);\r\n    color: #fef2f2;\r\n    border-color: var(--seed-danger-brd);\r\n    min-width: 80px;\r\n}\r\n\r\n.mc-danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger);\r\n}\n\n/* ── adapters/bob-the-builder.css ─────────────────────────── */\n/* src/ui/styles/adapters/bob-the-builder.css */\r\n/* ingame */\r\n.bob-icon,\r\n.bob-icon-link {\r\n    font-size: 16px;\r\n    line-height: 16px;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 20px;\r\n    height: 20px;\r\n    margin: 0;\r\n    color: #2a2a2a;\r\n    opacity: 0.85;\r\n    transition: opacity 0.15s ease, color 0.15s ease;\r\n    text-decoration: none;\r\n}\r\n\r\n.bob-icon-repeat-active {\r\n    background-color: #d4edda;\r\n    border-radius: 4px;\r\n    padding: 0 2px;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bob-icon:hover,\r\n.bob-icon-link:hover {\r\n    opacity: 1;\r\n}\r\n\r\n.bob-icon-group {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 2px;\r\n}\r\n\r\n.bob-icon-group>* {\r\n    flex: 1 1 0;\r\n    display: flex;\r\n    justify-content: center;\r\n    align-items: center;\r\n    min-width: 0;\r\n}\r\n\r\n.bob-icon-worker {\r\n    background: #ffe066 !important;\r\n    border-radius: 4px;\r\n    padding: 0 3px;\r\n}\r\n\r\n.bob-pill {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 20px;\r\n    height: 20px;\r\n    padding: 0 5px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    line-height: 1;\r\n    color: #2a2a2a;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all 0.15s ease;\r\n    box-sizing: border-box;\r\n    vertical-align: middle;\r\n}\r\n\r\n.bob-pill.lock-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.lock-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.lock-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.bob-pill.repeat-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.repeat-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"] {\r\n    background: linear-gradient(135deg, #f9d423, #f4a460) !important;\r\n    border-radius: 6px !important;\r\n    border: 1px solid #c98c3a !important;\r\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\r\n    font-weight: bold;\r\n    color: #4a2f0a;\r\n    transition: transform 0.1s, box-shadow 0.2s;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"]:hover {\r\n    transform: scale(1.02);\r\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\r\n}\n\n/* ── adapters/barracks-research.css ───────────────────────── */\n/* src/ui/styles/adapters/barracks-research.css */\r\n\r\n#seed-research-all-btn {\r\n    display: block;\r\n    margin: 0 0 var(--seed-s-sm);\r\n    padding: 10px 18px;\r\n    background: var(--seed-danger-bg);\r\n    border: 1px solid var(--seed-danger-brd);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-err-lo);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    text-align: center;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed-research-all-btn:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px var(--seed-danger-bg);\r\n}\r\n\r\n#seed-research-all-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n#seed-research-all-btn:disabled,\r\n#seed-research-all-btn[disabled] {\r\n    cursor: not-allowed;\r\n    opacity: 0.85;\r\n}\r\n\r\n/* Layout variants */\r\n#seed-research-all-btn[data-layout=\"modern\"] {\r\n    width: 100%;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicBox\"] {\r\n    width: calc(100% - 2px);\r\n    padding: 10px 14px;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicTable\"] {\r\n    display: inline-block;\r\n    padding: 10px 24px;\r\n}\r\n\r\n/* State variants */\r\n#seed-research-all-btn[data-state=\"running\"] {\r\n    background: var(--seed-warn-bg);\r\n    border-color: var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"done\"] {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    cursor: default;\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"partial\"] {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\n\n/* ── adapters/quick-notes-village.css ─────────────────────── */\n/* src/ui/styles/adapters/quick-notes-village.css */\r\n.seed-note-cell {\r\n    padding: 0 !important;\r\n    margin: 0 !important;\r\n    background: transparent !important;\r\n    border: none !important;\r\n}\r\n\r\n#seed-note-village-box {\r\n    margin: var(--seed-s-sm) 0;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    clear: both;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.seed-note-header {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border: 1px solid var(--seed-border-3);\r\n    border-bottom: none;\r\n    padding: 6px 10px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-radius: var(--seed-r-sm) var(--seed-r-sm) 0 0;\r\n}\r\n\r\n.seed-note-header:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.seed-note-body {\r\n    border: 1px solid var(--seed-border-3);\r\n    border-top: none;\r\n    background: var(--seed-bg-2);\r\n    padding: var(--seed-s-sm) var(--seed-s-sm) var(--seed-s);\r\n    border-radius: 0 0 var(--seed-r-sm) var(--seed-r-sm);\r\n}\r\n\r\n.seed-note-block {\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.seed-note-block:last-child {\r\n    margin-bottom: 0;\r\n}\r\n\r\n.seed-note-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    margin-bottom: 4px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.seed-note-wrap {\r\n    position: relative;\r\n}\r\n\r\n.seed-note-ta {\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    padding: 8px 10px 20px;\r\n    resize: vertical;\r\n    outline: none;\r\n    display: block;\r\n    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);\r\n    transition: all var(--seed-t-fast);\r\n    line-height: 1.4;\r\n}\r\n\r\n.seed-note-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    background: var(--seed-bg-input);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.seed-note-counter {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    right: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-text-faint);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.seed-note-saved {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    left: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-ok);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font);\r\n    opacity: 0;\r\n    transition: opacity 0.3s;\r\n}\r\n\r\n.seed-note-saved.show {\r\n    opacity: 1;\r\n}\r\n\r\n.seed-note-divider {\r\n    border: none;\r\n    border-top: 1px solid var(--seed-border-2);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.seed-note-chevron {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n}\n\n/* ── adapters/quick-notes-map.css ─────────────────────────── */\n/* src/ui/styles/adapters/quick-notes-map.css */\r\n.seed-note-chip {\r\n    position: absolute;\r\n    bottom: 1px;\r\n    left: 1px;\r\n    font-size: 7px;\r\n    line-height: 1;\r\n    padding: 1px 3px;\r\n    border-radius: 3px;\r\n    background: var(--seed-bg-chip);\r\n    color: var(--seed-accent-lo);\r\n    z-index: 19;\r\n    pointer-events: none;\r\n    white-space: nowrap;\r\n    max-width: 52px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-medium);\r\n}\n\n/* ── adapters/intel-system.css ────────────────────────────── */\n/* src/ui/styles/adapters/intel-system.css */\r\n\r\n.seed-tag-chip {\r\n    position: absolute;\r\n    top: 10px;\r\n    left: -2px;\r\n    display: flex;\r\n    align-items: center;\r\n    height: 16px;\r\n    max-width: 85px;\r\n    padding: 0 6px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 16px;\r\n    color: #ffffff;\r\n    background: var(--seed-bg-chip);\r\n    backdrop-filter: blur(5px);\r\n    border-radius: var(--seed-r-pill);\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow:\r\n        0 2px 6px rgba(0, 0, 0, 0.25),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n    cursor: pointer;\r\n    z-index: 20;\r\n    pointer-events: all;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.seed-tag-chip:hover {\r\n    transform: translateY(-1px);\r\n    background: var(--seed-bg-chip-hover);\r\n    box-shadow:\r\n        0 4px 12px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.seed-tag-chip.empty {\r\n    background: var(--seed-bg-chip-empty);\r\n    color: rgba(255, 255, 255, 0.65);\r\n}\r\n\r\n.seed-tag-chip::before {\r\n    content: none;\r\n}\r\n\r\n.seed-tag-chip:not(.empty)::before {\r\n    content: '';\r\n    width: 6px;\r\n    height: 6px;\r\n    border-radius: 50%;\r\n    margin-right: 4px;\r\n    flex-shrink: 0;\r\n    box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.seed-tag-chip.intel::before {\r\n    background: var(--seed-tag-intel);\r\n    box-shadow: 0 0 8px var(--seed-tag-intel-glow);\r\n}\r\n\r\n.seed-tag-chip.intel {\r\n    border: 1px solid rgba(34, 211, 238, 0.35);\r\n    box-shadow:\r\n        0 0 0 1px rgba(34, 211, 238, 0.15),\r\n        0 2px 8px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.enemy::before {\r\n    background: var(--seed-tag-enemy);\r\n}\r\n\r\n.seed-tag-chip.ally::before {\r\n    background: var(--seed-tag-ally);\r\n}\r\n\r\n.seed-tag-chip.neutral::before {\r\n    background: var(--seed-tag-neutral);\r\n}\r\n\r\n.seed-tag-chip.default::before {\r\n    background: var(--seed-tag-default);\r\n    opacity: 0.85;\r\n}\r\n\r\n.seed-tag-chip.orange::before {\r\n    background: var(--seed-tag-orange);\r\n}\r\n\r\n.seed-tag-chip.purple::before {\r\n    background: var(--seed-tag-purple);\r\n}\r\n\r\n.seed-tag-chip.has-intel {\r\n    border: 1px solid rgba(45, 212, 191, 0.25);\r\n    box-shadow:\r\n        0 0 0 1px rgba(45, 212, 191, 0.12),\r\n        0 2px 6px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.not-exported {\r\n    border: 1px solid rgba(250, 204, 21, 0.7) !important;\r\n    box-shadow:\r\n        0 0 0 1px rgba(250, 204, 21, 0.3),\r\n        0 2px 6px rgba(0, 0, 0, 0.3) !important;\r\n}\r\n\r\n#seed-intel-panel {\r\n    position: fixed;\r\n    z-index: 9999;\r\n    min-width: 220px;\r\n    max-width: 300px;\r\n    background: var(--seed-bg-panel-tinted);\r\n    color: #eef2f7;\r\n    border-radius: var(--seed-r-lg);\r\n    overflow: hidden;\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);\r\n    backdrop-filter: blur(12px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    pointer-events: none;\r\n}\r\n\r\n#seed-intel-panel .sip-header {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    padding: 10px 12px;\r\n    background: rgba(255, 255, 255, 0.10);\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-size: var(--seed-fs-md);\r\n}\r\n\r\n#seed-intel-panel .sip-header-name {\r\n    flex: 1;\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n#seed-intel-panel .sip-age {\r\n    font-size: var(--seed-fs-xs);\r\n    color: rgba(255, 255, 255, 0.55);\r\n}\r\n\r\n#seed-intel-panel .sip-section {\r\n    padding: 10px 12px;\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n}\r\n\r\n#seed-intel-panel .sip-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n#seed-intel-panel .sip-units-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-res-row {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell,\r\n#seed-intel-panel .sip-res-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: 3px 6px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell img,\r\n#seed-intel-panel .sip-res-cell img {\r\n    width: 20px;\r\n    height: 20px;\r\n    padding: 3px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.22);\r\n    border: 1px solid rgba(255, 255, 255, 0.12);\r\n    object-fit: contain;\r\n    object-position: center;\r\n    filter: brightness(1.35) contrast(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));\r\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-val,\r\n#seed-intel-panel .sip-res-val {\r\n    color: #f8fafc;\r\n    font-size: var(--seed-fs-base);\r\n    font-weight: var(--seed-fw-bold);\r\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);\r\n}\r\n\r\n#seed-intel-panel .sip-empty {\r\n    color: rgba(255, 255, 255, 0.5);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#seed-intel-panel .sip-export-info {\r\n    font-size: var(--seed-fs-sm);\r\n    padding: 8px 12px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    background: rgba(0, 0, 0, 0.15);\r\n}\r\n\r\n.seed-tag-input {\r\n    position: fixed;\r\n    z-index: 10000;\r\n    width: 100px;\r\n    padding: 5px 8px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: #ffffff;\r\n    background: var(--seed-bg-tag-input);\r\n    border: 1px solid var(--seed-info-brd);\r\n    border-radius: var(--seed-r-sm);\r\n    outline: none;\r\n    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\r\n\r\n.seed-tag-input:focus {\r\n    border-color: var(--seed-info);\r\n    box-shadow:\r\n        0 0 0 2px var(--seed-info-glow),\r\n        0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\n\n/* ── adapters/arrival-time.css ────────────────────────────── */\n/* src/ui/styles/adapters/arrival-time.css */\r\n\r\n/* NO CSS FOR RHIS */";
+    window.__SEED_CSS_RAW__ = "/* ── tokens.css ──────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   tokens.css — The Seed Modern design system\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n:root {\r\n  /* ═══ Surfaces ═══════════════════════════════════════════ */\r\n  --seed-bg: #0a0f1a;\r\n  --seed-bg-2: #0f1624;\r\n  --seed-bg-3: #131c2e;\r\n  --seed-bg-4: #182338;\r\n  --seed-bg-input: #0d1420;\r\n  --seed-bg-hover: #1a2740;\r\n  --seed-bg-button: #162032;\r\n  --seed-bg-button-h: #1e2d45;\r\n\r\n  --seed-surface: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg));\r\n  --seed-surface-raised: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n\r\n  --seed-bg-overlay: rgba(5, 10, 20, 0.8);\r\n  --seed-bg-overlay-2: rgba(0, 0, 0, 0.7);\r\n  --seed-bg-overlay-3: rgba(0, 0, 0, 0.5);\r\n\r\n  /* ═══ Borders ═══════════════════════════════════════════ */\r\n  --seed-border: #1a2332;\r\n  --seed-border-2: #253347;\r\n  --seed-border-3: #2f4055;\r\n  --seed-border-4: #3a4d66;\r\n  --seed-border-5: #455a75;\r\n  --seed-border-6: #4a5c78;\r\n\r\n  /* ═══ Text ══════════════════════════════════════════════ */\r\n  --seed-text: #f1f5f9;\r\n  --seed-text-2: #cbd5e1;\r\n  --seed-text-dim: #94a3b8;\r\n  --seed-text-mute: #64748b;\r\n  --seed-text-faint: #475569;\r\n\r\n  /* ═══ Accent (cyan) ═════════════════════════════════════ */\r\n  --seed-accent: #38bdf8;\r\n  --seed-accent-lo: #7dd3fc;\r\n  --seed-accent-hi: #0ea5e9;\r\n  --seed-accent-bg: rgba(56, 189, 248, 0.08);\r\n  --seed-accent-bg-2: rgba(56, 189, 248, 0.14);\r\n  --seed-accent-brd: rgba(56, 189, 248, 0.3);\r\n  --seed-accent-glow: rgba(56, 189, 248, 0.12);\r\n\r\n  /* ═══ Info (blue — Silent Spy, Auto-Rename) ═════════════ */\r\n  --seed-info: #3b82f6;\r\n  --seed-info-lo: #60a5fa;\r\n  --seed-info-hi: #2563eb;\r\n  --seed-info-deep: #1e3a8a;\r\n  --seed-info-bg: rgba(59, 130, 246, 0.10);\r\n  --seed-info-bg-2: rgba(30, 58, 138, 0.20);\r\n  --seed-info-bg-3: rgba(30, 58, 138, 0.30);\r\n  --seed-info-brd: rgba(59, 130, 246, 0.30);\r\n  --seed-info-glow: rgba(59, 130, 246, 0.20);\r\n  --seed-info-header: #1a4a6b;\r\n  --seed-info-header-brd: #2a7abf;\r\n\r\n  /* ═══ Success ═══════════════════════════════════════════ */\r\n  --seed-ok: #34d399;\r\n  --seed-ok-lo: #a7f3d0;\r\n  --seed-ok-hi: #22c55e;\r\n  --seed-ok-bg: rgba(52, 211, 153, 0.08);\r\n  --seed-ok-bg-2: rgba(52, 211, 153, 0.14);\r\n  --seed-ok-brd: rgba(52, 211, 153, 0.28);\r\n  --seed-ok-glow: rgba(52, 211, 153, 0.15);\r\n  --seed-ok-deep: #064e3b;\r\n\r\n  /* ═══ Error ═════════════════════════════════════════════ */\r\n  --seed-err: #f87171;\r\n  --seed-err-lo: #fca5a5;\r\n  --seed-err-bg: rgba(248, 113, 113, 0.08);\r\n  --seed-err-bg-2: rgba(248, 113, 113, 0.14);\r\n  --seed-err-brd: rgba(248, 113, 113, 0.28);\r\n  --seed-err-glow: rgba(248, 113, 113, 0.15);\r\n\r\n  /* ═══ Warning ═══════════════════════════════════════════ */\r\n  --seed-warn: #fbbf24;\r\n  --seed-warn-lo: #fde68a;\r\n  --seed-warn-2: #fb923c;\r\n  --seed-warn-3: #ff8c00;\r\n  --seed-warn-bg: rgba(251, 191, 36, 0.08);\r\n  --seed-warn-bg-2: rgba(251, 146, 60, 0.15);\r\n  --seed-warn-brd: rgba(251, 191, 36, 0.28);\r\n\r\n  /* ═══ Danger (deep red — Battle Mode) ═══════════════════ */\r\n  --seed-danger: #dc2626;\r\n  --seed-danger-lo: #ef4444;\r\n  --seed-danger-deep: #7f1d1d;\r\n  --seed-danger-bg: rgba(220, 38, 38, 0.10);\r\n  --seed-danger-bg-2: rgba(220, 38, 38, 0.18);\r\n  --seed-danger-brd: rgba(220, 38, 38, 0.35);\r\n\r\n  /* ═══ Brand — gold (Bob chapter) ════════════════════════ */\r\n  --seed-gold: #f9d423;\r\n  --seed-gold-2: #f4a460;\r\n  --seed-gold-deep: #4a2f0a;\r\n  --seed-gold-bg: rgba(249, 212, 35, 0.08);\r\n  --seed-gold-brd: rgba(249, 212, 35, 0.28);\r\n\r\n  /* ═══ Chapter signature gradients ═══════════════════════ */\r\n  --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);\r\n  --seed-ch2-grad: linear-gradient(135deg, #6366f1, #4338ca);\r\n  --seed-ch3-grad: linear-gradient(135deg, #f9d423, #f4a460);\r\n  --seed-ch4-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);\r\n\r\n  /* ═══ Intel System — chips & tag types ══════════════════ */\r\n  --seed-bg-chip: rgba(22, 28, 36, 0.82);\r\n  --seed-bg-chip-hover: rgba(32, 40, 50, 0.95);\r\n  --seed-bg-chip-empty: rgba(70, 70, 70, 0.45);\r\n  --seed-bg-panel-tinted: rgba(42, 48, 58, 0.96);\r\n  --seed-bg-tag-input: rgba(20, 24, 31, 0.97);\r\n\r\n  --seed-tag-intel: #22d3ee;\r\n  --seed-tag-intel-glow: rgba(34, 211, 238, 0.9);\r\n  --seed-tag-enemy: #ff4d4d;\r\n  --seed-tag-ally: #3ddc84;\r\n  --seed-tag-neutral: #9aa4b2;\r\n  --seed-tag-default: #6aa9ff;\r\n  --seed-tag-orange: #fb923c;\r\n  --seed-tag-purple: #a78bfa;\r\n\r\n  /* ═══ Log / dev panel accents ═══════════════════════════ */\r\n  --seed-log-bg: rgba(0, 0, 0, 0.2);\r\n  --seed-log-bg-2: rgba(255, 255, 255, 0.04);\r\n  --seed-log-text: #bbb;\r\n  --seed-log-text-2: #aaa;\r\n  --seed-log-text-3: #ccc;\r\n  --seed-log-ts: #667;\r\n  --seed-log-ts-2: #567;\r\n\r\n  /* ═══ Game resource highlight (overview-production) ═════ */\r\n  --seed-res-hl-1: rgba(226, 195, 90, 0.65);\r\n  --seed-res-hl-2: rgba(229, 139, 42, 0.65);\r\n  --seed-res-hl-3: rgba(217, 75, 61, 0.70);\r\n  --seed-res-hl-4: rgba(142, 42, 90, 0.80);\r\n  --seed-res-hl-4-dim: rgba(142, 42, 90, 0.35);\r\n\r\n  /* ═══ Tower (medieval in-game column) ═══════════════════ */\r\n  --seed-tower-gold: #d4a840;\r\n  --seed-tower-gold-2: #c8a040;\r\n  --seed-tower-gold-3: #ffe8b0;\r\n  --seed-tower-dark: rgba(18, 10, 4, 0.92);\r\n  --seed-tower-brd: #7a5a18;\r\n\r\n  /* ═══ Radius ════════════════════════════════════════════ */\r\n  --seed-r-xs: 4px;\r\n  --seed-r-sm: 6px;\r\n  --seed-r: 10px;\r\n  --seed-r-lg: 14px;\r\n  --seed-r-xl: 18px;\r\n  --seed-r-pill: 999px;\r\n\r\n  /* ═══ Spacing ═══════════════════════════════════════════ */\r\n  --seed-s-xs: 4px;\r\n  --seed-s-sm: 8px;\r\n  --seed-s: 12px;\r\n  --seed-s-md: 16px;\r\n  --seed-s-lg: 20px;\r\n  --seed-s-xl: 28px;\r\n  --seed-s-2xl: 40px;\r\n\r\n  /* ═══ Typography ════════════════════════════════════════ */\r\n  --seed-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n  --seed-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', Menlo, Monaco, monospace;\r\n\r\n  --seed-fs-xs: 10px;\r\n  --seed-fs-sm: 11px;\r\n  --seed-fs-base: 12px;\r\n  --seed-fs-md: 13px;\r\n  --seed-fs-lg: 15px;\r\n  --seed-fs-xl: 18px;\r\n  --seed-fs-2xl: 22px;\r\n\r\n  --seed-fw-normal: 400;\r\n  --seed-fw-medium: 500;\r\n  --seed-fw-semibold: 600;\r\n  --seed-fw-bold: 700;\r\n\r\n  /* ═══ Shadows ═══════════════════════════════════════════ */\r\n  --seed-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);\r\n  --seed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n  --seed-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\r\n  --seed-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);\r\n  --seed-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);\r\n  --seed-glow: 0 0 24px var(--seed-accent-glow);\r\n\r\n  /* ═══ Transitions ═══════════════════════════════════════ */\r\n  --seed-t-fast: 120ms ease;\r\n  --seed-t: 200ms ease;\r\n  --seed-t-slow: 320ms ease;\r\n  --seed-t-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);\r\n\r\n  /* ═══ Z-index ═══════════════════════════════════════════ */\r\n  --seed-z-fab: 999999;\r\n  --seed-z-panel: 999999;\r\n  --seed-z-overlay: 999998;\r\n  --seed-z-tower: 50;\r\n}\n\n/* ── base.css ────────────────────────────────────────── */\n\r\n#kes-fab,\r\n#kes-overlay,\r\n#kes-panel {\r\n    position: fixed !important;\r\n    isolation: isolate;\r\n}\r\n\r\n/* ─── Floating Action Button ────────────────────────────── */\r\n#kes-fab {\r\n    position: fixed;\r\n    bottom: 24px;\r\n    right: 24px;\r\n    width: 56px;\r\n    height: 56px;\r\n    border-radius: var(--seed-r-lg, 14px);\r\n    background: linear-gradient(145deg, #131c2e, #0a0f1a);\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    box-shadow:\r\n        0 16px 48px rgba(0, 0, 0, 0.45),\r\n        0 0 0 4px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n    z-index: 999999;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition:\r\n        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),\r\n        box-shadow 200ms ease,\r\n        border-color 200ms ease;\r\n}\r\n\r\n#kes-fab:hover {\r\n    transform: translateY(-3px) scale(1.02);\r\n    border-color: #38bdf8;\r\n    box-shadow:\r\n        0 24px 64px rgba(0, 0, 0, 0.55),\r\n        0 0 0 6px rgba(56, 189, 248, 0.12),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#kes-fab:active {\r\n    transform: translateY(0) scale(0.96);\r\n}\r\n\r\n#kes-fab-icon {\r\n    font: 700 22px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #7dd3fc;\r\n    text-shadow: 0 0 20px rgba(56, 189, 248, 0.12);\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-pulse {\r\n    position: absolute;\r\n    inset: -6px;\r\n    border-radius: 18px;\r\n    border: 1px solid rgba(56, 189, 248, 0.3);\r\n    opacity: 0;\r\n    animation: seed-pulse 3.5s ease-in-out infinite;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes-fab-warn {\r\n    position: absolute;\r\n    top: -3px;\r\n    right: -3px;\r\n    width: 16px;\r\n    height: 16px;\r\n    border-radius: 50%;\r\n    background: #f87171;\r\n    border: 2px solid #0a0f1a;\r\n    display: none;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n#kes-fab.warn #kes-fab-warn {\r\n    display: block;\r\n    animation: warn-pulse 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 0;\r\n        transform: scale(0.95);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.6;\r\n        transform: scale(1.05);\r\n    }\r\n}\r\n\r\n@keyframes warn-pulse {\r\n\r\n    0%,\r\n    100% {\r\n        opacity: 1;\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        opacity: 0.7;\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n/* ─── Overlay ───────────────────────────────────────────── */\r\n#kes-overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    z-index: 999998;\r\n    display: none;\r\n    background: rgba(5, 10, 20, 0.8);\r\n    backdrop-filter: blur(8px) saturate(1.2);\r\n    -webkit-backdrop-filter: blur(8px) saturate(1.2);\r\n}\r\n\r\n/* ─── Main Panel — CENTERED MODAL ───────────────────────── */\r\n#kes-panel {\r\n    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\r\n    position: fixed !important;\r\n    top: 50% !important;\r\n    left: 50% !important;\r\n    transform: translate(-50%, -50%) scale(0.94) translateY(10px);\r\n    z-index: 999999;\r\n    display: none;\r\n    width: 1125px;\r\n    max-width: 96vw;\r\n    max-height: 94vh;\r\n    opacity: 0;\r\n    transition:\r\n        opacity 320ms ease,\r\n        transform 320ms ease,\r\n        width 200ms ease;\r\n    filter: drop-shadow(0 24px 64px rgba(0, 0, 0, 0.55));\r\n}\r\n\r\n#kes-panel.seed-open {\r\n    opacity: 1;\r\n    transform: translate(-50%, -50%) scale(1) translateY(0);\r\n}\r\n\r\n#kes-panel.size-1080 {\r\n    width: 1125px;\r\n}\r\n\r\n#kes-panel.size-2k {\r\n    width: 1520px;\r\n}\r\n\r\n/* ─── ID Warning Banner ─────────────────────────────────── */\r\n#kes-id-warning {\r\n    display: none;\r\n    align-items: center;\r\n    gap: 12px;\r\n    padding: 12px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 10px;\r\n    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), #0f1624);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    font: 500 12px/1.5 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n}\r\n\r\n#kes-id-warning.visible {\r\n    display: flex;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-icon {\r\n    font-size: 20px;\r\n    line-height: 1;\r\n    flex-shrink: 0;\r\n    color: #fbbf24;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text {\r\n    flex: 1;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text strong {\r\n    display: block;\r\n    font: 600 13px/1.3 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    color: #fde68a;\r\n    margin-bottom: 2px;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-text span {\r\n    color: #94a3b8;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn {\r\n    padding: 8px 16px;\r\n    border-radius: 6px;\r\n    background: rgba(251, 191, 36, 0.08);\r\n    border: 1px solid rgba(251, 191, 36, 0.28);\r\n    color: #fde68a;\r\n    font: 600 11px/1 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    cursor: pointer;\r\n    transition: all 120ms ease;\r\n    white-space: nowrap;\r\n}\r\n\r\n#kes-id-warning .seed-id-warn-btn:hover {\r\n    background: rgba(251, 191, 36, 0.18);\r\n    border-color: #fbbf24;\r\n    transform: translateY(-1px);\r\n}\r\n\r\n/* ─── Buttons ───────────────────────────────────────────── */\r\n.sb-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 8px;\r\n    padding: 10px 18px;\r\n    border-radius: 10px;\r\n    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: #cbd5e1;\r\n    background: #162032;\r\n    border: 1px solid #3a4d66;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    outline: none;\r\n    transition:\r\n        background 120ms ease,\r\n        border-color 120ms ease,\r\n        color 120ms ease,\r\n        transform 120ms ease,\r\n        box-shadow 120ms ease;\r\n}\r\n\r\n.sb-btn:hover {\r\n    background: #1e2d45;\r\n    border-color: #38bdf8;\r\n    color: #f1f5f9;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.sb-btn:focus-visible {\r\n    border-color: #38bdf8;\r\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn:disabled,\r\n.sb-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n    transform: none;\r\n    box-shadow: none;\r\n}\r\n\r\n.sb-btn.is-primary {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));\r\n    border-color: rgba(56, 189, 248, 0.3);\r\n    color: #7dd3fc;\r\n}\r\n\r\n.sb-btn.is-primary:hover {\r\n    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));\r\n    border-color: #38bdf8;\r\n    color: #ffffff;\r\n    box-shadow:\r\n        0 0 0 3px rgba(56, 189, 248, 0.12),\r\n        0 4px 16px rgba(56, 189, 248, 0.12);\r\n}\r\n\r\n.sb-btn.is-danger {\r\n    background: rgba(248, 113, 113, 0.08);\r\n    border-color: rgba(248, 113, 113, 0.28);\r\n    color: #fca5a5;\r\n}\r\n\r\n.sb-btn.is-danger:hover {\r\n    background: rgba(248, 113, 113, 0.14);\r\n    border-color: #f87171;\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);\r\n}\r\n\r\n.sb-btn.is-sm {\r\n    padding: 8px 14px;\r\n    font-size: 11px;\r\n    border-radius: 6px;\r\n}\r\n\r\n/* ═══════════════════════════════════════════════════════════════\r\n   Shared module panel chrome\r\n   Every draggable adapter panel uses these base classes.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n.seed-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    flex-direction: column;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    overflow: hidden;\r\n}\r\n\r\n.seed-panel.is-open { display: flex; }\r\n\r\n.seed-panel__header {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.seed-panel__title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    flex: 1;\r\n}\r\n\r\n.seed-panel__close {\r\n    width: 24px;\r\n    height: 24px;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n.seed-panel__close:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.seed-panel__body {\r\n    padding: var(--seed-s-md);\r\n    overflow-y: auto;\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n.seed-panel__footer {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: var(--seed-bg);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n}\r\n\r\n/* ─── Progress bar (shared) ────────────────────────────────── */\r\n.seed-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n.seed-progress__bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n/* ─── Status line ──────────────────────────────────────────── */\r\n.seed-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-dim);\r\n    min-height: 16px;\r\n    margin-top: var(--seed-s-sm);\r\n}\r\n.seed-status.is-ok { color: var(--seed-ok); }\r\n.seed-status.is-err { color: var(--seed-err); }\r\n\r\n/* ─── Log list ─────────────────────────────────────────────── */\r\n.seed-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n.seed-log__row {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n    color: var(--seed-log-text);\r\n}\r\n.seed-log__row:last-child { border-bottom: none; }\r\n.seed-log__ts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: var(--seed-s-xs);\r\n}\n\n/* ── book-shell.css ──────────────────────────────────── */\n\r\n.sb-book {\r\n    border-radius: var(--seed-r-xl);\r\n    overflow: hidden;\r\n    box-shadow:\r\n        0 0 0 1px rgba(148, 163, 184, 0.24),\r\n        0 18px 60px rgba(0, 0, 0, 0.28);\r\n}\r\n\r\n.sb-cover {\r\n    width: 18px !important;\r\n    border: 0 !important;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg)) !important;\r\n}\r\n\r\n.sb-cover::before,\r\n.sb-cover::after {\r\n    display: none;\r\n}\r\n\r\n.sb-cover-l,\r\n.sb-cover-r {\r\n    border-radius: 0 !important;\r\n}\r\n\r\n.sb-spine {\r\n    width: 1px !important;\r\n    padding: 0 !important;\r\n    border: 0 !important;\r\n    background: var(--seed-border-3) !important;\r\n}\r\n\r\n.sb-gem {\r\n    display: none;\r\n}\r\n\r\n.sb-pages {\r\n    height: min(74vh, 760px) !important;\r\n    min-height: 440px;\r\n    border: 0 !important;\r\n    background: var(--seed-bg);\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page,\r\n.sb-page-l,\r\n.sb-page-r {\r\n    padding: var(--seed-s-xl) var(--seed-s-xl) var(--seed-s-2xl) !important;\r\n    background: linear-gradient(145deg, var(--seed-bg-2), var(--seed-bg) 72%) !important;\r\n    border: 0 !important;\r\n    color: var(--seed-text);\r\n    flex: 1 1 auto;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n}\r\n\r\n.sb-page::before,\r\n.sb-page::after {\r\n    display: none !important;\r\n}\r\n\r\n.sb-page-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 16px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.3 !important;\r\n    letter-spacing: 0.01em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-page-sub {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-page-hdr {\r\n    text-align: left !important;\r\n    padding: 0 0 var(--seed-s-lg) !important;\r\n    margin-bottom: var(--seed-s-lg) !important;\r\n}\r\n\r\n.sb-page-hdr::after {\r\n    left: 0 !important;\r\n    right: 0 !important;\r\n    background: linear-gradient(90deg, var(--seed-accent), transparent) !important;\r\n}\r\n\r\n.sb-group-hdr {\r\n    border-color: var(--seed-border-2) !important;\r\n    margin-bottom: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-group-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n    line-height: 1.4 !important;\r\n    letter-spacing: 0.13em !important;\r\n    color: var(--seed-text-dim) !important;\r\n}\r\n\r\n.sb-group-rune {\r\n    color: var(--seed-accent) !important;\r\n    opacity: 1 !important;\r\n}\r\n\r\n.sb-group-ct {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.4 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-ok) !important;\r\n}\r\n\r\n.sb-grid {\r\n    gap: var(--seed-s-sm) !important;\r\n}\r\n\r\n.sb-mod {\r\n    padding: var(--seed-s) !important;\r\n    gap: var(--seed-s-sm) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-radius: var(--seed-r) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    min-height: 40px;\r\n    transition:\r\n        transform var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        background var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast) !important;\r\n}\r\n\r\n.sb-mod:hover {\r\n    transform: translateY(-1px);\r\n    border-color: var(--seed-accent) !important;\r\n    background: var(--seed-bg-hover) !important;\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sb-mod-name,\r\n.sb-mod.is-on .sb-mod-name {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 12px !important;\r\n    font-weight: 500 !important;\r\n    line-height: 1.35 !important;\r\n    color: var(--seed-text-2) !important;\r\n}\r\n\r\n.sb-mod.is-on {\r\n    border-color: var(--seed-ok-brd) !important;\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2)) !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-mod-name {\r\n    color: var(--seed-text) !important;\r\n}\r\n\r\n.sb-seal {\r\n    width: 18px !important;\r\n    height: 18px !important;\r\n    border-radius: var(--seed-r-sm) !important;\r\n    border: 1px solid var(--seed-border-5) !important;\r\n    background: var(--seed-bg-2) !important;\r\n    color: var(--seed-text-mute) !important;\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n.sb-mod.is-on .sb-seal {\r\n    border-color: var(--seed-ok) !important;\r\n    background: var(--seed-ok-deep) !important;\r\n    color: var(--seed-ok-lo) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-note {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    line-height: 1.5 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n.sb-nav {\r\n    padding: var(--seed-s) var(--seed-s-lg) !important;\r\n    background: var(--seed-bg) !important;\r\n    border: 1px solid var(--seed-border-2) !important;\r\n    border-top: 1px solid var(--seed-border-2) !important;\r\n    border-radius: 0 0 var(--seed-r-lg) var(--seed-r-lg) !important;\r\n    box-shadow: none !important;\r\n}\r\n\r\n.sb-nav-title {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 11px !important;\r\n    font-weight: 700 !important;\r\n    letter-spacing: 0.05em !important;\r\n    color: var(--seed-text) !important;\r\n    text-shadow: none !important;\r\n}\r\n\r\n.sb-nav-page {\r\n    font-family: var(--seed-font) !important;\r\n    font-size: 10px !important;\r\n    font-weight: 400 !important;\r\n    font-style: normal !important;\r\n    color: var(--seed-text-mute) !important;\r\n}\r\n\r\n/* ─── Nav buttons — smaller siblings of .sb-btn ───────── */\r\n.sb-nav-btn,\r\n.sb-size-btn {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 6px;\r\n    padding: 8px 14px;\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1;\r\n    letter-spacing: 0.02em;\r\n    white-space: nowrap;\r\n    color: var(--seed-text-2);\r\n    background: var(--seed-bg-button);\r\n    border: 1px solid var(--seed-border-4);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    text-shadow: none;\r\n    outline: none;\r\n    transition:\r\n        background var(--seed-t-fast),\r\n        border-color var(--seed-t-fast),\r\n        color var(--seed-t-fast);\r\n}\r\n\r\n.sb-nav-btn:hover,\r\n.sb-size-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sb-nav-btn:disabled,\r\n.sb-nav-btn[disabled] {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.sb-nav-btn:disabled:hover,\r\n.sb-nav-btn[disabled]:hover {\r\n    background: var(--seed-bg-button);\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.sb-nav-btn.home,\r\n.sb-size-btn.active-2k {\r\n    background: var(--seed-accent-bg);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.sb-nav-btn.home:hover,\r\n.sb-size-btn.active-2k:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* ─── Responsive ──────────────────────────────────────── */\r\n@media (max-width: 760px) {\r\n    #kes-panel {\r\n        width: 98vw !important;\r\n        max-width: 98vw !important;\r\n    }\r\n\r\n    .sb-cover {\r\n        display: none !important;\r\n    }\r\n\r\n    .sb-pages {\r\n        height: 72vh !important;\r\n        min-height: 360px !important;\r\n    }\r\n\r\n    .sb-page,\r\n    .sb-page-l,\r\n    .sb-page-r {\r\n        padding: var(--seed-s-lg) var(--seed-s) var(--seed-s-2xl) !important;\r\n    }\r\n\r\n    .sb-grid {\r\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\r\n    }\r\n\r\n    .sb-nav {\r\n        padding: var(--seed-s-sm) !important;\r\n        gap: var(--seed-s-sm) !important;\r\n    }\r\n\r\n    .sb-nav-btn {\r\n        padding: var(--seed-s-sm) var(--seed-s) !important;\r\n    }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n\r\n    #kes-panel,\r\n    .sb-mod,\r\n    .sb-page,\r\n    #kes-fab {\r\n        transition: none !important;\r\n        animation: none !important;\r\n    }\r\n}\n\n/* ── sc-dashboard.css ────────────────────────────────── */\n.sc-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-lg);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.sc-logo {\r\n    width: 48px;\r\n    height: 48px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-ch1-grad);\r\n    border: 1px solid var(--seed-accent-brd);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.sc-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.sc-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1.2;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    line-height: 1.4;\r\n    letter-spacing: 0.12em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n.sc-online {\r\n    padding: 5px 12px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    box-shadow: 0 0 12px var(--seed-ok-glow);\r\n}\r\n\r\n/* ─── Stat cards ────────────────────────────────────────── */\r\n.sc-stats {\r\n    display: grid;\r\n    grid-template-columns: repeat(3, 1fr);\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-lg);\r\n}\r\n\r\n.sc-stat {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t);\r\n}\r\n\r\n.sc-stat:hover {\r\n    border-color: var(--seed-border-3);\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--seed-shadow-sm);\r\n}\r\n\r\n.sc-stat.enabled {\r\n    background: linear-gradient(135deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.sc-stat.disabled {\r\n    background: linear-gradient(135deg, var(--seed-err-bg), var(--seed-bg-2));\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n.sc-stat-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.1em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.sc-stat-value {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-2xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    line-height: 1;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-stat.enabled .sc-stat-value {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-stat.disabled .sc-stat-value {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.sc-stat-foot {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Search ────────────────────────────────────────────── */\r\n.sc-search-wrap {\r\n    position: relative;\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.sc-search-icon {\r\n    position: absolute;\r\n    left: 14px;\r\n    font-size: 14px;\r\n    opacity: 0.5;\r\n    pointer-events: none;\r\n}\r\n\r\n.sc-search {\r\n    width: 100%;\r\n    padding: 12px 16px 12px 42px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.sc-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.sc-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.sc-search-hint {\r\n    position: absolute;\r\n    right: 14px;\r\n    padding: 4px 8px;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-faint);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border);\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Filter chips ──────────────────────────────────────── */\r\n.sc-chips {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: var(--seed-s-md);\r\n}\r\n\r\n.sc-chip {\r\n    padding: 7px 14px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-chip:hover {\r\n    border-color: var(--seed-border-4);\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.sc-chip.active {\r\n    color: var(--seed-accent-lo);\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Module list ───────────────────────────────────────── */\r\n.sc-list {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-xs);\r\n    padding-right: 4px;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.sc-list::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Module row ────────────────────────────────────────── */\r\n.sc-mod {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod:hover {\r\n    border-color: var(--seed-border-4);\r\n    background: var(--seed-bg-hover);\r\n    transform: translateX(2px);\r\n}\r\n\r\n.sc-mod.is-on {\r\n    border-color: var(--seed-ok-brd);\r\n    background: linear-gradient(110deg, var(--seed-ok-bg), var(--seed-bg-2));\r\n}\r\n\r\n.sc-mod.is-on:hover {\r\n    border-color: var(--seed-ok);\r\n    box-shadow: 0 0 0 3px var(--seed-ok-glow);\r\n}\r\n\r\n.sc-mod-icon {\r\n    width: 32px;\r\n    height: 32px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    font-size: 14px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-icon {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.sc-mod-info {\r\n    flex: 1;\r\n    min-width: 0;\r\n}\r\n\r\n.sc-mod-name {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 1.3;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.sc-mod-desc {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-normal);\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.sc-mod-badge {\r\n    flex-shrink: 0;\r\n    padding: 4px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    letter-spacing: 0.04em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    background: var(--seed-bg-3);\r\n    border: 1px solid var(--seed-border-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.sc-mod.is-on .sc-mod-badge {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n/* ─── Empty state ───────────────────────────────────────── */\r\n.sc-empty {\r\n    padding: 60px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Responsive ────────────────────────────────────────── */\r\n@media (max-width: 700px) {\r\n    .sc-stats {\r\n        grid-template-columns: repeat(3, 1fr);\r\n    }\r\n\r\n    .sc-stat {\r\n        padding: var(--seed-s);\r\n    }\r\n\r\n    .sc-stat-value {\r\n        font-size: var(--seed-fs-xl);\r\n    }\r\n\r\n    .sc-mod-desc {\r\n        display: none;\r\n    }\r\n\r\n    .sc-mod-badge {\r\n        display: none;\r\n    }\r\n}\n\n/* ── data-mgmt.css ───────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   data-mgmt.css — Chapter IV: Data Management\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.dm-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding-bottom: var(--seed-s-lg);\r\n    margin-bottom: var(--seed-s-xl);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-logo {\r\n    width: 46px;\r\n    height: 46px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-size: 22px;\r\n    color: #a5b4fc;\r\n    background: var(--seed-ch4-grad);\r\n    border: 1px solid #4338ca;\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow:\r\n        0 0 24px rgba(99, 102, 241, 0.18),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.dm-title-block {\r\n    flex: 1;\r\n}\r\n\r\n.dm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 700;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.15em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.dm-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s);\r\n    padding-right: 4px;\r\n    overflow-y: auto;\r\n    scrollbar-width: thin;\r\n    scrollbar-color: var(--seed-border-3) transparent;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.dm-scroll::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n/* ─── Collapsible card ────────────────────────────────── */\r\n.dm-collapse {\r\n    flex-shrink: 0;\r\n    margin-bottom: 0;\r\n    overflow: hidden;\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n}\r\n\r\n.dm-collapse>summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n    list-style: none;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse>summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-collapse>summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-collapse>summary::before {\r\n    content: '▸';\r\n    display: inline-block;\r\n    width: 12px;\r\n    font-size: 11px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse[open]>summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-collapse[open]>summary {\r\n    background: var(--seed-accent-bg);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-collapse-body {\r\n    padding: var(--seed-s-lg);\r\n    background: transparent;\r\n}\r\n\r\n/* ─── Sub-collapse ────────────────────────────────────── */\r\n.dm-subcollapse {\r\n    margin-top: var(--seed-s);\r\n    background: rgba(11, 22, 38, 0.6);\r\n    border-color: var(--seed-border);\r\n}\r\n\r\n/* ─── Advanced block ──────────────────────────────────── */\r\n.dm-advanced {\r\n    padding: var(--seed-s) var(--seed-s-lg);\r\n}\r\n\r\n.dm-advanced .dm-header {\r\n    margin-top: 0;\r\n}\r\n\r\n/* ─── Badge ───────────────────────────────────────────── */\r\n.dm-collapse .dm-badge {\r\n    margin-left: auto;\r\n    max-width: 260px;\r\n    padding: 5px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    font-family: var(--seed-font);\r\n    font-size: 10px;\r\n    font-weight: 600;\r\n    font-style: normal;\r\n    letter-spacing: 0.05em;\r\n    color: var(--seed-text-dim);\r\n    background: rgba(100, 116, 139, 0.12);\r\n    border: 1px solid var(--seed-border);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-collapse .dm-badge.ok {\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.dm-collapse .dm-badge.err {\r\n    color: var(--seed-err);\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Info note ──────────────────────────────────────── */\r\n.dm-note {\r\n    margin-bottom: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 11.5px;\r\n    font-weight: 400;\r\n    line-height: 1.55;\r\n    font-style: normal;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n/* ─── Field row ──────────────────────────────────────── */\r\n.dm-field {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-field-lbl {\r\n    flex: 0 0 100px;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-field input[type=\"text\"] {\r\n    flex: 1;\r\n    box-sizing: border-box;\r\n    padding: 9px 12px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-field input[type=\"text\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-field input[readonly] {\r\n    opacity: 0.55;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* ─── Button row ─────────────────────────────────────── */\r\n.dm-btn-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s);\r\n}\r\n\r\n/* Dark sb-btn overrides inside DM */\r\n.dm-collapse-body .sb-btn,\r\n.dm-btn-row .sb-btn {\r\n    font: 600 11px/1 var(--seed-font);\r\n    letter-spacing: 0.03em;\r\n    color: #c4d5e9;\r\n    background: #142237;\r\n    border: 1px solid #31445e;\r\n    border-radius: 7px;\r\n    padding: 8px 14px;\r\n    text-shadow: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-collapse-body .sb-btn:hover,\r\n.dm-btn-row .sb-btn:hover {\r\n    background: #1b304a;\r\n    border-color: var(--seed-accent);\r\n    color: #f0f9ff;\r\n}\r\n\r\n.dm-collapse-body .sb-btn:disabled,\r\n.dm-btn-row .sb-btn:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger {\r\n    color: var(--seed-err-lo);\r\n    border-color: var(--seed-err-brd);\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-danger:hover {\r\n    color: #fef2f2;\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent {\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-btn-row .dm-btn-accent:hover {\r\n    color: #f0f9ff;\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n/* ─── Checkbox rows ──────────────────────────────────── */\r\n.dm-check {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-top: var(--seed-s);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n.dm-check:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"] {\r\n    position: relative;\r\n    width: 18px;\r\n    height: 18px;\r\n    margin: 0;\r\n    flex-shrink: 0;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    appearance: none;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: 5px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked {\r\n    background: var(--seed-ok-deep);\r\n    border-color: var(--seed-ok);\r\n}\r\n\r\n.dm-check input[type=\"checkbox\"]:checked::after {\r\n    content: '✓';\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n/* ─── Filter bar ─────────────────────────────────────── */\r\n.dm-header {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    align-items: center;\r\n    flex-shrink: 0;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.dm-search {\r\n    flex: 1;\r\n    min-width: 150px;\r\n    padding: 10px 12px 10px 36px;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.3-4.3'%3e%3c/path%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: 12px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.dm-search::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n.dm-search:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.dm-filter {\r\n    padding: 10px 30px 10px 12px;\r\n    appearance: none;\r\n    cursor: pointer;\r\n    background-color: var(--seed-bg-input);\r\n    background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\r\n    background-repeat: no-repeat;\r\n    background-position: right 10px center;\r\n    background-size: 14px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1;\r\n    outline: none;\r\n}\r\n\r\n.dm-filter option {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.dm-filter:focus {\r\n    border-color: var(--seed-accent);\r\n}\r\n\r\n.dm-stats {\r\n    margin-left: auto;\r\n    padding: 6px 10px;\r\n    border-radius: var(--seed-r-pill);\r\n    background: rgba(100, 116, 139, 0.10);\r\n    border: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    letter-spacing: 0.04em;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Key accordion ──────────────────────────────────── */\r\n.dm-accordion {\r\n    margin-bottom: var(--seed-s-sm);\r\n    overflow: hidden;\r\n    background: rgba(17, 28, 45, 0.6);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n}\r\n\r\n.dm-accordion summary {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 11px 14px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 600;\r\n    line-height: 1.4;\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-2);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion summary:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-accordion summary::-webkit-details-marker {\r\n    display: none;\r\n}\r\n\r\n.dm-accordion summary::before {\r\n    content: '▸';\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.dm-accordion[open] summary::before {\r\n    transform: rotate(90deg);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.dm-accordion[open] summary {\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.dm-accordion summary span {\r\n    font-weight: 400;\r\n    font-size: 10px;\r\n    opacity: 0.6;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-accordion .dm-key-list {\r\n    padding: 0;\r\n}\r\n\r\n/* ─── Key row ────────────────────────────────────────── */\r\n.dm-key-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: transparent;\r\n    border-bottom: 1px solid var(--seed-border);\r\n    border-radius: 0;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-row:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.dm-key-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.dm-key-name {\r\n    flex: 0 0 30%;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    line-height: 1.4;\r\n    color: var(--seed-text);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value {\r\n    flex: 1;\r\n    max-width: none;\r\n    padding: 5px 8px;\r\n    background: rgba(11, 22, 38, 0.8);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n}\r\n\r\n.dm-key-value .dm-type-badge {\r\n    display: inline-block;\r\n    margin-right: var(--seed-s-sm);\r\n    padding: 2px 7px;\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-radius: 4px;\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: 700;\r\n    line-height: 1;\r\n    letter-spacing: 0.06em;\r\n    text-transform: uppercase;\r\n    vertical-align: middle;\r\n}\r\n\r\n.dm-key-actions {\r\n    display: flex;\r\n    flex-shrink: 0;\r\n    gap: 2px;\r\n}\r\n\r\n.dm-key-actions button {\r\n    width: 28px;\r\n    height: 28px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 0;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text-mute);\r\n    font-size: 12px;\r\n    cursor: pointer;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.dm-key-actions button:hover {\r\n    background: var(--seed-accent-bg);\r\n    color: var(--seed-accent-lo);\r\n    border-color: var(--seed-accent-brd);\r\n}\r\n\r\n.dm-key-actions .dm-del {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.dm-key-actions .dm-del:hover {\r\n    background: var(--seed-err-bg);\r\n    color: var(--seed-err);\r\n    border-color: var(--seed-err-brd);\r\n}\r\n\r\n/* ─── Full JSON preview ──────────────────────────────── */\r\n.dm-full-json {\r\n    padding: var(--seed-s);\r\n    max-height: 220px;\r\n    overflow: auto;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    white-space: pre-wrap;\r\n    word-break: break-all;\r\n    outline: none;\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.dm-full-json:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n/* ─── Empty state ────────────────────────────────────── */\r\n.dm-empty {\r\n    padding: 40px 20px;\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    font-style: normal;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── bob.css ─────────────────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   bob.css — Chapter III: Bob the Builder settings panel\r\n   Scope: these rules live inside #kes-panel .sb-page.\r\n   In-game Bob widgets (icons, pills, tower button) are in\r\n   src/ui/styles/adapters/bob-the-builder.css\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Topbar ──────────────────────────────────────────── */\r\n.bob-topbar {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-md);\r\n    margin-bottom: var(--seed-s-lg);\r\n    padding-bottom: var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-logo {\r\n    width: 44px;\r\n    height: 44px;\r\n    display: grid;\r\n    place-items: center;\r\n    font-size: 22px;\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-ch3-grad);\r\n    box-shadow: 0 4px 14px rgba(244, 164, 96, 0.25);\r\n    color: var(--seed-gold-deep);\r\n}\r\n\r\n.bob-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 18px;\r\n    font-weight: 600;\r\n    line-height: 1.2;\r\n    letter-spacing: 0.01em;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-subtitle {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-dim);\r\n    margin-top: 2px;\r\n}\r\n\r\n/* ─── Scroll body ─────────────────────────────────────── */\r\n.bob-scroll {\r\n    flex: 1;\r\n    min-height: 0;\r\n    overflow-y: auto;\r\n    padding-right: 4px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: var(--seed-s-md);\r\n}\r\n\r\n/* ─── Settings sections ───────────────────────────────── */\r\n.bob-section {\r\n    background: linear-gradient(180deg, var(--seed-bg-2), var(--seed-bg-3));\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-lg);\r\n    padding: var(--seed-s-md) var(--seed-s-lg) var(--seed-s);\r\n}\r\n\r\n.bob-section-title {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 600;\r\n    letter-spacing: 0.08em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-accent-lo);\r\n    margin-bottom: var(--seed-s);\r\n}\r\n\r\n.bob-section-rune {\r\n    font-size: 13px;\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.bob-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.bob-row+.bob-row {\r\n    border-top: 1px solid var(--seed-border);\r\n}\r\n\r\n.bob-row:hover {\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.bob-label {\r\n    flex: 1;\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.5;\r\n    color: var(--seed-text-2);\r\n    cursor: pointer;\r\n    user-select: none;\r\n}\r\n\r\n/* ─── Toggle seal (settings panel) ────────────────────── */\r\n.bob-seal {\r\n    width: 22px;\r\n    height: 22px;\r\n    flex-shrink: 0;\r\n    display: grid;\r\n    place-items: center;\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-5);\r\n    color: var(--seed-text-mute);\r\n    font-size: 13px;\r\n    font-weight: 700;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bob-seal:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bob-seal.on {\r\n    color: var(--seed-gold-deep);\r\n    background: var(--seed-ch3-grad);\r\n    border-color: var(--seed-gold-2);\r\n    box-shadow: 0 0 10px rgba(249, 212, 35, 0.3);\r\n}\r\n\r\n/* ─── Inputs ──────────────────────────────────────────── */\r\n.bob-num,\r\n.bob-sel {\r\n    min-width: 70px;\r\n    padding: 6px 10px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 500;\r\n    transition:\r\n        border-color var(--seed-t-fast),\r\n        box-shadow var(--seed-t-fast);\r\n}\r\n\r\n.bob-num:focus,\r\n.bob-sel:focus {\r\n    outline: none;\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bob-sel {\r\n    min-width: 160px;\r\n    cursor: pointer;\r\n}\r\n\r\n.bob-sel option {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-suffix {\r\n    font-family: var(--seed-font);\r\n    font-size: 12px;\r\n    font-weight: 500;\r\n    color: var(--seed-text-mute);\r\n    margin-left: -4px;\r\n}\r\n\r\n/* ─── Empty state ─────────────────────────────────────── */\r\n.bob-empty {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: var(--seed-s);\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n}\r\n\r\n.bob-empty-icon {\r\n    font-size: 52px;\r\n    opacity: 0.35;\r\n    filter: grayscale(0.6);\r\n}\r\n\r\n.bob-empty-title {\r\n    font-family: var(--seed-font);\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bob-empty-hint {\r\n    font-family: var(--seed-font);\r\n    font-size: 13px;\r\n    font-weight: 400;\r\n    line-height: 1.6;\r\n    color: var(--seed-text-dim);\r\n    max-width: 340px;\r\n}\r\n\r\n/* ─── Footer note ─────────────────────────────────────── */\r\n.bob-footer-note {\r\n    flex-shrink: 0;\r\n    margin-top: var(--seed-s);\r\n    padding-top: var(--seed-s);\r\n    border-top: 1px solid var(--seed-border);\r\n    font-family: var(--seed-font);\r\n    font-size: 11px;\r\n    font-weight: 400;\r\n    line-height: 1.4;\r\n    color: var(--seed-text-mute);\r\n    text-align: center;\r\n}\n\n/* ── presets.css ─────────────────────────────────────── */\n.mp-page { display:flex; flex-direction:column; height:100%; }\r\n\r\n/* ── Topbar (mirrors chapter I) ─────────────────────────── */\r\n.mp-topbar {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding-bottom:18px; margin-bottom:22px;\r\n    border-bottom:1px solid var(--seed-border);\r\n}\r\n.mp-logo {\r\n    width:46px; height:46px; border-radius:12px;\r\n    background: linear-gradient(135deg,#1e3a5f,#0f1f38);\r\n    border:1px solid var(--seed-border-2);\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:22px; color: var(--seed-accent-lo);\r\n    box-shadow: 0 0 24px rgba(56,189,248,.15), inset 0 1px 0 rgba(255,255,255,.06);\r\n}\r\n.mp-title-block { flex:1; }\r\n.mp-title {\r\n    font: 700 18px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.4px; color:var(--seed-text);\r\n}\r\n.mp-subtitle {\r\n    font: 500 11px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:2px; color:var(--seed-text-mute); text-transform:uppercase; margin-top:2px;\r\n}\r\n\r\n/* ── Section label ─────────────────────────────────────── */\r\n.mp-section-label {\r\n    font: 600 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.5px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    margin-bottom:10px;\r\n}\r\n\r\n/* ── Scroll container ──────────────────────────────────── */\r\n.mp-scroll {\r\n    flex:1; overflow-y:auto; padding-right:4px;\r\n    scrollbar-width:thin; scrollbar-color:var(--seed-border-3) transparent;\r\n    display:flex; flex-direction:column; gap:10px;\r\n}\r\n.mp-scroll::-webkit-scrollbar { width:6px; }\r\n.mp-scroll::-webkit-scrollbar-thumb {\r\n    background:var(--seed-border-3); border-radius:3px;\r\n}\r\n\r\n/* ── Card ──────────────────────────────────────────────── */\r\n.mp-card {\r\n    display:flex; align-items:center; gap:14px;\r\n    padding:14px 18px;\r\n    background: linear-gradient(180deg, var(--seed-bg-2),var(--seed-bg-3));\r\n    border:1px solid var(--seed-border); border-radius:12px;\r\n    transition:border-color .15s, background .15s;\r\n}\r\n.mp-card:hover { border-color:var(--seed-border-2); background: linear-gradient(180deg,var(--seed-bg-hover),var(--seed-bg-2)); }\r\n.mp-card.mp-disabled { opacity:.45; }\r\n\r\n/* ── Seal toggle (enable/disable) ──────────────────────── */\r\n.mp-seal {\r\n    width:20px; height:20px; border-radius:6px; flex-shrink:0;\r\n    border:1px solid var(--seed-border-2); background:#111c2d;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font: 700 10px Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute); cursor:pointer;\r\n    transition:all .15s;\r\n}\r\n.mp-seal:hover { border-color:var(--seed-text-mute); }\r\n.mp-seal.on {\r\n    border-color:var(--seed-ok); background:#064e3b; color:var(--seed-ok);\r\n    box-shadow: 0 0 12px rgba(52,211,153,.15);\r\n}\r\n\r\n/* ── Name input ────────────────────────────────────────── */\r\n.mp-name {\r\n    width:90px; flex-shrink:0;\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-name:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n.mp-name::placeholder { color:var(--seed-text-faint); }\r\n\r\n/* ── Resource group ────────────────────────────────────── */\r\n.mp-res-group {\r\n    display:flex; gap:10px; flex:1; min-width:0;\r\n}\r\n.mp-res-wrap {\r\n    display:flex; flex-direction:column; gap:4px;\r\n    flex:1; min-width:0;\r\n}\r\n.mp-res-lbl {\r\n    font: 600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:1.2px; color:var(--seed-text-mute); text-transform:uppercase;\r\n    text-align:center;\r\n}\r\n.mp-res-inp {\r\n    padding:8px 10px;\r\n    background:var(--seed-bg-input); border:1px solid var(--seed-border-3); border-radius:8px;\r\n    color:var(--seed-text);\r\n    font: 600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    text-align:center; outline:none;\r\n    min-width:0; box-sizing:border-box;\r\n    transition:border-color .15s, box-shadow .15s;\r\n}\r\n.mp-res-inp:focus {\r\n    border-color:var(--seed-accent);\r\n    box-shadow: 0 0 0 3px rgba(56,189,248,.12);\r\n}\r\n/* color accents per resource */\r\n.mp-res-wrap[data-res=\"stone\"] .mp-res-inp:focus { border-color:var(--seed-text-dim); box-shadow: 0 0 0 3px rgba(148,163,184,.15); }\r\n.mp-res-wrap[data-res=\"wood\"]  .mp-res-inp:focus { border-color:#a3e635; box-shadow: 0 0 0 3px rgba(163,230,53,.12); }\r\n.mp-res-wrap[data-res=\"ore\"]   .mp-res-inp:focus { border-color:#fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }\r\n\r\n/* ── \"All resources\" label ─────────────────────────────── */\r\n.mp-all-lbl {\r\n    flex:1;\r\n    font: 500 12px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-dim);\r\n    padding:8px 12px;\r\n    background: rgba(56,189,248,.06);\r\n    border:1px dashed rgba(56,189,248,.25);\r\n    border-radius:8px;\r\n    text-align:center;\r\n}\r\n\r\n/* ── Delete button ─────────────────────────────────────── */\r\n.mp-del {\r\n    width:32px; height:32px; flex-shrink:0; cursor:pointer;\r\n    display:flex; align-items:center; justify-content:center;\r\n    font-size:14px; color:var(--seed-text-mute); border-radius:8px;\r\n    transition:all .15s;\r\n}\r\n.mp-del:hover { color:var(--seed-err); background: rgba(248,113,113,.1); }\r\n\r\n/* ── Add button ────────────────────────────────────────── */\r\n.mp-add-btn {\r\n    display:flex; align-items:center; justify-content:center; gap:8px;\r\n    padding:16px; margin-top:6px; cursor:pointer;\r\n    background: transparent;\r\n    border:1px dashed var(--seed-border-3); border-radius:12px;\r\n    color:var(--seed-text-dim);\r\n    font: 600 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    letter-spacing:.3px;\r\n    transition:all .15s;\r\n}\r\n.mp-add-btn:hover {\r\n    border-color:var(--seed-accent); color: var(--seed-accent-lo);\r\n    background: rgba(56,189,248,.06);\r\n}\r\n\r\n/* ── Footer note ──────────────────────────────────────── */\r\n.mp-footer-note {\r\n    font: 400 11px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;\r\n    color:var(--seed-text-mute);\r\n    text-align:center;\r\n    padding:14px 0 2px;\r\n    flex-shrink:0;\r\n}\n\n/* ── tower.css ───────────────────────────────────────── */\n\r\n#am_fab,#seed_attackspam_toggle,#seed_spy_toggle,\r\n#fksp_fab,#ara_fab,#seed_ap2_fab,#sfa3_fab,#fa3_fab,\r\n#kes-fab,#seed_CommandCenter_toggle,\r\n.tw-hide-fab{\r\n    display:none!important;\r\n}\r\n.tw-container{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    right:0;\r\n    bottom:0;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    padding-top:340px;\r\n    pointer-events:none;\r\n    z-index:50;\r\n}\r\n.tw-win{position:relative;\r\n    width:58px;\r\n    height:62px;\r\n    margin-bottom:4px;\r\n    pointer-events:auto;\r\n    cursor:default;\r\n    flex-shrink:0;\r\n}\r\n.tw-win.tw-on{\r\n    cursor:pointer;\r\n}\r\n.tw-win.tw-on:hover .tw-glow{\r\n    opacity:.7;\r\n}\r\n.tw-win.tw-on:hover .tw-lbl{\r\n    color:#ffe8b0;\r\n}\r\n.tw-win.tw-on:active{\r\n    transform:scale(.95);\r\n}\r\n.tw-svg{\r\n    position:absolute;\r\n    top:0;\r\n    left:0;\r\n    width:100%;\r\n    height:50px;\r\n    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));\r\n}\r\n.tw-glow{\r\n    position:absolute;\r\n    top:6px;\r\n    left:10px;\r\n    right:10px;\r\n    height:38px;\r\n    border-radius:50%;\r\n    background:radial-gradient(ellipse at 50% 60%,rgba(255,190,70,.5),rgba(240,140,30,.18) 50%,transparent 78%);\r\n    opacity:.35;\r\n    pointer-events:none;\r\n    transition:opacity .25s;\r\n    animation:twGlow 2.8s ease-in-out infinite alternate;\r\n}\r\n@keyframes twGlow{\r\n    0%{opacity:.28;}\r\n    50%{opacity:.42;}\r\n    100%{opacity:.32;}\r\n}\r\n.tw-ico{\r\n    position:absolute;\r\n    top:11px;\r\n    left:0;\r\n    right:0;\r\n    text-align:center;\r\n    font-size:16px;\r\n    line-height:1;\r\n    color:#fde8c0;\r\n    text-shadow:0 0 8px rgba(255,200,80,.7),0 0 18px rgba(200,140,40,.3);\r\n    pointer-events:none;\r\n    z-index:2;\r\n}\r\n.tw-sill{\r\n    position:absolute;\r\n    top:48px;\r\n    left:2px;\r\n    right:2px;\r\n    height:5px;\r\n    background:linear-gradient(180deg,#908070,#68604e,#504838);\r\n    border-top:1px solid rgba(180,160,140,.35);\r\n    box-shadow:0 2px 3px rgba(0,0,0,.5);\r\n}\r\n.tw-lbl{\r\n    position:absolute;\r\n    top:54px;\r\n    left:-6px;\r\n    right:-6px;\r\n    text-align:center;\r\n    font:bold 10px/1 Georgia,serif;\r\n    color:#d4a840;\r\n    text-shadow:0 1px 3px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.6);\r\n    white-space:nowrap;\r\n    pointer-events:none;\r\n    transition:color .2s;\r\n}\r\n.tw-badge{\r\n    margin-top:auto;\r\n    margin-bottom:12px;\r\n    width:42px;\r\n    height:28px;\r\n    background:rgba(18,10,4,.92);\r\n    border:1.5px solid #7a5a18;\r\n    border-radius:5px;\r\n    display:flex;\r\n    flex-direction:column;\r\n    align-items:center;\r\n    justify-content:center;\r\n    cursor:pointer;\r\n    pointer-events:auto;\r\n    transition:border-color .3s,box-shadow .3s;\r\n    flex-shrink:0;\r\n    box-shadow:0 2px 8px rgba(0,0,0,.6);\r\n}\r\n.tw-badge:hover{\r\n    border-color:#d4a840;\r\n    box-shadow:0 2px 14px rgba(200,160,64,.35);\r\n}\r\n.tw-badge-i{\r\n    font-size:12px;\r\n    line-height:1;\r\n}\r\n.tw-badge-t{\r\n    font:bold 5.5px/1 Georgia,serif;\r\n    color:#c8a040;\r\n    letter-spacing:.4px;\r\n    margin-top:1px;\r\n} \n\n/* ── adapters/silent-spy.css ──────────────────────────────── */\n/* src/ui/styles/adapters/silent-spy.css */\r\n#seed_spy_toggle {\r\n    position: fixed;\r\n    bottom: 80px;\r\n    right: 20px;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    padding: 10px;\r\n    border-radius: 50%;\r\n    width: 25px;\r\n    height: 25px;\r\n    text-align: center;\r\n    line-height: 25px;\r\n    font-size: 18px;\r\n    cursor: pointer;\r\n    z-index: 999998;\r\n    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);\r\n    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\r\n    user-select: none;\r\n    border: 2px solid rgba(147, 197, 253, 0.3);\r\n}\r\n\r\n#seed_spy_toggle:hover {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info-lo) 100%);\r\n    transform: scale(1.15) rotate(360deg);\r\n    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.6), 0 0 30px rgba(59, 130, 246, 0.5);\r\n}\r\n\r\n#seed_spy_toolbox {\r\n    position: fixed;\r\n    top: 100px;\r\n    right: 100px;\r\n    background: linear-gradient(135deg, var(--seed-bg) 0%, var(--seed-bg-2) 100%);\r\n    border: 2px solid var(--seed-info);\r\n    border-radius: 16px;\r\n    padding: 0;\r\n    z-index: 999999;\r\n    width: 450px;\r\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.2);\r\n    font-family: var(--seed-font);\r\n    overflow: hidden;\r\n    backdrop-filter: blur(10px);\r\n}\r\n\r\n#seed_spy_toolbox .spy_header {\r\n    cursor: move;\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, var(--seed-info) 100%);\r\n    padding: 16px;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-bottom: 2px solid rgba(59, 130, 246, 0.3);\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_toolbox .spy_header::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: -50%;\r\n    left: -50%;\r\n    width: 200%;\r\n    height: 200%;\r\n    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);\r\n    animation: spy_glow 3s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_glow {\r\n\r\n    0%,\r\n    100% {\r\n        transform: translate(0, 0);\r\n        opacity: 0.3;\r\n    }\r\n\r\n    50% {\r\n        transform: translate(10%, 10%);\r\n        opacity: 0.6;\r\n    }\r\n}\r\n\r\n#seed_spy_toolbox .spy_title {\r\n    font-weight: 900;\r\n    font-size: 18px;\r\n    color: #e0f2fe;\r\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);\r\n    letter-spacing: 1px;\r\n    z-index: 1;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_close {\r\n    cursor: pointer;\r\n    font-size: 24px;\r\n    color: #e0f2fe;\r\n    z-index: 1;\r\n    transition: all 0.2s;\r\n    width: 30px;\r\n    height: 30px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    border-radius: 50%;\r\n    background: rgba(255, 255, 255, 0.1);\r\n}\r\n\r\n#seed_spy_toolbox .spy_close:hover {\r\n    background: rgba(239, 68, 68, 0.3);\r\n    transform: rotate(90deg);\r\n}\r\n\r\n#seed_spy_toolbox .spy_content {\r\n    padding: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_hint {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 16px;\r\n    padding: 12px;\r\n    background: rgba(59, 130, 246, 0.1);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: 4px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section {\r\n    margin-bottom: 20px;\r\n}\r\n\r\n#seed_spy_toolbox .spy_section_title {\r\n    font-weight: 700;\r\n    color: #93c5fd;\r\n    margin-bottom: 10px;\r\n    font-size: 14px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"] {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    color: #e0f2fe;\r\n    font-size: 14px;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox input[type=\"number\"]:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border: 1px solid var(--seed-info);\r\n    border-radius: 8px;\r\n    padding: 12px;\r\n    color: #e0f2fe;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 13px;\r\n    resize: vertical;\r\n    transition: all 0.2s;\r\n}\r\n\r\n#seed_spy_toolbox textarea:focus {\r\n    border-color: var(--seed-info-lo);\r\n    outline: none;\r\n    background: rgba(30, 58, 138, 0.3);\r\n    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);\r\n}\r\n\r\n#seed_spy_toolbox textarea::placeholder {\r\n    color: #64748b;\r\n}\r\n\r\n#seed_spy_toolbox button {\r\n    border-radius: 8px;\r\n    font-weight: 700;\r\n    transition: all 0.2s;\r\n    cursor: pointer;\r\n    border: 1px solid;\r\n    padding: 12px 16px;\r\n    font-size: 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.5px;\r\n}\r\n\r\n#seed_spy_toolbox button:hover:not(:disabled) {\r\n    transform: translateY(-2px);\r\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n#seed_spy_toolbox button:disabled {\r\n    opacity: 0.5;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.spy_progress_container {\r\n    background: rgba(30, 58, 138, 0.2);\r\n    border-radius: 12px;\r\n    padding: 16px;\r\n    margin-bottom: 20px;\r\n    border: 1px solid rgba(59, 130, 246, 0.3);\r\n}\r\n\r\n.spy_progress_text {\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n    text-align: center;\r\n    font-weight: 600;\r\n}\r\n\r\n.spy_progress_bar_outer {\r\n    background: rgba(15, 23, 42, 0.5);\r\n    border-radius: 999px;\r\n    height: 8px;\r\n    overflow: hidden;\r\n    position: relative;\r\n}\r\n\r\n#seed_spy_progress_bar {\r\n    width: 0%;\r\n    height: 100%;\r\n    background: linear-gradient(90deg, var(--seed-info) 0%, var(--seed-info-lo) 100%);\r\n    transition: width 0.3s ease;\r\n    position: relative;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_spy_progress_bar::after {\r\n    content: '';\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);\r\n    animation: spy_shimmer 1.5s infinite;\r\n}\r\n\r\n@keyframes spy_shimmer {\r\n    0% {\r\n        transform: translateX(-100%);\r\n    }\r\n\r\n    100% {\r\n        transform: translateX(100%);\r\n    }\r\n}\r\n\r\n#seed_spy_status {\r\n    margin-bottom: 16px;\r\n    text-align: center;\r\n    font-style: italic;\r\n    min-height: 20px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n}\r\n\r\n.spy_button_container {\r\n    display: flex;\r\n    gap: 10px;\r\n}\r\n\r\n#seed_spy_start_btn {\r\n    background: linear-gradient(135deg, #1e40af 0%, var(--seed-info) 100%);\r\n    color: #e0f2fe;\r\n    border-color: var(--seed-info-lo);\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_start_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, var(--seed-info-deep) 0%, #2563eb 100%);\r\n}\r\n\r\n#seed_spy_pause_btn {\r\n    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);\r\n    color: #78350f;\r\n    border-color: #fcd34d;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_pause_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);\r\n}\r\n\r\n#seed_spy_stop_btn {\r\n    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);\r\n    color: #fef2f2;\r\n    border-color: #f87171;\r\n    flex: 1;\r\n}\r\n\r\n#seed_spy_stop_btn:hover:not(:disabled) {\r\n    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\r\n}\r\n\r\n.spy_emoji {\r\n    font-size: 20px;\r\n    animation: spy_pulse 2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes spy_pulse {\r\n\r\n    0%,\r\n    100% {\r\n        transform: scale(1);\r\n    }\r\n\r\n    50% {\r\n        transform: scale(1.1);\r\n    }\r\n}\r\n\r\n.spy_filter_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 8px;\r\n}\r\n\r\n.spy_filter_row input {\r\n    width: 80px;\r\n}\r\n\r\n#seed_spy_filter_label {\r\n    font-size: 12px;\r\n    opacity: 0.85;\r\n    white-space: nowrap;\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow {\r\n    box-shadow: 0 0 20px #22c55e, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n#seed_spy_toolbox.capture-glow-red {\r\n    box-shadow: 0 0 18px #ff4444, 0 20px 60px rgba(0, 0, 0, 0.6);\r\n}\r\n\r\n.spy_burst_row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\r\n    font-size: 13px;\r\n    color: #93c5fd;\r\n    margin-bottom: 12px;\r\n}\r\n\r\n.spy_burst_row input[type=\"number\"] {\r\n    width: 70px;\r\n}\r\n\r\n.spy_burst_row input[type=\"checkbox\"] {\r\n    width: auto;\r\n    margin: 0;\r\n}\n\n/* ── adapters/attack-planner.css ──────────────────────────── */\n/* src/ui/styles/adapters/attack-planner.css */\r\n\r\n#seed_ap2_panel.seed-ap-visible {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n#seed_ap2_panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    min-width: 320px;\r\n    min-height: 220px;\r\n    width: 430px;\r\n    height: 520px;\r\n    resize: both;\r\n    overflow: hidden;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n#seed_ap2_panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.ap2-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: var(--seed-text-mute);\r\n    padding: 0 var(--seed-s-xs);\r\n    line-height: 1;\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-close:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-tabs {\r\n    display: flex;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    flex-shrink: 0;\r\n    background: var(--seed-bg-2);\r\n    padding: 0 var(--seed-s-sm);\r\n    gap: 2px;\r\n}\r\n\r\n.ap2-tab {\r\n    flex: 1;\r\n    padding: 9px 0;\r\n    text-align: center;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n    color: var(--seed-text-dim);\r\n    border-bottom: 2px solid transparent;\r\n    transition: all var(--seed-t-fast);\r\n    user-select: none;\r\n}\r\n\r\n.ap2-tab:hover {\r\n    color: var(--seed-text);\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n.ap2-tab.active {\r\n    color: var(--seed-accent-lo);\r\n    border-bottom-color: var(--seed-accent);\r\n    background: var(--seed-accent-bg);\r\n}\r\n\r\n.ap2-body {\r\n    display: flex;\r\n    flex-direction: column;\r\n    height: calc(100% - 68px);\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-pane {\r\n    display: none;\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ap2-pane.active {\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar {\r\n    width: 6px;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-track {\r\n    background: transparent;\r\n}\r\n\r\n.ap2-pane::-webkit-scrollbar-thumb {\r\n    background: var(--seed-border-3);\r\n    border-radius: 3px;\r\n}\r\n\r\n.ap2-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n    flex-shrink: 0;\r\n}\r\n\r\n.ap2-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-input,\r\n.ap2-select,\r\n.ap2-ta {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 6px 9px;\r\n    font-size: var(--seed-fs-md);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-input:focus,\r\n.ap2-select:focus,\r\n.ap2-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-ta {\r\n    width: 100%;\r\n    min-height: 120px;\r\n    resize: vertical;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n}\r\n\r\n.ap2-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 7px 12px;\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ap2-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ap2-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.ap2-btn.primary {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent-brd);\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.ap2-btn.primary:hover {\r\n    background: var(--seed-accent-bg-2);\r\n    border-color: var(--seed-accent);\r\n    color: #ffffff;\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.ap2-btn.danger {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-btn.danger:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ap2-units {\r\n    display: grid;\r\n    grid-template-columns: repeat(6, 1fr);\r\n    gap: var(--seed-s-xs);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.ap2-unit-cell {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    gap: 2px;\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-unit-cell .ap2-ulbl {\r\n    font-family: var(--seed-font);\r\n    font-size: 9px;\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.02em;\r\n    text-align: center;\r\n    line-height: 1.1;\r\n}\r\n\r\n.ap2-unit-cell .ap2-input {\r\n    width: 100%;\r\n    text-align: center;\r\n    padding: 3px;\r\n    font-size: var(--seed-fs-base);\r\n    min-width: 0;\r\n}\r\n\r\n.ap2-arrival {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ap2-arrival .ap2-input {\r\n    width: 36px;\r\n    text-align: center;\r\n    padding: 4px;\r\n}\r\n\r\n.ap2-arrival .ap2-input.yr {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-arrival span {\r\n    color: var(--seed-text-mute);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ap2-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.ap2-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.ap2-slider-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-slider-row .ap2-lbl {\r\n    min-width: 68px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-slider-row input[type=range] {\r\n    flex: 1;\r\n    cursor: pointer;\r\n    accent-color: var(--seed-accent);\r\n    height: 16px;\r\n}\r\n\r\n.ap2-slider-val {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-family: var(--seed-font-mono);\r\n    min-width: 48px;\r\n    text-align: right;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n#seed_ap2_log {\r\n    flex: 1;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-sm);\r\n    line-height: 1.4;\r\n    min-height: 0;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n#seed_ap2_log .log-line {\r\n    padding: 3px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    color: var(--seed-log-text);\r\n}\r\n\r\n#seed_ap2_log .log-ts {\r\n    opacity: 0.4;\r\n    font-size: 10px;\r\n    margin-right: 5px;\r\n    color: var(--seed-log-ts-2);\r\n}\r\n\r\n#seed_ap2_log .log-err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-hl-row {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n}\r\n\r\n.ap2-swatch {\r\n    width: 20px;\r\n    height: 20px;\r\n    border-radius: var(--seed-r-xs);\r\n    cursor: pointer;\r\n    flex-shrink: 0;\r\n    border: 2px solid var(--seed-border-3);\r\n    transition: border-color var(--seed-t-fast);\r\n}\r\n\r\n.ap2-swatch:hover,\r\n.ap2-swatch.sel {\r\n    border-color: var(--seed-text);\r\n}\r\n\r\n.ap2-hl-del {\r\n    cursor: pointer;\r\n    color: var(--seed-err);\r\n    font-size: 14px;\r\n    font-weight: var(--seed-fw-bold);\r\n    padding: 0 3px;\r\n}\r\n\r\n.ap2-hl-del:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ap2-palette {\r\n    display: flex;\r\n    gap: 3px;\r\n    flex-wrap: wrap;\r\n    margin: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-multibox {\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    max-height: 200px;\r\n    overflow: auto;\r\n    display: none;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-multibox label {\r\n    display: flex;\r\n    gap: var(--seed-s-xs);\r\n    align-items: center;\r\n    font-size: var(--seed-fs-base);\r\n    padding: 3px 0;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ap2-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.ap2-status.ok {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ap2-empty {\r\n    color: var(--seed-text-mute);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-base);\r\n    padding: var(--seed-s-xs) 0;\r\n}\r\n\r\n.ap2-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-xs);\r\n    font-style: italic;\r\n}\r\n\r\n.ap2-autoref {\r\n    padding: 7px 12px;\r\n    text-align: center;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-dim);\r\n    transition: all var(--seed-t-fast);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-autoref.on {\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    background: var(--seed-ok-bg);\r\n}\r\n\r\n.ap2-cleaner-info {\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text-2);\r\n    line-height: 1.5;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-cleaner-count {\r\n    font-size: var(--seed-fs-xl);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-accent-lo);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n/* Layout helpers */\r\n.ap2-count {\r\n    font-size: var(--seed-fs-xs);\r\n    opacity: 0.6;\r\n}\r\n\r\n.ap2-lbl.is-tiny {\r\n    min-width: 10px;\r\n}\r\n\r\n.ap2-input.is-coord {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-num-sm {\r\n    width: 50px;\r\n}\r\n\r\n.ap2-input.is-hl-new {\r\n    width: 70px;\r\n}\r\n\r\n.ap2-input.is-hl-row {\r\n    width: 60px;\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-tiny {\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n.ap2-btn.is-right {\r\n    margin-left: auto;\r\n}\r\n\r\n.ap2-btn.is-full-lg {\r\n    width: 100%;\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.ap2-select.is-full {\r\n    width: 100%;\r\n    margin-bottom: 3px;\r\n}\r\n\r\n.ap2-select.is-md {\r\n    min-width: 80px;\r\n}\r\n\r\n.ap2-row.is-top {\r\n    align-items: flex-start;\r\n}\r\n\r\n.ap2-row.is-actions {\r\n    gap: 4px;\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-tight {\r\n    margin-bottom: 6px;\r\n}\r\n\r\n.ap2-row.is-mt-sm {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-row.is-mt-xs {\r\n    margin-top: 3px;\r\n}\r\n\r\n.ap2-radio-label {\r\n    font-size: var(--seed-fs-xs);\r\n    cursor: pointer;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.ap2-kata-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    border-left: 1px solid var(--seed-border-2);\r\n    padding-left: 6px;\r\n    margin-left: 2px;\r\n}\r\n\r\n.ap2-kata-label {\r\n    cursor: pointer;\r\n    display: flex;\r\n    align-items: center;\r\n}\r\n\r\n.ap2-kata-check {\r\n    margin: 0 4px 0 0;\r\n}\r\n\r\n.ap2-select.is-disabled {\r\n    opacity: 0.4;\r\n    pointer-events: none;\r\n}\r\n\r\n.ap2-progtxt {\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.ap2-log-wrap {\r\n    margin-top: 4px;\r\n}\r\n\r\n.ap2-status.is-mt-md {\r\n    margin-top: 8px;\r\n}\n\n/* ── adapters/battle-mode.css ─────────────────────────────── */\n/* src/ui/styles/adapters/battle-mode.css */\r\n\r\n#seed-bm-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    display: none;\r\n    width: 380px;\r\n    min-height: 180px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    right: 60px;\r\n    top: 100px;\r\n}\r\n\r\n#seed-bm-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bm-row.is-actions {\r\n    gap: var(--seed-s-sm);\r\n}\r\n\r\n.bm-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-danger-deep), var(--seed-danger));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n}\r\n\r\n.bm-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    color: var(--seed-text);\r\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.bm-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    padding: 0 var(--seed-s-xs);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.bm-close:hover {\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.bm-row {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.bm-lbl {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    min-width: 56px;\r\n}\r\n\r\n.bm-input {\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    padding: 7px 10px;\r\n    font-size: var(--seed-fs-md);\r\n    flex: 1;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-input:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.bm-btn {\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    padding: 8px 14px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.03em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.bm-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.bm-btn:disabled {\r\n    opacity: 0.4;\r\n    cursor: not-allowed;\r\n}\r\n\r\n.bm-btn.danger {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-btn.danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n}\r\n\r\n.bm-btn.armed {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-btn.armed:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.bm-toggle-wrap {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    border-radius: var(--seed-r-sm);\r\n    border: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.bm-toggle-wrap.on {\r\n    background: var(--seed-danger-bg);\r\n    border-color: var(--seed-danger-brd);\r\n}\r\n\r\n.bm-toggle-wrap.off {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n}\r\n\r\n.bm-toggle-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    flex: 1;\r\n}\r\n\r\n.bm-toggle-label.on {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.bm-toggle-label.off {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.bm-progress {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    margin: var(--seed-s-sm) 0;\r\n    overflow: hidden;\r\n}\r\n\r\n.bm-progress-bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-danger-deep), var(--seed-danger-lo));\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.bm-status {\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    margin-top: var(--seed-s-xs);\r\n    min-height: 16px;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.bm-status.err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n.bm-log {\r\n    max-height: 100px;\r\n    overflow-y: auto;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-xs);\r\n    margin-top: var(--seed-s-sm);\r\n    color: var(--seed-log-text);\r\n    line-height: 1.4;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n}\r\n\r\n.bm-log-line {\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n}\r\n\r\n.bm-hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-top: var(--seed-s-sm);\r\n    font-style: italic;\r\n    line-height: 1.4;\r\n}\n\n/* ── adapters/auto-rename-attacks.css ─────────────────────── */\n/* src/ui/styles/adapters/auto-rename-attacks.css */\r\n\r\n#ara_panel {\r\n    position: fixed;\r\n    left: 58px;\r\n    top: 165px;\r\n    z-index: var(--seed-z-panel);\r\n    width: 380px;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    display: none;\r\n}\r\n\r\n.ara-bar {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-radius: var(--seed-r-lg) var(--seed-r-lg) 0 0;\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    user-select: none;\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ara-x {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    line-height: 1;\r\n    padding: 0 4px;\r\n    color: var(--seed-text-mute);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.ara-x:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-body {\r\n    padding: var(--seed-s-md);\r\n}\r\n\r\n.ara-info {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-info-bg);\r\n    border-left: 3px solid var(--seed-info);\r\n    border-radius: var(--seed-r-sm);\r\n    line-height: 1.5;\r\n}\r\n\r\n.ara-msg {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    margin-bottom: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm);\r\n    background: var(--seed-log-bg-2);\r\n    border-radius: var(--seed-r-sm);\r\n    min-height: 16px;\r\n    line-height: 1.4;\r\n    word-break: break-word;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-btns {\r\n    display: flex;\r\n    gap: 6px;\r\n    margin-bottom: var(--seed-s-sm);\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.ara-b {\r\n    padding: 7px 12px;\r\n    border-radius: var(--seed-r-sm);\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    user-select: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ara-bg {\r\n    background: var(--seed-ok-bg);\r\n    border: 1px solid var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n.ara-bg:hover {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n.ara-by {\r\n    background: var(--seed-warn-bg);\r\n    border: 1px solid var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n.ara-by:hover {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\r\n\r\n.ara-br {\r\n    background: var(--seed-info-bg);\r\n    border: 1px solid var(--seed-info-brd);\r\n    color: var(--seed-info-lo);\r\n}\r\n\r\n.ara-br:hover {\r\n    background: var(--seed-info-bg-2);\r\n    border-color: var(--seed-info);\r\n    color: #ffffff;\r\n}\r\n\r\n.ara-bw {\r\n    background: var(--seed-err-bg);\r\n    border: 1px solid var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ara-bw:hover {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n.ara-log-label {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-mute);\r\n    margin-bottom: var(--seed-s-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.ara-log {\r\n    max-height: 160px;\r\n    overflow-y: auto;\r\n    background: var(--seed-log-bg);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: var(--seed-s-sm);\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.ara-lrow {\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-log-text);\r\n    padding: 2px 0;\r\n    border-bottom: 1px solid var(--seed-log-bg-2);\r\n    line-height: 1.4;\r\n}\r\n\r\n.ara-lrow:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.ara-lts {\r\n    color: var(--seed-log-ts-2);\r\n    margin-right: 5px;\r\n}\r\n\r\n.ara-empty-log {\r\n    color: var(--seed-text-mute);\r\n    text-align: left;\r\n    font-style: italic;\r\n}\n\n/* ── adapters/full-army-calc.css ──────────────────────────── */\n/* src/ui/styles/adapters/full-army-calc.css */\r\n\r\n#army-calculator-wrapper {\r\n    position: fixed;\r\n    top: 15px;\r\n    right: 25px;\r\n    z-index: 10000;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: flex-end;\r\n    pointer-events: none;\r\n}\r\n\r\n#army-points-calculator {\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-surface);\r\n    box-shadow: var(--seed-shadow-lg);\r\n    width: 260px;\r\n    border-radius: var(--seed-r-lg);\r\n    user-select: none;\r\n    pointer-events: auto;\r\n    display: flex;\r\n    flex-direction: column;\r\n    overflow: hidden;\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n.ka-header-bar {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    padding: var(--seed-s-sm);\r\n    cursor: move;\r\n}\r\n\r\n.ka-header-bar:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.ka-title {\r\n    font-weight: var(--seed-fw-bold);\r\n    color: var(--seed-text);\r\n    letter-spacing: 0.06em;\r\n    flex: 1;\r\n    text-align: center;\r\n    pointer-events: none;\r\n    font-size: var(--seed-fs-sm);\r\n    text-transform: uppercase;\r\n}\r\n\r\n.ka-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 3px 10px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.ka-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.ka-btn-reset:hover {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n.ka-btn-close:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-section {\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.acc-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n.acc-header {\r\n    background: var(--seed-bg-2);\r\n    padding: 8px 12px;\r\n    cursor: pointer;\r\n    color: var(--seed-text-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    font-size: var(--seed-fs-sm);\r\n    display: flex;\r\n    align-items: center;\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n.acc-header:hover {\r\n    background: var(--seed-bg-hover);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.acc-icon {\r\n    display: inline-block;\r\n    width: 15px;\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n.acc-body {\r\n    background: var(--seed-bg);\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n#army-points-calculator table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#army-points-calculator th {\r\n    background: var(--seed-bg-2);\r\n    color: var(--seed-accent-lo);\r\n    padding: 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-xs);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.04em;\r\n}\r\n\r\n#army-points-calculator td {\r\n    padding: 3px 4px;\r\n    border: 1px solid var(--seed-border-2);\r\n    color: var(--seed-text-2);\r\n    text-align: center;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"] {\r\n    padding: 3px 4px;\r\n    text-align: right;\r\n    border: 1px solid var(--seed-border-3);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    border-radius: var(--seed-r-xs);\r\n    box-sizing: border-box;\r\n    width: 65px;\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#army-points-calculator input[type=\"number\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 2px var(--seed-accent-glow);\r\n}\r\n\r\n.unit-icon-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 2px;\r\n    width: 24px;\r\n    background: var(--seed-bg-2);\r\n    border: none;\r\n    margin: 0 auto;\r\n}\r\n\r\n.unit-icon-cell img {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n.total-row td {\r\n    font-weight: var(--seed-fw-bold);\r\n    background: var(--seed-bg-3);\r\n    color: var(--seed-accent-lo);\r\n    border-top: 2px solid var(--seed-accent-brd);\r\n}\r\n\r\n.custom-legend-box {\r\n    padding: var(--seed-s-sm);\r\n    border-top: 1px solid var(--seed-border-2);\r\n    background: var(--seed-bg-2);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\r\n\r\n.legend-item {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n    margin-bottom: 3px;\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n#dyn-copy-btn {\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    padding: 2px 8px;\r\n    cursor: pointer;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    border-radius: var(--seed-r-sm);\r\n    margin-right: 5px;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#dyn-copy-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n/* Layout helpers */\r\n#army-points-calculator th.col-icon {\r\n    width: 25px;\r\n}\r\n\r\n#army-points-calculator td.cell-left {\r\n    text-align: left;\r\n}\r\n\r\n#army-points-calculator td.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n#army-points-calculator td.cell-right {\r\n    text-align: right;\r\n}\r\n\r\n#army-points-calculator th.cell-center {\r\n    text-align: center;\r\n}\r\n\r\n.dyn-controls-row {\r\n    display: flex;\r\n    align-items: center;\r\n    margin-bottom: var(--seed-s-xs);\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.dyn-wall-icon {\r\n    width: 16px;\r\n    height: 16px;\r\n}\r\n\r\n#dyn-wall-level {\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    padding: 3px;\r\n    flex: 1;\r\n    border-radius: var(--seed-r-xs);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    outline: none;\r\n}\r\n\r\n.dyn-monument-label {\r\n    color: var(--seed-text-2);\r\n    font-size: var(--seed-fs-xs);\r\n}\r\n\r\n#dyn-monument-toggle {\r\n    vertical-align: middle;\r\n    width: auto;\r\n}\r\n\r\n.dyn-bonus-display {\r\n    text-align: center;\r\n    color: var(--seed-accent-lo);\r\n    font-size: var(--seed-fs-xs);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    padding: 4px;\r\n    margin-bottom: var(--seed-s-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n}\n\n/* ── adapters/attack-spam.css ─────────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   adapters/attack-spam.css — attackSpam toolbox\r\n   All rules scoped to #seed_attackSpam_toolbox.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n#seed_attackSpam_toolbox {\r\n    position: fixed;\r\n    top: 120px;\r\n    right: 120px;\r\n    width: 340px;\r\n    z-index: var(--seed-z-panel);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    background: var(--seed-surface);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    display: none;\r\n    overflow: hidden;\r\n}\r\n\r\n#seed_attackSpam_toolbox.seed-cc-visible {\r\n    display: block;\r\n}\r\n\r\n/* ─── Header (drag handle) ─────────────────────────────── */\r\n#seed_attackSpam_toolbox .hdr {\r\n    cursor: move;\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    user-select: none;\r\n}\r\n\r\n#seed_attackSpam_toolbox .hdr .title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n}\r\n\r\n#seed_attackSpam_toolbox .close {\r\n    cursor: pointer;\r\n    font-size: 18px;\r\n    color: var(--seed-text-mute);\r\n    padding: 0 var(--seed-s-xs);\r\n    line-height: 1;\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n#seed_attackSpam_toolbox .close:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n/* ─── Content area ─────────────────────────────────────── */\r\n#seed_attackSpam_toolbox .content {\r\n    padding: var(--seed-s-sm) var(--seed-s-md) var(--seed-s-md);\r\n}\r\n\r\n#seed_attackSpam_toolbox .hint {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n#seed_attackSpam_toolbox .section-label {\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    margin-bottom: var(--seed-s-xs);\r\n}\r\n\r\n/* ─── Inputs ───────────────────────────────────────────── */\r\n#seed_attackSpam_toolbox textarea {\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    min-height: 90px;\r\n    resize: vertical;\r\n    padding: var(--seed-s-sm);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed_attackSpam_toolbox textarea:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n#seed_attackSpam_toolbox input[type=\"number\"] {\r\n    width: 60px;\r\n    padding: var(--seed-s-xs) var(--seed-s-sm);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed_attackSpam_toolbox input[type=\"number\"]:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n#seed_attackSpam_toolbox input[type=\"checkbox\"] {\r\n    accent-color: var(--seed-accent);\r\n    width: 14px;\r\n    height: 14px;\r\n    margin: 0;\r\n}\r\n\r\n/* ─── Inline rows ──────────────────────────────────────── */\r\n#seed_attackSpam_toolbox .inline {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    margin-bottom: var(--seed-s-sm);\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n#seed_attackSpam_toolbox .inline>span {\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n#seed_attackSpam_toolbox .inline label {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 6px;\r\n    cursor: pointer;\r\n}\r\n\r\n/* ─── Troop grid ───────────────────────────────────────── */\r\n#seed_attackSpam_toolbox .units {\r\n    display: grid;\r\n    grid-template-columns: 1fr 64px;\r\n    gap: 6px 8px;\r\n    margin-top: var(--seed-s-sm);\r\n    align-items: center;\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-2);\r\n}\r\n\r\n#seed_attackSpam_toolbox .units input {\r\n    width: 64px;\r\n}\r\n\r\n/* ─── Buttons ──────────────────────────────────────────── */\r\n#seed_attackSpam_toolbox .btnrow {\r\n    display: flex;\r\n    gap: var(--seed-s-sm);\r\n    margin-top: var(--seed-s-sm);\r\n}\r\n\r\n#seed_attackSpam_toolbox button {\r\n    flex: 1;\r\n    cursor: pointer;\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    padding: var(--seed-s-sm) 10px;\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.03em;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed_attackSpam_toolbox button:hover:not(:disabled) {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n#seed_attackSpam_toolbox button:active:not(:disabled) {\r\n    transform: translateY(1px);\r\n}\r\n\r\n#seed_attackSpam_toolbox button:disabled {\r\n    opacity: 0.45;\r\n    cursor: not-allowed;\r\n}\r\n\r\n/* Specific button variants (match by ID if you want precise styling) */\r\n#seed_attackSpam_attack_btn:not(:disabled) {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n#seed_attackSpam_attack_btn:hover:not(:disabled) {\r\n    background: var(--seed-ok-bg-2);\r\n    border-color: var(--seed-ok);\r\n    color: var(--seed-ok-lo);\r\n}\r\n\r\n#seed_attackSpam_stop_btn:not(:disabled) {\r\n    background: var(--seed-err-bg);\r\n    border-color: var(--seed-err-brd);\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n#seed_attackSpam_stop_btn:hover:not(:disabled) {\r\n    background: var(--seed-err-bg-2);\r\n    border-color: var(--seed-err);\r\n    color: #fef2f2;\r\n}\r\n\r\n/* ─── Status + progress ────────────────────────────────── */\r\n#seed_attackSpam_status {\r\n    margin-top: var(--seed-s-sm);\r\n    min-height: 16px;\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-medium);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n#seed_attackSpam_status.is-err {\r\n    color: var(--seed-err);\r\n}\r\n\r\n#seed_attackSpam_status.is-ok {\r\n    color: var(--seed-ok);\r\n}\r\n\r\n#seed_attackSpam_toolbox .barOuter {\r\n    height: 6px;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    overflow: hidden;\r\n    margin-top: var(--seed-s-sm);\r\n}\r\n\r\n#seed_attackSpam_progress_bar {\r\n    height: 100%;\r\n    width: 0%;\r\n    background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));\r\n    transition: width 0.3s ease;\r\n}\n\n/* ── adapters/copy-coordinates.css ────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   adapters/copy-coordinates.css — coordinate copy icon\r\n   Injected inline next to coordinates on game pages.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n.seed-cc {\r\n    display: inline-block;\r\n    margin-left: 3px;\r\n    vertical-align: -1px;\r\n    line-height: 0;\r\n    cursor: pointer;\r\n    opacity: 0.5;\r\n    color: #7a5018;\r\n    transition: opacity var(--seed-t-fast), color var(--seed-t-fast);\r\n}\r\n\r\n.seed-cc:hover {\r\n    opacity: 1;\r\n    color: #5a3810;\r\n}\r\n\r\n.seed-cc.ok {\r\n    opacity: 1;\r\n    color: #2e7d32;\r\n}\r\n\r\n.seed-cc svg {\r\n    display: block;\r\n}\n\n/* ── adapters/local-aliases.css ───────────────────────────── */\n/* ═══════════════════════════════════════════════════════════════\r\n   adapters/local-aliases.css\r\n   Styles for the Local Aliases panel, drag handles, and sort bar.\r\n   ═══════════════════════════════════════════════════════════════ */\r\n\r\n/* ─── Settings panel (modern dark) ──────────────────────────── */\r\n#seed-alias-panel {\r\n    position: fixed;\r\n    z-index: var(--seed-z-panel);\r\n    width: 420px;\r\n    max-height: 70vh;\r\n    right: 60px;\r\n    top: 100px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    background: var(--seed-surface);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-lg);\r\n    box-shadow: var(--seed-shadow-xl);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: var(--seed-text-2);\r\n    overflow: hidden;\r\n}\r\n\r\n#seed-alias-panel * {\r\n    box-sizing: border-box;\r\n}\r\n\r\n#seed-alias-panel .sa-hdr {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s);\r\n    padding: var(--seed-s) var(--seed-s-md);\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border-bottom: 1px solid var(--seed-border-2);\r\n    cursor: move;\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n#seed-alias-panel .sa-title {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n}\r\n\r\n#seed-alias-panel .sa-close {\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n    color: var(--seed-text-mute);\r\n    padding: 0 var(--seed-s-xs);\r\n    line-height: 1;\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n#seed-alias-panel .sa-close:hover {\r\n    color: var(--seed-err-lo);\r\n}\r\n\r\n#seed-alias-panel .sa-body {\r\n    padding: var(--seed-s-sm);\r\n    overflow-y: auto;\r\n    flex: 1;\r\n    min-height: 0;\r\n}\r\n\r\n#seed-alias-panel .sa-filter {\r\n    width: 100%;\r\n    padding: var(--seed-s-sm) 10px;\r\n    margin-bottom: var(--seed-s-sm);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed-alias-panel .sa-filter:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n#seed-alias-panel .sa-filter::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n#seed-alias-panel .sa-row {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: var(--seed-s-sm) var(--seed-s-xs);\r\n    border-radius: var(--seed-r-sm);\r\n    transition: background var(--seed-t-fast);\r\n}\r\n\r\n#seed-alias-panel .sa-row:hover {\r\n    background: var(--seed-bg-hover);\r\n}\r\n\r\n#seed-alias-panel .sa-real {\r\n    flex: 1;\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-dim);\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n#seed-alias-panel .sa-input {\r\n    flex: 1.4;\r\n    padding: 5px 8px;\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    outline: none;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed-alias-panel .sa-input:focus {\r\n    border-color: var(--seed-accent);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n#seed-alias-panel .sa-input::placeholder {\r\n    color: var(--seed-text-faint);\r\n}\r\n\r\n#seed-alias-panel .sa-save-btn {\r\n    cursor: pointer;\r\n    padding: 5px 10px;\r\n    border: 1px solid var(--seed-border-4);\r\n    background: var(--seed-bg-button);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-2);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.03em;\r\n    transition: all var(--seed-t-fast);\r\n    user-select: none;\r\n    flex-shrink: 0;\r\n}\r\n\r\n#seed-alias-panel .sa-save-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n#seed-alias-panel .sa-save-btn.is-saved {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n}\r\n\r\n#seed-alias-panel .sa-empty {\r\n    padding: 40px 20px;\r\n    text-align: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    color: var(--seed-text-mute);\r\n}\r\n\r\n/* ─── Drag handle (blends into game table) ──────────────────── */\r\n.sa-drag-handle {\r\n    cursor: grab;\r\n    font-size: 16px;\r\n    margin-right: 6px;\r\n    user-select: none;\r\n    color: #8a5a20;\r\n    display: inline-block;\r\n    vertical-align: middle;\r\n    transition: color 0.2s;\r\n}\r\n\r\n.sa-drag-handle:hover {\r\n    color: #5a3810;\r\n}\r\n\r\n.sa-drag-handle:active {\r\n    cursor: grabbing;\r\n}\r\n\r\n.sa-dragging {\r\n    opacity: 0.35;\r\n    outline: 2px dashed #b8860b;\r\n}\r\n\r\n.sa-drag-over {\r\n    background: rgba(46, 125, 50, 0.15) !important;\r\n    outline: 2px solid #2e7d32;\r\n}\r\n\r\n/* ─── Sort bar (modern dark, thin strip above table) ────────── */\r\n.sa-sort-bar {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    margin-bottom: 4px;\r\n    padding: 5px 10px;\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-2);\r\n    border-radius: var(--seed-r-sm);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.sa-sort-bar .sa-sort-hint {\r\n    font-style: italic;\r\n}\r\n\r\n.sa-sort-bar .sa-sort-btn {\r\n    cursor: pointer;\r\n    color: var(--seed-err-lo);\r\n    text-decoration: underline;\r\n    font-weight: var(--seed-fw-semibold);\r\n    transition: color var(--seed-t-fast);\r\n}\r\n\r\n.sa-sort-bar .sa-sort-btn:hover {\r\n    color: var(--seed-err);\r\n}\n\n/* ── adapters/attacks-flag-banner.css ─────────────────────── */\n/* src/ui/styles/adapters/attacks-flag-banner.css */\r\n\r\n#kes_attacks_wrapper {\r\n    margin: 0;\r\n}\r\n\r\n#kes_attacks_header_table,\r\n#kes_attacks_table {\r\n    width: 100%;\r\n    border-collapse: collapse;\r\n}\r\n\r\n#kes_attacks_header_table th,\r\n#kes_attacks_header_table td,\r\n#kes_attacks_table th,\r\n#kes_attacks_table td {\r\n    padding: 4px 8px;\r\n    font-size: 11px;\r\n    vertical-align: middle;\r\n}\r\n\r\n#kes_attacks_count {\r\n    font-size: 24px;\r\n    font-weight: bold;\r\n}\r\n\r\n.kes-filter-section {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 6px;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-filter-section input[type=\"text\"] {\r\n    width: 100px;\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes-filter-section label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-top-controls {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 15px;\r\n    justify-content: flex-end;\r\n    flex-wrap: wrap;\r\n}\r\n\r\n.kes-top-controls label {\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n    white-space: nowrap;\r\n}\r\n\r\n.kes-btn-small {\r\n    padding: 3px 10px;\r\n    font-size: 11px;\r\n    cursor: pointer;\r\n}\r\n\r\n.kes-unit-icon {\r\n    width: 18px;\r\n    height: 18px;\r\n    vertical-align: middle;\r\n    margin-right: 4px;\r\n}\r\n\r\n.kes-attack-link {\r\n    text-decoration: none;\r\n    font-weight: bold;\r\n    font-size: 11px;\r\n}\r\n\r\n.kes-attack-link:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\ntr.kes-snob-row {\r\n    background: var(--seed-err-bg);\r\n}\r\n\r\ntr.kes-snob-row:hover {\r\n    background: var(--seed-err-bg-2);\r\n}\r\n\r\ntr.kes-swapped-row td {\r\n    box-shadow: inset 0 0 0 2px var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:first-child {\r\n    box-shadow: inset 2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\ntr.kes-swapped-row td:last-child {\r\n    box-shadow: inset -2px 0 0 var(--seed-warn-3), inset 0 2px 0 var(--seed-warn-3), inset 0 -2px 0 var(--seed-warn-3);\r\n}\r\n\r\n.kes-swap-warning {\r\n    display: inline-block;\r\n    margin-right: 3px;\r\n    color: var(--seed-warn-3);\r\n    font-weight: bold;\r\n    cursor: help;\r\n}\r\n\r\n.kes-time-green {\r\n    background-color: rgba(144, 238, 144, 0.5);\r\n}\r\n\r\n.kes-time-yellow {\r\n    background-color: rgba(255, 255, 150, 0.6);\r\n}\r\n\r\n.kes-time-red {\r\n    background-color: rgba(255, 160, 160, 0.6);\r\n}\r\n\r\n#kes_loading_indicator {\r\n    padding: 20px;\r\n    text-align: center;\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_attacks_hoverbox {\r\n    position: fixed;\r\n    top: 56px;\r\n    right: 10px;\r\n    z-index: 999999;\r\n    width: 360px;\r\n    max-width: 40vw;\r\n    background: var(--seed-bg-overlay);\r\n    color: #fff;\r\n    border: 1px solid rgba(255, 255, 255, 0.2);\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    font: var(--seed-fs-sm)/1.4 var(--seed-font);\r\n    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);\r\n    display: none;\r\n    pointer-events: none;\r\n}\r\n\r\n#kes_attacks_hoverbox b {\r\n    font-weight: 900;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-dim {\r\n    opacity: 0.7;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep {\r\n    height: 1px;\r\n    background: rgba(255, 255, 255, 0.15);\r\n    margin: 6px 0;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-mono {\r\n    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-warn {\r\n    color: var(--seed-warn);\r\n    font-weight: bold;\r\n}\r\n\r\n#kes_origins_overlay,\r\n#kes_extract_overlay {\r\n    position: fixed;\r\n    inset: 0;\r\n    background: rgba(0, 0, 0, 0.5);\r\n    z-index: 999998;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal,\r\n#kes_extract_modal {\r\n    position: fixed;\r\n    top: 50%;\r\n    left: 50%;\r\n    transform: translate(-50%, -50%);\r\n    background: var(--seed-bg-2);\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: 6px;\r\n    padding: 15px;\r\n    z-index: 999999;\r\n    width: 350px;\r\n    max-width: 90vw;\r\n    display: none;\r\n}\r\n\r\n#kes_origins_modal h3,\r\n#kes_extract_modal h3 {\r\n    margin: 0 0 10px 0;\r\n    font-size: 14px;\r\n}\r\n\r\n#kes_origins_modal textarea,\r\n#kes_extract_modal textarea {\r\n    width: 100%;\r\n    height: 120px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: 11px;\r\n    resize: vertical;\r\n    box-sizing: border-box;\r\n}\r\n\r\n#kes_origins_modal .kes-modal-hint,\r\n#kes_extract_modal .kes-modal-hint {\r\n    font-size: 10px;\r\n    color: var(--seed-text-mute);\r\n    margin: 5px 0 10px 0;\r\n}\r\n\r\n#kes_origins_modal button,\r\n#kes_extract_modal button {\r\n    margin-right: 8px;\r\n    padding: 5px 12px;\r\n    cursor: pointer;\r\n}\r\n\r\n#kes_attacks_footer {\r\n    padding: 6px 10px;\r\n    font-size: 11px;\r\n}\r\n\r\n#kes_attacks_footer span.kes-link {\r\n    cursor: pointer;\r\n    font-weight: bold;\r\n    text-decoration: underline;\r\n}\r\n\r\n/* ─── Header table alignment ──────────────────────────── */\r\n#kes_attacks_header_table th {\r\n    text-align: center;\r\n}\r\n\r\n#kes_attacks_header_table td {\r\n    vertical-align: middle;\r\n}\r\n\r\n/* ─── Scroll container ────────────────────────────────── */\r\n#kes_scroll_container {\r\n    max-height: 600px;\r\n    overflow-y: auto;\r\n    position: relative;\r\n}\r\n\r\n/* ─── Spacer (positioning only; height is set from JS) ── */\r\n#kes_scroll_spacer {\r\n    width: 1px;\r\n    height: 0;\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    pointer-events: none;\r\n}\r\n\r\n/* ─── Main table relative positioning ─────────────────── */\r\n#kes_attacks_table {\r\n    position: relative;\r\n}\r\n\r\n/* ─── Select-all column width ─────────────────────────── */\r\n#kes_attacks_tbody>tr>th:first-child {\r\n    width: 25px;\r\n}\r\n\r\n/* ─── Hover box tiny text + top spacing ───────────────── */\r\n#kes_attacks_hoverbox .kes-dim-sm {\r\n    opacity: 0.7;\r\n    font-size: 10px;\r\n}\r\n\r\n#kes_attacks_hoverbox .kes-sep-top {\r\n    margin-top: 4px;\r\n}\r\n\r\n/* ─── Modal tweaks not covered by the shared rule ─────── */\r\n#kes_origins_modal .kes-btn-clear {\r\n    float: right;\r\n    background: var(--seed-err-bg-2);\r\n    color: var(--seed-err-lo);\r\n    border: 1px solid var(--seed-err-brd);\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n#kes_extract_modal textarea {\r\n    height: 200px;\r\n}\n\n/* ── adapters/market.css ──────────────────────────────────── */\n/* src/ui/styles/adapters/market.css */\r\n.kes_mark_wrap {\r\n    margin-top: 6px;\r\n}\r\n\r\n.kes_mark_btn {\r\n    cursor: pointer;\r\n    text-decoration: none !important;\r\n    font-weight: normal !important;\r\n    margin-right: 10px;\r\n    white-space: nowrap;\r\n    color: inherit;\r\n}\r\n\r\n.kes_mark_btn:hover {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_btn.kes_active {\r\n    text-decoration: underline;\r\n}\r\n\r\n.kes_mark_row td {\r\n    padding: 6px;\r\n}\r\n\r\n#kes-fav-target-select {\r\n    margin-left: 8px;\r\n    min-width: 140px;\r\n}\n\n/* ── adapters/overview-production.css ─────────────────────── */\n/* src/ui/styles/adapters/overview-production.css */\r\n\r\n.seed-res-1 {\r\n    background: var(--seed-res-hl-1) !important;\r\n}\r\n\r\n.seed-res-2 {\r\n    background: var(--seed-res-hl-2) !important;\r\n}\r\n\r\n.seed-res-3 {\r\n    background: var(--seed-res-hl-3) !important;\r\n    font-weight: bold;\r\n}\r\n\r\n.seed-res-4 {\r\n    background: var(--seed-res-hl-4) !important;\r\n    font-weight: bold;\r\n    animation: seed-res-pulse-bg 1.5s ease-in-out infinite;\r\n}\r\n\r\n@keyframes seed-res-pulse-bg {\r\n    0% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n\r\n    50% {\r\n        background: var(--seed-res-hl-4-dim);\r\n    }\r\n\r\n    100% {\r\n        background: var(--seed-res-hl-4);\r\n    }\r\n}\n\n/* ── adapters/troop-points.css ────────────────────────────── */\n/* src/ui/styles/adapters/troop-points.css */\r\n.kes_progressOuter {\r\n    border: 1px solid var(--seed-accent-brd);\r\n    overflow: hidden;\r\n    width: 120px;\r\n    height: 10px;\r\n    background: var(--seed-accent-brd);\r\n    display: inline-block;\r\n    vertical-align: middle;\r\n    margin-left: 8px;\r\n    border-radius: var(--seed-r-sm);\r\n}\r\n\r\n.kes_progressInner {\r\n    width: 0;\r\n    height: 10px;\r\n    background: var(--seed-accent-lo);\r\n    transition: width 0.3s ease;\r\n}\r\n\r\n.kes_tp_wrap {\r\n    margin-top: 10px;\r\n}\r\n\r\n.kes_tp_table td,\r\n.kes_tp_table th {\r\n    padding: 2px 6px;\r\n}\r\n\r\n.kes_tp_btnlike {\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-accent-lo);\r\n}\r\n\r\n.kes_tp_cancel {\r\n    margin-left: 10px;\r\n    cursor: pointer;\r\n    text-decoration: underline;\r\n    color: var(--seed-text-dim);\r\n}\r\n\r\n.kes_bbcode_box {\r\n    width: 98%;\r\n    height: 260px;\r\n    margin-top: 6px;\r\n    display: none;\r\n    background: var(--seed-bg-input);\r\n    color: var(--seed-text);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    padding: 8px;\r\n    font-family: var(--seed-font-mono);\r\n    font-size: var(--seed-fs-base);\r\n    resize: vertical;\r\n}\r\n\r\n/* ─── Progress row cells ─────────────────────────────────── */\r\n.kes_tp_cell-nowrap {\r\n    white-space: nowrap;\r\n}\r\n\r\n/* ─── Cancel link in \"pending\" state ─────────────────────── */\r\n.kes_tp_cancel.is-pending {\r\n    pointer-events: none;\r\n    opacity: 0.7;\r\n}\r\n\r\n/* ─── Alliance results table ─────────────────────────────── */\r\n.kes_tp_table.is-full {\r\n    width: 100%;\r\n}\n\n/* ── adapters/settlement-navigator.css ────────────────────── */\n/* src/ui/styles/adapters/settlement-navigator.css */\r\n\r\n#seed-nav-corridor {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    gap: var(--seed-s-sm);\r\n    margin: var(--seed-s-sm) auto;\r\n    padding: 0;\r\n    max-width: 820px;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.snc-door {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-sm);\r\n    padding: 7px 16px;\r\n    border: 1px solid var(--seed-border-5);\r\n    border-radius: var(--seed-r);\r\n    text-decoration: none;\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    letter-spacing: 0.02em;\r\n    transition: all var(--seed-t-fast);\r\n    min-width: 120px;\r\n    box-shadow:\r\n        0 2px 8px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n.snc-door:hover {\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-danger);\r\n    box-shadow:\r\n        0 4px 14px rgba(0, 0, 0, 0.45),\r\n        0 0 0 3px var(--seed-accent-glow),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.1);\r\n    transform: translateY(-1px);\r\n}\r\n\r\n.snc-door:active {\r\n    transform: translateY(0);\r\n    box-shadow:\r\n        0 1px 4px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.snc-prev {\r\n    justify-content: flex-start;\r\n}\r\n\r\n.snc-next {\r\n    justify-content: flex-end;\r\n}\r\n\r\n.snc-arrow {\r\n    font-size: 14px;\r\n    color: var(--seed-accent-lo);\r\n    /* ← brighter cyan */\r\n    line-height: 1;\r\n    font-weight: var(--seed-fw-bold);\r\n    transition: transform var(--seed-t-fast);\r\n}\r\n\r\n.snc-door:hover .snc-arrow {\r\n    transform: scale(1.25);\r\n    color: var(--seed-accent);\r\n}\r\n\r\n.snc-label {\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    white-space: nowrap;\r\n    max-width: 180px;\r\n}\r\n\r\n.snc-current {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    padding: 4px 12px;\r\n    background: rgba(15, 22, 36, 0.7);\r\n    /* ← subtle dark chip */\r\n    border-radius: var(--seed-r-pill);\r\n    backdrop-filter: blur(4px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-dim);\r\n    letter-spacing: 0.05em;\r\n    text-transform: uppercase;\r\n}\r\n\r\n.snc-pos {\r\n    color: var(--seed-text-2);\r\n}\n\n/* ── adapters/message-center-pro.css ──────────────────────── */\n/* src/ui/styles/adapters/message-center-pro.css */\r\n\r\n#msg_pro_bar {\r\n    width: 100%;\r\n    max-width: 100%;\r\n    box-sizing: border-box;\r\n    margin: 2px auto;\r\n    padding: var(--seed-s-sm);\r\n    background-image: url(img/layout/lay_content_bg.png);\r\n}\r\n\r\n.mc-nav-disabled {\r\n    opacity: 0.45;\r\n    pointer-events: none;\r\n    text-decoration: none !important;\r\n}\r\n\r\n.mc-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 5px;\r\n    align-items: center;\r\n    margin-bottom: 7px;\r\n}\r\n\r\n.mc-row:last-child {\r\n    margin-bottom: 0;\r\n    padding-top: 7px;\r\n    border-top: 1px solid var(--seed-border-2);\r\n}\r\n\r\n.mc-btn {\r\n    min-width: 60px;\r\n    height: 28px;\r\n    padding: 0 12px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    border: 1px solid var(--seed-border-4);\r\n    border-radius: var(--seed-r-sm);\r\n    background: var(--seed-bg-button);\r\n    color: var(--seed-text-2);\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.mc-btn:hover {\r\n    background: var(--seed-bg-button-h);\r\n    border-color: var(--seed-accent);\r\n    color: var(--seed-text);\r\n}\r\n\r\n.mc-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n.mc-green {\r\n    border-bottom: 3px solid var(--seed-ok);\r\n}\r\n\r\n.mc-yellow {\r\n    border-bottom: 3px solid var(--seed-warn);\r\n}\r\n\r\n.mc-blue {\r\n    border-bottom: 3px solid var(--seed-info);\r\n}\r\n\r\n.mc-red {\r\n    border-bottom: 3px solid var(--seed-err);\r\n}\r\n\r\n.mc-orange {\r\n    border-bottom: 3px solid var(--seed-warn-2);\r\n}\r\n\r\n.mc-purple {\r\n    border-bottom: 3px solid var(--seed-tag-purple);\r\n}\r\n\r\n.mc-gold {\r\n    border-bottom: 3px solid var(--seed-gold);\r\n}\r\n\r\n.mc-gray {\r\n    border-bottom: 3px solid var(--seed-text-mute);\r\n}\r\n\r\n.mc-danger {\r\n    background: var(--seed-danger-bg);\r\n    color: #fef2f2;\r\n    border-color: var(--seed-danger-brd);\r\n    min-width: 80px;\r\n}\r\n\r\n.mc-danger:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger);\r\n}\n\n/* ── adapters/bob-the-builder.css ─────────────────────────── */\n/* src/ui/styles/adapters/bob-the-builder.css */\r\n/* ingame */\r\n.bob-icon,\r\n.bob-icon-link {\r\n    font-size: 16px;\r\n    line-height: 16px;\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    width: 20px;\r\n    height: 20px;\r\n    margin: 0;\r\n    color: #2a2a2a;\r\n    opacity: 0.85;\r\n    transition: opacity 0.15s ease, color 0.15s ease;\r\n    text-decoration: none;\r\n}\r\n\r\n.bob-icon-repeat-active {\r\n    background-color: #d4edda;\r\n    border-radius: 4px;\r\n    padding: 0 2px;\r\n    box-sizing: border-box;\r\n}\r\n\r\n.bob-icon:hover,\r\n.bob-icon-link:hover {\r\n    opacity: 1;\r\n}\r\n\r\n.bob-icon-group {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 2px;\r\n}\r\n\r\n.bob-icon-group>* {\r\n    flex: 1 1 0;\r\n    display: flex;\r\n    justify-content: center;\r\n    align-items: center;\r\n    min-width: 0;\r\n}\r\n\r\n.bob-icon-worker {\r\n    background: #ffe066 !important;\r\n    border-radius: 4px;\r\n    padding: 0 3px;\r\n}\r\n\r\n.bob-pill {\r\n    display: inline-flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    min-width: 20px;\r\n    height: 20px;\r\n    padding: 0 5px;\r\n    border-radius: 4px;\r\n    font-size: 11px;\r\n    line-height: 1;\r\n    color: #2a2a2a;\r\n    background: transparent;\r\n    border: 1px solid transparent;\r\n    cursor: pointer;\r\n    user-select: none;\r\n    transition: all 0.15s ease;\r\n    box-sizing: border-box;\r\n    vertical-align: middle;\r\n}\r\n\r\n.bob-pill.lock-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.lock-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.lock-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.bob-pill.repeat-off {\r\n    background: transparent;\r\n    border-color: transparent;\r\n}\r\n\r\n/* ON = highlighted box */\r\n.bob-pill.repeat-on {\r\n    background: #d4edda;\r\n    border-color: #a3d9a5;\r\n    box-shadow: 0 0 0 1px rgba(163, 217, 165, 0.4);\r\n}\r\n\r\n.bob-pill.repeat-on:hover {\r\n    background: #c8e6c9;\r\n    border-color: #86c98a;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"] {\r\n    background: linear-gradient(135deg, #f9d423, #f4a460) !important;\r\n    border-radius: 6px !important;\r\n    border: 1px solid #c98c3a !important;\r\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\r\n    font-weight: bold;\r\n    color: #4a2f0a;\r\n    transition: transform 0.1s, box-shadow 0.2s;\r\n}\r\n\r\n.tower[data-module=\"bobTheBuilder\"]:hover {\r\n    transform: scale(1.02);\r\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\r\n}\n\n/* ── adapters/barracks-research.css ───────────────────────── */\n/* src/ui/styles/adapters/barracks-research.css */\r\n\r\n#seed-research-all-btn {\r\n    display: block;\r\n    margin: 0 0 var(--seed-s-sm);\r\n    padding: 10px 18px;\r\n    background: var(--seed-danger-bg);\r\n    border: 1px solid var(--seed-danger-brd);\r\n    border-radius: var(--seed-r);\r\n    color: var(--seed-err-lo);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    font-weight: var(--seed-fw-semibold);\r\n    cursor: pointer;\r\n    text-align: center;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n#seed-research-all-btn:hover {\r\n    background: var(--seed-danger-bg-2);\r\n    border-color: var(--seed-danger-lo);\r\n    color: #fef2f2;\r\n    box-shadow: 0 0 0 3px var(--seed-danger-bg);\r\n}\r\n\r\n#seed-research-all-btn:active {\r\n    transform: translateY(1px);\r\n}\r\n\r\n#seed-research-all-btn:disabled,\r\n#seed-research-all-btn[disabled] {\r\n    cursor: not-allowed;\r\n    opacity: 0.85;\r\n}\r\n\r\n/* Layout variants */\r\n#seed-research-all-btn[data-layout=\"modern\"] {\r\n    width: 100%;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicBox\"] {\r\n    width: calc(100% - 2px);\r\n    padding: 10px 14px;\r\n}\r\n\r\n#seed-research-all-btn[data-layout=\"classicTable\"] {\r\n    display: inline-block;\r\n    padding: 10px 24px;\r\n}\r\n\r\n/* State variants */\r\n#seed-research-all-btn[data-state=\"running\"] {\r\n    background: var(--seed-warn-bg);\r\n    border-color: var(--seed-warn-brd);\r\n    color: var(--seed-warn);\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"done\"] {\r\n    background: var(--seed-ok-bg);\r\n    border-color: var(--seed-ok-brd);\r\n    color: var(--seed-ok);\r\n    cursor: default;\r\n}\r\n\r\n#seed-research-all-btn[data-state=\"partial\"] {\r\n    background: var(--seed-warn-bg-2);\r\n    border-color: var(--seed-warn);\r\n    color: var(--seed-warn-lo);\r\n}\n\n/* ── adapters/quick-notes-village.css ─────────────────────── */\n/* src/ui/styles/adapters/quick-notes-village.css */\r\n.seed-note-cell {\r\n    padding: 0 !important;\r\n    margin: 0 !important;\r\n    background: transparent !important;\r\n    border: none !important;\r\n}\r\n\r\n#seed-note-village-box {\r\n    margin: var(--seed-s-sm) 0;\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    clear: both;\r\n    font-family: var(--seed-font);\r\n}\r\n\r\n.seed-note-header {\r\n    background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));\r\n    border: 1px solid var(--seed-border-3);\r\n    border-bottom: none;\r\n    padding: 6px 10px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-sm);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text);\r\n    cursor: pointer;\r\n    user-select: none;\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    border-radius: var(--seed-r-sm) var(--seed-r-sm) 0 0;\r\n}\r\n\r\n.seed-note-header:hover {\r\n    background: linear-gradient(180deg, var(--seed-bg-hover), var(--seed-bg-2));\r\n}\r\n\r\n.seed-note-body {\r\n    border: 1px solid var(--seed-border-3);\r\n    border-top: none;\r\n    background: var(--seed-bg-2);\r\n    padding: var(--seed-s-sm) var(--seed-s-sm) var(--seed-s);\r\n    border-radius: 0 0 var(--seed-r-sm) var(--seed-r-sm);\r\n}\r\n\r\n.seed-note-block {\r\n    margin-bottom: var(--seed-s-sm);\r\n}\r\n\r\n.seed-note-block:last-child {\r\n    margin-bottom: 0;\r\n}\r\n\r\n.seed-note-label {\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    color: var(--seed-text-mute);\r\n    text-transform: uppercase;\r\n    letter-spacing: 0.05em;\r\n    margin-bottom: 4px;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: var(--seed-s-xs);\r\n}\r\n\r\n.seed-note-wrap {\r\n    position: relative;\r\n}\r\n\r\n.seed-note-ta {\r\n    width: 100%;\r\n    box-sizing: border-box;\r\n    background: var(--seed-bg-input);\r\n    border: 1px solid var(--seed-border-3);\r\n    border-radius: var(--seed-r-sm);\r\n    color: var(--seed-text);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-md);\r\n    padding: 8px 10px 20px;\r\n    resize: vertical;\r\n    outline: none;\r\n    display: block;\r\n    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);\r\n    transition: all var(--seed-t-fast);\r\n    line-height: 1.4;\r\n}\r\n\r\n.seed-note-ta:focus {\r\n    border-color: var(--seed-accent);\r\n    background: var(--seed-bg-input);\r\n    box-shadow: 0 0 0 3px var(--seed-accent-glow);\r\n}\r\n\r\n.seed-note-counter {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    right: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-text-faint);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font-mono);\r\n}\r\n\r\n.seed-note-saved {\r\n    position: absolute;\r\n    bottom: 5px;\r\n    left: 8px;\r\n    font-size: 9px;\r\n    color: var(--seed-ok);\r\n    pointer-events: none;\r\n    font-family: var(--seed-font);\r\n    opacity: 0;\r\n    transition: opacity 0.3s;\r\n}\r\n\r\n.seed-note-saved.show {\r\n    opacity: 1;\r\n}\r\n\r\n.seed-note-divider {\r\n    border: none;\r\n    border-top: 1px solid var(--seed-border-2);\r\n    margin: var(--seed-s-sm) 0;\r\n}\r\n\r\n.seed-note-chevron {\r\n    font-size: var(--seed-fs-sm);\r\n    color: var(--seed-text-mute);\r\n}\n\n/* ── adapters/quick-notes-map.css ─────────────────────────── */\n/* src/ui/styles/adapters/quick-notes-map.css */\r\n.seed-note-chip {\r\n    position: absolute;\r\n    bottom: 1px;\r\n    left: 1px;\r\n    font-size: 7px;\r\n    line-height: 1;\r\n    padding: 1px 3px;\r\n    border-radius: 3px;\r\n    background: var(--seed-bg-chip);\r\n    color: var(--seed-accent-lo);\r\n    z-index: 19;\r\n    pointer-events: none;\r\n    white-space: nowrap;\r\n    max-width: 52px;\r\n    overflow: hidden;\r\n    text-overflow: ellipsis;\r\n    font-family: var(--seed-font);\r\n    font-weight: var(--seed-fw-medium);\r\n}\n\n/* ── adapters/intel-system.css ────────────────────────────── */\n/* src/ui/styles/adapters/intel-system.css */\r\n\r\n.seed-tag-chip {\r\n    position: absolute;\r\n    top: 10px;\r\n    left: -2px;\r\n    display: flex;\r\n    align-items: center;\r\n    height: 16px;\r\n    max-width: 85px;\r\n    padding: 0 6px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-xs);\r\n    font-weight: var(--seed-fw-semibold);\r\n    line-height: 16px;\r\n    color: #ffffff;\r\n    background: var(--seed-bg-chip);\r\n    backdrop-filter: blur(5px);\r\n    border-radius: var(--seed-r-pill);\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow:\r\n        0 2px 6px rgba(0, 0, 0, 0.25),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n    cursor: pointer;\r\n    z-index: 20;\r\n    pointer-events: all;\r\n    transition: all var(--seed-t-fast);\r\n}\r\n\r\n.seed-tag-chip:hover {\r\n    transform: translateY(-1px);\r\n    background: var(--seed-bg-chip-hover);\r\n    box-shadow:\r\n        0 4px 12px rgba(0, 0, 0, 0.35),\r\n        inset 0 1px 0 rgba(255, 255, 255, 0.08);\r\n}\r\n\r\n.seed-tag-chip.empty {\r\n    background: var(--seed-bg-chip-empty);\r\n    color: rgba(255, 255, 255, 0.65);\r\n}\r\n\r\n.seed-tag-chip::before {\r\n    content: none;\r\n}\r\n\r\n.seed-tag-chip:not(.empty)::before {\r\n    content: '';\r\n    width: 6px;\r\n    height: 6px;\r\n    border-radius: 50%;\r\n    margin-right: 4px;\r\n    flex-shrink: 0;\r\n    box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);\r\n}\r\n\r\n.seed-tag-chip.intel::before {\r\n    background: var(--seed-tag-intel);\r\n    box-shadow: 0 0 8px var(--seed-tag-intel-glow);\r\n}\r\n\r\n.seed-tag-chip.intel {\r\n    border: 1px solid rgba(34, 211, 238, 0.35);\r\n    box-shadow:\r\n        0 0 0 1px rgba(34, 211, 238, 0.15),\r\n        0 2px 8px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.enemy::before {\r\n    background: var(--seed-tag-enemy);\r\n}\r\n\r\n.seed-tag-chip.ally::before {\r\n    background: var(--seed-tag-ally);\r\n}\r\n\r\n.seed-tag-chip.neutral::before {\r\n    background: var(--seed-tag-neutral);\r\n}\r\n\r\n.seed-tag-chip.default::before {\r\n    background: var(--seed-tag-default);\r\n    opacity: 0.85;\r\n}\r\n\r\n.seed-tag-chip.orange::before {\r\n    background: var(--seed-tag-orange);\r\n}\r\n\r\n.seed-tag-chip.purple::before {\r\n    background: var(--seed-tag-purple);\r\n}\r\n\r\n.seed-tag-chip.has-intel {\r\n    border: 1px solid rgba(45, 212, 191, 0.25);\r\n    box-shadow:\r\n        0 0 0 1px rgba(45, 212, 191, 0.12),\r\n        0 2px 6px rgba(0, 0, 0, 0.25);\r\n}\r\n\r\n.seed-tag-chip.not-exported {\r\n    border: 1px solid rgba(250, 204, 21, 0.7) !important;\r\n    box-shadow:\r\n        0 0 0 1px rgba(250, 204, 21, 0.3),\r\n        0 2px 6px rgba(0, 0, 0, 0.3) !important;\r\n}\r\n\r\n#seed-intel-panel {\r\n    position: fixed;\r\n    z-index: 9999;\r\n    min-width: 220px;\r\n    max-width: 300px;\r\n    background: var(--seed-bg-panel-tinted);\r\n    color: #eef2f7;\r\n    border-radius: var(--seed-r-lg);\r\n    overflow: hidden;\r\n    border: 1px solid rgba(255, 255, 255, 0.08);\r\n    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);\r\n    backdrop-filter: blur(12px);\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    pointer-events: none;\r\n}\r\n\r\n#seed-intel-panel .sip-header {\r\n    display: flex;\r\n    justify-content: space-between;\r\n    align-items: center;\r\n    padding: 10px 12px;\r\n    background: rgba(255, 255, 255, 0.10);\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\r\n    font-weight: var(--seed-fw-bold);\r\n    font-size: var(--seed-fs-md);\r\n}\r\n\r\n#seed-intel-panel .sip-header-name {\r\n    flex: 1;\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    text-overflow: ellipsis;\r\n}\r\n\r\n#seed-intel-panel .sip-age {\r\n    font-size: var(--seed-fs-xs);\r\n    color: rgba(255, 255, 255, 0.55);\r\n}\r\n\r\n#seed-intel-panel .sip-section {\r\n    padding: 10px 12px;\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n}\r\n\r\n#seed-intel-panel .sip-section:last-child {\r\n    border-bottom: none;\r\n}\r\n\r\n#seed-intel-panel .sip-units-row {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-res-row {\r\n    display: flex;\r\n    flex-wrap: nowrap;\r\n    gap: 8px 10px;\r\n    align-items: center;\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell,\r\n#seed-intel-panel .sip-res-cell {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    padding: 3px 6px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.06);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-cell img,\r\n#seed-intel-panel .sip-res-cell img {\r\n    width: 20px;\r\n    height: 20px;\r\n    padding: 3px;\r\n    border-radius: var(--seed-r-sm);\r\n    background: rgba(255, 255, 255, 0.22);\r\n    border: 1px solid rgba(255, 255, 255, 0.12);\r\n    object-fit: contain;\r\n    object-position: center;\r\n    filter: brightness(1.35) contrast(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));\r\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);\r\n}\r\n\r\n#seed-intel-panel .sip-unit-val,\r\n#seed-intel-panel .sip-res-val {\r\n    color: #f8fafc;\r\n    font-size: var(--seed-fs-base);\r\n    font-weight: var(--seed-fw-bold);\r\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);\r\n}\r\n\r\n#seed-intel-panel .sip-empty {\r\n    color: rgba(255, 255, 255, 0.5);\r\n    font-style: italic;\r\n    font-size: var(--seed-fs-sm);\r\n}\r\n\r\n#seed-intel-panel .sip-export-info {\r\n    font-size: var(--seed-fs-sm);\r\n    padding: 8px 12px;\r\n    color: rgba(255, 255, 255, 0.75);\r\n    background: rgba(0, 0, 0, 0.15);\r\n}\r\n\r\n.seed-tag-input {\r\n    position: fixed;\r\n    z-index: 10000;\r\n    width: 100px;\r\n    padding: 5px 8px;\r\n    font-family: var(--seed-font);\r\n    font-size: var(--seed-fs-base);\r\n    color: #ffffff;\r\n    background: var(--seed-bg-tag-input);\r\n    border: 1px solid var(--seed-info-brd);\r\n    border-radius: var(--seed-r-sm);\r\n    outline: none;\r\n    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\r\n\r\n.seed-tag-input:focus {\r\n    border-color: var(--seed-info);\r\n    box-shadow:\r\n        0 0 0 2px var(--seed-info-glow),\r\n        0 8px 20px rgba(0, 0, 0, 0.35);\r\n}\n\n/* ── adapters/arrival-time.css ────────────────────────────── */\n/* src/ui/styles/adapters/arrival-time.css */\r\n\r\n/* NO CSS FOR RHIS */";
     window.__SEED_CSS_ADAPTERS__ = {};
 
 
@@ -8997,6 +8997,1386 @@
             cleanup,
         };
     })();
+// ═══════════════════════════════════════════════════════════
+// packages/adapter-kingsage/src/attack-spam.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/adapter-kingsage/src/attack-spam.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const TOOLBOX_ID = "seed_attackSpam_toolbox";
+        const STYLE_ID = "seed_attackSpam_style";
+    
+        const IDS = {
+            toolbox: TOOLBOX_ID,
+            status: "seed_attackSpam_status",
+            progressBar: "seed_attackSpam_progress_bar",
+            btnAttack: "seed_attackSpam_attack_btn",
+            btnPause: "seed_attackSpam_pause_btn",
+            btnStop: "seed_attackSpam_stop_btn",
+            coords: "seed_attackSpam_coords",
+            hours: "seed_attackSpam_hours",
+            mins: "seed_attackSpam_mins",
+            secs: "seed_attackSpam_secs",
+            multiCount: "seed_attackSpam_multi_count",
+            randomize: "seed_attackSpam_randomize",
+            loop: "seed_attackSpam_loop",
+        };
+    
+        const TROOP_TYPES = [
+            { name: "Farmer's militia", field: "farmer" },
+            { name: "Templar", field: "sword" },
+            { name: "Squire", field: "spear" },
+            { name: "Berserker", field: "axe" },
+            { name: "Long-bow", field: "bow" },
+            { name: "Spy", field: "spy" },
+            { name: "Crusader", field: "light" },
+            { name: "Black knight", field: "heavy" },
+            { name: "Battering ram", field: "ram" },
+            { name: "Trebuchet", field: "kata" },
+            { name: "Count", field: "snob" },
+        ];
+    
+        function el(id) { return document.getElementById(id); }
+    
+        // ── Session token scraping ─────────────────────────────────────
+        function getSessionToken() {
+            try { if (window.csrf_token) return window.csrf_token; } catch { }
+    
+            const hInputs = document.querySelectorAll('input[name="h"]');
+            if (hInputs.length > 0) return hInputs[0].value;
+    
+            for (const form of document.querySelectorAll("form")) {
+                for (const input of form.querySelectorAll('input[type="hidden"]')) {
+                    if (input.name === "h") return input.value;
+                }
+            }
+    
+            const html = document.documentElement.innerHTML;
+            const matches = [
+                html.match(/name="h"\s+value="([^"]+)"/),
+                html.match(/csrf_token\s*=\s*['"]([^'"]+)['"]/),
+                html.match(/var\s+h\s*=\s*['"]([^'"]+)['"]/),
+                html.match(/h:\s*['"]([^'"]+)['"]/),
+                html.match(/authenticity_token\s*=\s*['"]([^'"]+)['"]/),
+            ];
+            for (const m of matches) if (m && m[1]) return m[1];
+    
+            for (const script of document.getElementsByTagName("script")) {
+                const text = script.textContent || script.innerText;
+                if (!text) continue;
+                const patterns = [
+                    /['"]h['"]\s*:\s*['"]([^'"]+)['"]/,
+                    /['"]csrf_token['"]\s*:\s*['"]([^'"]+)['"]/,
+                    /['"]token['"]\s*:\s*['"]([^'"]+)['"]/,
+                    /h\s*=\s*['"]([^'"]+)['"]/,
+                    /csrf_token\s*=\s*['"]([^'"]+)['"]/,
+                    /token\s*=\s*['"]([^'"]+)['"]/,
+                ];
+                for (const p of patterns) {
+                    const m = text.match(p);
+                    if (m && m[1]) return m[1];
+                }
+            }
+            return null;
+        }
+    
+        // ── Village ID scraping ────────────────────────────────────────
+        function getVillageId() {
+            try {
+                const m = location.href.match(/[?&]village=(\d+)/);
+                if (m && m[1]) return m[1];
+            } catch { }
+            try {
+                if (window.game_data?.village?.id)
+                    return String(window.game_data.village.id);
+            } catch { }
+            return "";
+        }
+    
+        // ── Progress + status ──────────────────────────────────────────
+        function setStatus(message, isError = false) {
+            const e = el(IDS.status);
+            if (!e) return;
+            e.textContent = message;
+            e.classList.remove("is-err", "is-ok");
+            e.classList.add(isError ? "is-err" : "is-ok");
+        }
+    
+        function setProgress(current, total) {
+            const bar = el(IDS.progressBar);
+            if (!bar) return;
+            const pct = total > 0 ? (current / total) * 100 : 0;
+            bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        }
+    
+        function setButtons(running) {
+            const a = el(IDS.btnAttack);
+            const p = el(IDS.btnPause);
+            const s = el(IDS.btnStop);
+            if (a) {
+                a.disabled = running;
+                a.textContent = running ? "Attacking..." : "Start Attack";
+            }
+            if (p) { p.disabled = !running; p.textContent = "Pause"; }
+            if (s) s.disabled = !running;
+        }
+    
+        function updatePauseLabel(paused) {
+            const p = el(IDS.btnPause);
+            if (p) p.textContent = paused ? "Resume" : "Pause";
+        }
+    
+        // ── UI construction ────────────────────────────────────────────
+        function ensureStyles() {
+            // Styles bundled in src/ui/styles/adapters/attack-spam.css
+            /* no-op */
+        }
+    
+        function mountToolbox({ handlers, savedPosition }) {
+            ensureStyles();
+            if (el(TOOLBOX_ID)) return null;
+    
+            const box = document.createElement("div");
+            box.id = TOOLBOX_ID;
+    
+            const header = document.createElement("div");
+            header.className = "hdr";
+            header.innerHTML = `
+                <span class="title">⚔️ Command-Center</span>
+                <span class="close">×</span>
+            `;
+            box.appendChild(header);
+    
+            const content = document.createElement("div");
+            content.className = "content";
+    
+            const hint = document.createElement("div");
+            hint.className = "hint";
+            hint.textContent = "Works from ANY page.";
+            content.appendChild(hint);
+    
+            const coordsLabel = document.createElement("div");
+            coordsLabel.className = "section-label";
+            coordsLabel.textContent = "Target coordinates (one per line: xxx|yyy)";
+            content.appendChild(coordsLabel);
+    
+            const coords = document.createElement("textarea");
+            coords.id = IDS.coords;
+            coords.placeholder = "498|521\n498|515\n496|518";
+            content.appendChild(coords);
+    
+            const unitsWrap = document.createElement("div");
+            unitsWrap.className = "units";
+            TROOP_TYPES.forEach((t) => {
+                const lbl = document.createElement("div");
+                lbl.textContent = t.name;
+                const inp = document.createElement("input");
+                inp.type = "number";
+                inp.min = "0";
+                inp.value = "0";
+                inp.dataset.field = t.field;
+                unitsWrap.appendChild(lbl);
+                unitsWrap.appendChild(inp);
+            });
+            content.appendChild(unitsWrap);
+    
+            const row1 = document.createElement("div");
+            row1.className = "inline";
+            row1.innerHTML = `
+                <span style="font-weight:700;">Interval:</span>
+                <input id="${IDS.hours}" type="number" min="0" value="0" title="Hours"><span>h</span>
+                <input id="${IDS.mins}" type="number" min="0" value="0" title="Minutes"><span>m</span>
+                <input id="${IDS.secs}" type="number" min="0" value="1" title="Seconds"><span>s</span>
+            `;
+            content.appendChild(row1);
+    
+            const row2 = document.createElement("div");
+            row2.className = "inline";
+            row2.innerHTML = `
+                <span style="font-weight:700;">Multi:</span>
+                <input id="${IDS.multiCount}" type="number" min="1" value="1" title="Attacks per target">
+                <span style="opacity:.85;">x</span>
+            `;
+            content.appendChild(row2);
+    
+            const row4 = document.createElement("div");
+            row4.className = "inline";
+            row4.innerHTML = `
+                <label>
+                    <input id="${IDS.randomize}" type="checkbox" checked>
+                    <span><b>Randomize</b> (shuffle target order)</span>
+                </label>
+            `;
+            content.appendChild(row4);
+    
+            const row5 = document.createElement("div");
+            row5.className = "inline";
+            row5.innerHTML = `
+                <label>
+                    <input id="${IDS.loop}" type="checkbox">
+                    <span><b>Loop</b> (repeat until stopped or out of troops)</span>
+                </label>
+            `;
+            content.appendChild(row5);
+    
+            const btnRow = document.createElement("div");
+            btnRow.className = "btnrow";
+    
+            const btnAttack = document.createElement("button");
+            btnAttack.id = IDS.btnAttack;
+            btnAttack.textContent = "Start Attack";
+            btnAttack.addEventListener("click", () => {
+                if (!btnAttack.disabled) handlers.onStart();
+            });
+    
+            const btnPause = document.createElement("button");
+            btnPause.id = IDS.btnPause;
+            btnPause.textContent = "Pause";
+            btnPause.disabled = true;
+            btnPause.addEventListener("click", () => handlers.onPauseToggle());
+    
+            const btnStop = document.createElement("button");
+            btnStop.id = IDS.btnStop;
+            btnStop.textContent = "Stop";
+            btnStop.disabled = true;
+            btnStop.addEventListener("click", () => handlers.onStop());
+    
+            btnRow.append(btnAttack, btnPause, btnStop);
+            content.appendChild(btnRow);
+    
+            const status = document.createElement("div");
+            status.id = IDS.status;
+            content.appendChild(status);
+    
+            const barOuter = document.createElement("div");
+            barOuter.className = "barOuter";
+            const bar = document.createElement("div");
+            bar.id = IDS.progressBar;
+            barOuter.appendChild(bar);
+            content.appendChild(barOuter);
+    
+            box.appendChild(content);
+    
+            // Restore position
+            if (savedPosition && savedPosition.left && savedPosition.top) {
+                box.style.left = savedPosition.left;
+                box.style.top = savedPosition.top;
+            } else {
+                box.style.left = "120px";
+                box.style.top = "120px";
+            }
+    
+            document.body.appendChild(box);
+    
+            // ── Drag handling ──────────────────────────────────────────
+            let dragging = false, offsetX = 0, offsetY = 0;
+    
+            const onDown = (e) => {
+                if (e.target && e.target.classList.contains("close")) return;
+                dragging = true;
+                offsetX = e.clientX - box.offsetLeft;
+                offsetY = e.clientY - box.offsetTop;
+            };
+            const onMove = (e) => {
+                if (!dragging) return;
+                box.style.left = e.clientX - offsetX + "px";
+                box.style.top = e.clientY - offsetY + "px";
+            };
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                handlers.onSavePosition(box.style.left, box.style.top);
+            };
+    
+            header.addEventListener("mousedown", onDown);
+            document.addEventListener("mousemove", onMove);
+            document.addEventListener("mouseup", onUp);
+    
+            header.querySelector(".close").addEventListener("click", () => {
+                handlers.onClose();
+            });
+    
+            return {
+                box,
+                _detachDrag() {
+                    header.removeEventListener("mousedown", onDown);
+                    document.removeEventListener("mousemove", onMove);
+                    document.removeEventListener("mouseup", onUp);
+                },
+            };
+        }
+    
+        // ── Value readers ──────────────────────────────────────────────
+        function readCoords() {
+            const raw = String(el(IDS.coords)?.value || "");
+            return raw.split("\n").map((s) => s.trim()).filter(Boolean);
+        }
+    
+        function readTroops() {
+            const box = el(TOOLBOX_ID);
+            if (!box) return {};
+            const out = {};
+            box.querySelectorAll('input[type="number"][data-field]').forEach((inp) => {
+                const f = inp.dataset.field;
+                const n = parseInt(String(inp.value || "0"), 10);
+                out[f] = Number.isFinite(n) && n > 0 ? n : 0;
+            });
+            return out;
+        }
+    
+        function readInterval() {
+            const hh = Math.max(0, parseInt(el(IDS.hours)?.value, 10) || 0);
+            const mm = Math.max(0, parseInt(el(IDS.mins)?.value, 10) || 0);
+            const ss = Math.max(0, parseInt(el(IDS.secs)?.value, 10) || 0);
+            return hh * 3600 + mm * 60 + ss;
+        }
+    
+        function readMultiCount() {
+            return Math.max(1, parseInt(el(IDS.multiCount)?.value, 10) || 1);
+        }
+    
+        function isRandomizeOn() {
+            return !!el(IDS.randomize)?.checked;
+        }
+    
+        function isLoopOn() {
+            return !!el(IDS.loop)?.checked;
+        }
+    
+        // ── Toolbox visibility ─────────────────────────────────────────
+        function toggleVisibility() {
+            const box = el(TOOLBOX_ID);
+            if (box) box.classList.toggle("seed-cc-visible");
+        }
+    
+        function showToolbox() {
+            const box = el(TOOLBOX_ID);
+            if (box) box.classList.add("seed-cc-visible");
+        }
+    
+        // ── Cleanup ────────────────────────────────────────────────────
+        let _handles = null;
+        function setHandles(h) { _handles = h; }
+    
+        function cleanup() {
+            if (_handles) {
+                try { _handles._detachDrag(); } catch { }
+                _handles = null;
+            }
+            el(TOOLBOX_ID)?.remove();
+        }
+    
+        // ── Exports ────────────────────────────────────────────────────
+        Core.Adapter = Core.Adapter || {};
+        Core.Adapter.KingAge = Core.Adapter.KingAge || {};
+        Core.Adapter.KingAge.attackSpam = {
+            IDS,
+            TROOP_TYPES,
+    
+            // Auth + scraping
+            getSessionToken,
+            getVillageId,
+    
+            // UI updates
+            setStatus,
+            setProgress,
+            setButtons,
+            updatePauseLabel,
+    
+            // UI construction
+            ensureStyles,
+            mountToolbox,
+    
+            // Readers
+            readCoords,
+            readTroops,
+            readInterval,
+            readMultiCount,
+            isRandomizeOn,
+            isLoopOn,
+    
+            // Visibility
+            toggleVisibility,
+            showToolbox,
+    
+            // Lifecycle
+            setHandles,
+            cleanup,
+        };
+    })();
+// ═══════════════════════════════════════════════════════════
+// packages/adapter-kingsage/src/copy-coordinates.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/adapter-kingsage/src/copy-coordinates.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const CLS = "seed-cc";
+    
+        // Matches "(488|517)" or "488|517" — with or without parens
+        const RE = /\(?(\d{1,3})\|(\d{1,3})\)?/g;
+        const ONE = /(\d{1,3})\|(\d{1,3})/;
+    
+        // Never inject inside these
+        const SKIP = [
+            "script", "style", "textarea", "input", "select", "option",
+            "button", "[contenteditable]",
+            "#kes_attacks_wrapper", "#kes-root",
+            '[id^="kes"]', '[id^="seed"]', '[id^="WzTt"]',
+            "." + CLS,
+        ].join(",");
+    
+        const LINK_SVG =
+            '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" ' +
+            'stroke-width="1.8" stroke-linecap="round">' +
+            '<path d="M6.5 9.5l3-3"/>' +
+            '<path d="M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5"/>' +
+            '<path d="M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/>' +
+            '</svg>';
+    
+        const CHECK_SVG =
+            '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 8.5l3 3 7-7"/>' +
+            '</svg>';
+    
+        function el(id) { return document.getElementById(id); }
+    
+        // ── Styles ─────────────────────────────────────────────────────
+        function ensureStyles() {
+            // Styles bundled in src/ui/styles/adapters/copy-coordinates.css
+            /* no-op */
+        }
+    
+        // ── Icon factory ───────────────────────────────────────────────
+        function makeIcon(coord) {
+            const s = document.createElement("span");
+            s.className = CLS;
+            s.title = "Copy " + coord;
+            s.dataset.coord = coord;
+            s.innerHTML = LINK_SVG;
+            return s;
+        }
+    
+        function setSuccess(icon) {
+            icon.classList.add("ok");
+            icon.innerHTML = CHECK_SVG;
+        }
+    
+        function setReset(icon) {
+            icon.classList.remove("ok");
+            icon.innerHTML = LINK_SVG;
+        }
+    
+        // ── Skip predicate ─────────────────────────────────────────────
+        // The Seed's floating panels are fixed-position children of <body>;
+        // the game's own page content is not. Cache the result per top-level
+        // element to avoid repeated getComputedStyle calls.
+        const fixedTopCache = new WeakMap();
+    
+        function isSkipped(el, ctx) {
+            if (el.closest(SKIP)) return true;
+    
+            let top = el;
+            while (top.parentElement && top.parentElement !== document.body) {
+                top = top.parentElement;
+            }
+            if (top.parentElement !== document.body) return false;
+    
+            if (!fixedTopCache.has(top)) {
+                fixedTopCache.set(
+                    top,
+                    getComputedStyle(top).position === "fixed",
+                );
+            }
+            return fixedTopCache.get(top);
+        }
+    
+        // ── Node handlers ──────────────────────────────────────────────
+        /**
+         * Inject an icon after every coordinate in a single text node.
+         * If the text is inside an <a>, inject one icon after the whole link.
+         *
+         * @param {Text} node
+         * @param {Object} ctx - {
+         *   done: WeakSet,          // nodes already handled (shared with feature)
+         *   isSkipped: (el) => bool
+         * }
+         */
+        function handleTextNode(node, ctx) {
+            if (ctx.done.has(node)) return;
+            ctx.done.add(node);
+    
+            const parent = node.parentElement;
+            if (!parent || !node.nodeValue.includes("|")) return;
+            if (isSkipped(parent, ctx)) return;
+    
+            // Inside a link — one icon after the whole link
+            const link = parent.closest("a");
+            if (link) {
+                if (ctx.done.has(link)) return;
+                const m = link.textContent.match(ONE);
+                if (!m) return;
+                ctx.done.add(link);
+                link.after(makeIcon(m[1] + "|" + m[2]));
+                return;
+            }
+    
+            // Plain text node — split and inject after each match
+            const text = node.nodeValue;
+            const hits = [...text.matchAll(RE)];
+            if (!hits.length) return;
+    
+            const frag = document.createDocumentFragment();
+            let last = 0;
+    
+            for (const m of hits) {
+                const end = m.index + m[0].length;
+                const before = document.createTextNode(text.slice(last, end));
+                ctx.done.add(before);
+                frag.append(before, makeIcon(m[1] + "|" + m[2]));
+                last = end;
+            }
+    
+            const rest = document.createTextNode(text.slice(last));
+            ctx.done.add(rest);
+            frag.append(rest);
+    
+            node.replaceWith(frag);
+        }
+    
+        /**
+         * Scan an element subtree for coordinate text nodes and inject icons.
+         * @param {Element} root
+         * @param {Object} ctx - { done, isSkipped }
+         */
+        function scanSubtree(root, ctx) {
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const toHandle = [];
+            for (let n = w.nextNode(); n; n = w.nextNode()) {
+                if (!ctx.done.has(n) && n.nodeValue.includes("|")) toHandle.push(n);
+            }
+            toHandle.forEach((n) => handleTextNode(n, ctx));
+        }
+    
+        // ── Clipboard ──────────────────────────────────────────────────
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch { /* fall through */ }
+    
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand("copy"); } catch { }
+            ta.remove();
+            return ok;
+        }
+    
+        // ── Click delegation ───────────────────────────────────────────
+        /**
+         * Install the delegated click handler for icons.
+         * @param {Function} onCopy - async (coord) => bool
+         * @returns {Function} detach
+         */
+        function attachClickHandler(onCopy) {
+            const handler = (e) => {
+                const icon = e.target.closest?.("." + CLS);
+                if (!icon) return;
+                e.preventDefault();
+                e.stopPropagation();
+                onCopy(icon.dataset.coord).then((ok) => {
+                    if (!ok) return;
+                    setSuccess(icon);
+                    setTimeout(() => setReset(icon), 900);
+                });
+            };
+            document.addEventListener("click", handler, true);
+            return () => document.removeEventListener("click", handler, true);
+        }
+    
+        // ── Removal ────────────────────────────────────────────────────
+        function removeAllIcons() {
+            document.querySelectorAll("." + CLS).forEach((icon) => {
+                const p = icon.parentNode;
+                icon.remove();
+                p?.normalize();
+            });
+        }
+    
+        function cleanup() {
+            removeAllIcons();
+        }
+    
+        // ── Exports ────────────────────────────────────────────────────
+        Core.Adapter = Core.Adapter || {};
+        Core.Adapter.KingAge = Core.Adapter.KingAge || {};
+        Core.Adapter.KingAge.coordCopy = {
+            CLS,
+    
+            // UI
+            ensureStyles,
+            makeIcon,
+            setSuccess,
+            setReset,
+    
+            // Scanning
+            isSkipped,
+            handleTextNode,
+            scanSubtree,
+    
+            // Interaction
+            copyToClipboard,
+            attachClickHandler,
+    
+            // Cleanup
+            removeAllIcons,
+            cleanup,
+        };
+    })();
+// ═══════════════════════════════════════════════════════════
+// packages/adapter-kingsage/src/local-aliases.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/adapter-kingsage/src/local-aliases.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const PANEL_ID = "seed-alias-panel";
+        const STYLE_ID = "seed-alias-style";
+        const SORT_DONE_ATTR = "data-seed-sort-done";
+    
+        function el(id) { return document.getElementById(id); }
+    
+        function vidFromHref(href) {
+            const m = String(href || "").match(/[?&]village=(\d+)/);
+            return m ? m[1] : null;
+        }
+    
+        // ── Current village ID (best-effort scraping) ──────────────────
+        function getCurrentVid() {
+            try {
+                const urlVid = new URL(location.href).searchParams.get("village");
+                if (urlVid && /^\d+$/.test(urlVid)) return urlVid;
+    
+                const dropdown =
+                    document.getElementById("village_drop_down") ||
+                    document.getElementById("container_village_drop_down");
+    
+                if (dropdown) {
+                    if (dropdown.tagName === "SELECT" && dropdown.value) {
+                        return dropdown.value;
+                    }
+                    const active = dropdown.querySelector(".selected, .active, [selected]");
+                    if (active) {
+                        const vid = vidFromHref(active.getAttribute("href"));
+                        if (vid) return vid;
+                    }
+                }
+    
+                const nav = document.querySelector(".villageName a[href*='village=']");
+                if (nav) return vidFromHref(nav.getAttribute("href"));
+    
+                return "";
+            } catch { return ""; }
+        }
+    
+        // ── Coord → vid mapping (scrapes) ─────────────────────────────
+        function scrapeCurrentVillageCoords() {
+            const vid = getCurrentVid();
+            if (!vid) return null;
+    
+            const headerB = document.querySelector(".villageName b");
+            if (!headerB) return null;
+    
+            const origText =
+                headerB.getAttribute("data-seed-orig-text") || headerB.textContent;
+            const cm = origText.match(/\((\d+)\|(\d+)\)/);
+            if (!cm) return null;
+    
+            return { coord: `${cm[1]}|${cm[2]}`, vid };
+        }
+    
+        function scrapeVisibleCoords() {
+            const out = [];
+            document.querySelectorAll("table.borderlist td[title]").forEach((td) => {
+                const cm = td.getAttribute("title").match(/\((\d+)\|(\d+)\)/);
+                if (!cm) return;
+                const link = td.querySelector("a[href*='village=']");
+                if (!link) return;
+                const vm = link.getAttribute("href").match(/village=(\d+)/);
+                if (!vm) return;
+                out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+            });
+            return out;
+        }
+    
+        function scrapeCoordsFromHtml(html) {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const out = [];
+            doc.querySelectorAll("table.borderlist td[title]").forEach((td) => {
+                const cm = td.getAttribute("title").match(/\((\d+)\|(\d+)\)/);
+                if (!cm) return;
+                const link = td.querySelector("a[href*='village=']");
+                if (!link) return;
+                const vm = link.getAttribute("href").match(/village=(\d+)/);
+                if (!vm) return;
+                out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+            });
+            return out;
+        }
+    
+        function scrapeCoordsFromOverview() {
+            if (!location.search.includes("s=overview_villages")) return [];
+            const table = document.querySelector("table.borderlist");
+            if (!table) return [];
+    
+            const out = [];
+            table.querySelectorAll("tr").forEach((tr) => {
+                const link = tr.querySelector("a[href*='village=']");
+                const td = tr.querySelector("td[title]");
+                if (!link || !td) return;
+                const vm = link.getAttribute("href").match(/village=(\d+)/);
+                const cm = td.getAttribute("title").match(/\((\d+)\|(\d+)\)/);
+                if (!vm || !cm) return;
+                out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+            });
+            return out;
+        }
+    
+        // ── Village list (for the panel) ──────────────────────────────
+        function scrapeVillageList() {
+            const villages = [];
+    
+            const dropdown =
+                document.getElementById("village_drop_down") ||
+                document.getElementById("container_village_drop_down");
+    
+            if (dropdown) {
+                if (dropdown.tagName === "SELECT") {
+                    for (const opt of dropdown.options) {
+                        if (!opt.value || !/^\d+$/.test(opt.value)) continue;
+                        villages.push({
+                            vid: opt.value,
+                            name: (opt.getAttribute("data-seed-alias-orig") || opt.text).trim(),
+                        });
+                    }
+                } else {
+                    dropdown.querySelectorAll("a[href*='village=']").forEach((a) => {
+                        const vid = vidFromHref(a.getAttribute("href"));
+                        if (!vid) return;
+                        const name = (
+                            a.getAttribute("data-seed-alias-orig") || a.textContent
+                        ).trim();
+                        villages.push({ vid, name });
+                    });
+                }
+            }
+    
+            if (!villages.length) {
+                const table = findSettlementTable();
+                if (table) {
+                    table.querySelectorAll("tr").forEach((tr) => {
+                        const v = vidFromRow(tr);
+                        if (!v) return;
+                        const name =
+                            tr.querySelector("td:first-child")?.textContent.trim() || v;
+                        villages.push({ vid: v, name });
+                    });
+                }
+            }
+    
+            return villages;
+        }
+    
+        // ── Alias application to DOM ──────────────────────────────────
+        function applyToDropdown(map) {
+            const dropdown =
+                document.getElementById("village_drop_down") ||
+                document.getElementById("container_village_drop_down");
+            if (!dropdown) return;
+    
+            if (dropdown.tagName === "SELECT") {
+                for (const option of dropdown.options) {
+                    const vid = option.value;
+                    if (vid && map[vid]) {
+                        if (!option.hasAttribute("data-seed-alias-orig")) {
+                            option.setAttribute("data-seed-alias-orig", option.text);
+                        }
+                        option.text = map[vid];
+                    } else if (option.hasAttribute("data-seed-alias-orig")) {
+                        option.text = option.getAttribute("data-seed-alias-orig");
+                        option.removeAttribute("data-seed-alias-orig");
+                    }
+                }
+            } else {
+                dropdown.querySelectorAll("a[href*='village=']").forEach((a) => {
+                    const vid = vidFromHref(a.getAttribute("href"));
+                    if (!vid || !map[vid]) return;
+                    for (const node of a.childNodes) {
+                        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                            if (node.textContent.trim() === map[vid]) break;
+                            if (!a.hasAttribute("data-seed-alias-orig")) {
+                                a.setAttribute("data-seed-alias-orig", node.textContent.trim());
+                            }
+                            node.textContent = map[vid];
+                            break;
+                        }
+                    }
+                });
+            }
+        }
+    
+        function applyToPlayerName(map, currentVid) {
+            const pn = document.getElementById("playerName");
+            if (!pn) return;
+    
+            if (currentVid && map[currentVid]) {
+                if (!pn.hasAttribute("data-seed-orig-text")) {
+                    pn.setAttribute("data-seed-orig-text", pn.textContent.trim());
+                }
+                if (pn.textContent.trim() !== map[currentVid]) {
+                    pn.textContent = map[currentVid];
+                }
+            } else if (pn.hasAttribute("data-seed-orig-text")) {
+                pn.textContent = pn.getAttribute("data-seed-orig-text");
+                pn.removeAttribute("data-seed-orig-text");
+            }
+        }
+    
+        function applyToOverviewLinks(map) {
+            document
+                .querySelectorAll("table.borderlist td[title] a[href*='village=']")
+                .forEach((a) => {
+                    const vid = vidFromHref(a.getAttribute("href"));
+                    if (!vid || !map[vid]) return;
+                    if (!a.hasAttribute("data-seed-alias-orig")) {
+                        a.setAttribute("data-seed-alias-orig", a.textContent.trim());
+                    }
+                    a.textContent = map[vid];
+                });
+        }
+    
+        function applyToCommandText(map, coordVidMap) {
+            document
+                .querySelectorAll("span.command-icon-text, td[class*='command']")
+                .forEach((el) => {
+                    const text = el.textContent || el.innerText || "";
+                    if (!text.includes("(")) return;
+    
+                    const match = text.match(/^(.+?)\s*(\(\d+\|\d+\))/);
+                    if (!match) return;
+    
+                    const coordPart = match[2];
+                    const cm = coordPart.match(/\((\d+)\|(\d+)\)/);
+                    if (!cm) return;
+    
+                    const key = `${cm[1]}|${cm[2]}`;
+                    const vid = coordVidMap[key];
+                    if (vid && map[vid]) {
+                        el.textContent = map[vid] + " " + coordPart;
+                    }
+                });
+        }
+    
+        function applyToMapTiles(map, coordVidMap) {
+            document
+                .querySelectorAll("#map_tooltip .village_name, td[title] span.map-village")
+                .forEach((el) => {
+                    const parent = el.closest("td[title]");
+                    if (!parent) return;
+                    const title = parent.getAttribute("title") || "";
+                    const cm = title.match(/\((\d+)\|(\d+)\)/);
+                    if (!cm) return;
+    
+                    const key = `${cm[1]}|${cm[2]}`;
+                    const vid = coordVidMap[key];
+                    if (vid && map[vid]) {
+                        if (!el.hasAttribute("data-seed-alias-orig")) {
+                            el.setAttribute(
+                                "data-seed-alias-orig",
+                                el.textContent.trim(),
+                            );
+                        }
+                        el.textContent = map[vid];
+                    }
+                });
+        }
+    
+        function applyToInfoVillage(map, currentVid) {
+            document.querySelectorAll("table.vis tr").forEach((row) => {
+                const th = row.querySelector("th");
+                const td = row.querySelector("td");
+                if (!th || !td) return;
+                if (th.textContent.trim() === "Name:" && currentVid && map[currentVid]) {
+                    td.textContent = map[currentVid];
+                }
+            });
+        }
+    
+        function applyToDocumentTitle(map, currentVid) {
+            if (!currentVid || !map[currentVid]) return;
+            if (!document.title) return;
+    
+            const m = document.title.match(/^(.+?)(\s*-\s*.+)$/);
+            if (m && m[1].trim() !== map[currentVid]) {
+                document.title = map[currentVid] + m[2];
+            }
+        }
+    
+        /**
+         * Apply all DOM aliasing rules.
+         */
+        function applyAliases(map, coordVidMap, currentVid) {
+            applyToDropdown(map);
+            applyToPlayerName(map, currentVid);
+    
+            const isMap = location.search.includes("s=map");
+            const isInfoVillage = location.search.includes("s=info_village");
+    
+            if (!isMap) applyToOverviewLinks(map);
+            applyToCommandText(map, coordVidMap);
+            if (isMap) applyToMapTiles(map, coordVidMap);
+            if (isInfoVillage) applyToInfoVillage(map, currentVid);
+    
+            applyToDocumentTitle(map, currentVid);
+        }
+    
+        // ── Settlement table detection ─────────────────────────────────
+        function vidFromRow(tr) {
+            const link = tr.querySelector("td:first-child a[href*='village=']");
+            if (!link) return null;
+            const href = link.getAttribute("href");
+            if (
+                href.includes("s=premium") ||
+                href.includes("s=map") ||
+                href.includes("info_")
+            ) return null;
+            return (href.match(/village=(\d+)/) || [])[1] || null;
+        }
+    
+        function findSettlementTable() {
+            for (const t of document.querySelectorAll("table.borderlist")) {
+                const th = t.querySelector("tr > th:first-child");
+                if (th) {
+                    const headerText = th.textContent.trim().toLowerCase();
+                    const words = [
+                        "settlement", "siedlung", "aldea",
+                        "osada", "yerleşim", "colonie",
+                    ];
+                    if (words.includes(headerText)) return t;
+                }
+            }
+    
+            for (const t of document.querySelectorAll("table.borderlist")) {
+                const headerRow = t.querySelector("tr");
+                if (headerRow) {
+                    const allText = headerRow.textContent.toLowerCase();
+                    if (/(wood|clay|iron|warehouse|holz|lehm|eisen|lager)/.test(allText)) continue;
+                    if (t.querySelector(".seed-res-1, .seed-res-2, .seed-res-3, .seed-res-4")) continue;
+                }
+                let count = 0;
+                for (const r of t.querySelectorAll("tr")) if (vidFromRow(r)) count++;
+                if (count >= 3) return t;
+            }
+            return null;
+        }
+    
+        function hasGroupParam() {
+            return new URLSearchParams(location.search).has("group");
+        }
+    
+        function collectCurrentOrder(table) {
+            if (hasGroupParam()) return [];
+            const tbody = table.querySelector("tbody") || table;
+            return Array.from(tbody.querySelectorAll("tr"))
+                .filter((r) => vidFromRow(r))
+                .map((r) => vidFromRow(r))
+                .filter(Boolean);
+        }
+    
+        function applyOrder(table, order) {
+            if (hasGroupParam() || !order.length) return;
+            const tbody = table.querySelector("tbody") || table;
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+            const settlementRows = rows.filter((r) => vidFromRow(r));
+            if (settlementRows.length < 2) return;
+    
+            const rowMap = new Map();
+            for (const r of settlementRows) {
+                const v = vidFromRow(r);
+                if (v) rowMap.set(v, r);
+            }
+    
+            const desired = [];
+            const used = new Set();
+            for (const v of order) {
+                if (rowMap.has(v)) {
+                    desired.push(rowMap.get(v));
+                    used.add(v);
+                }
+            }
+            for (const r of settlementRows) {
+                const v = vidFromRow(r);
+                if (v && !used.has(v)) {
+                    desired.push(r);
+                    used.add(v);
+                }
+            }
+    
+            if (settlementRows.every((r, i) => r === desired[i])) return;
+    
+            const headerRows = rows.filter((r) => r.querySelector("th"));
+            for (let i = 0; i < desired.length; i++) {
+                const target = desired[i];
+                const idx = settlementRows.indexOf(target);
+                if (idx === i) continue;
+    
+                const before = desired[i - 1];
+                if (before && before.nextSibling !== target) {
+                    before.insertAdjacentElement("afterend", target);
+                } else if (!before) {
+                    const anchor = headerRows.length
+                        ? headerRows[headerRows.length - 1]
+                        : null;
+                    if (anchor && anchor.nextSibling !== target) {
+                        anchor.insertAdjacentElement("afterend", target);
+                    } else if (!anchor && tbody.firstChild !== target) {
+                        tbody.insertBefore(target, tbody.firstChild);
+                    }
+                }
+            }
+        }
+    
+        function disableGameSorting(table) {
+            table.querySelectorAll("th").forEach((th) => {
+                th.style.cursor = "default";
+                th.removeAttribute("onclick");
+                const link = th.querySelector("a");
+                if (link && (link.getAttribute("href") || "").includes("sort=")) {
+                    link.removeAttribute("href");
+                    link.style.pointerEvents = "none";
+                }
+            });
+        }
+    
+        // ── Drag handles ───────────────────────────────────────────────
+        /**
+         * Inject drag handles and reorder handlers.
+         *
+         * @param {HTMLElement} table
+         * @param {Object} handlers - { onReorder: (vids: string[]) => void }
+         */
+        function injectDragHandles(table, handlers) {
+            if (table.hasAttribute(SORT_DONE_ATTR)) return;
+            table.setAttribute(SORT_DONE_ATTR, "1");
+    
+            const tbody = table.querySelector("tbody") || table;
+            const rows = Array.from(tbody.querySelectorAll("tr")).filter((r) =>
+                vidFromRow(r),
+            );
+            let dragRow = null;
+    
+            for (const row of rows) {
+                const td = row.querySelector("td:first-child");
+                if (!td) continue;
+    
+                const handle = document.createElement("span");
+                handle.className = "sa-drag-handle";
+                handle.textContent = "☰";
+                handle.title = "Drag to reorder";
+                handle.draggable = true;
+    
+                handle.addEventListener("dragstart", (e) => {
+                    dragRow = row;
+                    row.classList.add("sa-dragging");
+                    e.dataTransfer.effectAllowed = "move";
+                    e.dataTransfer.setData("text/plain", "");
+                    e.stopPropagation();
+                });
+                handle.addEventListener("dragend", () => {
+                    row.classList.remove("sa-dragging");
+                    table
+                        .querySelectorAll(".sa-drag-over")
+                        .forEach((r) => r.classList.remove("sa-drag-over"));
+                    dragRow = null;
+                });
+    
+                td.insertBefore(handle, td.firstChild);
+    
+                row.addEventListener("dragover", (e) => {
+                    if (!dragRow || dragRow === row) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.dataTransfer.dropEffect = "move";
+                    row.classList.add("sa-drag-over");
+                });
+                row.addEventListener("dragleave", () =>
+                    row.classList.remove("sa-drag-over"),
+                );
+                row.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    row.classList.remove("sa-drag-over");
+                    if (!dragRow || dragRow === row) return;
+    
+                    const allRows = Array.from(tbody.querySelectorAll("tr"));
+                    const dragIndex = allRows.indexOf(dragRow);
+                    const dropIndex = allRows.indexOf(row);
+                    if (dragIndex < dropIndex) {
+                        row.insertAdjacentElement("afterend", dragRow);
+                    } else {
+                        row.insertAdjacentElement("beforebegin", dragRow);
+                    }
+    
+                    // Persist new order after DOM has settled
+                    setTimeout(() => {
+                        const vids = collectCurrentOrder(table);
+                        handlers?.onReorder?.(vids);
+                    }, 0);
+                });
+            }
+        }
+    
+        function injectSortBar(table, onReset) {
+            if (table.previousElementSibling?.classList?.contains("sa-sort-bar")) return;
+            const bar = document.createElement("div");
+            bar.className = "sa-sort-bar";
+            bar.innerHTML = `
+                <span class="sa-sort-hint">☰ Drag handles to reorder settlements</span>
+                <span class="sa-sort-btn" id="sa-reset-order">Reset order</span>
+            `;
+            bar.querySelector("#sa-reset-order").addEventListener("click", onReset);
+            table.insertAdjacentElement("beforebegin", bar);
+        }
+    
+        // ── Panel ──────────────────────────────────────────────────────
+        function ensureStyles() {
+            // Styles bundled in src/ui/styles/adapters/local-aliases.css
+            /* no-op */
+        }
+    
+        /**
+         * Mount the alias panel.
+         *
+         * @param {Object} opts - {
+         *   onClose: () => void,
+         *   onSave: (vid, name) => void,   // name === "" clears
+         *   loadAliases: () => { vid: name },
+         *   loadVillageList: () => Array<{ vid, name }>,
+         *   loadPosition: () => { left, top } | null,
+         *   savePosition: (left, top) => void,
+         * }
+         * @returns {Object} handles
+         */
+        function mountPanel(opts) {
+            ensureStyles();
+            if (el(PANEL_ID)) return null;
+    
+            const panel = document.createElement("div");
+            panel.id = PANEL_ID;
+            panel.innerHTML = `
+                <div class="sa-hdr" id="sa-alias-drag-handle">
+                    <span class="sa-title">📝 Village Aliases</span>
+                    <span class="sa-close" id="sa-alias-close">✕</span>
+                </div>
+                <div class="sa-body" id="sa-alias-body"></div>
+            `;
+            document.body.appendChild(panel);
+    
+            // Restore position
+            const pos = opts.loadPosition?.();
+            if (pos && pos.left && pos.top) {
+                panel.style.left = pos.left;
+                panel.style.top = pos.top;
+                panel.style.right = "auto";
+            }
+    
+            // Drag
+            const hdr = panel.querySelector("#sa-alias-drag-handle");
+            let dragging = false;
+            let offsetX = 0;
+            let offsetY = 0;
+    
+            const onMove = (e) => {
+                if (!dragging) return;
+                panel.style.left = (e.clientX - offsetX) + "px";
+                panel.style.top = (e.clientY - offsetY) + "px";
+                panel.style.right = "auto";
+            };
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                opts.savePosition?.(panel.style.left, panel.style.top);
+                document.removeEventListener("mousemove", onMove);
+                document.removeEventListener("mouseup", onUp);
+            };
+            const onDown = (e) => {
+                if (e.target.classList.contains("sa-close")) return;
+                dragging = true;
+                offsetX = e.clientX - panel.offsetLeft;
+                offsetY = e.clientY - panel.offsetTop;
+                document.addEventListener("mousemove", onMove);
+                document.addEventListener("mouseup", onUp);
+            };
+            hdr.addEventListener("mousedown", onDown);
+    
+            // Close
+            panel
+                .querySelector("#sa-alias-close")
+                .addEventListener("click", () => opts.onClose());
+    
+            // Populate
+            populatePanelContent(panel, opts);
+    
+            return {
+                panel,
+                _detachDrag() {
+                    hdr.removeEventListener("mousedown", onDown);
+                    document.removeEventListener("mousemove", onMove);
+                    document.removeEventListener("mouseup", onUp);
+                },
+            };
+        }
+    
+        function populatePanelContent(panel, opts) {
+            const body = panel.querySelector("#sa-alias-body");
+            if (!body) return;
+            body.innerHTML = "";
+    
+            const filter = document.createElement("input");
+            filter.type = "text";
+            filter.className = "sa-filter";
+            filter.placeholder = "🔍 Filter villages…";
+            body.appendChild(filter);
+    
+            const villages = opts.loadVillageList();
+            if (!villages.length) {
+                const empty = document.createElement("div");
+                empty.className = "sa-empty";
+                empty.textContent = "No villages detected on this page.";
+                body.appendChild(empty);
+                return;
+            }
+    
+            const aliases = opts.loadAliases();
+            const rowRefs = [];
+    
+            for (const v of villages) {
+                const row = document.createElement("div");
+                row.className = "sa-row";
+    
+                const realSpan = document.createElement("span");
+                realSpan.className = "sa-real";
+                realSpan.textContent = v.name;
+                realSpan.title = v.name;
+    
+                const inp = document.createElement("input");
+                inp.type = "text";
+                inp.className = "sa-input";
+                inp.value = aliases[v.vid] || "";
+                inp.placeholder = "alias…";
+    
+                const saveBtn = document.createElement("span");
+                saveBtn.className = "sa-save-btn";
+                saveBtn.textContent = "Save";
+    
+                const doSave = () => {
+                    const val = inp.value.trim();
+                    opts.onSave(v.vid, val || null);
+                    saveBtn.textContent = "✓";
+                    saveBtn.classList.add("is-saved");
+                    const ref = rowRefs.find((r) => r.row === row);
+                    if (ref) ref.text = (v.name + " " + (val || "")).toLowerCase();
+                    setTimeout(() => {
+                        saveBtn.textContent = "Save";
+                        saveBtn.classList.remove("is-saved");
+                    }, 1000);
+                };
+    
+                saveBtn.addEventListener("click", doSave);
+                inp.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") doSave();
+                });
+    
+                row.appendChild(realSpan);
+                row.appendChild(inp);
+                row.appendChild(saveBtn);
+                body.appendChild(row);
+    
+                rowRefs.push({
+                    row,
+                    text: (v.name + " " + (aliases[v.vid] || "")).toLowerCase(),
+                });
+            }
+    
+            filter.addEventListener("input", () => {
+                const t = filter.value.toLowerCase();
+                rowRefs.forEach(({ row, text }) => {
+                    row.style.display = text.includes(t) ? "" : "none";
+                });
+            });
+            filter.focus();
+        }
+    
+        // ── Cleanup ────────────────────────────────────────────────────
+        function cleanup() {
+            el(PANEL_ID)?.remove();
+        }
+    
+        // ── Exports ────────────────────────────────────────────────────
+        Core.Adapter = Core.Adapter || {};
+        Core.Adapter.KingAge = Core.Adapter.KingAge || {};
+        Core.Adapter.KingAge.localAliases = {
+            PANEL_ID,
+            SORT_DONE_ATTR,
+    
+            // Scraping
+            getCurrentVid,
+            vidFromHref,
+            scrapeCurrentVillageCoords,
+            scrapeVisibleCoords,
+            scrapeCoordsFromHtml,
+            scrapeCoordsFromOverview,
+            scrapeVillageList,
+            findSettlementTable,
+            collectCurrentOrder,
+    
+            // Aliasing
+            applyAliases,
+            applyToDropdown,
+            applyToPlayerName,
+            applyToOverviewLinks,
+            applyToCommandText,
+            applyToMapTiles,
+            applyToInfoVillage,
+            applyToDocumentTitle,
+    
+            // Sorting
+            hasGroupParam,
+            applyOrder,
+            disableGameSorting,
+            injectDragHandles,
+            injectSortBar,
+    
+            // Panel
+            ensureStyles,
+            mountPanel,
+    
+            // Lifecycle
+            cleanup,
+        };
+    })();
     // ════════════════════════════════════════════════════════════
     // §features
     // ════════════════════════════════════════════════════════════
@@ -14131,6 +15511,151 @@
         Core.Features.createAttackPlannerFeature = createAttackPlannerFeature;
     })();
 // ═══════════════════════════════════════════════════════════
+// packages/features/copy-coordinates/index.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/features/copy-coordinates/index.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const MOD_ID = "coordCopy";
+        const FLUSH_DEBOUNCE_MS = 250;
+        const ENABLE_CHECK_MS = 2000;
+    
+        /**
+         * Copy Coordinates — single-adapter feature.
+         *
+         * Watches the DOM for text nodes containing coordinates, injects a
+         * small copy icon after each, and handles clicks via delegation.
+         */
+        function createCoordCopyFeature({ adapter, modules }) {
+            let started = false;
+            let observer = null;
+            let flushTimer = null;
+            let enableCheckTimer = null;
+            let detachClick = null;
+    
+            const done = new WeakSet();
+            const pending = new Set();
+    
+            const ctx = {
+                done,
+                isSkipped: adapter.isSkipped,
+            };
+    
+            // ── Click handler ──────────────────────────────────────────
+            async function onIconClick(coord) {
+                return adapter.copyToClipboard(coord);
+            }
+    
+            // ── Pending flush ──────────────────────────────────────────
+            function flush() {
+                flushTimer = null;
+    
+                if (!modules.isEnabled(MOD_ID)) {
+                    stop();
+                    return;
+                }
+    
+                for (const node of pending) {
+                    if (!node.isConnected) continue;
+                    if (node.nodeType === 3) {
+                        adapter.handleTextNode(node, ctx);
+                    } else if (node.nodeType === 1) {
+                        adapter.scanSubtree(node, ctx);
+                    }
+                }
+                pending.clear();
+            }
+    
+            function scheduleFlush() {
+                if (flushTimer) clearTimeout(flushTimer);
+                flushTimer = setTimeout(flush, FLUSH_DEBOUNCE_MS);
+            }
+    
+            // ── Mutation observer ──────────────────────────────────────
+            function handleMutations(mutations) {
+                for (const m of mutations) {
+                    for (const n of m.addedNodes) {
+                        if (n.nodeType === 3) {
+                            if (!done.has(n)) pending.add(n);
+                        } else if (n.nodeType === 1) {
+                            if (!n.classList?.contains(adapter.CLS)) {
+                                pending.add(n);
+                            }
+                        }
+                    }
+                }
+                if (pending.size) scheduleFlush();
+            }
+    
+            // ── Start ──────────────────────────────────────────────────
+            function start() {
+                if (started) return;
+                started = true;
+    
+                adapter.ensureStyles();
+                detachClick = adapter.attachClickHandler(onIconClick);
+    
+                // Initial scan
+                adapter.scanSubtree(document.body, ctx);
+    
+                // Watch for new content
+                observer = new MutationObserver(handleMutations);
+                observer.observe(document.body, { childList: true, subtree: true });
+    
+                // The Seed stops calling run() once the module is off, so
+                // we poll the registry to know when to tear down.
+                enableCheckTimer = setInterval(() => {
+                    if (!modules.isEnabled(MOD_ID)) stop();
+                }, ENABLE_CHECK_MS);
+            }
+    
+            // ── Stop ───────────────────────────────────────────────────
+            function stop() {
+                observer?.disconnect();
+                observer = null;
+    
+                if (flushTimer) {
+                    clearTimeout(flushTimer);
+                    flushTimer = null;
+                }
+                if (enableCheckTimer) {
+                    clearInterval(enableCheckTimer);
+                    enableCheckTimer = null;
+                }
+    
+                if (detachClick) {
+                    try { detachClick(); } catch { }
+                    detachClick = null;
+                }
+    
+                pending.clear();
+                adapter.removeAllIcons();
+                started = false;
+            }
+    
+            // ── Tick ───────────────────────────────────────────────────
+            function tick(ctxPage) {
+                // The module skips the map page entirely
+                if (started || ctxPage.s === "map") return;
+                start();
+            }
+    
+            // ── Destroy ────────────────────────────────────────────────
+            function destroy() {
+                stop();
+                adapter.cleanup();
+            }
+    
+            return { tick, destroy };
+        }
+    
+        Core.Features = Core.Features || {};
+        Core.Features.createCoordCopyFeature = createCoordCopyFeature;
+    })();
+// ═══════════════════════════════════════════════════════════
 // packages/features/bob-the-builder/structure.js
 // ═══════════════════════════════════════════════════════════
 
@@ -16405,6 +17930,943 @@
         Core.Features = Core.Features || {};
         Core.Features.createArrivalTimeFeature = createArrivalTimeFeature;
     })();
+// ═══════════════════════════════════════════════════════════
+// packages/features/attack-spam/index.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/features/attack-spam/index.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const MOD_ID = "attackSpam";
+        const MIN_ATTACK_DELAY_MS = 700;
+    
+        /**
+         * attackSpam — single-adapter feature.
+         *
+         * Sends bursts of attacks to coordinates on an interval.
+         * Adapter owns DOM + scraping; feature owns state + network + timer loop.
+         */
+        function createAttackSpamFeature({ adapter, modules }) {
+            let started = false;
+            let isPaused = false;
+            let shouldStop = false;
+            let currentTargetIndex = 0;
+            let targetsList = [];
+            let pendingTimeout = null;
+            let loopCount = 0;
+            let handles = null;
+    
+            // ── Storage helpers ────────────────────────────────────────
+            const loadNum = (key, fb = 0) => modules.getModuleData(MOD_ID, key, fb);
+            const saveNum = (key, v) => modules.setModuleData(MOD_ID, key, v);
+            const loadStr = (key, fb = "") => modules.getModuleData(MOD_ID, key, fb);
+            const saveStr = (key, v) => modules.setModuleData(MOD_ID, key, v);
+    
+            // ── Session token (cached) ─────────────────────────────────
+            function getH() {
+                const fresh = adapter.getSessionToken();
+                if (fresh) {
+                    saveStr("token", fresh);
+                    return fresh;
+                }
+                return loadStr("token", "");
+            }
+    
+            // ── Utility ────────────────────────────────────────────────
+            function shuffleArray(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+    
+            function buildFormData(troops, tx, ty, h) {
+                const form = new URLSearchParams();
+                form.append("h", String(h || ""));
+                for (const k in troops) {
+                    if (!Object.prototype.hasOwnProperty.call(troops, k)) continue;
+                    const v = parseInt(String(troops[k] || 0), 10);
+                    if (Number.isFinite(v) && v > 0) form.append(k, String(v));
+                }
+                form.append("send_x", String(tx));
+                form.append("send_y", String(ty));
+                form.append("attack", "Attack");
+                return form;
+            }
+    
+            function extractConfirmInfo(html) {
+                try {
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    const err = doc.querySelector(".error");
+                    if (err && err.textContent)
+                        return { p: "", hConfirm: "", error: err.textContent.trim() };
+    
+                    const form = doc.querySelector("form");
+                    if (!form || !form.action) return { p: "", hConfirm: "", error: "" };
+    
+                    const u = new URL(form.action, location.origin);
+                    const p = u.searchParams.get("p") || "";
+                    const hInput = doc.querySelector('input[name="h"]');
+                    const hConfirm = hInput?.value ? String(hInput.value).trim() : "";
+    
+                    return { p, hConfirm, error: "" };
+                } catch {
+                    return { p: "", hConfirm: "", error: "Parse error" };
+                }
+            }
+    
+            function isOutOfTroopsError(text) {
+                const t = text.toLowerCase();
+                return (
+                    t.includes("troops") ||
+                    t.includes("unit") ||
+                    t.includes("enough") ||
+                    t.includes("verfügbar") ||
+                    t.includes("truppen")
+                );
+            }
+    
+            // ── Control flow ───────────────────────────────────────────
+            function pauseSequence() {
+                isPaused = true;
+                adapter.setStatus("Paused");
+                adapter.updatePauseLabel(true);
+                if (pendingTimeout) {
+                    clearTimeout(pendingTimeout);
+                    pendingTimeout = null;
+                }
+            }
+    
+            function resumeSequence() {
+                if (!isPaused) return;
+                isPaused = false;
+                adapter.setStatus("Resuming...");
+                adapter.updatePauseLabel(false);
+                sendTarget(currentTargetIndex);
+            }
+    
+            function stopSequence() {
+                shouldStop = true;
+                isPaused = false;
+                if (pendingTimeout) {
+                    clearTimeout(pendingTimeout);
+                    pendingTimeout = null;
+                }
+                finishSequence("Stopped.");
+            }
+    
+            function finishSequence(message) {
+                adapter.setButtons(false);
+                adapter.setStatus(message);
+                adapter.updatePauseLabel(false);
+                isPaused = false;
+                shouldStop = false;
+                if (pendingTimeout) {
+                    clearTimeout(pendingTimeout);
+                    pendingTimeout = null;
+                }
+            }
+    
+            function scheduleNextTarget(currentIndex, intervalSec) {
+                if (shouldStop) { finishSequence("Stopped."); return; }
+                if (isPaused) return;
+    
+                const delayMs = Math.max(MIN_ATTACK_DELAY_MS, (intervalSec || 0) * 1000);
+                pendingTimeout = setTimeout(() => {
+                    pendingTimeout = null;
+                    sendTarget(currentIndex + 1);
+                }, delayMs);
+            }
+    
+            // ── Start ──────────────────────────────────────────────────
+            async function startSequence() {
+                const targets = adapter.readCoords();
+                if (!targets.length) {
+                    adapter.setStatus("No targets entered.", true);
+                    return;
+                }
+    
+                const vilnum = adapter.getVillageId();
+                if (!vilnum) {
+                    adapter.setStatus("Could not get village ID.", true);
+                    return;
+                }
+    
+                const troops = adapter.readTroops();
+                if (!Object.values(troops).some((v) => v > 0)) {
+                    adapter.setStatus("No troops selected (all 0).", true);
+                    return;
+                }
+    
+                shouldStop = false;
+                isPaused = false;
+                currentTargetIndex = 0;
+                loopCount = 0;
+    
+                const doRandomize = adapter.isRandomizeOn();
+                targetsList = doRandomize ? shuffleArray(targets) : targets;
+    
+                adapter.setButtons(true);
+    
+                const multi = adapter.readMultiCount();
+                adapter.setProgress(0, targets.length * multi);
+    
+                const doLoop = adapter.isLoopOn();
+                const labels = [
+                    doRandomize ? "randomized" : null,
+                    doLoop ? "looping" : null,
+                ].filter(Boolean).join(", ");
+                adapter.setStatus(labels ? `Starting (${labels})...` : "Starting...");
+    
+                await sendTarget(0);
+            }
+    
+            // ── Send loop ──────────────────────────────────────────────
+            async function sendTarget(targetIndex) {
+                currentTargetIndex = targetIndex;
+    
+                if (shouldStop) { finishSequence("Stopped."); return; }
+                if (isPaused) return;
+    
+                if (targetIndex >= targetsList.length) {
+                    const doLoop = adapter.isLoopOn();
+                    if (doLoop) {
+                        loopCount++;
+                        const doRandomize = adapter.isRandomizeOn();
+                        if (doRandomize) targetsList = shuffleArray(targetsList);
+                        currentTargetIndex = 0;
+                        adapter.setProgress(0, targetsList.length * adapter.readMultiCount());
+                        adapter.setStatus(`Loop #${loopCount + 1} starting...`);
+                        await sendTarget(0);
+                        return;
+                    }
+                    adapter.setProgress(1, 1);
+                    finishSequence("All attacks completed.");
+                    return;
+                }
+    
+                const line = targetsList[targetIndex] || "";
+                if (!line.includes("|")) {
+                    scheduleNextTarget(targetIndex, 0);
+                    return;
+                }
+    
+                const [txStr, tyStr] = line.split("|");
+                const tx = Number(txStr.trim());
+                const ty = Number(tyStr.trim());
+                if (!Number.isFinite(tx) || !Number.isFinite(ty)) {
+                    adapter.setStatus(`Invalid coords: ${line}`, true);
+                    scheduleNextTarget(targetIndex, 0);
+                    return;
+                }
+    
+                const vilnum = adapter.getVillageId();
+                if (!vilnum) { finishSequence("Village ID missing."); return; }
+    
+                const troops = adapter.readTroops();
+                const multi = adapter.readMultiCount();
+                const intervalSec = adapter.readInterval();
+    
+                const h = getH();
+                if (!h) {
+                    adapter.setStatus("Token (h) missing. Refresh any page.", true);
+                    finishSequence("Token missing.");
+                    return;
+                }
+    
+                const base = location.origin;
+                const sendUrl = `${base}/game.php?village=${encodeURIComponent(vilnum)}&s=build_barracks&m=command&sub=send`;
+    
+                try {
+                    adapter.setStatus(`Preparing burst to ${tx}|${ty}...`);
+                    const formData = buildFormData(troops, tx, ty, h);
+    
+                    const confirmHtml = await fetch(sendUrl, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                            Accept: "text/html,application/xhtml+xml,application/xml",
+                        },
+                        body: formData.toString(),
+                    }).then((r) => r.text());
+    
+                    const info = extractConfirmInfo(confirmHtml);
+                    if (info.error) {
+                        if (isOutOfTroopsError(info.error)) {
+                            finishSequence(`Out of troops: ${info.error}`);
+                            return;
+                        }
+                        adapter.setStatus(`Error: ${info.error}`, true);
+                        scheduleNextTarget(targetIndex, intervalSec);
+                        return;
+                    }
+    
+                    if (!info.p) {
+                        const total = targetsList.length * multi;
+                        const sent = targetIndex * multi + 1;
+                        adapter.setProgress(sent, total);
+                        adapter.setStatus(`Sent 1/${multi} to ${tx}|${ty}`);
+                        scheduleNextTarget(targetIndex, intervalSec);
+                        return;
+                    }
+    
+                    const hConfirm = info.hConfirm || h;
+                    const confirmUrl = `${base}/game.php?village=${encodeURIComponent(vilnum)}&s=build_barracks&m=command&a=sendTroop&p=${encodeURIComponent(info.p)}`;
+                    const total = targetsList.length * multi;
+    
+                    for (let i = 0; i < multi; i++) {
+                        if (shouldStop) { finishSequence("Stopped."); return; }
+                        if (isPaused) return;
+    
+                        const confirmData = buildFormData(troops, tx, ty, hConfirm);
+                        confirmData.append("overwrite_attack", "1");
+    
+                        const finalHtml = await fetch(confirmUrl, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded",
+                                Accept: "text/html,application/xhtml+xml,application/xml",
+                            },
+                            body: confirmData.toString(),
+                        }).then((r) => r.text());
+    
+                        const finalDoc = new DOMParser().parseFromString(finalHtml, "text/html");
+                        const finalErrorEl = finalDoc.querySelector(".error");
+                        if (finalErrorEl && finalErrorEl.textContent.trim()) {
+                            adapter.setStatus(`❌ Attack failed: ${finalErrorEl.textContent.trim()}`, true);
+                            finishSequence("Stopped – attack failed");
+                            return;
+                        }
+    
+                        const sent = targetIndex * multi + (i + 1);
+                        adapter.setProgress(sent, total);
+                        adapter.setStatus(`Sent ${i + 1}/${multi} to ${tx}|${ty}`);
+    
+                        if (i + 1 < multi) {
+                            await new Promise((r) => setTimeout(r, MIN_ATTACK_DELAY_MS));
+                        }
+                    }
+    
+                    scheduleNextTarget(targetIndex, intervalSec);
+                } catch (e) {
+                    adapter.setStatus("Error sending attack (network/parse).", true);
+                    scheduleNextTarget(targetIndex, intervalSec);
+                }
+            }
+    
+            // ── UI lifecycle ───────────────────────────────────────────
+            function ensureUI() {
+                if (handles) return;
+                handles = adapter.mountToolbox({
+                    savedPosition: {
+                        left: loadStr("posX", ""),
+                        top: loadStr("posY", ""),
+                    },
+                    handlers: {
+                        onStart: startSequence,
+                        onPauseToggle: () => {
+                            if (isPaused) resumeSequence();
+                            else pauseSequence();
+                        },
+                        onStop: stopSequence,
+                        onSavePosition: (left, top) => {
+                            saveStr("posX", left);
+                            saveStr("posY", top);
+                        },
+                        onClose: () => {
+                            adapter.toggleVisibility();
+                        },
+                    },
+                });
+                adapter.setHandles(handles);
+            }
+    
+            function openToolbox() {
+                ensureUI();
+                adapter.showToolbox();
+            }
+    
+            // ── Tick ───────────────────────────────────────────────────
+            function tick() {
+                if (!modules.isEnabled(MOD_ID)) {
+                    if (started) destroy();
+                    started = false;
+                    return;
+                }
+                if (!started) {
+                    started = true;
+                    ensureUI();
+                }
+            }
+    
+            // ── Destroy ────────────────────────────────────────────────
+            function destroy() {
+                isPaused = false;
+                shouldStop = true;
+                if (pendingTimeout) {
+                    clearTimeout(pendingTimeout);
+                    pendingTimeout = null;
+                }
+                adapter.cleanup();
+                handles = null;
+                started = false;
+            }
+    
+            return { tick, openToolbox, destroy };
+        }
+    
+        Core.Features = Core.Features || {};
+        Core.Features.createAttackSpamFeature = createAttackSpamFeature;
+    })();
+// ═══════════════════════════════════════════════════════════
+// packages/features/local-aliases/index.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/features/local-aliases/index.js
+    (function () {
+        "use strict";
+        const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    
+        const MOD_ID = "localAliases";
+        const ALIASES_KEY = "localAliases.aliases";
+        const COORD_VID_KEY = "coordVid";
+        const COORD_FETCHED_KEY = "coordFetched";
+        const ORDER_KEY = "settlementOrder";
+    
+        const APPLY_DEBOUNCE_MS = 80;
+        const CACHE_TTL_MS = 1000;
+        const COORD_FETCH_TTL_MS = 10 * 60 * 1000;
+    
+        /**
+         * Local Aliases — single-adapter feature.
+         *
+         * Owns:
+         *   • the alias map (vid → custom name)
+         *   • the coord→vid cache
+         *   • the settlement order
+         *   • the DOM observer and apply scheduling
+         *   • the settings panel toggle
+         *
+         * Publishes window.__SEED_LocalAliases for cross-module use.
+         */
+        function createLocalAliasesFeature({ adapter, storage, modules }) {
+            // ── State ──────────────────────────────────────────────────
+            let started = false;
+            let destroyed = false;
+            let panelOpen = false;
+    
+            // Alias map cache
+            let aliasCache = null;
+            let aliasCacheStamp = 0;
+    
+            // Coord fetch dedup
+            let coordFetchInFlight = false;
+            let coordFetched = false;
+    
+            // Observer
+            let observer = null;
+            let observing = false;
+            let applying = false;
+            let pendingApplyTimer = null;
+            let suppressNextApply = false;
+    
+            // Panel
+            let panelHandles = null;
+    
+            // Bound lifecycle handlers
+            let onVisibilityChange = null;
+            let onPageShow = null;
+    
+            // ── Alias map: read/write ──────────────────────────────────
+            function loadAliases() {
+                const now = Date.now();
+                if (aliasCache && now - aliasCacheStamp < CACHE_TTL_MS) {
+                    return aliasCache;
+                }
+                const raw = storage.get(ALIASES_KEY, {});
+                aliasCache =
+                    raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+                aliasCacheStamp = now;
+                return aliasCache;
+            }
+    
+            function saveAliases(map) {
+                aliasCache = map;
+                aliasCacheStamp = Date.now();
+                storage.set(ALIASES_KEY, map);
+            }
+    
+            function invalidateAliasCache() {
+                aliasCache = null;
+                aliasCacheStamp = 0;
+            }
+    
+            function getAlias(vid) {
+                return loadAliases()[String(vid)] || null;
+            }
+    
+            function setAlias(vid, name) {
+                const map = loadAliases();
+                const v = String(vid);
+                if (!name) delete map[v];
+                else map[v] = name;
+                saveAliases(map);
+                invalidateAliasCache();
+                scheduleApply(50);
+                // Notify dependent modules
+                window.__SEED_SettlementNavigator?.refresh?.();
+            }
+    
+            function removeAlias(vid) {
+                setAlias(vid, null);
+            }
+    
+            // ── Coord map: read/write ──────────────────────────────────
+            function loadCoordVidMap() {
+                return modules.getModuleData(MOD_ID, COORD_VID_KEY, {}) || {};
+            }
+    
+            function saveCoordVidMap(map) {
+                modules.setModuleData(MOD_ID, COORD_VID_KEY, map);
+            }
+    
+            function mergeCoords(entries) {
+                if (!entries.length) return false;
+                const map = loadCoordVidMap();
+                let changed = false;
+                for (const { coord, vid } of entries) {
+                    if (map[coord] !== vid) {
+                        map[coord] = vid;
+                        changed = true;
+                    }
+                }
+                if (changed) saveCoordVidMap(map);
+                return changed;
+            }
+    
+            function cacheCurrentVillageCoords() {
+                const entry = adapter.scrapeCurrentVillageCoords();
+                if (entry) mergeCoords([entry]);
+            }
+    
+            function cacheVisibleCoords() {
+                mergeCoords(adapter.scrapeVisibleCoords());
+            }
+    
+            function bootstrapFromOverview() {
+                mergeCoords(adapter.scrapeCoordsFromOverview());
+            }
+    
+            function autoFetchCoordMap() {
+                if (coordFetched || coordFetchInFlight) return;
+                coordFetched = true;
+    
+                const existingMap = loadCoordVidMap();
+                const aliasCount = Object.keys(loadAliases()).length;
+    
+                if (Object.keys(existingMap).length >= aliasCount && aliasCount > 0) {
+                    return;
+                }
+    
+                const lastFetch = parseInt(
+                    modules.getModuleData(MOD_ID, COORD_FETCHED_KEY, "0"),
+                    10,
+                );
+                if (Date.now() - lastFetch < COORD_FETCH_TTL_MS) return;
+    
+                const vid = adapter.getCurrentVid();
+                if (!vid) return;
+    
+                coordFetchInFlight = true;
+                fetch(`/?village=${vid}&s=overview_villages&m=2`, {
+                    credentials: "same-origin",
+                })
+                    .then((r) => r.text())
+                    .then((html) => {
+                        if (destroyed) return;
+                        const entries = adapter.scrapeCoordsFromHtml(html);
+                        mergeCoords(entries);
+                        modules.setModuleData(
+                            MOD_ID,
+                            COORD_FETCHED_KEY,
+                            String(Date.now()),
+                        );
+                    })
+                    .catch(() => { /* ignore */ })
+                    .finally(() => { coordFetchInFlight = false; });
+            }
+    
+            // ── Settlement order ───────────────────────────────────────
+            function loadOrder() {
+                let raw = storage.get(ORDER_KEY, []);
+                while (typeof raw === "string") {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            storage.set(ORDER_KEY, parsed);
+                            raw = parsed;
+                        } else {
+                            raw = [];
+                            break;
+                        }
+                    } catch {
+                        raw = [];
+                        break;
+                    }
+                }
+                return Array.isArray(raw) ? raw : [];
+            }
+    
+            function saveOrder(arr) {
+                storage.set(ORDER_KEY, arr);
+            }
+    
+            // ── Apply aliases to DOM ───────────────────────────────────
+            function applyAll() {
+                if (destroyed) return;
+                const map = loadAliases();
+                if (!Object.keys(map).length) return;
+    
+                const coordVidMap = loadCoordVidMap();
+                const currentVid = adapter.getCurrentVid();
+                adapter.applyAliases(map, coordVidMap, currentVid);
+            }
+    
+            function scheduleApply(delay = APPLY_DEBOUNCE_MS) {
+                if (destroyed) return;
+                if (pendingApplyTimer) return;
+                pendingApplyTimer = setTimeout(() => {
+                    pendingApplyTimer = null;
+                    if (destroyed) return;
+                    applying = true;
+                    applyAll();
+    
+                    // Handle settlement reorder path
+                    const mode = new URLSearchParams(location.search).get("m") || "0";
+                    if (
+                        mode === "2" &&
+                        location.search.includes("s=overview_villages")
+                    ) {
+                        const table = adapter.findSettlementTable();
+                        if (table) {
+                            adapter.disableGameSorting(table);
+                            if (!suppressNextApply) {
+                                adapter.applyOrder(table, loadOrder());
+                            }
+                            adapter.injectDragHandles(table, {
+                                onReorder: (vids) => {
+                                    saveOrder(vids);
+                                    suppressNextApply = true;
+                                },
+                            });
+                            adapter.injectSortBar(table, () => {
+                                saveOrder([]);
+                                location.reload();
+                            });
+                            suppressNextApply = false;
+                        }
+                    } else {
+                        suppressNextApply = false;
+                    }
+    
+                    applying = false;
+                }, delay);
+            }
+    
+            // ── Observer ───────────────────────────────────────────────
+            function startObserver() {
+                if (observing) return;
+                observing = true;
+    
+                const target =
+                    document.querySelector(".contentpane") || document.body;
+    
+                observer = new MutationObserver((mutations) => {
+                    if (destroyed || applying || suppressNextApply) return;
+                    const isOurChange = mutations.some(
+                        (m) =>
+                            m.type === "attributes" &&
+                            m.attributeName === "class" &&
+                            m.target.classList?.contains("sa-dragging"),
+                    );
+                    if (isOurChange) return;
+                    scheduleApply();
+                });
+    
+                observer.observe(target, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true,
+                    characterData: false,
+                });
+            }
+    
+            function stopObserver() {
+                if (observer) {
+                    observer.disconnect();
+                    observer = null;
+                }
+                observing = false;
+            }
+    
+            // ── Panel ──────────────────────────────────────────────────
+            function openPanel() {
+                if (!panelHandles) {
+                    panelHandles = adapter.mountPanel({
+                        onClose: () => closePanel(),
+                        onSave: (vid, name) => setAlias(vid, name),
+                        loadAliases,
+                        loadVillageList: () => adapter.scrapeVillageList(),
+                        loadPosition: () => ({
+                            left: modules.getModuleData(MOD_ID, "panelX", ""),
+                            top: modules.getModuleData(MOD_ID, "panelY", ""),
+                        }),
+                        savePosition: (left, top) => {
+                            modules.setModuleData(MOD_ID, "panelX", left);
+                            modules.setModuleData(MOD_ID, "panelY", top);
+                        },
+                    });
+                }
+                if (panelHandles?.panel) {
+                    panelHandles.panel.style.display = "flex";
+                }
+                panelOpen = true;
+            }
+    
+            function closePanel() {
+                if (panelHandles?.panel) {
+                    panelHandles.panel.style.display = "none";
+                }
+                panelOpen = false;
+            }
+    
+            function togglePanel() {
+                if (panelOpen) closePanel();
+                else openPanel();
+            }
+    
+            // ── Startup / teardown ─────────────────────────────────────
+            function startEngine(ctx) {
+                if (destroyed) return;
+    
+                applyAll();
+                startObserver();
+    
+                cacheCurrentVillageCoords();
+                cacheVisibleCoords();
+                bootstrapFromOverview();
+                autoFetchCoordMap();
+    
+                // Settlement reorder
+                if (
+                    ctx.s === "overview_villages" &&
+                    (!ctx.m || ctx.m === "2")
+                ) {
+                    const table = adapter.findSettlementTable();
+                    if (table) {
+                        adapter.disableGameSorting(table);
+                        const order = loadOrder();
+                        if (!order.length) {
+                            const current = adapter.collectCurrentOrder(table);
+                            if (current.length) saveOrder(current);
+                        } else {
+                            adapter.applyOrder(table, order);
+                        }
+                        adapter.injectDragHandles(table, {
+                            onReorder: (vids) => {
+                                saveOrder(vids);
+                                suppressNextApply = true;
+                            },
+                        });
+                        adapter.injectSortBar(table, () => {
+                            saveOrder([]);
+                            location.reload();
+                        });
+                    }
+                }
+    
+                // Lifecycle hooks
+                onVisibilityChange = () => {
+                    if (!destroyed && !document.hidden) scheduleApply(100);
+                };
+                onPageShow = (e) => {
+                    if (destroyed) return;
+                    if (e.persisted) {
+                        started = false;
+                        start(ctx);
+                    }
+                };
+                document.addEventListener("visibilitychange", onVisibilityChange);
+                window.addEventListener("pageshow", onPageShow);
+            }
+    
+            function start(ctx) {
+                if (started || destroyed) return;
+                started = true;
+                startEngine(ctx);
+            }
+    
+            // ── Tick ───────────────────────────────────────────────────
+            function tick(ctx) {
+                if (destroyed) return;
+                if (!started) {
+                    start(ctx);
+                }
+    
+                // Keep the reorder UI in sync with page re-renders
+                if (
+                    ctx.s === "overview_villages" &&
+                    (!ctx.m || ctx.m === "2")
+                ) {
+                    const table = adapter.findSettlementTable();
+                    if (table) {
+                        adapter.disableGameSorting(table);
+                        if (!suppressNextApply) {
+                            adapter.applyOrder(table, loadOrder());
+                        }
+                        adapter.injectDragHandles(table, {
+                            onReorder: (vids) => {
+                                saveOrder(vids);
+                                suppressNextApply = true;
+                            },
+                        });
+                        adapter.injectSortBar(table, () => {
+                            saveOrder([]);
+                            location.reload();
+                        });
+                        suppressNextApply = false;
+                    }
+                }
+            }
+    
+            // ── Destroy ────────────────────────────────────────────────
+            function destroy() {
+                destroyed = true;
+                stopObserver();
+    
+                if (pendingApplyTimer) {
+                    clearTimeout(pendingApplyTimer);
+                    pendingApplyTimer = null;
+                }
+    
+                if (onVisibilityChange) {
+                    document.removeEventListener(
+                        "visibilitychange",
+                        onVisibilityChange,
+                    );
+                    onVisibilityChange = null;
+                }
+                if (onPageShow) {
+                    window.removeEventListener("pageshow", onPageShow);
+                    onPageShow = null;
+                }
+    
+                if (panelHandles) {
+                    try { panelHandles._detachDrag?.(); } catch { }
+                    panelHandles = null;
+                }
+    
+                adapter.cleanup();
+    
+                // Reset state so re-enabling works
+                started = false;
+                destroyed = false;
+                applying = false;
+                observing = false;
+                panelOpen = false;
+                aliasCache = null;
+                aliasCacheStamp = 0;
+                coordFetchInFlight = false;
+                coordFetched = false;
+                suppressNextApply = false;
+            }
+    
+            // ── Sync hooks ─────────────────────────────────────────────
+            function syncCollect() {
+                if (modules.getModuleData("battleMode", "active", "0") === "1") {
+                    return [];
+                }
+                const map = loadAliases();
+                const out = [];
+                for (const [vid, name] of Object.entries(map)) {
+                    if (!vid || !name) continue;
+                    out.push({ vid: String(vid), name: String(name) });
+                }
+                return out;
+            }
+    
+            function syncApply(rows) {
+                const map = loadAliases();
+                const next = { ...map };
+                for (const row of rows) {
+                    const vid = String(row.vid || "");
+                    if (!vid) continue;
+                    const name = String(row.name || "").trim();
+                    if (name) next[vid] = name;
+                    else delete next[vid];
+                }
+                saveAliases(next);
+                invalidateAliasCache();
+                scheduleApply(50);
+            }
+    
+            function syncFullPull(rows) {
+                const next = {};
+                for (const row of rows) {
+                    const vid = String(row.vid || "");
+                    if (!vid) continue;
+                    const name = String(row.name || "").trim();
+                    if (name) next[vid] = name;
+                }
+                saveAliases(next);
+                invalidateAliasCache();
+                scheduleApply(50);
+            }
+    
+            // ── Public API (published to window) ───────────────────────
+            const publicApi = {
+                resolve: getAlias,
+                resolveOrReal: (vid, realName) => getAlias(vid) || realName,
+                getAll: () => ({ ...loadAliases() }),
+                setAlias,
+                removeAlias,
+                resolveByCoords: (coordStr) => {
+                    const vid = loadCoordVidMap()[coordStr];
+                    return vid ? getAlias(vid) : null;
+                },
+                resolveByCoordsFull: (coordStr, fallbackName) => {
+                    const vid = loadCoordVidMap()[coordStr];
+                    if (!vid) return fallbackName;
+                    return getAlias(vid) || fallbackName;
+                },
+                _invalidateCache: invalidateAliasCache,
+                _togglePanel: togglePanel,
+            };
+    
+            // Publish once at first tick
+            window.__SEED_LocalAliases = publicApi;
+    
+            return {
+                tick,
+                destroy,
+                togglePanel,
+    
+                // Sync contract
+                sync: {
+                    collect: syncCollect,
+                    apply: syncApply,
+                    onFullPull: syncFullPull,
+                },
+            };
+        }
+    
+        Core.Features = Core.Features || {};
+        Core.Features.createLocalAliasesFeature = createLocalAliasesFeature;
+    })();
     // ════════════════════════════════════════════════════════════
     // §modules
     // ════════════════════════════════════════════════════════════
@@ -17272,6 +19734,143 @@
                 _arrivalTimeFeature.destroy();
                 _arrivalTimeFeature = null;
             }
+        },
+    });
+// ═══════════════════════════════════════════════════════════
+// packages/modules/attack-spam.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/modules/attack-spam.js
+    let _attackSpamFeature = null;
+    
+    Modules.register({
+        id: "attackSpam",
+        title: "attackSpam",
+        group: "combat",
+        description: "Works from ANY page.",
+        defaultEnabled: false,
+    
+        tower: {
+            side: "left",
+            label: "Command",
+            icon: "⚔",
+            onClick: () => {
+                if (_attackSpamFeature) _attackSpamFeature.openToolbox();
+            },
+        },
+    
+        run(ctx) {
+            if (!_attackSpamFeature) {
+                _attackSpamFeature = Core.Features.createAttackSpamFeature({
+                    adapter: Core.Adapter.KingAge.attackSpam,
+                    modules: Modules,
+                });
+            }
+            _attackSpamFeature.tick(ctx);
+        },
+    
+        onDisable() {
+            if (_attackSpamFeature) {
+                _attackSpamFeature.destroy();
+                _attackSpamFeature = null;
+            }
+        },
+    });
+// ═══════════════════════════════════════════════════════════
+// packages/modules/copy-coordinates.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/modules/copy-coordinates.js
+    let _coordCopyFeature = null;
+    
+    Modules.register({
+        id: "coordCopy",
+        title: "Copy Coordinates",
+        description:
+            "Adds a copy icon after every coordinate on game pages",
+        defaultEnabled: true,
+    
+        run(ctx) {
+            if (!_coordCopyFeature) {
+                _coordCopyFeature = Core.Features.createCoordCopyFeature({
+                    adapter: Core.Adapter.KingAge.coordCopy,
+                    modules: Modules,
+                });
+            }
+            _coordCopyFeature.tick(ctx);
+        },
+    
+        onDisable() {
+            if (_coordCopyFeature) {
+                _coordCopyFeature.destroy();
+                _coordCopyFeature = null;
+            }
+        },
+    });
+// ═══════════════════════════════════════════════════════════
+// packages/modules/local-aliases.js
+// ═══════════════════════════════════════════════════════════
+
+    // packages/modules/local-aliases.js
+    let _localAliasesFeature = null;
+    
+    Modules.register({
+        id: "localAliases",
+        title: "Local Aliases",
+        group: "standard",
+        description: "Give your villages custom nicknames",
+        defaultEnabled: true,
+    
+        sync: {
+            entity: "alias",
+            keys: ["localAliases.aliases"],
+    
+            keyOf(row) {
+                return String(row.vid);
+            },
+    
+            collect() {
+                if (!_localAliasesFeature) return [];
+                return _localAliasesFeature.sync.collect();
+            },
+    
+            apply(rows) {
+                if (_localAliasesFeature) _localAliasesFeature.sync.apply(rows);
+            },
+    
+            onFullPull(rows) {
+                if (_localAliasesFeature) _localAliasesFeature.sync.onFullPull(rows);
+            },
+        },
+    
+        tower: {
+            side: "right",
+            label: "Aliases",
+            icon: "📝",
+            onClick() {
+                if (_localAliasesFeature) _localAliasesFeature.togglePanel();
+            },
+        },
+    
+        run(ctx) {
+            if (!_localAliasesFeature) {
+                _localAliasesFeature = Core.Features.createLocalAliasesFeature({
+                    adapter: Core.Adapter.KingAge.localAliases,
+                    storage: Storage,
+                    modules: Modules,
+                });
+            }
+            _localAliasesFeature.tick(ctx);
+        },
+    
+        onDisable() {
+            if (_localAliasesFeature) {
+                _localAliasesFeature.destroy();
+                _localAliasesFeature = null;
+            }
+            // Do NOT delete window.__SEED_LocalAliases on disable — other modules
+            // may still be reading it during shutdown. The feature's destroy()
+            // resets internal state; the API stays valid.
         },
     });
     // ════════════════════════════════════════════════════════════
