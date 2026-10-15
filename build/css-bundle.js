@@ -5,10 +5,10 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const STYLES_DIR = path.join(ROOT, "src", "ui", "styles");
-const ADAPTERS_DIR = path.join(STYLES_DIR, "adapters");
+const CORE_DIR = path.join(ROOT, "core", "ui", "styles");
+const PACKAGES_DIR = path.join(ROOT, "packages");
 
-// ── Manifest: THE ONLY PLACE ORDER MATTERS ───────────────────────
+// ── Core order (loaded first) ────────────────────────────────────
 const CORE_ORDER = [
     "tokens.css",
     "base.css",
@@ -20,37 +20,41 @@ const CORE_ORDER = [
     "tower.css",
 ];
 
-const ADAPTER_ORDER = [
+// ── Package CSS order (loaded after core) ────────────────────────
+// Each entry: "<package-folder>/<css-filename>"
+// Packages WITHOUT CSS are simply omitted.
+const PACKAGE_ORDER = [
     // Panels (fixed-position draggable toolboxes)
-    "silent-spy.css",
-    "attack-planner.css",
-    "battle-mode.css",
-    "auto-rename-attacks.css",
-    "full-army-calc.css",
-    "attack-spam.css",
-    "copy-coordinates.css",
-    "local-aliases.css",
+    "silent-spy-sender/silent-spy.css",
+    "attack-planner/attack-planner.css",
+    "battle-mode/battle-mode.css",
+    "auto-rename-attacks/auto-rename-attacks.css",
+    "full-army-calc/full-army-calc.css",
+    "attack-spam/attack-spam.css",
+    "copy-coordinates/copy-coordinates.css",
+    "local-aliases/local-aliases.css",
+
     // In-page widgets (injected into game tables)
-    "attacks-flag-banner.css",
-    "market.css",
-    "overview-production.css",
-    "troop-points.css",
-    "settlement-navigator.css",
-    "message-center-pro.css",
-    "bob-the-builder.css",
-    "barracks-research.css",
+    "attacks-flag-banner/attacks-flag-banner.css",
+    "market-presets/market-presets.css",
+    "resource-warning/resource-warning.css",
+    "troop-points/troop-points.css",
+    "settlement-navigator/settlement-navigator.css",
+    "message-center-pro/message-center-pro.css",
+    "bob-the-builder/bob-the-builder.css",
+    "barracks-research/barracks-research.css",
+    "alliance-coordinates/alliance-coordinates.css",
 
     // Notes
-    "quick-notes-village.css",
-    "quick-notes-map.css",
-    "intel-system.css",
+    "quick-notes/quick-notes-village.css",
+    "quick-notes/quick-notes-map.css",
+    "intel-system/intel-system.css",
 
-    // No-op stub (kept so missing-file warnings stay quiet)
-    "arrival-time.css",
+    // Stub (no styles, kept for future)
+    "arrival-time/arrival-time.css",
 ];
 
-const knownCore = new Set(CORE_ORDER);
-const knownAdapters = new Set(ADAPTER_ORDER);
+// ── Orphan detection ─────────────────────────────────────────────
 function findOrphans(dir, knownSet) {
     if (!fs.existsSync(dir)) return [];
     return fs.readdirSync(dir)
@@ -58,19 +62,35 @@ function findOrphans(dir, knownSet) {
         .filter((f) => !knownSet.has(f));
 }
 
-const orphanCore = findOrphans(STYLES_DIR, knownCore);
-if (orphanCore.length) {
+// Core orphans
+const coreOrphans = findOrphans(CORE_DIR, new Set(CORE_ORDER));
+if (coreOrphans.length) {
     console.warn(
-        `[css-bundle] ⚠️  Orphan core .css file(s): ${orphanCore.join(", ")}\n` +
-        `           → Add to CORE_ORDER in build/css-bundle.js or they will NOT be bundled.`
+        `[css-bundle] ⚠️  Orphan core CSS in core/ui/styles:\n` +
+        `             ${coreOrphans.join(", ")}\n` +
+        `             → Add to CORE_ORDER or they will NOT be bundled.`
     );
 }
 
-const orphanAdapters = findOrphans(ADAPTERS_DIR, knownAdapters);
-if (orphanAdapters.length) {
+// Package orphans — walk every packages/*/ folder for .css files
+const knownPackagePaths = new Set(PACKAGE_ORDER);
+const packageOrphans = [];
+if (fs.existsSync(PACKAGES_DIR)) {
+    for (const pkg of fs.readdirSync(PACKAGES_DIR)) {
+        const pkgDir = path.join(PACKAGES_DIR, pkg);
+        if (!fs.statSync(pkgDir).isDirectory()) continue;
+        for (const f of fs.readdirSync(pkgDir)) {
+            if (!f.endsWith(".css")) continue;
+            const rel = `${pkg}/${f}`;
+            if (!knownPackagePaths.has(rel)) packageOrphans.push(rel);
+        }
+    }
+}
+if (packageOrphans.length) {
     console.warn(
-        `[css-bundle] ⚠️  Orphan adapter .css file(s): ${orphanAdapters.join(", ")}\n` +
-        `           → Add to ADAPTER_ORDER in build/css-bundle.js or they will NOT be bundled.`
+        `[css-bundle] ⚠️  Orphan package CSS:\n` +
+        `             ${packageOrphans.join(", ")}\n` +
+        `             → Add them to PACKAGE_ORDER or they will NOT be bundled.`
     );
 }
 
@@ -102,50 +122,52 @@ function resolveImports(css, baseDir, seen = new Set()) {
 function bundleCSS() {
     const missing = [];
     const parts = [];
-    // 1) Core styles
+
+    // 1) Core
     for (const file of CORE_ORDER) {
-        const abs = path.join(STYLES_DIR, file);
+        const abs = path.join(CORE_DIR, file);
         const content = readIfExists(abs);
-        if (content === null) { missing.push(file); continue; }
+        if (content === null) { missing.push(`core:${file}`); continue; }
         parts.push(
-            `/* ── ${file} ${"─".repeat(Math.max(4, 50 - file.length))} */\n` +
-            resolveImports(stripBom(content), STYLES_DIR),
+            `/* ── core/${file} ${"─".repeat(Math.max(4, 46 - file.length))} */\n` +
+            resolveImports(stripBom(content), CORE_DIR),
         );
     }
 
-    for (const file of ADAPTER_ORDER) {
-        const abs = path.join(ADAPTERS_DIR, file);
+    // 2) Packages
+    for (const rel of PACKAGE_ORDER) {
+        const abs = path.join(PACKAGES_DIR, rel);
         const content = readIfExists(abs);
         if (content === null) {
-            // Adapters that haven't been migrated yet — skip silently.
-            // (Delete this "continue" once all adapters are extracted.)
+            // Stub or missing — skip silently
             continue;
         }
+        const baseDir = path.dirname(abs);
         parts.push(
-            `/* ── adapters/${file} ${"─".repeat(Math.max(4, 46 - file.length))} */\n` +
-            resolveImports(stripBom(content), ADAPTERS_DIR),
+            `/* ── packages/${rel} ${"─".repeat(Math.max(4, 40 - rel.length))} */\n` +
+            resolveImports(stripBom(content), baseDir),
         );
     }
 
     if (missing.length) {
         console.warn(
-            `[css-bundle] ${missing.length} file(s) not yet present: ${missing.join(", ")}`
+            `[css-bundle] ${missing.length} core file(s) not yet present:\n` +
+            `             ${missing.join(", ")}`
         );
     }
 
-    return { raw: parts.join("\n\n"), adapters: {} };
+    return { raw: parts.join("\n\n") };
 }
 
 /**
- * Emit two bootstrap assignments. Gets injected into the outer IIFE
+ * Emit the CSS bootstrap. Gets injected into the outer IIFE
  * right after manifest.bootstrap, before any inlined file runs.
  */
 function emitCSSBootstrap() {
-    const { raw, adapters } = bundleCSS();
+    const { raw } = bundleCSS();
     return (
         `\n    // ── CSS bundle (auto-generated) ──\n` +
-        `    window.__SEED_CSS_RAW__ = ${JSON.stringify(raw)};\n` +
-        `    window.__SEED_CSS_ADAPTERS__ = ${JSON.stringify(adapters)};\n\n`
+        `    window.__SEED_CSS_RAW__ = ${JSON.stringify(raw)};\n\n`
     );
 }
 
