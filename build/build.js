@@ -3,12 +3,14 @@
 
 const fs = require("fs");
 const path = require("path");
+const { minify } = require("terser");
 const header = require("./header");
 const manifest = require("./manifest");
-const cssBundle = require("./css-bundle")
+const cssBundle = require("./css-bundle");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "dist", "the-seed.user.js");
+const DEBUG_OUT = path.join(ROOT, "dist", "_the-seed.debug.js");
 
 // ── File helpers ─────────────────────────────────────────────────
 function read(relPath) {
@@ -19,29 +21,137 @@ function read(relPath) {
     return fs.readFileSync(abs, "utf8");
 }
 
+function normalizeNewlines(s) {
+    return s.replace(/\r\n?/g, "\n");
+}
+
 function banner(relPath) {
-    return `\n// ═══════════════════════════════════════════════════════════\n` +
-        `// ${relPath}\n` +
-        `// ═══════════════════════════════════════════════════════════\n\n`;
+    return `\n/* ${relPath} */\n`;
+}
+
+function stripInnerBanner(src) {
+    const lines = src.split("\n");
+    let i = 0;
+    if (i < lines.length && lines[i].trim() === "") i++;
+    if (i < lines.length && /^\s*\/\/\s+\S.*\.(js|jsx|ts|tsx)\s*$/.test(lines[i])) {
+        i++;
+    }
+    return lines.slice(i).join("\n");
+}
+
+function collapseBlankLines(src) {
+    const out = [];
+    let i = 0;
+    const len = src.length;
+    let pendingNewlines = 0;
+
+    let inSingle = false;
+    let inDouble = false;
+    let inTemplate = false;
+    let inLineComment = false;
+    let inBlockComment = false;
+    let inRegex = false;
+
+    function prevNonWhitespace(n) {
+        for (let k = n - 1; k >= 0; k--) {
+            const ch = src[k];
+            if (ch === " " || ch === "\t" || ch === "\n" || ch === "\r") continue;
+            return ch;
+        }
+        return "";
+    }
+
+    function flushNewlines() {
+        const cap = pendingNewlines > 2 ? 2 : pendingNewlines;
+        for (let k = 0; k < cap; k++) out.push("\n");
+        pendingNewlines = 0;
+    }
+
+    while (i < len) {
+        const ch = src[i];
+        const next = src[i + 1];
+
+        if (ch === "\n") {
+            if (inSingle || inDouble || inTemplate || inRegex) {
+                out.push(ch);
+            } else {
+                pendingNewlines++;
+            }
+            inLineComment = false;
+            i++;
+            continue;
+        }
+
+        if (pendingNewlines > 0) flushNewlines();
+
+        if (inLineComment) { out.push(ch); i++; continue; }
+        if (ch === "/" && next === "/" && !inBlockComment && !inSingle && !inDouble && !inTemplate && !inRegex) {
+            inLineComment = true;
+            out.push(ch, next);
+            i += 2;
+            continue;
+        }
+
+        if (inBlockComment) {
+            out.push(ch);
+            if (ch === "*" && next === "/") { out.push(next); i += 2; inBlockComment = false; continue; }
+            i++;
+            continue;
+        }
+        if (ch === "/" && next === "*" && !inSingle && !inDouble && !inTemplate && !inRegex) {
+            inBlockComment = true;
+            out.push(ch, next);
+            i += 2;
+            continue;
+        }
+
+        if (ch === "/" && !inSingle && !inDouble && !inTemplate && !inRegex) {
+            const prev = prevNonWhitespace(i);
+            if (prev === "" || /[({[,;=:!&|?+\-*%<>~^]/.test(prev) ||
+                /\b(return|typeof|instanceof|in|of|new|delete|void|throw|case|do|else|yield|await)\s*$/.test(src.slice(0, i))) {
+                inRegex = true;
+                out.push(ch);
+                i++;
+                continue;
+            }
+        }
+
+        if ((inSingle || inDouble || inTemplate || inRegex) && ch === "\\") {
+            out.push(ch);
+            if (next !== undefined) out.push(next);
+            i += 2;
+            continue;
+        }
+
+        if (inRegex && ch === "/") {
+            inRegex = false;
+            out.push(ch);
+            i++;
+            while (i < len && /[a-z]/i.test(src[i])) { out.push(src[i]); i++; }
+            continue;
+        }
+
+        if (!inDouble && !inTemplate && !inRegex && ch === "'") { inSingle = !inSingle; out.push(ch); i++; continue; }
+        if (!inSingle && !inTemplate && !inRegex && ch === '"') { inDouble = !inDouble; out.push(ch); i++; continue; }
+        if (!inSingle && !inDouble && !inRegex && ch === "`") { inTemplate = !inTemplate; out.push(ch); i++; continue; }
+
+        out.push(ch);
+        i++;
+    }
+
+    flushNewlines();
+    return out.join("");
 }
 
 // ── Manifest validation ──────────────────────────────────────────
-// Fails the build loudly if the manifest violates any structural
-// invariant. This is the whole point: order bugs become build errors
-// instead of subtly-broken userscripts in someone's browser.
 function assertManifest() {
     const inv = manifest.invariants || {};
 
-    // 0. Group order — build.js must inline groups in this order.
-    //    We can't check build.js's own code, but we can at least
-    //    require that the manifest declares the intended order and
-    //    that every group exists.
     if (Array.isArray(inv.groupOrder)) {
         for (const g of inv.groupOrder) {
             if (!Array.isArray(manifest[g])) {
                 throw new Error(
-                    `Manifest invariant violated: groupOrder references ` +
-                    `missing group "${g}"`
+                    `Manifest invariant violated: groupOrder references missing group "${g}"`
                 );
             }
         }
@@ -56,7 +166,6 @@ function assertManifest() {
         ["main", manifest.main],
     ];
 
-    // 1. Relative-order helpers.
     function assertRelativeOrder(groupName, list, orderList) {
         if (!Array.isArray(orderList)) return;
         let cursor = -1;
@@ -64,8 +173,7 @@ function assertManifest() {
             const idx = list.indexOf(anchor);
             if (idx < 0) {
                 throw new Error(
-                    `Manifest invariant violated: ${groupName}[] missing ` +
-                    `required anchor ${anchor}`
+                    `Manifest invariant violated: ${groupName}[] missing required anchor ${anchor}`
                 );
             }
             if (idx < cursor) {
@@ -81,29 +189,23 @@ function assertManifest() {
     assertRelativeOrder("core", manifest.core, inv.coreOrder);
     assertRelativeOrder("ui", manifest.ui, inv.uiOrder);
 
-    // 2. main last.
-    if (inv.mainLast &&
-        manifest.main[manifest.main.length - 1] !== inv.mainLast) {
+    if (inv.mainLast && manifest.main[manifest.main.length - 1] !== inv.mainLast) {
         throw new Error(
             `Manifest invariant violated: main[last] must be ${inv.mainLast}, ` +
             `got ${manifest.main[manifest.main.length - 1]}`
         );
     }
 
-    // 3. Existence.
     if (inv.checkExistence) {
         for (const [name, list] of groups) {
             for (const rel of list) {
                 if (!fs.existsSync(path.join(ROOT, rel))) {
-                    throw new Error(
-                        `Manifest ${name}[] references missing file: ${rel}`
-                    );
+                    throw new Error(`Manifest ${name}[] references missing file: ${rel}`);
                 }
             }
         }
     }
 
-    // 4. No duplicates across groups.
     if (inv.checkNoDuplicates) {
         const seen = new Map();
         for (const [name, list] of groups) {
@@ -119,8 +221,9 @@ function assertManifest() {
         }
     }
 
-    // 5. Top-level declaration lint (warn only).
     if (inv.lintTopLevelDeclarations) {
+        // Only flag column-0 declarations. Anything indented is inside
+        // an IIFE/function and cannot collide at bundle scope.
         const re = /^(?:const|let|class|var)\s+([A-Za-z_$][\w$]*)/;
         const seen = new Map();
         const warnings = [];
@@ -144,17 +247,15 @@ function assertManifest() {
             }
         }
         if (warnings.length) {
-            console.warn("⚠️  Declaration lint:");
-            for (const w of warnings) console.warn("   " + w);
+            throw new Error(
+                "Top-level declaration collision(s):\n  " +
+                warnings.join("\n  ")
+            );
         }
     }
 
-    // 6. Bootstrap sanity.
-    if (!manifest.bootstrap ||
-        !manifest.bootstrap.includes("window.__SEED_CORE__")) {
-        throw new Error(
-            "Manifest.bootstrap must initialize window.__SEED_CORE__"
-        );
+    if (!manifest.bootstrap || !manifest.bootstrap.includes("window.__SEED_CORE__")) {
+        throw new Error("Manifest.bootstrap must initialize window.__SEED_CORE__");
     }
 }
 
@@ -162,43 +263,28 @@ function assertCSSIntegrity() {
     const stylesDir = path.join(ROOT, "src", "ui", "styles");
     if (!fs.existsSync(stylesDir)) return;
 
-    const files = fs.readdirSync(stylesDir)
-        .filter(f => f.endsWith(".css"));
-
+    const files = fs.readdirSync(stylesDir).filter(f => f.endsWith(".css"));
     for (const f of files) {
         const content = fs.readFileSync(path.join(stylesDir, f), "utf8");
-
-        // 1. Balanced braces (very cheap lint that catches 90% of typos)
         const open = (content.match(/\{/g) || []).length;
         const close = (content.match(/\}/g) || []).length;
         if (open !== close) {
-            throw new Error(
-                `CSS brace mismatch in ${f}: ${open} open, ${close} close`
-            );
+            throw new Error(`CSS brace mismatch in ${f}: ${open} open, ${close} close`);
         }
-
-        // 2. No leftover JS wrappers — if someone copy-pastes from the old
-        //    css.js files and forgets to strip the wrapper.
         if (/Object\.assign\(CSS/.test(content)) {
-            throw new Error(
-                `CSS file ${f} contains JS wrapper — did you forget to strip it?`
-            );
+            throw new Error(`CSS file ${f} contains JS wrapper — did you forget to strip it?`);
         }
         if (/^\s*"use strict"/m.test(content)) {
-            throw new Error(
-                `CSS file ${f} contains "use strict" — did you forget to strip it?`
-            );
+            throw new Error(`CSS file ${f} contains "use strict" — did you forget to strip it?`);
         }
     }
 }
 
 // ── Compose ──────────────────────────────────────────────────────
-function build() {
+async function build() {
     assertManifest();
     assertCSSIntegrity();
 
-    // The compose step below MUST inline groups in exactly this order.
-    // If you change the order here, update manifest.invariants.groupOrder.
     const GROUPS = [
         ["core", manifest.core],
         ["adapters", manifest.adapters],
@@ -208,7 +294,6 @@ function build() {
         ["main", manifest.main],
     ];
 
-    // Sanity: the manifest's declared groupOrder must match GROUPS.
     const declared = (manifest.invariants?.groupOrder || []).join(",");
     const actual = GROUPS.map(([n]) => n).join(",");
     if (declared && declared !== actual) {
@@ -218,48 +303,102 @@ function build() {
         );
     }
 
+    // ── Compose the JS body ONLY (no userscript header here) ─────
     const sections = [];
-    sections.push(header(manifest.version));
-    sections.push("\n(function () {\n");
-    sections.push('    "use strict";\n');
+    sections.push("(function(){\n");
     sections.push(manifest.bootstrap);
     sections.push(cssBundle.emitCSSBootstrap());
 
     for (const [name, list] of GROUPS) {
-        sections.push(`\n    // ════════════════════════════════════════════════════════════\n`);
-        sections.push(`    // §${name}\n`);
-        sections.push(`    // ════════════════════════════════════════════════════════════\n`);
+        sections.push(`\n// §${name}\n`);
         for (const f of list) {
             sections.push(banner(f));
-            sections.push(indent(read(f), 4));
+            let src = normalizeNewlines(read(f));
+            src = stripInnerBanner(src);
+            sections.push(src);
         }
-        // Core bindings appear right after core, before adapters.
         if (name === "core") {
             sections.push(`
-    const Core = __SEED_NS__;
-    const {
-        SEED,
-        Semaphore,
-        Identity,
-        Storage,
-        SyncService,
-        SyncScheduler,
-        EntitySync,
-    } = Core;
-    const Modules = Core.Modules;
+const Core = __SEED_NS__;
+const {
+    SEED,
+    Semaphore,
+    Identity,
+    Storage,
+    SyncService,
+    SyncScheduler,
+    EntitySync,
+} = Core;
+const Modules = Core.Modules;
 `);
         }
     }
 
     sections.push("\n})();\n");
 
-    // ── Write ───────────────────────────────────────────────────
-    const out = sections.join("");
+    let out = sections.join("");
+    out = collapseBlankLines(out);
+    out = out.replace(/[ \t]+$/gm, "");
+    out = out.replace(/\n*$/, "\n");
+
+    // ── Syntax-check before minifying ────────────────────────────
+    try {
+        // eslint-disable-next-line no-new-func
+        new Function(out);
+    } catch (err) {
+        console.error("❌ Bundle has a syntax error:", err.message);
+        const dir = path.dirname(DEBUG_OUT);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(DEBUG_OUT, out, "utf8");
+        console.error(`   Wrote ${path.relative(ROOT, DEBUG_OUT)}`);
+
+        // Terser gives a more precise location.
+        try {
+            const probe = await minify(out, { compress: false, mangle: false });
+            if (probe.error) console.error("   Terser:", probe.error.message);
+        } catch { /* ignore */ }
+
+        throw err;
+    }
+
+    // ── Minify the body ──────────────────────────────────────────
+    const beautify = process.env.SEED_DEBUG === "1";
+    console.log(`   Running terser${beautify ? " (debug)" : ""}…`);
+    const minResult = await minify(out, {
+        compress: { passes: 2, drop_debugger: true, ecma: 2020 },
+        mangle: { toplevel: false, eval: false },
+        format: { comments: false, beautify, ecma: 2020 },
+        ecma: 2020,
+    });
+
+    if (minResult.error) throw minResult.error;
+    out = minResult.code;
+    if (!out.endsWith("\n")) out += "\n";
+
+    // ── Post-minify sanity check ─────────────────────────────────
+    try {
+        // eslint-disable-next-line no-new-func
+        new Function(out);
+    } catch (err) {
+        console.error("❌ Minified output failed to parse:", err.message);
+        const dir = path.dirname(DEBUG_OUT);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(DEBUG_OUT, out, "utf8");
+        console.error(`   Wrote ${path.relative(ROOT, DEBUG_OUT)}`);
+        throw err;
+    }
+
+    // ── Prepend the userscript header AFTER minification ─────────
+    // The header must be byte-for-byte intact for Tampermonkey to
+    // accept the file, so it never touches Terser.
+    const finalOutput = header(manifest.version) + "\n" + out;
+
+    // ── Write ────────────────────────────────────────────────────
     const outDir = path.dirname(OUT);
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(OUT, out, "utf8");
+    fs.writeFileSync(OUT, finalOutput, "utf8");
 
-    const sizeKB = (out.length / 1024).toFixed(1);
+    const sizeKB = (finalOutput.length / 1024).toFixed(1);
     console.log(`✅ Built ${path.relative(ROOT, OUT)} (${sizeKB} KB)`);
     console.log(`   Core:     ${manifest.core.length} files`);
     console.log(`   Adapters: ${manifest.adapters.length} files`);
@@ -267,19 +406,9 @@ function build() {
     console.log(`   Modules:  ${manifest.modules.length} files`);
     console.log(`   UI:       ${manifest.ui.length} files`);
     console.log(`   Main:     ${manifest.main.length} files`);
-
 }
 
-// ── Indentation helper ───────────────────────────────────────────
-// Files in packages/ are written as top-level IIFEs with 4-space
-// indent for their own body. Wrapping them inside the userscript's
-// outer IIFE means they need 4 more spaces.
-function indent(src, spaces) {
-    const pad = " ".repeat(spaces);
-    return src
-        .split("\n")
-        .map((line) => (line.length ? pad + line : line))
-        .join("\n");
-}
-
-build();
+build().catch(err => {
+    console.error("❌ Build failed:", err);
+    process.exit(1);
+});

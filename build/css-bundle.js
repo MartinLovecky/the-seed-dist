@@ -21,8 +21,6 @@ const CORE_ORDER = [
 ];
 
 // ── Package CSS order (loaded after core) ────────────────────────
-// Each entry: "<package-folder>/<css-filename>"
-// Packages WITHOUT CSS are simply omitted.
 const PACKAGE_ORDER = [
     // Panels (fixed-position draggable toolboxes)
     "silent-spy-sender/silent-spy.css",
@@ -62,7 +60,6 @@ function findOrphans(dir, knownSet) {
         .filter((f) => !knownSet.has(f));
 }
 
-// Core orphans
 const coreOrphans = findOrphans(CORE_DIR, new Set(CORE_ORDER));
 if (coreOrphans.length) {
     console.warn(
@@ -72,7 +69,6 @@ if (coreOrphans.length) {
     );
 }
 
-// Package orphans — walk every packages/*/ folder for .css files
 const knownPackagePaths = new Set(PACKAGE_ORDER);
 const packageOrphans = [];
 if (fs.existsSync(PACKAGES_DIR)) {
@@ -104,6 +100,86 @@ function stripBom(s) {
     return s && s.charCodeAt(0) === 0xFEFF ? s.slice(1) : s;
 }
 
+function normalizeNewlines(s) {
+    return s.replace(/\r\n?/g, "\n");
+}
+
+/**
+ * Minify CSS.
+ *
+ * Deliberately conservative. Protects quoted strings and `url(...)`
+ * contents with placeholder tokens, so we can safely do whitespace
+ * and structural minification.
+ *
+ * Steps:
+ *   1. Extract & protect strings ("...", '...') and url(...)
+ *   2. Strip /* ... * / comments (keep /*! ... * / licenses)
+ *   3. Collapse whitespace
+ *   4. Strip space around structural punctuation { } : ; , > + ~
+ *   5. Collapse trailing semicolons, duplicate semicolons
+ *   6. Strip leading zeros on decimals (0.5 → .5)
+ *   7. Shorten hex colors (#ffffff → #fff)
+ *   8. Normalize !important spacing
+ *   9. Restore protected strings
+ */
+function minifyCSS(css) {
+    const protectedChunks = [];
+
+    // Protect url(...) first — it can contain quotes, semicolons, etc.
+    let out = css.replace(/url\(([^)]*)\)/g, (_, inner) => {
+        const idx = protectedChunks.length;
+        protectedChunks.push(`url(${inner})`);
+        return `\u0000P${idx}\u0000`;
+    });
+
+    // Protect quoted strings.
+    out = out.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, (m) => {
+        const idx = protectedChunks.length;
+        protectedChunks.push(m);
+        return `\u0000P${idx}\u0000`;
+    });
+
+    // Preserve /*! ... */ licenses.
+    const licenses = [];
+    out = out.replace(/\/\*![\s\S]*?\*\//g, (m) => {
+        const idx = licenses.length;
+        licenses.push(m);
+        return `\u0000L${idx}\u0000`;
+    });
+
+    // Strip regular comments.
+    out = out.replace(/\/\*[\s\S]*?\*\//g, "");
+
+    // Collapse whitespace.
+    out = out.replace(/\s+/g, " ");
+
+    // Strip space around structural punctuation.
+    out = out.replace(/\s*([{}:;,>+~])\s*/g, "$1");
+
+    // Kill trailing semicolons before }, and duplicate semicolons.
+    out = out.replace(/;}/g, "}").replace(/;{2,}/g, ";");
+
+    // Leading zeros on decimals (0.5 → .5) — outside protected chunks.
+    out = out.replace(/(^|[^\d.])0\.(\d)/g, "$1.$2");
+
+    // Shorten hex colors (#ffffff → #fff, #AABBCC → #ABC).
+    out = out.replace(/#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3\b/gi, "#$1$2$3");
+
+    // Normalize !important spacing.
+    out = out.replace(/\s*!\s*important/g, "!important");
+
+    // Trim.
+    out = out.trim();
+
+    // Restore licenses.
+    out = out.replace(/\u0000L(\d+)\u0000/g, (_, i) => licenses[+i]);
+
+    // Restore protected chunks.
+    out = out.replace(/\u0000P(\d+)\u0000/g, (_, i) => protectedChunks[+i]);
+
+    return out;
+}
+
 function resolveImports(css, baseDir, seen = new Set()) {
     return css.replace(
         /@import\s+["']([^"']+\.css)["']\s*;/g,
@@ -113,7 +189,11 @@ function resolveImports(css, baseDir, seen = new Set()) {
             const content = readIfExists(abs);
             if (content === null) return `/* missing @import: ${rel} */`;
             seen.add(abs);
-            return resolveImports(stripBom(content), path.dirname(abs), seen);
+            return resolveImports(
+                normalizeNewlines(stripBom(content)),
+                path.dirname(abs),
+                seen,
+            );
         },
     );
 }
@@ -123,30 +203,19 @@ function bundleCSS() {
     const missing = [];
     const parts = [];
 
-    // 1) Core
     for (const file of CORE_ORDER) {
         const abs = path.join(CORE_DIR, file);
         const content = readIfExists(abs);
         if (content === null) { missing.push(`core:${file}`); continue; }
-        parts.push(
-            `/* ── core/${file} ${"─".repeat(Math.max(4, 46 - file.length))} */\n` +
-            resolveImports(stripBom(content), CORE_DIR),
-        );
+        parts.push(resolveImports(normalizeNewlines(stripBom(content)), CORE_DIR));
     }
 
-    // 2) Packages
     for (const rel of PACKAGE_ORDER) {
         const abs = path.join(PACKAGES_DIR, rel);
         const content = readIfExists(abs);
-        if (content === null) {
-            // Stub or missing — skip silently
-            continue;
-        }
+        if (content === null) continue;
         const baseDir = path.dirname(abs);
-        parts.push(
-            `/* ── packages/${rel} ${"─".repeat(Math.max(4, 40 - rel.length))} */\n` +
-            resolveImports(stripBom(content), baseDir),
-        );
+        parts.push(resolveImports(normalizeNewlines(stripBom(content)), baseDir));
     }
 
     if (missing.length) {
@@ -156,17 +225,18 @@ function bundleCSS() {
         );
     }
 
-    return { raw: parts.join("\n\n") };
+    // Join with newline (acts as a delimiter between files), then minify.
+    // The newline prevents `}` at end of file A merging with `.sel` at
+    // start of file B into `}.sel` — actually that's fine, but a newline
+    // makes debugging easier if a rule is broken.
+    const raw = parts.join("\n");
+    return { raw: minifyCSS(raw) };
 }
 
-/**
- * Emit the CSS bootstrap. Gets injected into the outer IIFE
- * right after manifest.bootstrap, before any inlined file runs.
- */
 function emitCSSBootstrap() {
     const { raw } = bundleCSS();
     return (
-        `\n    // ── CSS bundle (auto-generated) ──\n` +
+        `\n    // CSS bundle (auto-generated)\n` +
         `    window.__SEED_CSS_RAW__ = ${JSON.stringify(raw)};\n\n`
     );
 }

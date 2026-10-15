@@ -835,11 +835,6 @@
         };
     }
 
-    // ── Translations injected by the module ────────────────────────
-    let TRANSLATIONS = {};
-
-    function setTranslations(t) { TRANSLATIONS = t; }
-
     Core.Features = Core.Features || {};
     Core.Features.createBobTheBuilderFeature = createBobTheBuilderFeature;
 })();

@@ -1,6 +1,6 @@
-// packages/features/bob-the-builder/translations.js
+// packages/bob-the-builder/bob-the-builder-translations.js
+"use strict";
 (function () {
-    "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const TRANSLATIONS = {
