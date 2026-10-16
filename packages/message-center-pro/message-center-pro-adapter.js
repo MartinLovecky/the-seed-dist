@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/src/message-center-pro.js
+// packages/message-center-pro/message-center-pro-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -95,11 +95,6 @@
 
     /**
      * Mount the bulk-action toolbar (only when the message list form exists).
-     *
-     * @param {Object} handlers - {
-     *   onSelectByType, onSelectAll, onClearSelection, onBulkDelete
-     * }
-     * @returns {HTMLElement|null}
      */
     function mountBulkBar(handlers) {
         const form = findMessageForm();
@@ -115,6 +110,7 @@
         const ROW_TYPES = [
             ["⚠️ Warning", () => handlers.onSelectByType("misc"), "orange"],
             ["📨 Read", () => handlers.onSelectByType("mailRead"), "purple"],
+            ["📩 Unread", () => handlers.onSelectByType("unread"), "blue"],
             ["💰 Trade", () => handlers.onSelectByType("trade"), "gold"],
             ["⚔ Support", () => handlers.onSelectByType("support"), "gray"],
         ];
@@ -136,9 +132,6 @@
 
     /**
      * Mount the single-message toolbar (only on message detail view).
-     *
-     * @param {Object} handlers - { onSingleDelete }
-     * @returns {HTMLElement|null}
      */
     function mountSingleBar(handlers) {
         const deleteLink = document.querySelector(
@@ -163,7 +156,6 @@
 
     /**
      * Add Previous / Next navigation buttons to the message detail view.
-     * Idempotent.
      */
     function addNavigationButtons() {
         const params = new URLSearchParams(location.search);
@@ -240,7 +232,7 @@
     function cleanup() {
         el(BAR_ID)?.remove();
         el(SINGLE_BAR_ID)?.remove();
-        document.querySelectorAll("." + NAV_BTN_CLASS).forEach((el) => el.remove());
+        document.querySelectorAll("." + NAV_BTN_CLASS).forEach((e) => e.remove());
         el(STYLE_ID)?.remove();
     }
 
@@ -248,7 +240,6 @@
     Core.Adapter = Core.Adapter || {};
     Core.Adapter.KingAge = Core.Adapter.KingAge || {};
     Core.Adapter.KingAge.messageCenterPro = {
-        // DOM
         findMessageForm,
         getRows,
         getId,
@@ -256,20 +247,12 @@
         setCheckbox,
         applyCheckboxes,
         checkCheckboxForIds,
-
-        // type detection
         detectType,
-
-        // UI
         mountBulkBar,
         mountSingleBar,
         addNavigationButtons,
-
-        // delete
         clickDeleteInForm,
         clickSingleDelete,
-
-        // lifecycle
         cleanup,
     };
 })();

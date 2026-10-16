@@ -1,5 +1,4 @@
-/* src/ui/styles/adapters/bob-the-builder.css */
-/* ingame */
+/* /packages/bob-the-builder/bob-the-builder.css */
 .bob-icon,
 .bob-icon-link {
     font-size: 16px;
@@ -58,7 +57,7 @@
     height: 20px;
     padding: 0 5px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: 16px;
     line-height: 1;
     color: #2a2a2a;
     background: transparent;
@@ -71,8 +70,9 @@
 }
 
 .bob-pill.lock-off {
-    background: transparent;
-    border-color: transparent;
+    background: #edd4d4;
+    border-color: #d9a3a3;
+    box-shadow: 0 0 0 1px rgba(217, 163, 163, 0.4);
 }
 
 /* ON = highlighted box */
@@ -88,8 +88,9 @@
 }
 
 .bob-pill.repeat-off {
-    background: transparent;
-    border-color: transparent;
+    background: #edd4d4;
+    border-color: #d9a3a3;
+    box-shadow: 0 0 0 1px rgba(217, 163, 163, 0.4);
 }
 
 /* ON = highlighted box */

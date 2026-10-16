@@ -1,4 +1,4 @@
-// packages/modules/message-center-pro.js
+// packages/message-center-pro/message-center-pro-module.js
 let _msgCenterProFeature = null;
 
 Modules.register({
@@ -10,7 +10,7 @@ Modules.register({
 
     when(ctx) {
         if (ctx.s !== "messages") return false;
-        const excludedModes = ["forward_report", "new", "in", "forward"];
+        const excludedModes = ["forward_report", "new", "forward"];
         if (excludedModes.includes(ctx.m)) return false;
         return true;
     },
