@@ -4,7 +4,7 @@
   const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
   const SEED = {
-    version: "4.0.0",
+    version: Core.VERSION,
     name: "The Seed",
     killSwitchKey: "SEED_DISABLE",
     prefix: "SEED:",

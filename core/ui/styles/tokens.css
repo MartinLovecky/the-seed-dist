@@ -98,6 +98,7 @@
   --seed-gold-deep: #4a2f0a;
   --seed-gold-bg: rgba(249, 212, 35, 0.08);
   --seed-gold-brd: rgba(249, 212, 35, 0.28);
+  --seed-link-text: #840000;
 
   /* ═══ Chapter signature gradients ═══════════════════════ */
   --seed-ch1-grad: linear-gradient(135deg, #0ea5e9, #0369a1);

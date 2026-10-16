@@ -10,13 +10,14 @@
  *   - `core[last]` MUST be modules.js
  *   - `main[last]` MUST be boot.js
  */
+const { version } = require("../package.json");
 
 module.exports = {
-    version: "4.0.0",
+    version,
 
     bootstrap: `
     const __SEED_NS__ = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-`,
+    __SEED_NS__.VERSION = ${JSON.stringify(version)};`,
 
     core: [
         "core/src/seed.js",
@@ -29,11 +30,9 @@ module.exports = {
         "core/src/modules.js",
     ],
 
-    // Adapters — every "<pkg>-adapter.js" across all packages
     adapters: [
         "packages/header-links/header-links-adapter.js",
         "packages/market-presets/market-presets-adapter.js",
-        "packages/market-presets/market-presets-market.js",
         "packages/barracks-research/barracks-research-adapter.js",
         "packages/market-accept-total/market-accept-adapter.js",
         "packages/resource-warning/resource-warning-adapter.js",
@@ -59,12 +58,10 @@ module.exports = {
         "packages/arrival-time/arrival-time-adapter.js",
     ],
 
-    // Features — every "<pkg>-feature.js"
     features: [
         "packages/market-presets/market-presets-domain.js",
         "packages/market-presets/market-presets-editor.js",
         "packages/market-presets/market-presets-feature.js",
-
         "packages/research-all/research-all-feature.js",
         "packages/market-accept-total/market-accept-total-feature.js",
         "packages/resource-warning/resource-warning-feature.js",
@@ -92,7 +89,6 @@ module.exports = {
         "packages/arrival-time/arrival-time-feature.js",
     ],
 
-    // Modules — every "<pkg>-module.js"
     modules: [
         "packages/market-presets/market-presets-module.js",
         "packages/research-all/research-all-module.js",
@@ -120,9 +116,7 @@ module.exports = {
         "packages/arrival-time/arrival-time-module.js",
     ],
 
-    // UI — Seed panel chrome
     ui: [
-        "core/ui/styles/index.js",
         "core/ui/inject.js",
         "core/ui/tower/index.js",
         "core/ui/module-groups.js",
@@ -158,7 +152,6 @@ module.exports = {
         ],
 
         uiOrder: [
-            "core/ui/styles/index.js",
             "core/ui/inject.js",
             "core/ui/ui-core.js",
             "core/ui/chapters/index.js",

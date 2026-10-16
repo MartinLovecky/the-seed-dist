@@ -183,3 +183,5 @@ const Tower = {
         this.buttons.clear();
     },
 };
+
+window.Tower = Tower;

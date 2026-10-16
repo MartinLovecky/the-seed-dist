@@ -7,15 +7,17 @@
         const domain = Core.Features.createMarketPresetsDomain({
             kv,
             emit: () => {
-                // On any domain change, rebuild the button bar (if mounted).
                 rebuildBar();
-                // Fire a DOM event so listeners in main.js (e.g. cross-module) can react.
                 window.dispatchEvent(new CustomEvent("seed-market-presets-changed"));
             },
         });
 
-        let unmountBar = null;
-        let unmountSettlement = null;
+        // All unmount functions collected here so destroy() cleans everything.
+        const _unmounts = [];
+        function track(fn) {
+            if (typeof fn === "function") _unmounts.push(fn);
+        }
+
         let started = false;
 
         function applyPreset(id) {
@@ -42,25 +44,35 @@
             adapter.applyResources(S, W, O);
             adapter.highlightActivePreset(p.id);
 
-            // Adapter-local preference: remember this as last applied.
             try { kv.setItem("marketPresets.lastPresetId", p.id); } catch { }
         }
 
         function rebuildBar() {
-            if (!unmountBar) return;
-            unmountBar();
-            unmountBar = adapter.mountButtonBar(domain.enabled(), applyPreset);
+            // Remove old bar row, then remount fresh.
+            document.getElementById("kes-market-presets")?.closest("tr")?.remove();
+            track(adapter.mountButtonBar(domain.enabled(), applyPreset));
         }
 
         function tick() {
             if (started) return;
             started = true;
 
-            const presets = domain.enabled();
-            unmountBar = adapter.mountButtonBar(presets, applyPreset);
+            track(adapter.mountButtonBar(domain.enabled(), applyPreset));
 
             if (typeof adapter.wireSettlementDropdown === "function") {
-                unmountSettlement = adapter.wireSettlementDropdown() || (() => { });
+                track(adapter.wireSettlementDropdown());
+            }
+            if (typeof adapter.addSearchFilterToSettlementSelect === "function") {
+                track(adapter.addSearchFilterToSettlementSelect());
+            }
+            if (typeof adapter.aliasAndSortDropdown === "function") {
+                track(adapter.aliasAndSortDropdown());
+            }
+            if (typeof adapter.wireTargetSaveAndPrefill === "function") {
+                track(adapter.wireTargetSaveAndPrefill(kv));
+            }
+            if (typeof adapter.buildFavouritesDropdown === "function") {
+                track(adapter.buildFavouritesDropdown(kv));
             }
 
             // If inputs are empty, apply last preset.
@@ -77,8 +89,10 @@
         }
 
         function destroy() {
-            if (unmountBar) { try { unmountBar(); } catch { } unmountBar = null; }
-            if (unmountSettlement) { try { unmountSettlement(); } catch { } unmountSettlement = null; }
+            for (const fn of _unmounts) {
+                try { fn(); } catch { }
+            }
+            _unmounts.length = 0;
             started = false;
         }
 

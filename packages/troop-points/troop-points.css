@@ -72,7 +72,7 @@
 
 .kes_tp_btnlike {
     cursor: pointer;
-    color: var(--seed-accent-lo);
+    color: var(--seed-link-text);
     text-decoration: underline;
     font-weight: var(--seed-fw-semibold);
     transition: color var(--seed-t-fast);
@@ -80,7 +80,7 @@
 }
 
 .kes_tp_btnlike:hover {
-    color: var(--seed-accent);
+    color: var(--seed-danger);
 }
 
 .kes_tp_cancel {

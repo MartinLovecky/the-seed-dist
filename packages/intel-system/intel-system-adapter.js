@@ -347,7 +347,6 @@
         input.select();
     }
 
-    // ── BBCode export modal ────────────────────────────────────────
     /**
      * Open the export modal.
      *
@@ -419,26 +418,37 @@
         if (chunks.length) selectChunk(0);
     }
 
-    // ── Map action buttons ─────────────────────────────────────────
+    const TOWER_EXPORT_LABEL = "Export";
+    const TOWER_RESET_LABEL = "Reset";
+
     function ensureExportButtons({ onExport, onReset }) {
-        if (!document.getElementById("seed-bb-export-btn")) {
-            const btn = document.createElement("div");
-            btn.id = "seed-bb-export-btn";
-            btn.textContent = "📋 Export BBCode";
-            btn.addEventListener("click", onExport);
-            document.body.appendChild(btn);
+        if (!window.Tower) {
+            Core.SEED?.warn?.("[Intel] Tower not available — export buttons skipped");
+            return;
         }
 
-        if (!document.getElementById("seed-bb-reset-btn")) {
-            const btn = document.createElement("div");
-            btn.id = "seed-bb-reset-btn";
-            btn.textContent = "↺ Reset export flagů";
-            btn.addEventListener("click", onReset);
-            document.body.appendChild(btn);
-        }
+        window.Tower.register({
+            side: "right",
+            label: TOWER_EXPORT_LABEL,
+            icon: "⤴",
+            onClick: onExport,
+        });
+
+        window.Tower.register({
+            side: "right",
+            label: TOWER_RESET_LABEL,
+            icon: "↺",
+            onClick: onReset,
+        });
     }
 
-    // ── Spy-report parser (s=messages) ─────────────────────────────
+    function removeExportButtons() {
+        if (!window.Tower) return;
+        window.Tower.unregister(TOWER_EXPORT_LABEL, "left");
+        window.Tower.unregister(TOWER_RESET_LABEL, "left");
+    }
+
+
     /**
      * Parse the spy report on the current page.
      * Returns null if this isn't a spy report page.
@@ -696,8 +706,7 @@
         );
         document.getElementById(PANEL_ID)?.remove();
         document.querySelectorAll(`.${INPUT_CLASS}`).forEach((el) => el.remove());
-        document.getElementById("seed-bb-export-btn")?.remove();
-        document.getElementById("seed-bb-reset-btn")?.remove();
+        removeExportButtons();
         document.getElementById("seed-bb-export-modal")?.remove();
         stopMapObserver();
         _panel = null;
@@ -746,6 +755,7 @@
 
         // export modal
         ensureExportButtons,
+        removeExportButtons,
         openExportModal,
         cleanup,
     };
