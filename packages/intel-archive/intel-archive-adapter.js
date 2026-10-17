@@ -23,6 +23,7 @@
         filters: {
             query: "",
             tagType: "",
+            unitType: -1,       // -1 = all, 0-10 = specific unit index
             sortKey: "savedAt",
             newOnly: false,
         },
@@ -33,6 +34,7 @@
             detailScroll: null,
             search: null,
             filterTag: null,
+            filterUnit: null,
             filterSort: null,
             filterNew: null,
             stats: null,
@@ -125,6 +127,10 @@
                 const t = tagTypeOf(r.tag);
                 if (t !== filters.tagType) return false;
             }
+            if (filters.unitType !== -1) {
+                const units = Array.isArray(r.units) ? r.units : [];
+                if (!(units[filters.unitType] > 0)) return false;
+            }
             if (!q) return true;
 
             const hay = [
@@ -174,7 +180,6 @@
             title: "Language / Jazyk",
             onchange: (e) => {
                 setLang(e.target.value);
-                // Capture state, close, re-open to apply language everywhere
                 const recs = _lastRecords;
                 const selVid = state.selectedVid;
                 const f = { ...state.filters };
@@ -183,11 +188,11 @@
                 close();
                 open(recs, hs);
 
-                // Restore state
                 state.filters = f;
                 state.selectedVid = selVid;
                 if (state.el.search) state.el.search.value = f.query || "";
                 if (state.el.filterTag) state.el.filterTag.value = f.tagType || "";
+                if (state.el.filterUnit) state.el.filterUnit.value = f.unitType;
                 if (state.el.filterSort) state.el.filterSort.value = f.sortKey || "savedAt";
                 if (state.el.filterNew) state.el.filterNew.checked = !!f.newOnly;
                 refreshList();
@@ -254,6 +259,22 @@
             ["empty", T("tagEmpty")],
         ].map(([v, l]) => h("option", { value: v, text: l })));
 
+        // Build unit filter options from the adapter constants
+        const adapter = Core.Adapter?.KingAge?.intelSystem;
+        const titles = adapter?.UNIT_TITLES || [];
+        const unitOptions = [["-1", T("allUnits")]];
+        for (let i = 0; i < titles.length; i++) {
+            unitOptions.push([String(i), titles[i]]);
+        }
+
+        const filterUnit = h("select", {
+            class: "ia-filter",
+            onchange: (e) => {
+                state.filters.unitType = parseInt(e.target.value, 10);
+                refreshList();
+            },
+        }, ...unitOptions.map(([v, l]) => h("option", { value: v, text: l })));
+
         const filterSort = h("select", {
             class: "ia-filter",
             onchange: (e) => {
@@ -277,7 +298,7 @@
         const filterNew = h("label", { class: "ia-check" }, newCb, T("newOnly"));
 
         const toolbar = h("div", { class: "ia-toolbar" },
-            search, filterTag, filterSort, filterNew,
+            search, filterTag, filterUnit, filterSort, filterNew,
         );
 
         // Body (two panes)
@@ -320,6 +341,7 @@
         state.el.detailScroll = detailScroll;
         state.el.search = searchInput;
         state.el.filterTag = filterTag;
+        state.el.filterUnit = filterUnit;
         state.el.filterSort = filterSort;
         state.el.filterNew = newCb;
         state.el.stats = stats;
@@ -723,7 +745,7 @@
         if (state.el.modal) return;
 
         Object.assign(state.handlers, handlers || {});
-        state.filters = { query: "", tagType: "", sortKey: "savedAt", newOnly: false };
+        state.filters = { query: "", tagType: "", unitType: -1, sortKey: "savedAt", newOnly: false };
         state.selectedVid = null;
         _lastRecords = records || [];
 
@@ -732,6 +754,7 @@
 
         if (state.el.search) state.el.search.value = "";
         if (state.el.filterTag) state.el.filterTag.value = "";
+        if (state.el.filterUnit) state.el.filterUnit.value = "-1";
         if (state.el.filterSort) state.el.filterSort.value = "savedAt";
         if (state.el.filterNew) state.el.filterNew.checked = false;
 
@@ -748,6 +771,7 @@
         state.el.detailScroll = null;
         state.el.search = null;
         state.el.filterTag = null;
+        state.el.filterUnit = null;
         state.el.filterSort = null;
         state.el.filterNew = null;
         state.el.stats = null;

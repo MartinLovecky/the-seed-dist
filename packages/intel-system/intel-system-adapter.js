@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/intel-system.js
+// packages/intel-system/intel-system-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -174,16 +174,11 @@
         const resVals = [r.stone || 0, r.wood || 0, r.ore || 0];
         const hasRes = resVals.some((v) => v > 0);
 
-        const exportInfo = intel.exportedAt
-            ? `✅ Exportováno: ${new Date(intel.exportedAt).toLocaleString("cs-CZ")}`
-            : `🟡 Neexportováno`;
-
         let html = `
             <div class='sip-header'>
                 <span class='sip-header-name'>${intel.villageName}</span>
                 <span class='sip-age'>📡 ${formatAge(intel.savedAt)}</span>
             </div>
-            <div class='sip-export-info'>${exportInfo}</div>
             <div class='sip-section'><div class='sip-units-row'>`;
 
         if (unitCells.length) {
@@ -270,24 +265,12 @@
 
     /**
      * Build the tag chip for a village tile.
-     *
-     * @param {string} savedTag
-     * @param {Object|null} intel
-     * @param {Function} onChipClick - (chip) => void   opens tag editor
-     * @param {Function} onChipHover - (intel, chip) => void
-     * @param {Function} onChipLeave - () => void
-     * @returns {HTMLElement}
      */
     function buildChip(savedTag, intel, { onChipClick, onChipHover, onChipLeave }) {
         const chip = document.createElement("div");
         chip.className = buildChipClass(savedTag, !!intel);
 
-        if (intel && !intel.exportedAt) {
-            chip.classList.add("not-exported");
-            chip.title = "Nový report – dosud neexportován";
-        } else if (intel && intel.exportedAt) {
-            chip.title = `Exportováno: ${new Date(intel.exportedAt).toLocaleString("cs-CZ")}`;
-        }
+        // Removed export status logic
 
         chip.textContent = savedTag || "✎";
 
@@ -306,13 +289,6 @@
     }
 
     // ── Tag editor input ───────────────────────────────────────────
-    /**
-     * Open the inline tag-editor input next to a chip.
-     *
-     * @param {HTMLElement} chip
-     * @param {string} initialValue
-     * @param {Function} onSave - (newTag) => void
-     */
     function openTagEditor(chip, initialValue, onSave) {
         const input = document.createElement("input");
         input.type = "text";
@@ -349,12 +325,6 @@
 
     /**
      * Open the export modal.
-     *
-     * @param {Object} opts
-     *   {
-     *     reportCount: number,
-     *     chunks: string[],
-     *   }
      */
     function openExportModal({ reportCount, chunks }) {
         const modal = document.createElement("div");
@@ -420,7 +390,6 @@
 
     /**
      * Parse the spy report on the current page.
-     * Returns null if this isn't a spy report page.
      */
     function parseSpyReport() {
         const villageLinks = document.querySelectorAll("a[href*='info_village'][href*='id=']");
@@ -434,7 +403,6 @@
         const defTable = defenderLink.closest("table");
         if (!defTable) return null;
 
-        // ── units ─────────────────────────────────────────────────
         const units = [];
         for (const row of defTable.querySelectorAll("tr")) {
             const cells = row.querySelectorAll("td");
@@ -453,14 +421,12 @@
             }
         }
 
-        // ── timestamp ─────────────────────────────────────────────
         let timestamp = "";
         const tsMatch = document.body.innerText.match(
             /(?:Received|Obdrženo):\s*(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}:\d{2})/,
         );
         if (tsMatch) timestamp = tsMatch[1];
 
-        // ── resources ─────────────────────────────────────────────
         let resources = { stone: 0, wood: 0, ore: 0, warehouse: 0 };
         const resHeader = [...document.querySelectorAll("th")].find((th) => {
             const t = th.textContent.trim();
@@ -483,7 +449,6 @@
             }
         }
 
-        // ── buildings + wall + memorial ───────────────────────────
         let buildings = [];
         let wallLevel = 0;
         let hasMemorial = false;
@@ -552,7 +517,6 @@
 
     /**
      * Insert a "Save to Map" button next to the spy report.
-     * Returns an unmount function, or null if the anchor isn't present.f
      */
     function injectSaveButton(anchorTable, onSave) {
         const BTN_ID = "seed-spy-save-btn";
@@ -583,10 +547,6 @@
     }
 
     // ── Info-village remove link ───────────────────────────────────
-    /**
-     * Insert "Remove from Map" link on the info_village page.
-     * Returns an unmount function, or null if the anchor isn't present.
-     */
     function injectRemoveLink(villageId, { getIntel, getTag, onRemove }) {
         const LINK_ID = "seed-remove-from-map";
         if (document.getElementById(LINK_ID)) return null;
@@ -638,9 +598,6 @@
     }
 
     // ── Map observer ───────────────────────────────────────────────
-    /**
-     * Observe the map for new village tiles. Idempotent.
-     */
     let _mapObserver = null;
 
     function startMapObserver(onTick) {
@@ -684,42 +641,28 @@
     Core.Adapter = Core.Adapter || {};
     Core.Adapter.KingAge = Core.Adapter.KingAge || {};
     Core.Adapter.KingAge.intelSystem = {
-        // constants
         BB_MAX_CHARS,
         CHIP_CLASS,
         TAG_ATTR,
         UNIT_IMGS,
         UNIT_TITLES,
         RES_IMGS,
-        // formatting
         fmtBB,
         parseUnits,
         formatAge,
         buildBBReport,
         chunkReports,
-
-        // tag helpers
         getTagType,
         buildChipClass,
-
-        // map tile helpers
         getVillageIdFromTd,
         isOwnTd,
-
-        // chip + panel
         buildChip,
         showPanel,
         hidePanel,
         openTagEditor,
-
-        // spy-report parsing
         parseSpyReport,
         injectSaveButton,
-
-        // info_village
         injectRemoveLink,
-
-        // map observer
         startMapObserver,
         stopMapObserver,
         openExportModal,

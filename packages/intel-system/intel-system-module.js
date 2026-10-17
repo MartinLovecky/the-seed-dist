@@ -1,4 +1,4 @@
-// packages/modules/intel-system.js
+// packages/intel-system/intel-system-module.js
 let _intelSystemFeature = null;
 
 Modules.register({

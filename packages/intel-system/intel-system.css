@@ -1,4 +1,4 @@
-/* src/ui/styles/adapters/intel-system.css */
+/* packages/intel-system/intel-system.css */
 
 .seed-tag-chip {
     position: absolute;
@@ -99,13 +99,6 @@
     box-shadow:
         0 0 0 1px rgba(45, 212, 191, 0.12),
         0 2px 6px rgba(0, 0, 0, 0.25);
-}
-
-.seed-tag-chip.not-exported {
-    border: 1px solid rgba(250, 204, 21, 0.7) !important;
-    box-shadow:
-        0 0 0 1px rgba(250, 204, 21, 0.3),
-        0 2px 6px rgba(0, 0, 0, 0.3) !important;
 }
 
 #seed-intel-panel {
@@ -209,13 +202,6 @@
     font-size: var(--seed-fs-sm);
 }
 
-#seed-intel-panel .sip-export-info {
-    font-size: var(--seed-fs-sm);
-    padding: 8px 12px;
-    color: rgba(255, 255, 255, 0.75);
-    background: rgba(0, 0, 0, 0.15);
-}
-
 .seed-tag-input {
     position: fixed;
     z-index: 10000;
@@ -246,7 +232,6 @@
     position: fixed;
     inset: 0;
     z-index: 1000000;
-    /* above #seed-intel-panel (9999) */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -413,9 +398,7 @@
     font: 600 var(--seed-fs-base)/1 var(--seed-font);
     letter-spacing: 0.03em;
     color: var(--seed-accent-lo);
-    background: linear-gradient(135deg,
-            rgba(56, 189, 248, 0.14),
-            rgba(56, 189, 248, 0.08));
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.08));
     border: 1px solid var(--seed-accent-brd);
     cursor: pointer;
     transition: all var(--seed-t-fast);
@@ -423,13 +406,9 @@
 
 #seed-bb-export-modal .bb-copy-btn:hover {
     color: #fff;
-    background: linear-gradient(135deg,
-            rgba(56, 189, 248, 0.22),
-            rgba(56, 189, 248, 0.12));
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));
     border-color: var(--seed-accent);
-    box-shadow:
-        0 0 0 3px var(--seed-accent-glow),
-        0 4px 16px rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 0 3px var(--seed-accent-glow), 0 4px 16px rgba(56, 189, 248, 0.12);
 }
 
 #seed-bb-export-modal .bb-copy-btn:active {
