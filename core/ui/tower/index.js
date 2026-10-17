@@ -185,3 +185,4 @@ const Tower = {
 };
 
 window.Tower = Tower;
+Core.Tower = Tower;

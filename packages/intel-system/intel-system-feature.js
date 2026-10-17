@@ -1,98 +1,40 @@
-// packages/features/intel-system/index.js
+// packages/intel-system/intel-system-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
-    const INTEL_KEY = "intelSystem.intel";
-    const TAG_KEY = "intelSystem.tags";
-    const MIGRATED_KEY = "intelSystem.migrated";
-
     /**
-     * Intel System — single-adapter feature.
+     * Intel System — map overlay feature.
      *
      * Pages:
      *   s=messages       — capture spy report → "Save to Map" button
      *   s=info_village   — "Remove from Map" link if data exists
-     *   s=map            — chips + hover panel + export buttons
+     *   s=map            — chips + hover panel
+     *
+     * Storage and migration are handled by Core.Features.createIntelStore
+     * (packages/intel-archive/intel-archive-store.js), shared with the
+     * Intel Archive module.
      *
      * Sync: exposes an entity adapter for EntitySync under entity 'intel'.
-     * It has no other outward-facing state — the sync hooks read/write the
-     * same Storage keys this feature uses.
+     * It has no outward-facing state beyond the shared store.
      */
     function createIntelSystemFeature({ adapter, storage }) {
-        // ── Storage helpers ────────────────────────────────────────
-        function loadIntelMap() { return storage.get(INTEL_KEY, {}); }
-        function saveIntelMap(m) { storage.set(INTEL_KEY, m); }
-        function loadTagMap() { return storage.get(TAG_KEY, {}); }
-        function saveTagMap(m) { storage.set(TAG_KEY, m); }
+        // ── Shared store (owns schema + migrations) ───────────────
+        const store = Core.Features.createIntelStore({ storage });
 
-        function getIntel(vid) { return loadIntelMap()[vid] || null; }
-        function setIntel(vid, data) {
-            const m = loadIntelMap();
-            m[vid] = data;
-            saveIntelMap(m);
-        }
-        function deleteIntel(vid) {
-            const m = loadIntelMap();
-            delete m[vid];
-            saveIntelMap(m);
-        }
-        function getTag(vid) { return loadTagMap()[vid] || ""; }
-        function setTag(vid, tag) {
-            const m = loadTagMap();
-            if (tag) m[vid] = tag;
-            else delete m[vid];
-            saveTagMap(m);
-        }
-        function removeFromMap(vid) {
-            deleteIntel(vid);
-            setTag(vid, "");
-        }
-
-        // ── Legacy migration (one-shot) ───────────────────────────
-        function migrateLegacyKeys() {
-            if (storage.get(MIGRATED_KEY, false)) return;
-
-            try {
-                const intel = loadIntelMap();
-                const tags = loadTagMap();
-                let moved = 0;
-
-                for (let i = localStorage.length - 1; i >= 0; i--) {
-                    const k = localStorage.key(i);
-                    if (!k) continue;
-
-                    const m = k.match(/^(intel|tag)_(\d+)$/);
-                    if (!m) continue;
-                    const [, kind, vid] = m;
-                    const v = localStorage.getItem(k);
-
-                    if (kind === "intel" && v) {
-                        try {
-                            intel[vid] = JSON.parse(v);
-                            moved++;
-                        } catch { /* corrupt, skip */ }
-                        localStorage.removeItem(k);
-                    } else if (kind === "tag" && v) {
-                        tags[vid] = v;
-                        moved++;
-                        localStorage.removeItem(k);
-                    }
-                }
-
-                if (moved) {
-                    saveIntelMap(intel);
-                    saveTagMap(tags);
-                    Core.SEED.log(`[Intel] migrated ${moved} legacy keys`);
-                }
-
-                storage.set(MIGRATED_KEY, true);
-            } catch (e) {
-                Core.SEED.warn("[Intel] migration failed:", e);
-            }
-        }
+        const {
+            getIntel, setIntel, deleteIntel,
+            getTag, setTag, removeFromMap,
+            loadIntelMap, loadTagMap,
+            migrate,
+        } = store;
 
         // ── BBCode export ──────────────────────────────────────────
+        // Kept here because it's still used by the sync hooks and by
+        // intel-archive's export handler — the archive calls
+        // adapter.openExportModal directly, but if we ever want to
+        // re-expose a "export all" button on the map page, this is
+        // the function it should call.
         function exportAllBBCode() {
             const intelMap = loadIntelMap();
             const vids = Object.keys(intelMap);
@@ -145,11 +87,10 @@
 
             // Mark as exported
             const now = Date.now();
-            const m = loadIntelMap();
             for (const vid of toExport) {
-                if (m[vid]) m[vid].exportedAt = now;
+                const rec = getIntel(vid);
+                if (rec) setIntel(vid, { ...rec, exportedAt: now });
             }
-            saveIntelMap(m);
 
             adapter.openExportModal({
                 reportCount: reports.length,
@@ -159,9 +100,16 @@
 
         function resetExportFlags() {
             if (!confirm("Opravdu resetovat export flagy u všech reportů?")) return;
+
             const m = loadIntelMap();
-            for (const vid of Object.keys(m)) delete m[vid].exportedAt;
-            saveIntelMap(m);
+            for (const vid of Object.keys(m)) {
+                const rec = getIntel(vid);
+                if (rec) {
+                    const next = { ...rec };
+                    delete next.exportedAt;
+                    setIntel(vid, next);
+                }
+            }
             alert("Export flagy resetovány.");
 
             document.querySelectorAll(`[${adapter.TAG_ATTR}]`).forEach(el =>
@@ -220,13 +168,14 @@
                 const intel = {
                     villageId: parsed.villageId,
                     villageName: parsed.villageName,
-                    timestamp: parsed.timestamp,
+                    reportedAt: parsed.timestamp,       // aligned with v2 field name
                     savedAt: Date.now(),
                     units: JSON.parse(JSON.stringify(parsed.units)),
                     resources: { ...parsed.resources },
                     buildings: parsed.buildings.slice(),
                     wallLevel: parsed.wallLevel,
                     hasMemorial: parsed.hasMemorial,
+                    sourcePage: "messages",
                 };
                 setIntel(parsed.villageId, intel);
                 if (!getTag(parsed.villageId)) setTag(parsed.villageId, "SPY");
@@ -250,18 +199,14 @@
 
         // ── Map page ───────────────────────────────────────────────
         function runMapPage() {
-            adapter.ensureExportButtons({
-                onExport: exportAllBBCode,
-                onReset: resetExportFlags,
-            });
-
+            // Export/Reset tower buttons removed — intel-archive owns them now.
             sweepMapTiles();
             adapter.startMapObserver(sweepMapTiles);
         }
 
         // ── Tick ───────────────────────────────────────────────────
         function tick(ctx) {
-            migrateLegacyKeys();
+            migrate();   // was: migrateLegacyKeys()
 
             if (ctx.s === "messages" && ctx.id) return runMessagesPage();
             if (ctx.s === "info_village") return runInfoVillagePage();
@@ -292,17 +237,16 @@
         }
 
         function syncApply(rows) {
-            const intel = loadIntelMap();
-            const tags = loadTagMap();
             for (const row of rows) {
                 const vid = String(row.villageId);
-                if (row.intel) intel[vid] = row.intel;
-                else delete intel[vid];
-                if (row.tag) tags[vid] = row.tag;
-                else delete tags[vid];
+                if (row.intel) {
+                    setIntel(vid, row.intel);
+                } else {
+                    deleteIntel(vid);
+                }
+                if (row.tag) setTag(vid, row.tag);
+                else setTag(vid, "");
             }
-            saveIntelMap(intel);
-            saveTagMap(tags);
         }
 
         return {

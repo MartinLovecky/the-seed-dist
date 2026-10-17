@@ -418,37 +418,6 @@
         if (chunks.length) selectChunk(0);
     }
 
-    const TOWER_EXPORT_LABEL = "Export";
-    const TOWER_RESET_LABEL = "Reset";
-
-    function ensureExportButtons({ onExport, onReset }) {
-        if (!window.Tower) {
-            Core.SEED?.warn?.("[Intel] Tower not available — export buttons skipped");
-            return;
-        }
-
-        window.Tower.register({
-            side: "right",
-            label: TOWER_EXPORT_LABEL,
-            icon: "⤴",
-            onClick: onExport,
-        });
-
-        window.Tower.register({
-            side: "right",
-            label: TOWER_RESET_LABEL,
-            icon: "↺",
-            onClick: onReset,
-        });
-    }
-
-    function removeExportButtons() {
-        if (!window.Tower) return;
-        window.Tower.unregister(TOWER_EXPORT_LABEL, "left");
-        window.Tower.unregister(TOWER_RESET_LABEL, "left");
-    }
-
-
     /**
      * Parse the spy report on the current page.
      * Returns null if this isn't a spy report page.
@@ -706,7 +675,6 @@
         );
         document.getElementById(PANEL_ID)?.remove();
         document.querySelectorAll(`.${INPUT_CLASS}`).forEach((el) => el.remove());
-        removeExportButtons();
         document.getElementById("seed-bb-export-modal")?.remove();
         stopMapObserver();
         _panel = null;
@@ -720,7 +688,9 @@
         BB_MAX_CHARS,
         CHIP_CLASS,
         TAG_ATTR,
-
+        UNIT_IMGS,
+        UNIT_TITLES,
+        RES_IMGS,
         // formatting
         fmtBB,
         parseUnits,
@@ -752,10 +722,6 @@
         // map observer
         startMapObserver,
         stopMapObserver,
-
-        // export modal
-        ensureExportButtons,
-        removeExportButtons,
         openExportModal,
         cleanup,
     };

@@ -47,7 +47,7 @@ const PACKAGE_ORDER = [
     "quick-notes/quick-notes-village.css",
     "quick-notes/quick-notes-map.css",
     "intel-system/intel-system.css",
-
+    "intel-archive/intel-archive.css",
     // Stub (no styles, kept for future)
     "arrival-time/arrival-time.css",
 ];
