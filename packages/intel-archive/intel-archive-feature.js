@@ -3,19 +3,6 @@
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
-    /**
-     * Intel Archive — feature.
-     *
-     * Consumes Core.Features.createIntelStore() and
-     * Core.Adapter.KingAge.intelArchive.
-     *
-     * No tower button — openArchive() must be called externally
-     * (e.g. from the intel-archive module's `tower:` declaration, or
-     * from a keyboard shortcut, or from the map hover panel).
-     *
-     * No sync entity — intel-system owns `intel` for EntitySync. This
-     * feature just reads/writes the same storage keys through the store.
-     */
     function createIntelArchiveFeature({ adapter, store }) {
         if (!adapter) throw new Error("createIntelArchiveFeature: adapter is required");
         if (!store) throw new Error("createIntelArchiveFeature: store is required");
@@ -23,16 +10,14 @@
         // ── Open / close ──────────────────────────────────────
         function openArchive() {
             if (adapter.isOpen()) return;
-
-            // Make sure migrations ran before we hand data to the UI.
             store.migrate();
-
             const records = store.allRecords();
             adapter.open(records, {
                 onClose: closeArchive,
                 onDelete: handleDelete,
                 onSaveNote: handleSaveNote,
                 onJump: handleJump,
+                onViewMap: handleViewMap,
                 onExport: handleExport,
                 onResetExport: handleResetExport,
             });
@@ -43,7 +28,6 @@
         }
 
         // ── Callbacks from the adapter ────────────────────────
-
         function handleDelete(vid) {
             store.removeFromMap(vid);
             adapter.refresh(store.allRecords());
@@ -63,6 +47,21 @@
         function handleJump(vid) {
             closeArchive();
             location.href = `?s=info_village&id=${encodeURIComponent(vid)}`;
+        }
+
+        function handleViewMap(vid) {
+            const rec = store.getIntel(vid);
+            if (!rec || !rec.coord || (!rec.coord[0] && !rec.coord[1])) {
+                handleJump(vid); // fallback to info page if no coords
+                return;
+            }
+            closeArchive();
+            const url = new URL(location.href);
+            url.searchParams.set("s", "map");
+            url.searchParams.set("x", rec.coord[0]);
+            url.searchParams.set("y", rec.coord[1]);
+            // preserve current village if it exists in the URL
+            location.href = url.toString();
         }
 
         function handleExport() {
@@ -148,11 +147,7 @@
 
         // ── Tick ──────────────────────────────────────────────
         function tick(ctx) {
-            // Migration is cheap once flags are set (two storage.get calls),
-            // so running it on every tick is fine.
             store.migrate();
-            // No tower button registration here — see module.tower or
-            // call feature.openArchive() from elsewhere.
         }
 
         // ── Destroy ───────────────────────────────────────────

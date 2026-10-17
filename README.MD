@@ -2,3 +2,4 @@
 npm run build
 
 ## Build will be in dist folder
+git is used localy to revert any change

@@ -23,7 +23,7 @@
         filters: {
             query: "",
             tagType: "",
-            unitType: -1,       // -1 = all, 0-10 = specific unit index
+            unitType: -1,
             sortKey: "savedAt",
             newOnly: false,
         },
@@ -44,6 +44,7 @@
             onDelete: null,
             onSaveNote: null,
             onJump: null,
+            onViewMap: null,
             onExport: null,
             onResetExport: null,
             onClose: null,
@@ -659,6 +660,12 @@
             onclick: () => state.handlers.onJump?.(rec.villageId),
         });
 
+        const mapBtn = h("button", {
+            class: "ia-detail-btn",
+            text: "🎯 " + T("viewMap"),
+            onclick: () => state.handlers.onViewMap?.(rec.villageId),
+        });
+
         const deleteBtn = h("button", {
             class: "ia-detail-btn is-danger",
             text: "🗑 " + T("delete"),
@@ -669,7 +676,7 @@
         });
 
         return h("div", { class: "ia-detail-actions" },
-            copyBtn, jumpBtn,
+            copyBtn, jumpBtn, mapBtn,
             h("span", { class: "ia-spacer" }),
             deleteBtn,
         );
