@@ -49,6 +49,7 @@
     // ── Icons ──────────────────────────────────────────────────────
     const ICON_ARROW_DOWN = "⬇️";
     const ICON_ARROW_UP = "⬆️";
+    const ICON_LOCK_ALL = "🔐";
     const ICON_LOCK = "🔒";
     const ICON_UNLOCK = "🔓";
     const ICON_MAN_AT_WORK = "👷";
@@ -587,6 +588,76 @@
         myTable.parentNode.insertBefore(btn, myTable);
     }
 
+    function addLockAllButton(state, wq) {
+        const { caption } = state;
+        const tabsDiv = xpath(document, '//div[contains(@style,"img/tabs/menue_back.png")]');
+        if (tabsDiv.snapshotLength !== 1) return;
+        const myTable = tabsDiv.snapshotItem(0);
+
+        function buildButton() {
+            const allLocked =
+                wq.Queue.length > 0 && wq.Queue.every((w) => !w.isOvertakeble());
+            const labelKey = allLocked ? "unlockAll" : "lockAll";
+            const titleKey = allLocked ? "unlockAllTitle" : "lockAllTitle";
+            const label = caption.getTranslation(labelKey);
+            const title = caption.getTranslation(titleKey);
+
+            if (label === "???" || title === "???") {
+                console.warn("[Bob] missing translation", {
+                    labelKey, titleKey,
+                    langID: caption.languageID,
+                    automaticLanguageID: caption.automaticLanguageID,
+                });
+            }
+
+            const btn = document.createElement("div");
+            btn.className = "smallButton";
+            btn.title = title;
+            btn.style.cssFloat = "right";
+            btn.style.margin = "2px 5px 0px 0px";
+            btn.style.padding = "3px 3px 0px 3px";
+            btn.innerHTML =
+                '<a href="' + getBuildMainLink(state.villageID) + '">' +
+                ICON_LOCK_ALL + " " + label + "</a>";
+
+            btn.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                const nowLocked =
+                    wq.Queue.length > 0 && wq.Queue.every((w) => !w.isOvertakeble());
+                // If everything is locked → unlock all; otherwise → lock all.
+                wq.setAllOvertaking(!nowLocked);
+                wq.saveQueue();
+
+                refreshLockPills(wq);   // repaint the per-row pills in place
+
+                // Rebuild the header button with the flipped label.
+                const fresh = buildButton();
+                myTable.parentNode.replaceChild(fresh, btn);
+            }, true);
+
+            return btn;
+        }
+
+        const btn = buildButton();
+        myTable.parentNode.insertBefore(btn, myTable);
+    }
+    function refreshLockPills(wq) {
+        const rows = document.querySelectorAll(
+            "a[id^='" + RxR_overtake + "'][data-bob-overtake-index]"
+        );
+        for (const a of rows) {
+            const idx = 1 * a.dataset.bobOvertakeIndex;
+            const wb = wq.Queue[idx];
+            const pill = a.querySelector("[data-bob-overtake-pill]");
+            if (!wb || !pill) continue;
+
+            const unlocked = wb.isOvertakeble();
+            pill.textContent = unlocked ? ICON_UNLOCK : ICON_LOCK;
+            pill.title = unlocked ? "Unlocked – click to lock" : "Locked – click to unlock";
+            pill.className = "bob-pill " + (unlocked ? "lock-off" : "lock-on");
+        }
+    }
+
     function addBuildAllButton(state, wq, LoB, modern, helpers) {
         const { caption, villageID } = state;
         const tabsDiv = xpath(document, '//div[contains(@style,"img/tabs/menue_back.png")]');
@@ -627,6 +698,7 @@
         const { premium, opts } = state;
         addShowAllButton(state);
         if (wq.isFilled()) addCancelAllButton(state, wq, helpers);
+        if (wq.Queue.length > 1) addLockAllButton(state, wq);
         if (thereIsSomethingToUpgrade(LoB, modern, wq, state)) {
             addBuildAllButton(state, wq, LoB, modern, helpers);
         }
@@ -1048,15 +1120,21 @@
                 aNode = document.createElement("a");
                 aNode.href = aHref;
                 aNode.id = RxR_overtake + i;
+                aNode.dataset.bobOvertakeIndex = String(i);
                 const stopSpan = document.createElement("span");
+                stopSpan.dataset.bobOvertakePill = "1";
                 stopSpan.textContent = wb.isOvertakeble() ? ICON_UNLOCK : ICON_LOCK;
-                stopSpan.title = wb.isOvertakeble() ? "Unlocked – click to lock" : "Locked – click to unlock";
+                stopSpan.title = wb.isOvertakeble()
+                    ? "Unlocked – click to lock"
+                    : "Locked – click to unlock";
                 stopSpan.className = "bob-pill " + (wb.isOvertakeble() ? "lock-off" : "lock-on");
                 aNode.appendChild(stopSpan);
                 aNode.addEventListener("click", function () {
-                    const n = 1 * this.id.replace(RxR_overtake, "");
+                    ev.preventDefault();
+                    const n = 1 * this.dataset.bobOvertakeIndex;
                     wq.changeOvertaking(n);
                     wq.saveQueue();
+                    refreshLockPills(wq);
                 });
                 iconContainer.appendChild(aNode);
 
@@ -1162,7 +1240,10 @@
         createConstructionTableEl,
         thereIsSomethingToUpgrade,
         createPlusLink,
-        addShowAllButton, addCancelAllButton, addBuildAllButton,
+        addShowAllButton,
+        addCancelAllButton,
+        addLockAllButton,
+        addBuildAllButton,
         renderListLinks, renderTabs, renderUCSArrows,
         renderConstructionTable,
 

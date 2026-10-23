@@ -440,6 +440,11 @@
             changeOvertaking(num) {
                 if (num > -1 && num < this.Queue.length) this.Queue[num].changeOvertaking();
             }
+            setAllOvertaking(doNotOvertake) {
+                for (const wb of this.Queue) {
+                    wb.doNotOvertake = !!doNotOvertake;
+                }
+            }
             changeAutobuilding(num) {
                 if (num > -1 && num < this.Queue.length) this.Queue[num].changeAutobuilding();
             }

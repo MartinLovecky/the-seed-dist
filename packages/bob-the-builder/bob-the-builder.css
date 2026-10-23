@@ -49,6 +49,10 @@
     padding: 0 3px;
 }
 
+.smallButton a .bob-lock-all-icon {
+    margin-right: 2px;
+}
+
 .bob-pill {
     display: inline-flex;
     align-items: center;
