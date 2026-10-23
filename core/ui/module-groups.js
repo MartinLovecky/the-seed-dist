@@ -1,3 +1,4 @@
+/* core/ui/module-groups.js */
 "use strict";
 
 const MODULE_GROUPS = {

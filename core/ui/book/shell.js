@@ -1,4 +1,4 @@
-//
+// core/ui/book/shell.js
 "use strict";
 
 const BookShell = {

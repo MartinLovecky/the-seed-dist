@@ -1,4 +1,4 @@
-// packages/core/src/storage.js
+// core/src/storage.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

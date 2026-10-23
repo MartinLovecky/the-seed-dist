@@ -1,3 +1,4 @@
+// core/ui/chapters/Chapter-2.js (market presets)
 "use strict";
 
 Object.assign(UI, {

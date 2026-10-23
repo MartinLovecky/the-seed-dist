@@ -5,24 +5,24 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const CORE_DIR = path.join(ROOT, "core", "ui", "styles");
+const CORE_DIR = path.join(ROOT, "core", "ui");
 const PACKAGES_DIR = path.join(ROOT, "packages");
 
 // ── Core order (loaded first) ────────────────────────────────────
 const CORE_ORDER = [
     "tokens.css",
     "base.css",
-    "book-shell.css",
-    "sc-dashboard.css",
-    "data-mgmt.css",
-    "bob.css",
-    "presets.css",
     "tower.css",
+    "book/book-shell.css",
+    "book/chapters/Chapter-1.css",
+    "book/chapters/Chapter-2.css",
+    "book/chapters/Chapter-3.css",
+    "book/chapters/Chapter-4.css",
 ];
 
 // ── Package CSS order (loaded after core) ────────────────────────
 const PACKAGE_ORDER = [
-    // Panels (fixed-position draggable toolboxes)
+    // Panels
     "silent-spy-sender/silent-spy.css",
     "attack-planner/attack-planner.css",
     "battle-mode/battle-mode.css",
@@ -53,14 +53,20 @@ const PACKAGE_ORDER = [
 ];
 
 // ── Orphan detection ─────────────────────────────────────────────
-function findOrphans(dir, knownSet) {
+function walkCss(dir, prefix = "") {
     if (!fs.existsSync(dir)) return [];
-    return fs.readdirSync(dir)
-        .filter((f) => f.endsWith(".css"))
-        .filter((f) => !knownSet.has(f));
+    const out = [];
+    for (const name of fs.readdirSync(dir)) {
+        const abs = path.join(dir, name);
+        const rel = prefix ? `${prefix}/${name}` : name;
+        if (fs.statSync(abs).isDirectory()) out.push(...walkCss(abs, rel));
+        else if (name.endsWith(".css")) out.push(rel);
+    }
+    return out;
 }
 
-const coreOrphans = findOrphans(CORE_DIR, new Set(CORE_ORDER));
+const knownCore = new Set(CORE_ORDER);
+const coreOrphans = walkCss(CORE_DIR).filter((f) => !knownCore.has(f));
 if (coreOrphans.length) {
     console.warn(
         `[css-bundle] ⚠️  Orphan core CSS in core/ui/styles:\n` +

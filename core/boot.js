@@ -1,4 +1,4 @@
-// src/boot.js
+// core/boot.js
 "use strict";
 
 async function boot() {

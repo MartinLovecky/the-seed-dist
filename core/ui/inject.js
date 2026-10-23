@@ -1,3 +1,4 @@
+/* core/ui/inject.js */
 "use strict";
 
 /** Inject a CSS block exactly once. */

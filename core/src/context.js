@@ -1,3 +1,4 @@
+/* core/ui/context.js */
 "use strict";
 
 function buildContext() {

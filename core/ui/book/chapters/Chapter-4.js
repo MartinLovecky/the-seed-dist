@@ -1,3 +1,4 @@
+// core/ui/chapters/Chapter-4.js (data)
 "use strict";
 
 Object.assign(UI, {
@@ -732,4 +733,12 @@ Object.assign(UI, {
         }
         this._renderDataManagementKeys(container);
     },
+});
+
+// When a sync brings fresh data down, refresh the key list if the user
+// is looking at it.
+window.addEventListener("seed:sync-pulled", () => {
+    if (UI.currentChapter === DATA_CHAPTER && UI._dmInitialized) {
+        UI._refreshDataManagementList();
+    }
 });

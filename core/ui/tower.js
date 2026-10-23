@@ -1,3 +1,4 @@
+/* core/ui/tower.js */
 "use strict";
 
 const Tower = {

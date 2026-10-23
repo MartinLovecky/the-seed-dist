@@ -1,4 +1,4 @@
-// packages/core/src/modules.js
+// core/src/modules.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -119,7 +119,14 @@
         },
 
         runAll(ctx) {
+            // Lazy lookup — Tower is defined later in the bundle
+            // (core/ui group). When runAll runs at boot, it's already there.
+            const Tower = Core.Tower;
             for (const mod of this.registry.values()) {
+                if (Tower && mod.tower) {
+                    if (this.isEnabled(mod.id)) Tower.register(mod.tower);
+                    else Tower.unregister(mod.tower.label, mod.tower.side);
+                }
                 if (!this.isEnabled(mod.id)) continue;
                 if (typeof mod.when === "function" && !mod.when(ctx)) continue;
                 try { mod.run?.(ctx); } catch (err) {
@@ -140,4 +147,10 @@
             return out;
         },
     };
+
+    // Invalidate the settings cache when the user nukes storage.
+    // (Previously this lived in core/events.js.)
+    window.addEventListener("seed:storage-cleared", () => {
+        Core.Modules._cachedSettings = null;
+    });
 })();

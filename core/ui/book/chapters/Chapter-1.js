@@ -1,3 +1,4 @@
+// core/ui/chapters/Chapter-1.js (modules - dashboard)
 "use strict";
 
 Object.assign(UI, {

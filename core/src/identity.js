@@ -1,4 +1,4 @@
-// packages/core/src/identity.js
+// core/src/identity.js
 (function () {
   "use strict";
   const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

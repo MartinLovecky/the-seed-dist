@@ -122,20 +122,14 @@ module.exports = {
 
     ui: [
         "core/ui/inject.js",
-        "core/ui/tower/index.js",
-        "core/ui/module-groups.js",
-        "core/ui/modules-override.js",
-        "core/ui/context.js",
-        "core/ui/book-shell/shell.js",
+        "core/ui/tower.js",
         "core/ui/ui-core.js",
-        "core/ui/chapters/index.js",
-        "core/ui/chapters/modules.js",
-        "core/ui/chapters/market-presets.js",
-        "core/ui/chapters/bob-builder.js",
-        "core/ui/chapters/data-management.js",
-        "core/ui/chapters/coming-soon.js",
-        "core/ui/ui-chapters-mixin.js",
-        "core/events.js",
+        "core/ui/book/shell.js",
+        "core/ui/book/chapters.js",
+        "core/ui/book/chapters/Chapter-1.js",
+        "core/ui/book/chapters/Chapter-2.js",
+        "core/ui/book/chapters/Chapter-3.js",
+        "core/ui/book/chapters/Chapter-4.js",
     ],
 
     main: [
@@ -158,8 +152,8 @@ module.exports = {
         uiOrder: [
             "core/ui/inject.js",
             "core/ui/ui-core.js",
-            "core/ui/chapters/index.js",
-            "core/ui/ui-chapters-mixin.js",
+            "core/ui/book/shell.js",
+            "core/ui/book/chapters.js",
         ],
 
         mainLast: "core/boot.js",

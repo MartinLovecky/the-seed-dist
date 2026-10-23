@@ -1,3 +1,4 @@
+/* core/ui/ui-core.js */
 "use strict";
 
 const UI = {

@@ -1,9 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
-   bob.css — Chapter III: Bob the Builder settings panel
-   Scope: these rules live inside #kes-panel .sb-page.
-   In-game Bob widgets (icons, pills, tower button) are in
-   src/ui/styles/adapters/bob-the-builder.css
-   ═══════════════════════════════════════════════════════════════ */
+/* core/ui/styles/Chapter-3 bob.css */
 
 /* ─── Topbar ──────────────────────────────────────────── */
 .bob-topbar {

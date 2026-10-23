@@ -1,3 +1,4 @@
+// core/ui/chapters/Chapter-3.js (bob-settings)
 "use strict";
 
 Object.assign(UI, {
