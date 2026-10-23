@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const CORE_DIR = path.join(ROOT, "core", "ui");
+const CORE_DIR = path.join(ROOT, "core", "ui", "styles");
 const PACKAGES_DIR = path.join(ROOT, "packages");
 
 // ── Core order (loaded first) ────────────────────────────────────
@@ -40,6 +40,7 @@ const PACKAGE_ORDER = [
     "settlement-navigator/settlement-navigator.css",
     "message-center-pro/message-center-pro.css",
     "bob-the-builder/bob-the-builder.css",
+    "blueprints/blueprint.css",
     "barracks-research/barracks-research.css",
     "alliance-coordinates/alliance-coordinates.css",
 
@@ -52,7 +53,7 @@ const PACKAGE_ORDER = [
     "arrival-time/arrival-time.css",
 ];
 
-// ── Orphan detection ─────────────────────────────────────────────
+// ── Recursive CSS walker ─────────────────────────────────────────
 function walkCss(dir, prefix = "") {
     if (!fs.existsSync(dir)) return [];
     const out = [];
@@ -65,6 +66,7 @@ function walkCss(dir, prefix = "") {
     return out;
 }
 
+// ── Orphan detection ─────────────────────────────────────────────
 const knownCore = new Set(CORE_ORDER);
 const coreOrphans = walkCss(CORE_DIR).filter((f) => !knownCore.has(f));
 if (coreOrphans.length) {
@@ -216,6 +218,15 @@ function bundleCSS() {
         parts.push(resolveImports(normalizeNewlines(stripBom(content)), CORE_DIR));
     }
 
+    // Core CSS is explicit — every entry must exist. Package CSS is
+    // tolerant because some packages are stubs.
+    if (missing.length) {
+        throw new Error(
+            `[css-bundle] ${missing.length} core CSS file(s) missing:\n` +
+            `             ${missing.join("\n             ")}`
+        );
+    }
+
     for (const rel of PACKAGE_ORDER) {
         const abs = path.join(PACKAGES_DIR, rel);
         const content = readIfExists(abs);
@@ -224,17 +235,7 @@ function bundleCSS() {
         parts.push(resolveImports(normalizeNewlines(stripBom(content)), baseDir));
     }
 
-    if (missing.length) {
-        console.warn(
-            `[css-bundle] ${missing.length} core file(s) not yet present:\n` +
-            `             ${missing.join(", ")}`
-        );
-    }
-
     // Join with newline (acts as a delimiter between files), then minify.
-    // The newline prevents `}` at end of file A merging with `.sel` at
-    // start of file B into `}.sel` — actually that's fine, but a newline
-    // makes debugging easier if a rule is broken.
     const raw = parts.join("\n");
     return { raw: minifyCSS(raw) };
 }

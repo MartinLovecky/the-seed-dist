@@ -259,23 +259,35 @@ function assertManifest() {
     }
 }
 
+// Recursive CSS file walker — returns relative paths with `/` separators.
+function walkCss(dir, prefix = "") {
+    if (!fs.existsSync(dir)) return [];
+    const out = [];
+    for (const name of fs.readdirSync(dir)) {
+        const abs = path.join(dir, name);
+        const rel = prefix ? `${prefix}/${name}` : name;
+        if (fs.statSync(abs).isDirectory()) out.push(...walkCss(abs, rel));
+        else if (name.endsWith(".css")) out.push(rel);
+    }
+    return out;
+}
+
 function assertCSSIntegrity() {
-    const stylesDir = path.join(ROOT, "src", "ui", "styles");
+    const stylesDir = path.join(ROOT, "core", "ui", "styles");
     if (!fs.existsSync(stylesDir)) return;
 
-    const files = fs.readdirSync(stylesDir).filter(f => f.endsWith(".css"));
-    for (const f of files) {
-        const content = fs.readFileSync(path.join(stylesDir, f), "utf8");
+    for (const rel of walkCss(stylesDir)) {
+        const content = fs.readFileSync(path.join(stylesDir, rel), "utf8");
         const open = (content.match(/\{/g) || []).length;
         const close = (content.match(/\}/g) || []).length;
         if (open !== close) {
-            throw new Error(`CSS brace mismatch in ${f}: ${open} open, ${close} close`);
+            throw new Error(`CSS brace mismatch in ${rel}: ${open} open, ${close} close`);
         }
         if (/Object\.assign\(CSS/.test(content)) {
-            throw new Error(`CSS file ${f} contains JS wrapper — did you forget to strip it?`);
+            throw new Error(`CSS file ${rel} contains JS wrapper — did you forget to strip it?`);
         }
         if (/^\s*"use strict"/m.test(content)) {
-            throw new Error(`CSS file ${f} contains "use strict" — did you forget to strip it?`);
+            throw new Error(`CSS file ${rel} contains "use strict" — did you forget to strip it?`);
         }
     }
 }

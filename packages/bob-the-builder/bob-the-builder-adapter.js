@@ -1250,5 +1250,11 @@
         // STRUCTURE injection (from feature/module)
         setStructure,
         getStructure: () => STRUCTURE,
+        // Simple UI refresh for the queue table
+        refreshQueueUI(state, wq) {
+            const ctTable = document.querySelector("table.borderlist");
+            if (ctTable && ctTable.rows[0] && ctTable.rows[0].cells.length === 5) {
+            }
+        },
     };
 })();

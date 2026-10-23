@@ -19,6 +19,23 @@ const allFiles = new Set([
     ...manifest.main,
 ]);
 
+// Recursive CSS walker for core/ui/styles.
+function walkCss(dir, prefix = "") {
+    if (!fs.existsSync(dir)) return [];
+    const out = [];
+    for (const name of fs.readdirSync(dir)) {
+        const abs = path.join(dir, name);
+        const rel = prefix ? `${prefix}/${name}` : name;
+        if (fs.statSync(abs).isDirectory()) out.push(...walkCss(abs, rel));
+        else if (name.endsWith(".css")) out.push(rel);
+    }
+    return out;
+}
+
+const CSS_DIR = path.join(ROOT, "core", "ui", "styles");
+const cssFiles = walkCss(CSS_DIR).map((rel) => path.join("core", "ui", "styles", rel));
+for (const rel of cssFiles) allFiles.add(rel);
+
 console.log(`👀 Watching ${allFiles.size} files...`);
 
 // Debounce rebuilds

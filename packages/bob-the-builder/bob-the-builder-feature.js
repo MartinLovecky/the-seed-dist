@@ -686,6 +686,23 @@
 
             const wq = new WaitingQueue(masonLabel, cq, loadQueueMap());
             wq.readQueue(state);
+
+            // Expose a bridge for external modules (like Blueprint) to inject buildings directly.
+            window.__SEED_BobBuilderBridge = {
+                state,
+                wq,
+                addBuilding: (buildKey, repeat) => {
+                    // Bob's putBuilding(buildKey, doNotOvertake, autoBuild, num, state)
+                    wq.putBuilding(buildKey, false, repeat, AT_END, state);
+                    wq.saveQueue();
+                    return true;
+                },
+                clearQueue: () => {
+                    wq.removeAllBuildings();
+                    wq.saveQueue();
+                }
+            };
+
             wq.findLevelTXT();
 
             if (wq.isFilled()) {
