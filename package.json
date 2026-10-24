@@ -1,6 +1,6 @@
 {
     "name": "the-seed",
-    "version": "4.2.5",
+    "version": "4.2.7",
     "private": true,
     "scripts": {
         "build": "node build/build.js",

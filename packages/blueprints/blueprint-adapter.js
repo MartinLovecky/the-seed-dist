@@ -8,7 +8,6 @@
     const PANEL_ID = "seed-bp-panel";
     const CAPTURE_KEY = "__seedBpCaptureHandler";
 
-    // Fallback catalog if Bob's STRUCTURE isn't loaded.
     const FALLBACK_CATALOG = [
         { key: "main", name: "Castle", maxLevel: 50 },
         { key: "stone", name: "Quarry", maxLevel: 50 },
@@ -49,7 +48,6 @@
         FALLBACK_CATALOG,
         esc,
 
-        // ── building catalog ────────────────────────────────────
         getBuildingCatalog() {
             const S = getStructure();
             if (!S) return FALLBACK_CATALOG.slice();
@@ -77,25 +75,24 @@
             return "";
         },
 
-        // ── page context ────────────────────────────────────────
         getVillageId() {
             const b = bobAdapter();
             if (b && typeof b.getVillageID === "function") {
                 try {
                     const v = b.getVillageID();
                     return v > 0 ? v : -1;
-                } catch { /* fallthrough */ }
+                } catch { }
             }
             try {
                 const m = window.location.href.match(/[?&]village=(\d+)/i);
                 if (m) return parseInt(m[1], 10);
-            } catch { /* ignore */ }
+            } catch { }
             return -1;
         },
         getGameVersion() {
             const b = bobAdapter();
             if (b && typeof b.getGameVersion === "function") {
-                try { return b.getGameVersion(); } catch { /* fallthrough */ }
+                try { return b.getGameVersion(); } catch { }
             }
             return { big: 0, mid: 0, low: 0 };
         },
@@ -128,8 +125,6 @@
             } catch { return false; }
         },
 
-        // ── capture plumbing ────────────────────────────────────
-
         installCaptureHandler(cb) {
             if (window[CAPTURE_KEY]) return;
             let lastKey = "";
@@ -151,7 +146,6 @@
 
                 if (!key) return;
 
-                // Debounce: ignore duplicate events (click firing twice, mousedown+click, etc.)
                 const now = Date.now();
                 if (key === lastKey && now - lastTime < 250) {
                     ev.preventDefault();
@@ -169,7 +163,6 @@
                     console.warn("[Blueprint] capture failed:", e);
                 }
             };
-            // Only 'click' — no more mousedown to avoid double-firing
             window.addEventListener("click", handler, true);
             window[CAPTURE_KEY] = handler;
         },
@@ -180,7 +173,6 @@
             delete window[CAPTURE_KEY];
         },
 
-        // ── panel ───────────────────────────────────────────────
         isPanelOpen() {
             const p = el(PANEL_ID);
             return !!p && p.style.display !== "none";
@@ -201,7 +193,7 @@
             if (el(PANEL_ID)) return el(PANEL_ID);
             const panel = document.createElement("div");
             panel.id = PANEL_ID;
-            panel.style.display = "flex";
+            panel.style.display = "none";
 
             if (savedPos && savedPos.left && savedPos.top) {
                 panel.style.left = savedPos.left;
@@ -220,7 +212,6 @@
 
             document.body.appendChild(panel);
 
-            // drag
             const hdr = panel.querySelector("#bp-hdr");
             let dragging = false, ox = 0, oy = 0;
             const onDown = (ev) => {
@@ -260,16 +251,11 @@
             return panel;
         },
 
-        // Full re-render of the body. `state` is what the feature passes in.
-
         renderBody(state, handlers) {
             const body = el("bp-body");
             if (!body) return;
 
-            const {
-                blueprints, activeId, captureOn, bobAvailable,
-                curLevels, buildPageOk,
-            } = state;
+            const { blueprints, activeId, captureOn, bobAvailable, curLevels, buildPageOk } = state;
 
             const list = Object.values(blueprints || {}).sort(
                 (a, b) => (a.name || "").localeCompare(b.name || "")
@@ -286,9 +272,19 @@
                 const name = adapter.getBuildingName(s.build);
                 const iconUrl = adapter.getBuildingIconUrl(s.build);
                 const cur = curLevels && curLevels[s.build] != null ? curLevels[s.build] : null;
-                const lvlCell = s.repeat
-                    ? `<span class="bp-lvl">→ max</span>`
-                    : `<input class="bp-lvl-inp" type="number" min="1" max="${max}" value="${s.level}" data-idx="${i}">`;
+                let lvlCell = "";
+                if (s.repeat) {
+                    lvlCell = `<span class="bp-lvl">→ max</span>`;
+                } else {
+                    const targetVal = s.targetLevel ?? s.level;
+                    const isDisabled = s.repeat ? "disabled" : "";
+                    lvlCell = `
+                        <input class="bp-lvl-inp bp-lvl-from" type="number" value="${s.level}" readonly title="From (auto)" style="opacity:.7">
+                        <span class="bp-lvl" style="padding:0 2px;">→</span>
+                        <input class="bp-lvl-inp bp-lvl-to" type="number" ${isDisabled} min="${s.level}" max="${max}" value="${targetVal}" data-idx="${i}" data-target="1" title="To">
+                    `;
+                }
+
                 const repeatCell = `<label class="bp-rep" title="Repeat to max"><input type="checkbox" data-idx="${i}" ${s.repeat ? "checked" : ""}> ⟳</label>`;
                 const curLabel = cur != null ? `<span class="bp-cur" title="Current level">(now ${cur})</span>` : "";
                 const img = iconUrl ? `<img src="${esc(iconUrl)}" alt="">` : "";
@@ -312,15 +308,6 @@
                 `<option value="${esc(b.key)}" data-max="${b.maxLevel}">${esc(b.name)}</option>`
             ).join("");
 
-            const exportText = active
-                ? esc(JSON.stringify({
-                    id: active.id,
-                    name: active.name,
-                    notes: active.notes || "",
-                    steps: active.steps || [],
-                }, null, 2))
-                : "";
-
             const warnBits = [];
             if (!bobAvailable) warnBits.push(`<span class="bp-warn">Bob the Builder disabled — 👷 buttons not present, use manual add.</span>`);
             if (!buildPageOk) warnBits.push(`<span class="bp-warn">Not on build_main page.</span>`);
@@ -328,6 +315,7 @@
             body.innerHTML = `
                 <div class="bp-toolbar">
                     <select id="bp-select" class="bp-select">${opts}</select>
+                    <button id="bp-rename" class="bp-btn" title="Rename blueprint" ${active ? "" : "disabled"}>✏️</button>
                     <button id="bp-new"   class="bp-btn" title="New blueprint">+ New</button>
                     <button id="bp-dup"   class="bp-btn" title="Duplicate" ${active ? "" : "disabled"}>Dup</button>
                     <button id="bp-del"   class="bp-btn bp-btn-danger" title="Delete" ${active ? "" : "disabled"}>Del</button>
@@ -342,13 +330,12 @@
                 ${warnBits.join("")}
 
                 <div class="bp-steps" id="bp-steps">${stepRows}</div>
-                                <details class="bp-preview" id="bp-preview" ${state.previewOpen ? "open" : ""}>
+                <details class="bp-preview" id="bp-preview" ${state.previewOpen ? "open" : ""}>
                     <summary>📊 Preview (cost &amp; time)</summary>
                     <div id="bp-preview-body" class="bp-preview-body">
                         <div class="bp-preview-hint">Loading…</div>
                     </div>
                 </details>
-                <!-- STEP 2 APPLY BUTTON -->
                 <div class="bp-apply-row" style="display:flex;gap:8px;margin-top:4px;">
                     <button id="bp-apply-bob" class="bp-btn bp-btn-primary" style="flex:1;" ${bobAvailable && steps.length ? "" : "disabled"} title="Queue these steps in Bob">
                         ▶ Apply to Bob
@@ -373,7 +360,6 @@
                     <div class="bp-exp-actions" style="margin-bottom: 8px;">
                         <button id="bp-exp-copy-compact" class="bp-btn bp-btn-primary">Copy</button>
                     </div>
-                    
                     <div class="bp-exp-lbl">Import (accepts BP1 string or legacy JSON)</div>
                     <textarea id="bp-imp-ta" placeholder='BP1.eyJuIjoi...'></textarea>
                     <div class="bp-exp-actions">
@@ -382,7 +368,7 @@
                     </div>
                 </details>
 
-                <div class="bp-footer">Step 2: Apply to Bob's queue. Repeat steps are queued but defaults to single-level.</div>
+                <div class="bp-footer"></div>
             `;
 
             bindBody(handlers);
@@ -393,18 +379,13 @@
         const body = el("bp-body");
         if (!body) return;
 
-        // selector
-        body.querySelector("#bp-select")?.addEventListener("change", (e) => {
-            handlers.onSelect?.(e.target.value);
-        });
+        body.querySelector("#bp-select")?.addEventListener("change", (e) => handlers.onSelect?.(e.target.value));
         body.querySelector("#bp-new")?.addEventListener("click", () => handlers.onNew?.());
+        body.querySelector("#bp-rename")?.addEventListener("click", () => handlers.onRename?.());
         body.querySelector("#bp-dup")?.addEventListener("click", () => handlers.onDuplicate?.());
         body.querySelector("#bp-del")?.addEventListener("click", () => handlers.onDelete?.());
-
-        // capture
         body.querySelector("#bp-capture")?.addEventListener("click", () => handlers.onToggleCapture?.());
 
-        // step rows
         body.querySelectorAll(".bp-step").forEach(row => {
             const idx = parseInt(row.dataset.idx, 10);
             row.querySelectorAll(".bp-mini").forEach(btn => {
@@ -415,16 +396,19 @@
                     if (act === "del") handlers.onRemoveStep?.(idx);
                 });
             });
-            row.querySelector(".bp-lvl-inp")?.addEventListener("change", (e) => {
-                const v = parseInt(e.target.value, 10) || 1;
-                handlers.onSetStep?.(idx, { level: v });
-            });
             row.querySelector(".bp-rep input")?.addEventListener("change", (e) => {
                 handlers.onSetStep?.(idx, { repeat: e.target.checked });
             });
+            row.querySelectorAll(".bp-lvl-inp").forEach(input => {
+                if (input.readOnly) return;
+                input.addEventListener("change", (e) => {
+                    const v = parseInt(e.target.value, 10) || 1;
+                    if (input.dataset.target) handlers.onSetStep?.(idx, { targetLevel: v });
+                    else handlers.onSetStep?.(idx, { level: v });
+                });
+            });
         });
 
-        // manual add
         const addBuild = body.querySelector("#bp-add-build");
         const addLevel = body.querySelector("#bp-add-level");
         const addRepeat = body.querySelector("#bp-add-repeat");
@@ -446,18 +430,6 @@
             handlers.onAddStep?.({ build, level, repeat });
         });
 
-        // export / import
-        body.querySelector("#bp-exp-copy")?.addEventListener("click", async () => {
-            const ta = body.querySelector("#bp-exp-ta");
-            if (!ta) return;
-            try {
-                await navigator.clipboard.writeText(ta.value);
-                handlers.onToast?.("Copied to clipboard.");
-            } catch {
-                ta.select(); handlers.onToast?.("Copy failed — text is selected, press Ctrl+C.", true);
-            }
-        });
-
         body.querySelector("#bp-imp-btn")?.addEventListener("click", () => {
             const ta = body.querySelector("#bp-imp-ta");
             const status = body.querySelector("#bp-imp-status");
@@ -471,16 +443,15 @@
             }
             if (res && res.ok && ta) ta.value = "";
         });
+
         body.querySelector("#bp-apply-bob")?.addEventListener("click", () => {
             const clear = !!body.querySelector("#bp-apply-clear")?.checked;
             handlers.onApplyToBob?.(clear);
         });
 
-        // ── compact string export ────────────────────────────────
         const compactTa = body.querySelector("#bp-exp-compact");
         if (compactTa) {
-            const encoded = window.__SEED_BP_FEATURE?.encodeActive?.() || "";
-            compactTa.value = encoded;
+            compactTa.value = window.__SEED_BP_FEATURE?.encodeActive?.() || "";
         }
         body.querySelector("#bp-exp-copy-compact")?.addEventListener("click", async () => {
             const ta = body.querySelector("#bp-exp-compact");
@@ -489,11 +460,11 @@
                 await navigator.clipboard.writeText(ta.value);
                 handlers.onToast?.("Compact string copied.");
             } catch {
-                ta.select(); handlers.onToast?.("Copy failed — text is selected, press Ctrl+C.", true);
+                ta.select();
+                handlers.onToast?.("Copy failed — text is selected, press Ctrl+C.", true);
             }
         });
 
-        // ── preview render (lazy, on open + on load) ─────────────
         const previewEl = body.querySelector("#bp-preview");
         const previewBody = body.querySelector("#bp-preview-body");
         const renderPreview = () => {
@@ -544,11 +515,8 @@
         };
 
         if (previewEl) {
-            // Render once now, and again each time the user opens it
             renderPreview();
-            previewEl.addEventListener("toggle", () => {
-                if (previewEl.open) renderPreview();
-            });
+            previewEl.addEventListener("toggle", () => { if (previewEl.open) renderPreview(); });
         }
     }
 

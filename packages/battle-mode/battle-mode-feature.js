@@ -125,7 +125,6 @@
             }
         }
 
-        // ── Activate / deactivate ──────────────────────────────────
         async function activate(decoyName) {
             const handles = adapter.getActiveHandles();
             if (!decoyName.trim()) return;
@@ -136,9 +135,40 @@
                 return;
             }
 
-            const villages = adapter.discoverVillages();
+            handles?.setStatus("Fetching all villages from server...");
+
+            // 1. Fetch the complete village list from the server (info_player)
+            // Get the current village ID to construct the URL
+            const currentVid = new URLSearchParams(location.search).get("village");
+            if (!currentVid) {
+                handles?.setStatus("Cannot determine current village ID.", true);
+                return;
+            }
+
+            let villages = [];
+            try {
+                const res = await fetchImpl(`/?village=${currentVid}&s=info_player`, {
+                    credentials: "same-origin"
+                });
+                const html = await res.text();
+                // We can reuse the SettlementNavigator adapter to parse this HTML!
+                if (Core.Adapter.KingAge.settlementNavigator) {
+                    villages = Core.Adapter.KingAge.settlementNavigator.parsePlayerVillagesFromHtml(html);
+                } else {
+                    // Fallback if SettlementNavigator isn't loaded
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    doc.querySelectorAll('a[href*="s=info_village"][href*="id="]').forEach(a => {
+                        const vid = (a.getAttribute("href") || "").match(/[?&]id=(\d+)/)?.[1];
+                        if (vid) villages.push({ vid: vid, name: a.textContent.trim() });
+                    });
+                }
+            } catch (e) {
+                handles?.setStatus("Failed to fetch village list.", true);
+                return;
+            }
+
             if (!villages.length) {
-                handles?.setStatus("No villages found.", true);
+                handles?.setStatus("No villages found on server.", true);
                 return;
             }
 
@@ -167,8 +197,10 @@
                     done++;
                     handles?.appendLog(`❌ ${v.name}: ${e.message}`);
                 }
+
+                // INCREASE DELAY to prevent rate limiting
                 if (done < total) {
-                    await new Promise((r) => setTimeout(r, RENAME_DELAY_MS));
+                    await new Promise((r) => setTimeout(r, 350));
                 }
             }
 

@@ -7,25 +7,25 @@
     const BB_MAX_CHARS = 6000;
 
     const UNIT_IMGS = [
-        "/img/units/unit_spear.png",
+        "/img/units/unit_farmer.png",
         "/img/units/unit_sword.png",
-        "/img/units/unit_bow.png",
+        "/img/units/unit_spear.png",
         "/img/units/unit_axe.png",
+        "/img/units/unit_bow.png",
         "/img/units/unit_spy.png",
         "/img/units/unit_light.png",
         "/img/units/unit_heavy.png",
-        "/img/units/unit_farmer.png",
         "/img/units/unit_ram.png",
         "/img/units/unit_kata.png",
         "/img/units/unit_snob.png",
     ];
     const UNIT_TITLES = [
-        "Squires", "Templars", "Bows", "Bers", "Spies",
-        "Crusaders", "B.Knights", "Farmers", "Rams", "Trebs", "Counts",
+        "Farmers", "Templars", "Squires", "Bers", "Bows",
+        "Spies", "Crusaders", "B.Knights", "Rams", "Trebs", "Counts",
     ];
     const UNIT_BB = [
-        "[img_spear]", "[img_sword]", "[img_bow]", "[img_axe]", "[img_spy]",
-        "[img_light]", "[img_heavy]", "[img_farmer]", "[img_ram]", "[img_kata]",
+        "[img_farmer]", "[img_sword]", "[img_spear]", "[img_axe]", "[img_bow]",
+        "[img_spy]", "[img_light]", "[img_heavy]", "[img_ram]", "[img_kata]",
         "[img_snob]",
     ];
     const RES_IMGS = ["/img/res2.png", "/img/res1.png", "/img/res3.png"];
@@ -404,18 +404,40 @@
         if (!defTable) return null;
 
         const units = [];
+        // Find the row with unit images to establish the order
+        let unitOrder = [];
+        const headerRow = defTable.querySelector("tr:has(img[src*='unit_'])");
+        if (headerRow) {
+            const imgs = headerRow.querySelectorAll("img");
+            imgs.forEach(img => {
+                const src = img.getAttribute("src");
+                const idx = UNIT_IMGS.indexOf(src);
+                unitOrder.push(idx); // Store the expected index from our array
+            });
+        }
+
         for (const row of defTable.querySelectorAll("tr")) {
             const cells = row.querySelectorAll("td");
             if (!cells.length) continue;
             const label = cells[0]?.textContent.trim().replace(/:$/, "");
             if (label === "Amount" || label === "Množství") {
+                // Initialize array to 11 zeros
+                for (let i = 0; i < 11; i++) units[i] = 0;
+
                 for (let i = 1; i < cells.length; i++) {
-                    units.push(
-                        parseInt(
-                            cells[i].textContent.trim().replace(/\./g, "").replace(/,/g, ""),
-                            10,
-                        ) || 0,
-                    );
+                    const val = parseInt(
+                        cells[i].textContent.trim().replace(/\./g, "").replace(/,/g, ""),
+                        10,
+                    ) || 0;
+
+                    // Map the value to the correct index in our known array
+                    const targetIndex = unitOrder[i - 1];
+                    if (targetIndex !== undefined && targetIndex !== -1) {
+                        units[targetIndex] = val;
+                    } else {
+                        // Fallback if image isn't recognized
+                        units[i - 1] = val;
+                    }
                 }
                 break;
             }

@@ -192,7 +192,6 @@
                 state.filters = f;
                 state.selectedVid = selVid;
                 if (state.el.search) state.el.search.value = f.query || "";
-                if (state.el.filterTag) state.el.filterTag.value = f.tagType || "";
                 if (state.el.filterUnit) state.el.filterUnit.value = f.unitType;
                 if (state.el.filterSort) state.el.filterSort.value = f.sortKey || "savedAt";
                 if (state.el.filterNew) state.el.filterNew.checked = !!f.newOnly;
@@ -242,23 +241,12 @@
             searchInput,
         );
 
-        const filterTag = h("select", {
-            class: "ia-filter",
-            onchange: (e) => {
-                state.filters.tagType = e.target.value;
-                refreshList();
-            },
-        }, ...[
-            ["", T("allTags")],
-            ["intel", T("tagIntel")],
-            ["enemy", T("tagEnemy")],
-            ["ally", T("tagAlly")],
-            ["neutral", T("tagNeutral")],
-            ["orange", T("tagOrange")],
-            ["purple", T("tagPurple")],
-            ["default", T("tagDefault")],
-            ["empty", T("tagEmpty")],
-        ].map(([v, l]) => h("option", { value: v, text: l })));
+        const deleteAllBtn = h("button", {
+            class: "ia-action-btn is-danger",
+            text: "🗑 " + T("deleteAll"),
+            title: T("deleteAllTitle"),
+            onclick: () => state.handlers.onDeleteAll?.(),
+        });
 
         // Build unit filter options from the adapter constants
         const adapter = Core.Adapter?.KingAge?.intelSystem;
@@ -299,7 +287,7 @@
         const filterNew = h("label", { class: "ia-check" }, newCb, T("newOnly"));
 
         const toolbar = h("div", { class: "ia-toolbar" },
-            search, filterTag, filterUnit, filterSort, filterNew,
+            search, deleteAllBtn, filterUnit, filterSort, filterNew,
         );
 
         // Body (two panes)
@@ -341,7 +329,6 @@
         state.el.listScroll = listScroll;
         state.el.detailScroll = detailScroll;
         state.el.search = searchInput;
-        state.el.filterTag = filterTag;
         state.el.filterUnit = filterUnit;
         state.el.filterSort = filterSort;
         state.el.filterNew = newCb;
@@ -760,7 +747,6 @@
         document.body.appendChild(modal);
 
         if (state.el.search) state.el.search.value = "";
-        if (state.el.filterTag) state.el.filterTag.value = "";
         if (state.el.filterUnit) state.el.filterUnit.value = "-1";
         if (state.el.filterSort) state.el.filterSort.value = "savedAt";
         if (state.el.filterNew) state.el.filterNew.checked = false;

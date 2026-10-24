@@ -15,6 +15,7 @@
             adapter.open(records, {
                 onClose: closeArchive,
                 onDelete: handleDelete,
+                onDeleteAll: handleDeleteAll,
                 onSaveNote: handleSaveNote,
                 onJump: handleJump,
                 onViewMap: handleViewMap,
@@ -30,6 +31,28 @@
         // ── Callbacks from the adapter ────────────────────────
         function handleDelete(vid) {
             store.removeFromMap(vid);
+            adapter.refresh(store.allRecords());
+        }
+
+        function handleDeleteAll() {
+            const records = store.allRecords();
+            if (!records.length) {
+                alert("Žádná data k odstranění.");
+                return;
+            }
+
+            if (!confirm(`Opravdu chcete smazat VŠECHNY reporty (${records.length})? Tato akce je nevratná.`)) {
+                return;
+            }
+
+            // Wipe the raw maps directly in storage to be fast and thorough
+            const KEYS = store.KEYS;
+            const storage = Core.Storage || window.Storage;
+
+            storage.set(KEYS.INTEL, {});
+            storage.set(KEYS.TAGS, {});
+
+            // Refresh the UI
             adapter.refresh(store.allRecords());
         }
 

@@ -598,3 +598,8 @@
     border-top: 2px solid var(--seed-accent-brd);
     border-bottom: none;
 }
+
+#seed-bp-panel .bp-add .bp-select {
+    flex: 2 1 140px;
+    min-width: 140px;
+}

@@ -919,3 +919,18 @@
         transition: none !important;
     }
 }
+
+#seed-intel-archive .ia-action-btn.is-danger {
+    color: var(--seed-err-lo);
+    background: var(--seed-err-bg);
+    border-color: var(--seed-err-brd);
+    padding: 8px 14px;
+    /* match other toolbar buttons */
+}
+
+#seed-intel-archive .ia-action-btn.is-danger:hover {
+    color: #fef2f2;
+    background: var(--seed-err-bg-2);
+    border-color: var(--seed-err);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}

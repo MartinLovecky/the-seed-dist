@@ -65,6 +65,9 @@
             deleteConfirm: (name) => `Delete report for "${name}" from archive?`,
             ageSuffix: " ago",
             unknown: "(unknown)",
+            deleteAll: "Delete All",
+            deleteAllTitle: "Remove all saved reports",
+            deleteAllConfirm: "Are you sure you want to delete ALL reports? This cannot be undone.",
         },
         cs: {
             title: "Intel Archive",
@@ -123,6 +126,10 @@
             deleteConfirm: (name) => `Odstranit report pro „${name}“ z archivu?`,
             ageSuffix: " zpět",
             unknown: "(neznámá)",
+            deleteAll: "Smazat vše",
+            deleteAllTitle: "Odstranit všechny uložené reporty",
+            deleteAllConfirm: "Opravdu chcete smazat VŠECHNY reporty? Tato akce je nevratná.",
+            noDataToDelete: "Žádná data k odstranění.",
         },
     };
 

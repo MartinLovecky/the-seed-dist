@@ -1,4 +1,4 @@
-// packages/features/settlement-navigator/index.js
+// packages/settlement-navigator/settlement-navigator-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -21,9 +21,11 @@
         let started = false;
 
         // ── Display name (alias-aware) ─────────────────────────────
-        function getDisplayName(vid) {
-            const aliases = modules.getModuleData("localAliases", "aliases", {});
-            return aliases[String(vid)] || vid;
+        function getDisplayName(vid, realName) {
+            if (window.__SEED_LocalAliases) {
+                return window.__SEED_LocalAliases.resolveOrReal(vid, realName);
+            }
+            return realName || vid;
         }
 
         // ── Village list cache ────────────────────────────────────
@@ -67,8 +69,8 @@
             }
 
             const byName = (a, b) => {
-                const na = getDisplayName(a.vid) || a.name || "";
-                const nb = getDisplayName(b.vid) || b.name || "";
+                const na = getDisplayName(a.vid, a.name) || "";
+                const nb = getDisplayName(b.vid, b.name) || "";
                 return na.localeCompare(nb);
             };
 
@@ -131,8 +133,8 @@
 
             const prevHref = `?village=${prev.vid}${suffix}`;
             const nextHref = `?village=${next.vid}${suffix}`;
-            const prevName = getDisplayName(prev.vid);
-            const nextName = getDisplayName(next.vid);
+            const prevName = getDisplayName(prev.vid, prev.name);
+            const nextName = getDisplayName(next.vid, next.name);
 
             adapter.patchGameArrows(prevHref, nextHref);
             adapter.mountNavBar({
