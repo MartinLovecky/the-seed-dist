@@ -55,6 +55,14 @@ Modules.register({
 
             _bobTheBuilderFeature.setStructure(STRUCTURE);
 
+            if (typeof Core.Features.createBobGlobalFeature === "function") {
+                window.__SEED_BobGlobal = Core.Features.createBobGlobalFeature({
+                    adapter,
+                    storage: Storage,
+                    modules: Modules,
+                    buildFeature: _bobTheBuilderFeature,
+                });
+            }
 
             if (typeof Core.Features.setBobBuilderTranslations === "function") {
                 Core.Features.setBobBuilderTranslations(TRANSLATIONS);
@@ -96,6 +104,7 @@ Modules.register({
         if (!_bobTheBuilderFeature) {
             try {
                 Modules.registry.get("bobTheBuilder").init();
+                Modules.registry.get("bob-the-builder").init();
             } catch (e) {
                 console.error("[Bob] lazy init failed:", e);
                 return;
@@ -103,7 +112,7 @@ Modules.register({
         }
 
         if (!_bobTheBuilderFeature) return;
-
+        if (document.visibilityState === "hidden") return;
         try {
             _bobTheBuilderFeature.tick(ctx);
         } catch (e) {
@@ -117,5 +126,6 @@ Modules.register({
             _bobTheBuilderFeature = null;
         }
         delete window.__SEED_BobBuilder_Opts;
+        delete window.__SEED_BobGlobal;
     },
 });

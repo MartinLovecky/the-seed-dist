@@ -86,6 +86,7 @@ module.exports = {
         "packages/bob-the-builder/bob-the-builder-structure.js",
         "packages/bob-the-builder/bob-the-builder-translations.js",
         "packages/bob-the-builder/bob-the-builder-feature.js",
+        "packages/bob-the-builder/bob-the-builder-global-feature.js",
         "packages/blueprints/blueprint-feature.js",
         "packages/local-aliases/local-aliases-feature.js",
         "packages/copy-coordinates/copy-coordinates-feature.js",

@@ -407,10 +407,13 @@
     }
 
     function getBuildMainLink(villageID) {
-        return window.location.href.replace(
-            window.location.search,
-            "?village=" + villageID + "&s=build_main",
-        );
+        try {
+            const u = new URL(window.location.href);
+            u.search = "?village=" + villageID + "&s=build_main";
+            return u.toString();
+        } catch {
+            return window.location.origin + "/game.php?village=" + villageID + "&s=build_main";
+        }
     }
 
     // ── I18n Caption class ─────────────────────────────────────────
@@ -1129,7 +1132,7 @@
                     : "Locked – click to unlock";
                 stopSpan.className = "bob-pill " + (wb.isOvertakeble() ? "lock-off" : "lock-on");
                 aNode.appendChild(stopSpan);
-                aNode.addEventListener("click", function () {
+                aNode.addEventListener("click", function (ev) {
                     ev.preventDefault();
                     const n = 1 * this.dataset.bobOvertakeIndex;
                     wq.changeOvertaking(n);
@@ -1196,6 +1199,37 @@
         STRUCTURE = table;
     }
 
+    function setCurrentLevelsFromDoc(doc, LoB, modern, state) {
+        const outer = modern
+            ? xpath(doc, 'child::div[(@class="box") or (@class="boxDone")]') // placeholder; fixed below
+            : null;
+        // We re-implement the walk using the doc-scoped xpath:
+        const outerX = modern
+            ? xpath(LoB, 'child::div[(@class="box") or (@class="boxDone")]')
+            : xpath(LoB.rows[1].cells[0], 'child::table[@class="noborder"]');
+
+        for (let i = 0; i < outerX.snapshotLength; i++) {
+            if (modern) {
+                const xDiv = getFirstChildEl(outerX.snapshotItem(i));
+                const buildingType = getBuildingTypeFromCell(xDiv);
+                const nameDiv = getNextSiblingEl(xDiv);
+                if (buildingType && nameDiv) {
+                    state.curLevels[buildingType] = getBuildingLevelFromCell(nameDiv);
+                }
+            } else {
+                const inner = getInnerTable(outerX.snapshotItem(i));
+                if (inner) {
+                    const bt = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                    if (bt) {
+                        state.curLevels[bt] = getBuildingLevelFromCell(
+                            inner.rows[0].cells[BT_BUILDINGS],
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     // ── Exports ────────────────────────────────────────────────────
     Core.Adapter = Core.Adapter || {};
     Core.Adapter.KingAge = Core.Adapter.KingAge || {};
@@ -1254,6 +1288,32 @@
         refreshQueueUI(state, wq) {
             const ctTable = document.querySelector("table.borderlist");
             if (ctTable && ctTable.rows[0] && ctTable.rows[0].cells.length === 5) {
+            }
+        },
+
+        // ── NEW: parse levels from an already-parsed Document ─────
+        parseLevelsFromDoc(doc) {
+            const modernR = xpath(doc, '//div[contains(@class,"mainBuild")]');
+            const modern = modernR.snapshotLength > 0;
+            const LoB = modern
+                ? modernR.snapshotItem(0)
+                : (() => {
+                    const r = xpath(doc, '//table[@class="borderlist"]/tbody/tr/td[@class="shadow"]/../../..');
+                    return r.snapshotLength === 1 ? r.snapshotItem(0) : null;
+                })();
+            if (!LoB) return {};
+            const state = { curLevels: {} };
+            setCurrentLevelsFromDoc(doc, LoB, modern, state);
+            return state.curLevels || {};
+        },
+
+        // ── NEW: parse levels from raw HTML string ───────────────
+        parseLevelsFromHtml(html) {
+            try {
+                const doc = new DOMParser().parseFromString(html, "text/html");
+                return this.parseLevelsFromDoc(doc);
+            } catch {
+                return {};
             }
         },
     };

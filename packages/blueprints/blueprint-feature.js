@@ -88,7 +88,6 @@
     function encodeBlueprint(bp) {
         const payload = {
             n: String(bp.name || "Blueprint"),
-            // Always an array of tuple arrays — never a string.
             s: (bp.steps || []).map(st => [st.build, st.level, st.repeat ? 1 : 0]),
         };
         return "BP1." + toBase64Url(JSON.stringify(payload));
@@ -116,27 +115,20 @@
 
         if (raw == null) return { ok: false, error: "Empty payload." };
 
-        // A bare array = just a list of steps.
         let name = "Imported";
         let stepsRaw = null;
 
         if (Array.isArray(raw)) {
             stepsRaw = raw;
         } else if (typeof raw === "object") {
-            // Accept both {n} and {name}
             if (typeof raw.n === "string" && raw.n) name = raw.n;
             else if (typeof raw.name === "string" && raw.name) name = raw.name;
-
-            // Accept s / steps in any of:
-            //   array, string-of-JSON-array, single object
             stepsRaw = raw.s != null ? raw.s : raw.steps;
         } else {
             return { ok: false, error: "Unsupported payload shape." };
         }
 
-        // Normalize stepsRaw to an array.
         if (typeof stepsRaw === "string") {
-            // Some encoders emit "s" as a JSON string. Try to parse it.
             const s = stepsRaw.trim();
             if (s.startsWith("[") || s.startsWith("{")) {
                 try { stepsRaw = JSON.parse(s); }
@@ -144,7 +136,6 @@
                     return { ok: false, error: "Steps string is not valid JSON: " + e.message };
                 }
             } else {
-                // "castle" or "castle,stone" — treat as comma-separated building keys
                 stepsRaw = s.split(",").map(x => x.trim()).filter(Boolean);
             }
         }
@@ -154,7 +145,6 @@
         }
 
         if (!Array.isArray(stepsRaw)) {
-            // Single step object or single string
             stepsRaw = [stepsRaw];
         }
 
@@ -167,12 +157,10 @@
             };
         }
 
-        // If "name" looked like a building key, don't use it as a name.
         if (name && clean.length === 1) {
             const isBuildingKey = clean[0].build === name ||
                 adapter.getBuildingMaxLevel(name) > 0 && /^[a-z]+$/i.test(name);
             if (isBuildingKey && name !== "Imported") {
-                // The encoder stuffed the building key into "n" — ignore it as a name.
                 name = "Imported";
             }
         }
@@ -260,6 +248,9 @@
         let _saveTimer = 0;
         let _destroyed = false;
         let _panelMounted = false;
+        let _tab = "blueprint";
+        let _globalExpanded = {};
+        let _globalFilter = "";
 
         // ── one-time migration from legacy raw keys ────────────
         function migrateLegacy() {
@@ -272,7 +263,6 @@
 
             const already = storage.get(NS_KEY_MAP, null);
             if (already && typeof already === "object" && Object.keys(already).length > 0) {
-                // Namespaced data already exists — do not clobber it.
                 return;
             }
 
@@ -308,7 +298,6 @@
                 if (typeof bp.name !== "string" || !bp.name) bp.name = "Blueprint";
                 if (typeof bp.notes !== "string") bp.notes = "";
 
-                // Normalize steps through the same robust sanitizer.
                 let steps = bp.steps;
                 if (typeof steps === "string") {
                     try { steps = JSON.parse(steps); } catch { steps = []; }
@@ -338,7 +327,6 @@
                 storage.set(NS_KEY_ACTIVE, _activeId || "");
                 storage.set(NS_KEY_CAPTURE, !!_captureOn);
 
-                // Verify the write actually landed.
                 const check = storage.get(NS_KEY_MAP, null);
                 if (JSON.stringify(check) !== JSON.stringify(_blueprints)) {
                     throw new Error("Blueprint save did not verify after writing.");
@@ -404,6 +392,14 @@
                 bobAvailable: bobEnabled,
                 curLevels: adapter.getCurLevels() || {},
                 buildPageOk: adapter.isBuildPage(),
+                tab: _tab,
+                globalPaused: window.__SEED_BobGlobal ? window.__SEED_BobGlobal.isPaused() : false,
+                currentVillage: (() => {
+                    try { return parseInt(new URL(location.href).searchParams.get("village"), 10) || 0; }
+                    catch { return 0; }
+                })(),
+                globalExpanded: _globalExpanded,
+                globalFilter: _globalFilter,
             };
         }
 
@@ -483,7 +479,166 @@
 
         // ── handlers ───────────────────────────────────────────
         const handlers = {
+            onSetTab(tab) {
+                _tab = tab === "global" ? "global" : "blueprint";
+                render();
+            },
+
+            async onBulkApply(bp, villageIds, updateStatus) {
+                if (!bp || !Array.isArray(bp.steps) || !bp.steps.length) {
+                    throw new Error("Empty blueprint.");
+                }
+                const S = Core.Features.BobBuilderStructure;
+                const bobAdapter = Core.Adapter.KingAge.bobTheBuilder;
+                if (!S || !bobAdapter) throw new Error("Bob adapter not loaded.");
+
+                // Prioritize core buildings first so requirements are met.
+                const priority = ["main", "storage", "farm", "hide", "barracks",
+                    "wall", "market", "stable", "garage", "snob", "smith", "statue"];
+                const steps = [...bp.steps].sort((a, b) => {
+                    const ai = priority.indexOf(a.build);
+                    const bi = priority.indexOf(b.build);
+                    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+                });
+
+                const currentVid = (() => {
+                    try { return parseInt(new URL(location.href).searchParams.get("village"), 10) || 0; }
+                    catch { return 0; }
+                })();
+
+                let okVillages = 0;
+                let failVillages = 0;
+                let totalQueued = 0;
+                const total = villageIds.length;
+
+                for (let i = 0; i < total; i++) {
+                    const vid = villageIds[i];
+                    const isCurrent = (vid === currentVid);
+                    updateStatus(`(${i + 1}/${total}) village ${vid}${isCurrent ? " ⭐ (current)" : ""}…`);
+
+                    try {
+                        let curLevels = {};
+                        if (isCurrent) {
+                            // Use live DOM — cheaper and more accurate on current page
+                            curLevels = adapter.getCurLevels() || {};
+                        } else {
+                            // Fetch the village's build_main and parse levels
+                            const url = `/game.php?village=${vid}&s=build_main`;
+                            const res = await fetch(url, { credentials: "same-origin" });
+                            if (!res.ok) { failVillages++; continue; }
+                            const html = await res.text();
+                            if (typeof bobAdapter.parseLevelsFromHtml === "function") {
+                                curLevels = bobAdapter.parseLevelsFromHtml(html) || {};
+                            } else if (bobAdapter.parseLevelsFromDoc) {
+                                const doc = new DOMParser().parseFromString(html, "text/html");
+                                curLevels = bobAdapter.parseLevelsFromDoc(doc) || {};
+                            }
+                        }
+
+                        let queued = 0;
+                        for (const step of steps) {
+                            const cur = curLevels[step.build] ?? 0;
+                            const target = step.repeat ? S[step.build].maxLevel
+                                : (step.targetLevel ?? step.level);
+                            if (cur >= target) continue; // Already built
+
+                            // Fire-and-forget the build URL. KingsAge accepts a GET
+                            // on build_main?build=X which consumes resources and
+                            // queues the build; the server silently no-ops if
+                            // requirements aren't met.
+                            const buildUrl = `/game.php?village=${vid}&s=build_main&build=${encodeURIComponent(step.build)}`;
+                            try {
+                                await fetch(buildUrl, { credentials: "same-origin" });
+                                queued++;
+                            } catch { /* skip failed build */ }
+                            // Polite delay: avoid triggering anti-bot heuristics
+                            await new Promise(r => setTimeout(r, 300));
+                        }
+
+                        totalQueued += queued;
+                        okVillages++;
+                        updateStatus(`(${i + 1}/${total}) village ${vid}: queued ${queued} build(s).`);
+                        // Small pause between villages
+                        await new Promise(r => setTimeout(r, 500));
+                    } catch (e) {
+                        console.warn(`[Blueprint] Bulk apply failed on village ${vid}:`, e);
+                        failVillages++;
+                    }
+                }
+
+                updateStatus(`✅ Done — ${okVillages}/${total} villages OK, ${totalQueued} total builds queued, ${failVillages} failed.`);
+                toast(`Bulk apply: ${okVillages}/${total} villages, ${totalQueued} builds queued.`);
+            },
+            onToggleAutoImport() {
+                const g = window.__SEED_BobGlobal;
+                if (!g) return;
+                g.setAutoImportOn(!g.isAutoImportOn());
+                toast(`Auto-Import: ${g.isAutoImportOn() ? 'ON' : 'OFF'}`);
+                render();
+            },
+            onAddAllBuildings() {
+                const bridge = window.__SEED_BobBuilderBridge;
+                if (!bridge || !bridge.addAllBuildings) {
+                    toast("Bob the Builder is not running on this page.", true);
+                    return;
+                }
+                if (!bridge.state || !bridge.state.curLevels) {
+                    toast("Could not read current building levels.", true);
+                    return;
+                }
+                const n = bridge.addAllBuildings(false);
+                if (n === 0) {
+                    toast("Nothing to queue — all buildings are maxed or already queued.");
+                } else {
+                    toast(`Added ${n} building${n === 1 ? "" : "s"} to the local queue.`);
+                }
+                render();
+            },
+
+            onToggleGlobalRun() {
+                const g = window.__SEED_BobGlobal;
+                if (!g) return;
+                g.setPaused(!g.isPaused());
+                render();
+                setTimeout(() => location.reload(), 250);
+            },
+            onClearGlobal() {
+                const g = window.__SEED_BobGlobal;
+                if (!g) return;
+                if (!confirm("Clear the global Bob queue?")) return;
+                g.clearAll();
+                toast("Global queue cleared.");
+                render();
+            },
+            onGlobalMove(i, dir) {
+                window.__SEED_BobGlobal?.moveItem(i, dir);
+                render();
+            },
+            onGlobalRemove(i) {
+                window.__SEED_BobGlobal?.removeAt(i);
+                render();
+            },
+            onToggleVillageExpand(vid) {
+                _globalExpanded = _globalExpanded || {};
+                _globalExpanded[vid] = !_globalExpanded[vid];
+                render();
+            },
+            onGlobalFilter(text) {
+                _globalFilter = text;
+                render();
+                requestAnimationFrame(() => {
+                    const inp = document.getElementById("bp-global-filter");
+                    if (inp) {
+                        inp.focus();
+                        inp.setSelectionRange(inp.value.length, inp.value.length);
+                    }
+                });
+            },
             onClose() { },
+
+            onRefresh() {
+                render();
+            },
 
             onSavePosition(left, top) {
                 if (!modules) return;
@@ -668,7 +823,6 @@
                     return;
                 }
 
-                // Persist blueprint data synchronously + verified before reload.
                 if (!flush()) {
                     toast(
                         "Queue added, but blueprint save failed. " +
@@ -709,18 +863,17 @@
 
             togglePanel() {
                 ensurePanel();
-                if (adapter.isPanelOpen()) {
-                    adapter.closePanel();
-                } else {
+                if (!adapter.isPanelOpen()) {
                     adapter.openPanel();
                     render();
+                } else {
+                    adapter.closePanel();
                 }
             },
 
             loadAll() { load(); return clone(_blueprints); },
             getActive() { const bp = getActive(); return bp ? clone(bp) : null; },
 
-            // Used by cloud sync to wholesale replace the map.
             _replaceAll(map) {
                 if (!map || typeof map !== "object" || Array.isArray(map)) return;
                 load();

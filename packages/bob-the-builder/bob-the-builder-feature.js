@@ -27,12 +27,6 @@
         limitPremiumQueue: 0,
     };
 
-    /**
-     * Bob the Builder — single-adapter feature.
-     *
-     * Owns: queue model classes, options, world-speed cache, tick.
-     * Adapter owns: all DOM reading/writing and the STRUCTURE constants.
-     */
     function createBobTheBuilderFeature({ adapter, storage, modules, translations }) {
         const { B, BUILDING_ORDER, SPRTR, ITEM_SPRTR, SETT_SPRTR,
             EXCL, NO_EXCL, AT_END, NO_SETT, MS_OF_DAY,
@@ -40,7 +34,6 @@
             RESOURCES } = adapter;
 
         const TRANSLATIONS = translations || {};
-        // STRUCTURE is injected by the module at registration time.
         let STRUCTURE = adapter.getStructure();
 
         // ── Options ────────────────────────────────────────────────
@@ -53,8 +46,8 @@
         }
 
         function getDelayForRefreshMs(opts) {
-            return opts.delayForRefresh * 60 * 1000 +
-                Math.round(30 * 1000 * (2 * Math.random() - 1));
+            const mins = Math.max(1, parseInt(opts.delayForRefresh, 10) || 5);
+            return mins * 60 * 1000 + Math.round(30 * 1000 * (2 * Math.random() - 1));
         }
 
         // ── World speed cache ──────────────────────────────────────
@@ -116,7 +109,8 @@
 
         // ── getRealTime (uses castle bonus + world speed) ──────────
         function getRealTime(_B, _L, _C, state) {
-            if (_L < 1 || _L - 1 >= STRUCTURE[_B].maxLevel) return 0;
+            const bDef = STRUCTURE[_B];
+            if (!bDef || _L < 1 || _L - 1 >= bDef.maxLevel) return 0;
             _L--;
             const castle = STRUCTURE[B.castle];
             const curLevel = (state ? state.curLevels[B.castle] : -1) - 1;
@@ -124,9 +118,9 @@
             let cIdx = _C - 1;
             if (cIdx < curLevel || cIdx > maxLevel) cIdx = curLevel;
             if (cIdx < 0) cIdx = 0;
-            const ms = (adapter.getMilliseconds(STRUCTURE[_B].buildTime[_L]) *
-                castle.special.value[cIdx]) /
-                castle.special.value[maxLevel];
+            const timeStr = bDef.buildTime?.[_L];
+            if (!timeStr) return 0;
+            const ms = (adapter.getMilliseconds(timeStr) * castle.special.value[cIdx]) / castle.special.value[maxLevel];
             const speed = state && state.worldSpeed > 0 ? state.worldSpeed : 1;
             return ms / speed;
         }
@@ -307,12 +301,14 @@
             getAmount(resource) {
                 let lvl = this.getLevel() - 1;
                 const s = STRUCTURE[this.build];
+                const arr = s.limit && s.limit[resource];
+                if (!arr) return 0;
                 if (this.buildAutomatically()) {
                     let x = 0;
-                    while (lvl < s.maxLevel) x += s.limit[resource][lvl++];
+                    while (lvl < s.maxLevel && lvl < arr.length) x += arr[lvl++];
                     return x;
                 }
-                return s.limit[resource][lvl];
+                return arr[lvl] ?? 0;
             }
             setMinLevel(state) {
                 if (this.getLevel() <= state.curLevels[this.build]) {
@@ -336,9 +332,10 @@
             requirementsMet(state) {
                 const s = STRUCTURE[this.build];
                 if (!s.requirements) return true;
+                const cl = state?.curLevels || {};
                 for (let i = 0; i < BUILDING_ORDER.length; i++) {
                     const req = s.requirements[i];
-                    if (req > 0 && state.curLevels[BUILDING_ORDER[i]] < req) return false;
+                    if (req > 0 && (cl[BUILDING_ORDER[i]] ?? -1) < req) return false;
                 }
                 return true;
             }
@@ -360,11 +357,11 @@
             }
             _checkLevel(state) {
                 if (!this.isFilled()) return;
+                const curLevels = state.curLevels || {};
                 for (let i = 0; i < this.Queue.length; i++) {
-                    let maxL = this.cq.getMaxLevel(
-                        this.Queue[i].build,
-                        state.curLevels[this.Queue[i].build],
-                    );
+                    const build = this.Queue[i].build;
+                    const cur = typeof curLevels[build] === "number" ? curLevels[build] : 0;
+                    let maxL = this.cq.getMaxLevel(build, cur);
                     if (maxL < 0) maxL = 0;
                     if (maxL >= STRUCTURE[this.Queue[i].build].maxLevel) {
                         this.Queue.splice(i, 1);
@@ -578,18 +575,47 @@
         let _lastRunHref = null;
         let _refreshTimer = 0;
         let destroyed = false;
-        let started = false;
+        // module-level, near _lastRunHref
+        let _userNavigating = false;
+        let _redirectedHref = null;
+        let _navGuardInstalled = false;
+
+        function _installNavGuard() {
+            if (_navGuardInstalled) return;
+            _navGuardInstalled = true;
+            // pagehide is far more reliable than beforeunload and fires on
+            // both bfcache and hard navigations.
+            const mark = () => { _userNavigating = true; };
+            window.addEventListener("pagehide", mark, { capture: true });
+            window.addEventListener("beforeunload", mark, { capture: true });
+            // Also treat "hidden" as "navigating" — this is what catches
+            // the MutationObserver-teardown race.
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "hidden") mark();
+            }, { capture: true });
+        }
+
+        function _isNavigating() {
+            // Belt + braces: if visibility went hidden but the page is still
+            // being mutated, we're mid-teardown.
+            return _userNavigating || document.visibilityState === "hidden";
+        }
 
         function tick(ctx) {
+            _installNavGuard();
+            if (_isNavigating()) return;
             if (ctx.s !== "build_main") return;
             if (destroyed) return;
             if (_lastRunHref === window.location.href &&
                 document.querySelector("[data-bob-rendered]")) return;
 
+            // ═══════════════════════════════════════════════════════════
+            // FIX #1: resolve villageID + opts FIRST, before state object
+            // ═══════════════════════════════════════════════════════════
             const villageID = adapter.getVillageID();
             if (villageID === NO_SETT) return;
-
             const opts = loadOptions();
+
             const caption = new adapter.Caption(window.location.hostname, TRANSLATIONS);
             caption.setLanguage(opts.forcedLanguage);
 
@@ -631,7 +657,6 @@
                     workers: { amount: 0, img: adapter.RES_IMG.workers, missing: -1 },
                 },
             };
-            // Augment opts with a `.save()` shim so adapter buttons can persist
             state.opts.save = () => saveOptions(opts);
 
             for (const k of BUILDING_ORDER) {
@@ -683,16 +708,15 @@
 
             const ucsList = new UCSList(settsLabel, loadUCSMap());
             ucsList.readQueue();
-
             const wq = new WaitingQueue(masonLabel, cq, loadQueueMap());
             wq.readQueue(state);
+            wq.saveQueue();
 
             // Expose a bridge for external modules (like Blueprint) to inject buildings directly.
             window.__SEED_BobBuilderBridge = {
                 state,
                 wq,
                 addBuilding: (buildKey, repeat) => {
-                    // Bob's putBuilding(buildKey, doNotOvertake, autoBuild, num, state)
                     wq.putBuilding(buildKey, false, repeat, AT_END, state);
                     wq.saveQueue();
                     return true;
@@ -700,9 +724,30 @@
                 clearQueue: () => {
                     wq.removeAllBuildings();
                     wq.saveQueue();
-                }
+                },
+                addAllBuildings: (includeMaxed) => {
+                    let added = 0;
+                    for (const key of BUILDING_ORDER) {
+                        const cur = state.curLevels[key];
+                        const max = STRUCTURE[key].maxLevel;
+                        if (cur == null || cur < 0) continue;          
+                        if (!includeMaxed && cur >= max) continue;    
+                        if (wq.Queue.some(wb => wb.build === key)) continue;
+                        wq.putBuilding(key, false, false, AT_END, state);
+                        added++;
+                    }
+                    if (added > 0) wq.saveQueue();
+                    return added;
+                },
             };
 
+            // ── Global scheduler ──────────────────────────────────────────
+            const globalFeat = window.__SEED_BobGlobal;
+            if (globalFeat) {
+                globalFeat.reapSuccess(villageID, wq);
+                const navigated = globalFeat.step(villageID, state, ctx);
+                if (navigated) return;
+            }
             wq.findLevelTXT();
 
             if (wq.isFilled()) {
@@ -805,6 +850,10 @@
                         const item2 = wq.Queue[i];
                         if (item2.readyForBuilding(state) && upgradeLink) {
                             const tmpBuild = item2.build;
+                            if (_isNavigating()) return;            // NEW: hard stop
+                            if (_redirectedHref === window.location.href) return;   // already tried
+                            const targetUrl = adapter.replaceUrlParam(upgradeLink, "build", tmpBuild);
+                            if (targetUrl === window.location.href) return;         // no-op
                             if (!item2.buildAutomatically() ||
                                 item2.getLevel() >= STRUCTURE[item2.build].maxLevel) {
                                 wq.removeBuilding(i, state);
@@ -813,8 +862,8 @@
                             }
                             ucsList.setChange(villageID);
                             ucsList.saveQueue();
-                            window.location.href = adapter.replaceUrlParam(
-                                upgradeLink, "build", tmpBuild);
+                            _redirectedHref = window.location.href;
+                            window.location.href = targetUrl;
                             return;
                         }
                     }
@@ -832,11 +881,12 @@
         // ── Destroy ────────────────────────────────────────────────
         function destroy() {
             destroyed = true;
-            if (_refreshTimer) {
-                clearTimeout(_refreshTimer);
-                _refreshTimer = null;
-            }
+            if (_refreshTimer) { clearTimeout(_refreshTimer); _refreshTimer = null; }
             _lastRunHref = null;
+            _redirectedHref = null;
+            _userNavigating = false;
+            window.removeEventListener("beforeunload", _onBeforeUnload);
+            window.removeEventListener("pagehide", _onBeforeUnload);
             adapter.cleanup();
         }
 
