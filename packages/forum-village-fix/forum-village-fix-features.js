@@ -1,4 +1,4 @@
-// packages/features/forum-village-fix/index.js
+// packages/forum-village-fix/forum-village-fix-features.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

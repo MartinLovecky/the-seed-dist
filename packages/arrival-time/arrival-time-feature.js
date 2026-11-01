@@ -1,4 +1,4 @@
-// packages/features/arrival-time/index.js
+// packages/arrival-time/arrival-time-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

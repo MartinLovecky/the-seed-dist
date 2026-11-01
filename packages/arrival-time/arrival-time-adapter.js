@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/src/arrival-time.js
+// packages/arrival-time/arrival-time-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

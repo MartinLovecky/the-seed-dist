@@ -1,4 +1,4 @@
-// packages/modules/quick-notes.js
+// packages/quick-notes/quick-notes-module.js
 let _quickNotesFeature = null;
 
 Modules.register({

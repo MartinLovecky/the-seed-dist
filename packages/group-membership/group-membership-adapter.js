@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/group-membership.js
+// packages/group-membership/group-membership-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

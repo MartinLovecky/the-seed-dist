@@ -1,4 +1,4 @@
-// packages/features/local-aliases/index.js
+// packages/local-aliases/local-aliases-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

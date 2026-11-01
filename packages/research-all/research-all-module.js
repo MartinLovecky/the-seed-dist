@@ -1,4 +1,4 @@
-// packages/modules/research-all.js
+// packages/research-all/research-all-module.js
 let _researchAllFeature = null;
 
 Modules.register({

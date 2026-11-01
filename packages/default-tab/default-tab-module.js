@@ -1,4 +1,4 @@
-// packages/modules/default-tab.js
+// packages/default-tab/default-tab-module.js
 let _defaultTabFeature = null;
 
 Modules.register({

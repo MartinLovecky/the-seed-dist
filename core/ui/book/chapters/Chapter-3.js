@@ -32,12 +32,34 @@ Object.assign(UI, {
         topbar.innerHTML = `
         <div class="bob-logo">⚒</div>
         <div class="bob-title-block">
-            <div class="bob-title">Bob the Builder</div>
-            <div class="bob-subtitle">Auto-build queue · Settings</div>
+        <div class="bob-title">Bob the Builder</div>
+        <div class="bob-subtitle">Auto-build queue · Settings</div>
         </div>
-    `;
+        <button id="bob-open-queue-btn" class="sb-btn is-sm"
+            style="margin-left:auto;align-self:flex-start;">
+            📋 View queue
+        </button>
+`;
         page.appendChild(topbar);
+        topbar.querySelector("#bob-open-queue-btn")?.addEventListener("click", () => {
+            const a = Core.Adapter?.KingAge?.bobTheBuilder;
+            if (!a) return;
 
+            if (!document.getElementById(a.QUEUE_PANEL_ID)) {
+                const saved = Modules.getModuleData("bob-the-builder", "queuePanelPos", null);
+                a.mountQueuePanel({
+                    handlers: {
+                        onClose() { },
+                        onSavePosition(left, top) {
+                            Modules.setModuleData("bob-the-builder", "queuePanelPos", { left, top });
+                        },
+                    },
+                    savedPos: saved && typeof saved === "object" ? saved : null,
+                });
+            }
+            a.openQueuePanel();
+            UI.close(); // close the Seed overlay so the panel is visible
+        });
         // ── Empty state ──────────────────────────────────────────
         if (!Bob || !opts) {
             const empty = document.createElement('div');

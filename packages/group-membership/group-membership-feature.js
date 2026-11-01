@@ -1,4 +1,4 @@
-// packages/features/group-membership/index.js
+// packages/group-membership/group-membership-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

@@ -1,4 +1,4 @@
-// packages/features/resource-warning/index.js
+// packages/resource-warning/resource-warning-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

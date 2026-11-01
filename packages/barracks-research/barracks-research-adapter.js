@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/src/barracks-research.js
+// packages/barracks-research/barracks-research-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

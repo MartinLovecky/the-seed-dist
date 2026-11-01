@@ -1,4 +1,4 @@
-// packages/modules/market-accept-total.js
+// packages/market-accept-total/market-accept-total-module.js
 let _marketAcceptTotalFeature = null;
 
 Modules.register({

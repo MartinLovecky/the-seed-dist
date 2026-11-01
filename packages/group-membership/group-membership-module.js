@@ -1,4 +1,4 @@
-// packages/modules/group-membership.js
+// packages/group-membership/group-membership-module.js
 let _groupMembershipFeature = null;
 
 Modules.register({

@@ -1,4 +1,4 @@
-// packages/features/quick-notes/index.js
+// packages/quick-notes/quick-notes-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

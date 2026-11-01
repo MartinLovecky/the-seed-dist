@@ -1,4 +1,4 @@
-// packages/modules/bob-the-builder.js
+// packages/resource-warning/resource-warning-module.js
 let _resourceWarningFeature = null;
 
 Modules.register({

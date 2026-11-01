@@ -1,4 +1,4 @@
-// packages/modules/market-presets.js
+// packages/market-presets/market-presets-module.js
 let _marketPresetsFeature = null;
 
 Modules.register({

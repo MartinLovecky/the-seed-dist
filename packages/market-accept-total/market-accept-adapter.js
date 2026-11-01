@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/market-accept.js
+// packages/market-accept-total/market-accept-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

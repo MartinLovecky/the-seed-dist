@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/src/local-aliases.js
+// packages/local-aliases/local-aliases-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

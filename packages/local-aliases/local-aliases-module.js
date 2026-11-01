@@ -1,4 +1,4 @@
-// packages/modules/local-aliases.js
+// packages/local-aliases/local-aliases-module.js
 let _localAliasesFeature = null;
 
 Modules.register({

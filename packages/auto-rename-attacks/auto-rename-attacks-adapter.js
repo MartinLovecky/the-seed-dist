@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/auto-rename-attacks.js
+// packages/auto-rename-attacks/auto-rename-attacks-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

@@ -1,4 +1,4 @@
-// packages/modules/attack-spam.js
+// packages/attack-spam/attack-spam-module.js
 let _attackSpamFeature = null;
 
 Modules.register({

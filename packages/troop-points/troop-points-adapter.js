@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/troop-points.js
+// packages/troop-points/troop-points-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

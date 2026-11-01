@@ -1,4 +1,4 @@
-// packages/modules/silent-spy-sender.js
+// packages/silent-spy-sender/silent-spy-sender-module.js
 let _silentSpySenderFeature = null;
 
 Modules.register({

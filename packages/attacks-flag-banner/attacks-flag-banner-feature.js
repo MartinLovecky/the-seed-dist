@@ -1,4 +1,4 @@
-// packages/features/attack-flag-banner/index.js
+// packages/attacks-flag-banner/attacks-flag-banner-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

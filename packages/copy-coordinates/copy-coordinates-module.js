@@ -1,4 +1,4 @@
-// packages/modules/copy-coordinates.js
+// packages/copy-coordinates/copy-coordinates-module.js
 let _coordCopyFeature = null;
 
 Modules.register({

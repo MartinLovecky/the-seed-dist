@@ -39,6 +39,18 @@ export interface IdentityApi {
     clearPlayerId(): void;
 }
 
+export interface SyncConfig {
+    server: string;
+    token: string;
+    deviceUid: string;
+    world: string;
+    serverAccountId: string | null;
+    version: number;
+    enabled: boolean;
+    lastPush: number;
+    lastPull: number;
+}
+
 // Sync entity – jedna položka, kterou posíláme/přijímáme
 export interface SyncItem<T = unknown> {
     key: string;
@@ -55,18 +67,47 @@ export interface SyncPullResult<T = unknown> {
     full?: boolean;
 }
 
+export interface SyncServiceApi {
+    cfg(): SyncConfig;
+    setCfg(patch: Partial<SyncConfig>): void;
+    isConfigured(): boolean;
+    register(): Promise<{ token: string; account_id: string }>;
+    createLinkCode(): Promise<string>;
+    claimLinkCode(code: string): Promise<{ token: string; account_id: string }>;
+    push(): Promise<{ version: number }>;
+    pull(): Promise<{ changed: boolean; version: number; data?: Record<string, string> }>;
+    pushEntity(entity: string, items: SyncItem[], since: number): Promise<SyncPushResult>;
+    pullEntity(entity: string, since: number): Promise<SyncPullResult>;
+    status(): { state: "ok" | "off" | "err"; text: string };
+}
+
 // Modul, který umí sync – jen to, co EntitySync potřebuje
 export interface SyncableModule<T = unknown> {
     id: string;
     sync: {
         entity: string;
         keys: string[];
-        keyOf(row: T): string;
+        keyOf(row: unknown): string;
         collect(): T[];
         apply?(items: T[]): void;
         onFullPull?(items: T[]): void;
     };
 }
+
+export interface EntitySyncApi {
+    ownedKeys(): Set<string>;
+    cursorOf(entity: string): number;
+    pushAll(): Promise<{ pushed: number; skipped: number }>;
+    pullAll(): Promise<{ pulled: number }>;
+}
+
+export interface SyncSchedulerApi {
+    start(): void;
+    stop(): void;
+    schedule(): void;
+    pullNow(): Promise<void>;
+}
+
 
 // Minimální rozhraní Modules, aby se EntitySync nemusel vázat na celou implementaci
 export interface ModulesRegistry<T = unknown> {
@@ -84,9 +125,9 @@ declare global {
                 acquire(): Promise<void>;
                 release(): void;
             };
-            EntitySync?: unknown; // doladíš postupně
-            SyncService?: unknown;
-            SyncScheduler?: unknown;
+            EntitySync?: EntitySyncApi;
+            SyncService?: SyncServiceApi;
+            SyncScheduler?: SyncSchedulerApi;
             Modules?: unknown;
             Tower?: unknown;
         };

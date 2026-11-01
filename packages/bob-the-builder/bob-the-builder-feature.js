@@ -1,4 +1,4 @@
-// packages/features/bob-the-builder/index.js
+// packages/bob-the-builder/bob-the-builder-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -575,7 +575,6 @@
         let _lastRunHref = null;
         let _refreshTimer = 0;
         let destroyed = false;
-        // module-level, near _lastRunHref
         let _userNavigating = false;
         let _redirectedHref = null;
         let _navGuardInstalled = false;
@@ -583,35 +582,31 @@
         function _installNavGuard() {
             if (_navGuardInstalled) return;
             _navGuardInstalled = true;
-            // pagehide is far more reliable than beforeunload and fires on
-            // both bfcache and hard navigations.
             const mark = () => { _userNavigating = true; };
             window.addEventListener("pagehide", mark, { capture: true });
             window.addEventListener("beforeunload", mark, { capture: true });
-            // Also treat "hidden" as "navigating" — this is what catches
-            // the MutationObserver-teardown race.
             document.addEventListener("visibilitychange", () => {
                 if (document.visibilityState === "hidden") mark();
             }, { capture: true });
         }
 
         function _isNavigating() {
-            // Belt + braces: if visibility went hidden but the page is still
-            // being mutated, we're mid-teardown.
             return _userNavigating || document.visibilityState === "hidden";
         }
 
         function tick(ctx) {
             _installNavGuard();
+            if (adapter.isQueuePanelOpen?.()) {
+                try { adapter.renderQueuePanel?.(); } catch { }
+            }
+
+            // Wait 1 second so the table can render before Bob starts auto-clicking
             if (_isNavigating()) return;
             if (ctx.s !== "build_main") return;
             if (destroyed) return;
             if (_lastRunHref === window.location.href &&
                 document.querySelector("[data-bob-rendered]")) return;
 
-            // ═══════════════════════════════════════════════════════════
-            // FIX #1: resolve villageID + opts FIRST, before state object
-            // ═══════════════════════════════════════════════════════════
             const villageID = adapter.getVillageID();
             if (villageID === NO_SETT) return;
             const opts = loadOptions();
@@ -663,7 +658,6 @@
                 state.curLevels[k] = STRUCTURE[k].startsAtZero ? 0 : -1;
             }
 
-            // Find upgrade link
             let upgradeLink = "";
             const linkXp = modern
                 ? '//div[@class="button"]/a[contains(@href,"a=buildBuilding")]'
@@ -710,9 +704,11 @@
             ucsList.readQueue();
             const wq = new WaitingQueue(masonLabel, cq, loadQueueMap());
             wq.readQueue(state);
-            wq.saveQueue();
 
-            // Expose a bridge for external modules (like Blueprint) to inject buildings directly.
+            if (wq.isFilled()) {
+                wq.saveQueue();
+            }
+
             window.__SEED_BobBuilderBridge = {
                 state,
                 wq,
@@ -730,8 +726,8 @@
                     for (const key of BUILDING_ORDER) {
                         const cur = state.curLevels[key];
                         const max = STRUCTURE[key].maxLevel;
-                        if (cur == null || cur < 0) continue;          
-                        if (!includeMaxed && cur >= max) continue;    
+                        if (cur == null || cur < 0) continue;
+                        if (!includeMaxed && cur >= max) continue;
                         if (wq.Queue.some(wb => wb.build === key)) continue;
                         wq.putBuilding(key, false, false, AT_END, state);
                         added++;
@@ -741,15 +737,7 @@
                 },
             };
 
-            // ── Global scheduler ──────────────────────────────────────────
-            const globalFeat = window.__SEED_BobGlobal;
-            if (globalFeat) {
-                globalFeat.reapSuccess(villageID, wq);
-                const navigated = globalFeat.step(villageID, state, ctx);
-                if (navigated) return;
-            }
             wq.findLevelTXT();
-
             if (wq.isFilled()) {
                 ucsList.putSett(
                     villageID, currSett.name, currSett.x, currSett.y,
@@ -768,6 +756,7 @@
 
             LoB.setAttribute("data-bob-rendered", "1");
             _lastRunHref = window.location.href;
+            _redirectedHref = null;
 
             const winHost = window.location.protocol + "//" + window.location.host;
 
@@ -832,7 +821,6 @@
 
             if (opts.shiftWindow) window.scrollTo(0, 153);
 
-            // Auto-add / auto-fire logic
             if (wq.isFilled()) {
                 const ctSpace = cq.hasSpace();
                 if (ctSpace) {
@@ -850,10 +838,10 @@
                         const item2 = wq.Queue[i];
                         if (item2.readyForBuilding(state) && upgradeLink) {
                             const tmpBuild = item2.build;
-                            if (_isNavigating()) return;            // NEW: hard stop
-                            if (_redirectedHref === window.location.href) return;   // already tried
+                            if (_isNavigating()) return;
+                            if (_redirectedHref === window.location.href) return;
                             const targetUrl = adapter.replaceUrlParam(upgradeLink, "build", tmpBuild);
-                            if (targetUrl === window.location.href) return;         // no-op
+                            if (targetUrl === window.location.href) return;
                             if (!item2.buildAutomatically() ||
                                 item2.getLevel() >= STRUCTURE[item2.build].maxLevel) {
                                 wq.removeBuilding(i, state);

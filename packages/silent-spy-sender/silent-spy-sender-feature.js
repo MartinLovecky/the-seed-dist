@@ -1,4 +1,4 @@
-// packages/features/silent-spy-sender/index.js
+// packages/silent-spy-sender/silent-spy-sender-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

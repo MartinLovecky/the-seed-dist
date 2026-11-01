@@ -1,4 +1,4 @@
-// packages/modules/trooppoints-calc.js
+// packages/troop-points/troop-points-module.js
 let _troopPointsFeature = null;
 
 Modules.register({

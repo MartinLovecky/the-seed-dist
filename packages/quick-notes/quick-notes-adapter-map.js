@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/quick-notes-map.js
+// packages/quick-notes/quick-notes-adapter-map.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

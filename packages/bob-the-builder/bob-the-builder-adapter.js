@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/bob-the-builder.js
+// packages/bob-the-builder/bob-the-builder-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -587,6 +587,7 @@
             wq.removeAllBuildings();
             wq.saveQueue();
             helpers.removeFromUCS(villageID);
+            location.reload();
         }, true);
         myTable.parentNode.insertBefore(btn, myTable);
     }
@@ -625,12 +626,10 @@
 
             btn.addEventListener("click", function (ev) {
                 ev.preventDefault();
-                const nowLocked =
-                    wq.Queue.length > 0 && wq.Queue.every((w) => !w.isOvertakeble());
+                const nowLocked = wq.Queue.length > 0 && wq.Queue.every((w) => !w.isOvertakeble());
                 // If everything is locked → unlock all; otherwise → lock all.
                 wq.setAllOvertaking(!nowLocked);
                 wq.saveQueue();
-
                 refreshLockPills(wq);   // repaint the per-row pills in place
 
                 // Rebuild the header button with the flipped label.
@@ -692,6 +691,8 @@
             }
             wq.saveQueue();
             helpers.addToUCS(villageID, state);
+            document.querySelector("[data-bob-rendered]")?.removeAttribute("data-bob-rendered");
+            location.reload();
         }, true);
         myTable.parentNode.insertBefore(btn, myTable);
     }
@@ -699,6 +700,34 @@
     // ── DOM render: list links (+ buttons) ─────────────────────────
     function renderListLinks(state, wq, LoB, modern, helpers) {
         const { premium, opts } = state;
+        if (!opts.showAllBuildings) {
+            const outer = getBuildingsList(LoB, modern);
+            for (let i = outer.snapshotLength - 1; i >= 0; i--) {
+                const node = outer.snapshotItem(i);
+                let t;
+                if (modern) {
+                    t = getBuildingTypeFromCell(getFirstChildEl(node));
+                } else {
+                    const inner = getInnerTable(node);
+                    if (!inner) continue;
+                    t = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                }
+                if (!t) continue;
+                // If nothing to upgrade AND requirements aren't even close, hide it
+                const curLvl = state.curLevels[t] ?? 0;
+                const maxLvl = STRUCTURE[t].maxLevel;
+                if (curLvl >= maxLvl) {
+                    // maxed-out building — hide it when "show all" is off
+                    node.style.display = "none";
+                } else if (STRUCTURE[t].requirements) {
+                    // check if requirements are met for next level
+                    const reqMet = STRUCTURE[t].requirements.every((req, j) =>
+                        req === 0 || (state.curLevels[BUILDING_ORDER[j]] ?? 0) >= req
+                    );
+                    if (!reqMet) node.style.display = "none";
+                }
+            }
+        }
         addShowAllButton(state);
         if (wq.isFilled()) addCancelAllButton(state, wq, helpers);
         if (wq.Queue.length > 1) addLockAllButton(state, wq);
@@ -1199,6 +1228,12 @@
         STRUCTURE = table;
     }
 
+    function escapeHtml(s) {
+        return String(s ?? "").replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        }[c]));
+    }
+
     function setCurrentLevelsFromDoc(doc, LoB, modern, state) {
         const outer = modern
             ? xpath(doc, 'child::div[(@class="box") or (@class="boxDone")]') // placeholder; fixed below
@@ -1315,6 +1350,249 @@
             } catch {
                 return {};
             }
+        },
+
+        // ── Floating "Bob's Queue" panel ───────────────────────────────
+        QUEUE_PANEL_ID: "seed-bob-queue-panel",
+
+        mountQueuePanel({ handlers, savedPos }) {
+            const PANEL_ID = "seed-bob-queue-panel";
+            if (document.getElementById(PANEL_ID)) return document.getElementById(PANEL_ID);
+
+            const panel = document.createElement("div");
+            panel.id = PANEL_ID;
+            panel.style.cssText = `
+        position: fixed;
+        top: 120px;
+        left: 120px;
+        z-index: 999998;
+        display: flex;
+        flex-direction: column;
+        width: 420px;
+        max-height: 70vh;
+        background: linear-gradient(180deg, #0f1624, #0a0f1a);
+        border: 1px solid #3a4d66;
+        border-radius: 14px;
+        box-shadow: 0 24px 64px rgba(0,0,0,.55);
+        font-family: 'Inter',ui-sans-serif,system-ui,sans-serif;
+        font-size: 12px;
+        color: #cbd5e1;
+        overflow: hidden;
+    `;
+
+            if (savedPos && savedPos.left && savedPos.top) {
+                panel.style.left = savedPos.left;
+                panel.style.top = savedPos.top;
+            }
+
+            panel.innerHTML = `
+        <div class="bq-hdr" style="
+            display:flex;align-items:center;justify-content:space-between;
+            padding:10px 16px;
+            background:linear-gradient(180deg,#131c2e,#0f1624);
+            border-bottom:1px solid #253347;
+            cursor:move;user-select:none;flex-shrink:0;
+        ">
+            <span style="font-size:13px;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:8px;">
+                ⚒ Bob's Queue
+            </span>
+            <span class="bq-close" style="
+                cursor:pointer;font-size:18px;line-height:1;color:#64748b;
+            ">✕</span>
+        </div>
+        <div class="bq-body" style="
+            padding:12px 16px;overflow-y:auto;flex:1;min-height:0;
+            display:flex;flex-direction:column;gap:8px;
+        "></div>
+    `;
+
+            document.body.appendChild(panel);
+
+            // ── drag ──
+            const hdr = panel.querySelector(".bq-hdr");
+            let dragging = false, ox = 0, oy = 0;
+            const onDown = (ev) => {
+                if (ev.target.classList.contains("bq-close")) return;
+                dragging = true;
+                const r = panel.getBoundingClientRect();
+                ox = ev.clientX - r.left;
+                oy = ev.clientY - r.top;
+                ev.preventDefault();
+            };
+            const onMove = (ev) => {
+                if (!dragging) return;
+                panel.style.left = (ev.clientX - ox) + "px";
+                panel.style.top = (ev.clientY - oy) + "px";
+            };
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                handlers.onSavePosition?.(panel.style.left, panel.style.top);
+            };
+            hdr.addEventListener("mousedown", onDown);
+            document.addEventListener("mousemove", onMove);
+            document.addEventListener("mouseup", onUp);
+
+            panel._bqDetachDrag = () => {
+                hdr.removeEventListener("mousedown", onDown);
+                document.removeEventListener("mousemove", onMove);
+                document.removeEventListener("mouseup", onUp);
+            };
+
+            panel.querySelector(".bq-close").addEventListener("click", () => {
+                Core.Adapter.KingAge.bobTheBuilder.closeQueuePanel();
+                handlers.onClose?.();
+            });
+
+            return panel;
+        },
+
+        renderQueuePanel() {
+            const body = document.querySelector("#seed-bob-queue-panel .bq-body");
+            if (!body) return;
+
+            body.innerHTML = "";
+
+            let ucsRecs = [];
+            let stepCountByVid = new Map();
+            try {
+                const store = Core.Storage;
+                const ucsMap = store.get("bobTheBuilder.ucs", {}) || {};
+                const queueMap = store.get("bobTheBuilder.queues", {}) || {};
+                const hostLabel = window.location.hostname.toUpperCase() + " UCS";
+                const hostPrefix = window.location.hostname.toUpperCase() + " ";
+
+                ucsRecs = (ucsMap[hostLabel] || "").split("&").filter(Boolean);
+
+                for (const k of Object.keys(queueMap)) {
+                    if (!k.startsWith(hostPrefix)) continue;
+                    const vid = k.slice(hostPrefix.length);
+                    const parts = String(queueMap[k] || "").split("&");
+                    stepCountByVid.set(vid, Math.max(0, parts.length - 1));
+                }
+            } catch (e) {
+                console.warn("[Bob Queue] read failed:", e);
+            }
+
+            if (!ucsRecs.length) {
+                body.innerHTML = `
+            <div style="
+                padding:32px 16px;text-align:center;color:#64748b;
+                font-size:12px;font-style:italic;line-height:1.5;
+            ">
+                Bob's queue is empty.<br>
+                <span style="opacity:.7;font-size:11px;">
+                    Apply a Blueprint from a build page, or click a 👷 button.
+                </span>
+            </div>
+        `;
+                return;
+            }
+
+            // Sort by name
+            const rows = ucsRecs
+                .map(rec => {
+                    const [vid, name, x, y] = rec.split("=");
+                    return { vid, name: name || "(unnamed)", x, y, steps: stepCountByVid.get(vid) ?? 0 };
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const currentVid = (() => {
+                try { return new URL(location.href).searchParams.get("village") || ""; }
+                catch { return ""; }
+            })();
+
+            for (const r of rows) {
+                const isCurrent = r.vid === currentVid;
+                const row = document.createElement("div");
+                row.style.cssText = `
+            display:flex;align-items:center;gap:10px;
+            padding:8px 10px;border-radius:8px;
+            background:${isCurrent ? "rgba(56,189,248,.08)" : "rgba(255,255,255,.02)"};
+            border:1px solid ${isCurrent ? "rgba(56,189,248,.3)" : "#1a2332"};
+            transition:background .12s;
+        `;
+                row.addEventListener("mouseenter", () => {
+                    if (!isCurrent) row.style.background = "rgba(56,189,248,.06)";
+                });
+                row.addEventListener("mouseleave", () => {
+                    if (!isCurrent) row.style.background = "rgba(255,255,255,.02)";
+                });
+
+                const info = document.createElement("div");
+                info.style.cssText = "flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;";
+                info.innerHTML = `
+            <div style="
+                font-weight:600;color:#f1f5f9;font-size:12px;
+                overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+            ">
+                ${escapeHtml(r.name)}${isCurrent ? ' <span style="color:#7dd3fc;font-size:10px;">⭐</span>' : ""}
+            </div>
+            <div style="font-size:11px;color:#64748b;">
+                (${r.x}|${r.y}) · ${r.steps} step${r.steps === 1 ? "" : "s"}
+            </div>
+        `;
+
+                const btn = document.createElement("button");
+                btn.style.cssText = `
+            padding:5px 10px;border-radius:6px;cursor:pointer;
+            background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.3);
+            color:#7dd3fc;font-size:11px;font-weight:600;
+            font-family:inherit;white-space:nowrap;
+            transition:all .12s;
+        `;
+                btn.textContent = isCurrent ? "current" : "jump →";
+                btn.disabled = isCurrent;
+                if (isCurrent) {
+                    btn.style.opacity = ".5";
+                    btn.style.cursor = "default";
+                } else {
+                    btn.addEventListener("click", () => {
+                        const u = new URL(location.href);
+                        u.searchParams.set("village", r.vid);
+                        u.searchParams.set("s", "build_main");
+                        location.href = u.toString();
+                    });
+                }
+
+                row.appendChild(info);
+                row.appendChild(btn);
+                body.appendChild(row);
+            }
+
+            // Footer
+            const footer = document.createElement("div");
+            footer.style.cssText = `
+        margin-top:8px;padding-top:10px;
+        border-top:1px solid #1a2332;
+        font-size:10px;color:#475569;text-align:center;
+        `;
+            footer.textContent = `${rows.length} village${rows.length === 1 ? "" : "s"} in Bob's rotation`;
+            body.appendChild(footer);
+        },
+
+        openQueuePanel() {
+            const p = document.getElementById("seed-bob-queue-panel");
+            if (!p) return;
+            p.style.display = "flex";
+            this.renderQueuePanel();
+        },
+
+        closeQueuePanel() {
+            const p = document.getElementById("seed-bob-queue-panel");
+            if (p) p.style.display = "none";
+        },
+
+        isQueuePanelOpen() {
+            const p = document.getElementById("seed-bob-queue-panel");
+            return !!p && p.style.display !== "none";
+        },
+
+        destroyQueuePanel() {
+            const p = document.getElementById("seed-bob-queue-panel");
+            if (!p) return;
+            if (p._bqDetachDrag) { try { p._bqDetachDrag(); } catch { } }
+            p.remove();
         },
     };
 })();

@@ -1,4 +1,4 @@
-// packages/modules/full-army-calc.js
+// packages/full-army-calc/full-army-calc-module.js
 let _fullArmyCalcFeature = null;
 
 Modules.register({

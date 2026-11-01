@@ -1,4 +1,4 @@
-// packages/modules/attack-flag-banner.js
+// packages/attacks-flag-banner/attacks-flag-banner-module.js
 let _attacksFlagBannerFeature = null;
 
 Modules.register({

@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/forum-village-fix.js
+// packages/forum-village-fix/forum-village-fix-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

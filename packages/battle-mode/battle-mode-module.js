@@ -1,4 +1,4 @@
-// packages/modules/battle-mode.js
+// packages/battle-mode/battle-mode-module.js
 let _battleModeFeature = null;
 
 Modules.register({

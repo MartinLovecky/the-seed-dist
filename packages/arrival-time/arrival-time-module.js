@@ -1,4 +1,4 @@
-// packages/modules/arrival-time.js
+// packages/arrival-time/arrival-time-module.js
 let _arrivalTimeFeature = null;
 
 Modules.register({

@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/full-army-calc.js.js
+// packages/full-army-calc/full-army-calc-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

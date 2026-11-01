@@ -1,10 +1,9 @@
-// packages/adapter-kingsage/src/attack-spam.js
+// packages/attack-spam/attack-spam-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     const TOOLBOX_ID = "seed_attackSpam_toolbox";
-    const STYLE_ID = "seed_attackSpam_style";
 
     const IDS = {
         toolbox: TOOLBOX_ID,
@@ -124,12 +123,6 @@
     function updatePauseLabel(paused) {
         const p = el(IDS.btnPause);
         if (p) p.textContent = paused ? "Resume" : "Pause";
-    }
-
-    // ── UI construction ────────────────────────────────────────────
-    function ensureStyles() {
-        // Styles bundled in src/ui/styles/adapters/attack-spam.css
-        /* no-op */
     }
 
     function mountToolbox({ handlers, savedPosition }) {

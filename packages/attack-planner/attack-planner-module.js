@@ -1,4 +1,4 @@
-// packages/modules/attack-planner.js
+// packages/attack-planner/attack-planner-module.js
 let _attackPlannerFeature = null;
 
 Modules.register({

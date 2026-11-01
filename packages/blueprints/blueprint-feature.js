@@ -1,15 +1,16 @@
-// packages/features/blueprint/blueprint-feature.js
+// packages/blueprints/blueprint-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     Core.Features = Core.Features || {};
 
-    // Namespaced keys (via Core.Storage → SEED:<host>:<pid>:blueprint.*)
+    const S = Core.Features.BlueprintSchema;
+
     const NS_KEY_MAP = "blueprint.blueprints";
     const NS_KEY_ACTIVE = "blueprint.activeId";
     const NS_KEY_CAPTURE = "blueprint.captureOn";
+    const NS_KEY_VERSION = "blueprint.schemaVersion";
 
-    // Legacy raw keys — used only for one-time migration.
     const LEGACY_KEY_MAP = "SEED:blueprint.blueprints";
     const LEGACY_KEY_BACKUP = "SEED:blueprint.blueprints.backup";
     const LEGACY_KEY_ACTIVE = "SEED:blueprint.activeId";
@@ -21,154 +22,7 @@
         return "bp_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     }
 
-    function clone(o) { return JSON.parse(JSON.stringify(o)); }
-
-    function sanitizeStep(step, adapter) {
-        if (step == null) return null;
-
-        let build, level, targetLevel, repeat = false;
-
-        // Shape 1: array tuple [build, level, repeat]
-        if (Array.isArray(step)) {
-            build = step[0];
-            level = step[1];
-            repeat = !!step[2];
-            targetLevel = step[3];
-        }
-        // Shape 2: object {build, level, repeat, targetLevel}
-        else if (typeof step === "object") {
-            build = step.build;
-            level = step.level;
-            targetLevel = step.targetLevel;
-            repeat = !!step.repeat;
-        }
-        // Shape 3: bare string "castle" / "stone"
-        else if (typeof step === "string") {
-            build = step;
-            level = 1;
-        }
-        else {
-            return null;
-        }
-
-        build = String(build || "").trim();
-        if (!build) return null;
-
-        const max = adapter.getBuildingMaxLevel(build);
-        if (!max || max < 1) return null; // unknown building
-
-        let lvl = parseInt(level, 10);
-        if (isNaN(lvl) || lvl < 1) lvl = 1;
-        if (lvl > max) lvl = max;
-
-        let tgt = parseInt(targetLevel, 10);
-        if (isNaN(tgt)) tgt = lvl;
-        if (tgt < lvl) tgt = lvl;
-        if (tgt > max) tgt = max;
-
-        return { build, level: lvl, targetLevel: tgt, repeat };
-    }
-
-    // ── Compact string codec (BP1.<base64url>) ───────────────────
-    function toBase64Url(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-    function fromBase64Url(b64) {
-        let s = b64.replace(/-/g, "+").replace(/_/g, "/");
-        while (s.length % 4) s += "=";
-        const bin = atob(s);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return new TextDecoder().decode(bytes);
-    }
-
-    function encodeBlueprint(bp) {
-        const payload = {
-            n: String(bp.name || "Blueprint"),
-            s: (bp.steps || []).map(st => [st.build, st.level, st.repeat ? 1 : 0]),
-        };
-        return "BP1." + toBase64Url(JSON.stringify(payload));
-    }
-
-    function decodeBlueprint(text, adapter) {
-        const trimmed = String(text || "").trim();
-        if (!trimmed) return { ok: false, error: "Empty input." };
-
-        let raw = null;
-
-        if (trimmed.startsWith("BP1.")) {
-            try {
-                raw = JSON.parse(fromBase64Url(trimmed.slice(4)));
-            } catch (e) {
-                return { ok: false, error: "Invalid compact string: " + e.message };
-            }
-        } else {
-            try {
-                raw = JSON.parse(trimmed);
-            } catch (e) {
-                return { ok: false, error: "Not a BP1 string and not valid JSON." };
-            }
-        }
-
-        if (raw == null) return { ok: false, error: "Empty payload." };
-
-        let name = "Imported";
-        let stepsRaw = null;
-
-        if (Array.isArray(raw)) {
-            stepsRaw = raw;
-        } else if (typeof raw === "object") {
-            if (typeof raw.n === "string" && raw.n) name = raw.n;
-            else if (typeof raw.name === "string" && raw.name) name = raw.name;
-            stepsRaw = raw.s != null ? raw.s : raw.steps;
-        } else {
-            return { ok: false, error: "Unsupported payload shape." };
-        }
-
-        if (typeof stepsRaw === "string") {
-            const s = stepsRaw.trim();
-            if (s.startsWith("[") || s.startsWith("{")) {
-                try { stepsRaw = JSON.parse(s); }
-                catch (e) {
-                    return { ok: false, error: "Steps string is not valid JSON: " + e.message };
-                }
-            } else {
-                stepsRaw = s.split(",").map(x => x.trim()).filter(Boolean);
-            }
-        }
-
-        if (stepsRaw == null) {
-            return { ok: false, error: "No steps in payload." };
-        }
-
-        if (!Array.isArray(stepsRaw)) {
-            stepsRaw = [stepsRaw];
-        }
-
-        const clean = stepsRaw.map(s => sanitizeStep(s, adapter)).filter(Boolean);
-
-        if (!clean.length) {
-            return {
-                ok: false,
-                error: `No valid steps found (payload had ${stepsRaw.length} raw entries).`,
-            };
-        }
-
-        if (name && clean.length === 1) {
-            const isBuildingKey = clean[0].build === name ||
-                adapter.getBuildingMaxLevel(name) > 0 && /^[a-z]+$/i.test(name);
-            if (isBuildingKey && name !== "Imported") {
-                name = "Imported";
-            }
-        }
-
-        return { ok: true, name, steps: clean };
-    }
-
-    // ── Preview computation ─────────────────────────────────────
+    // ── Preview (beze změny, jen napojení na S) ────────────────
     function computePreview(bp, adapter) {
         const STRUCTURE = Core.Features.BobBuilderStructure;
         if (!STRUCTURE) {
@@ -248,25 +102,25 @@
         let _saveTimer = 0;
         let _destroyed = false;
         let _panelMounted = false;
-        let _tab = "blueprint";
-        let _globalExpanded = {};
-        let _globalFilter = "";
 
-        // ── one-time migration from legacy raw keys ────────────
-        function migrateLegacy() {
+        // ── Migrace legacy klíčů ───────────────────────────────
+        function migrateLegacyKeys() {
+            const already = storage.get(NS_KEY_MAP, null);
+            if (already != null) return;
+
             let rawMap = null, rawActive = "", rawCapture = "";
             try { const v = localStorage.getItem(LEGACY_KEY_MAP); if (v) rawMap = JSON.parse(v); } catch { }
             try { rawActive = localStorage.getItem(LEGACY_KEY_ACTIVE) || ""; } catch { }
             try { rawCapture = localStorage.getItem(LEGACY_KEY_CAPTURE) || ""; } catch { }
 
-            if (!rawMap || typeof rawMap !== "object" || Array.isArray(rawMap)) return;
+            if (!rawMap) return;
 
-            const already = storage.get(NS_KEY_MAP, null);
-            if (already && typeof already === "object" && Object.keys(already).length > 0) {
-                return;
-            }
+            // Uložíme ve formátu v2 (normalizované)
+            const migrated = S.normalizeBlueprintMap(rawMap, adapter);
+            if (Object.keys(migrated).length === 0) return;
 
-            storage.set(NS_KEY_MAP, rawMap);
+            storage.set(NS_KEY_MAP, migrated);
+            storage.set(NS_KEY_VERSION, S.SCHEMA_VERSION);
             if (rawActive) storage.set(NS_KEY_ACTIVE, rawActive);
             if (rawCapture) storage.set(NS_KEY_CAPTURE, rawCapture === "true");
 
@@ -278,37 +132,20 @@
             } catch { }
         }
 
-        // ── persistence via namespaced Storage ─────────────────
+        // ── Load ───────────────────────────────────────────────
         function load() {
             if (_blueprints !== null) return;
 
-            migrateLegacy();
+            migrateLegacyKeys();
 
-            let map = storage.get(NS_KEY_MAP, null);
-            if (!map || typeof map !== "object" || Array.isArray(map)) {
-                map = {};
-            }
+            const rawMap = storage.get(NS_KEY_MAP, {});
+            const storedVersion = storage.get(NS_KEY_VERSION, 1);
 
-            _blueprints = map;
+            const migrated = S.migrate(rawMap, adapter, storedVersion);
 
-            for (const id of Object.keys(_blueprints)) {
-                const bp = _blueprints[id];
-                if (!bp || typeof bp !== "object") { delete _blueprints[id]; continue; }
-
-                if (typeof bp.name !== "string" || !bp.name) bp.name = "Blueprint";
-                if (typeof bp.notes !== "string") bp.notes = "";
-
-                let steps = bp.steps;
-                if (typeof steps === "string") {
-                    try { steps = JSON.parse(steps); } catch { steps = []; }
-                }
-                if (!Array.isArray(steps)) steps = [];
-
-                bp.steps = steps
-                    .map(s => sanitizeStep(s, adapter))
-                    .filter(Boolean);
-
-                bp.id = id;
+            _blueprints = migrated.blueprints;
+            if (migrated.version !== storedVersion) {
+                storage.set(NS_KEY_VERSION, migrated.version);
             }
 
             _activeId = storage.get(NS_KEY_ACTIVE, "") || "";
@@ -318,17 +155,32 @@
             _captureOn = !!storage.get(NS_KEY_CAPTURE, false);
         }
 
+        // ── Flush: validuje, neopravuje ────────────────────────
         function flush() {
             if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = 0; }
             if (_blueprints === null) return false;
 
+            const toWrite = {};
+            for (const id of Object.keys(_blueprints)) {
+                const bp = _blueprints[id];
+                if (!S.isBlueprint(bp)) {
+                    console.error(
+                        `[Blueprint] refusing to save malformed blueprint "${id}"`,
+                        bp
+                    );
+                    return false;
+                }
+                toWrite[id] = S.serializeBlueprint(bp);
+            }
+
             try {
-                storage.set(NS_KEY_MAP, _blueprints);
+                storage.set(NS_KEY_MAP, toWrite);
+                storage.set(NS_KEY_VERSION, S.SCHEMA_VERSION);
                 storage.set(NS_KEY_ACTIVE, _activeId || "");
                 storage.set(NS_KEY_CAPTURE, !!_captureOn);
 
                 const check = storage.get(NS_KEY_MAP, null);
-                if (JSON.stringify(check) !== JSON.stringify(_blueprints)) {
+                if (JSON.stringify(check) !== JSON.stringify(toWrite)) {
                     throw new Error("Blueprint save did not verify after writing.");
                 }
                 return true;
@@ -350,13 +202,20 @@
             }
         }
 
-        function getActive() {
+        // ── Veřejný getter: VŽDY vrací kopii ───────────────────
+        function getActiveInternal() {
             load();
             return _activeId ? _blueprints[_activeId] || null : null;
         }
 
+        function getActive() {
+            const bp = getActiveInternal();
+            return bp ? structuredClone(bp) : null;
+        }
+
         function ensureActive() {
-            let bp = getActive();
+            load();
+            let bp = getActiveInternal();
             if (!bp) {
                 const id = newId();
                 _blueprints[id] = {
@@ -367,9 +226,6 @@
                 scheduleSave();
                 bp = _blueprints[id];
             }
-            if (!Array.isArray(bp.steps)) bp.steps = [];
-            if (typeof bp.name !== "string") bp.name = "Blueprint";
-            if (typeof bp.notes !== "string") bp.notes = "";
             return bp;
         }
 
@@ -379,7 +235,7 @@
             scheduleSave(true);
         }
 
-        // ── panel render ───────────────────────────────────────
+        // ── State pro render ───────────────────────────────────
         function state() {
             load();
             const bobEnabled = (() => {
@@ -392,14 +248,6 @@
                 bobAvailable: bobEnabled,
                 curLevels: adapter.getCurLevels() || {},
                 buildPageOk: adapter.isBuildPage(),
-                tab: _tab,
-                globalPaused: window.__SEED_BobGlobal ? window.__SEED_BobGlobal.isPaused() : false,
-                currentVillage: (() => {
-                    try { return parseInt(new URL(location.href).searchParams.get("village"), 10) || 0; }
-                    catch { return 0; }
-                })(),
-                globalExpanded: _globalExpanded,
-                globalFilter: _globalFilter,
             };
         }
 
@@ -408,7 +256,7 @@
             adapter.renderBody(state(), handlers);
         }
 
-        // ── capture wiring ─────────────────────────────────────
+        // ── Capture ────────────────────────────────────────────
         function syncCapture() {
             if (_captureOn && adapter.isBuildPage()) {
                 adapter.installCaptureHandler(onCapture);
@@ -420,11 +268,9 @@
         function onCapture({ buildKey }) {
             if (_destroyed || !_captureOn) return;
             const bp = ensureActive();
-            if (!Array.isArray(bp.steps)) bp.steps = [];
-
-            const existing = bp.steps[bp.steps.length - 1];
             const max = adapter.getBuildingMaxLevel(buildKey);
 
+            const existing = bp.steps[bp.steps.length - 1];
             if (existing && existing.build === buildKey && !existing.repeat) {
                 const currentTarget = existing.targetLevel ?? existing.level;
                 if (currentTarget < max) {
@@ -453,13 +299,18 @@
             }
             if (startLevel > max) startLevel = max;
 
-            bp.steps.push({ build: buildKey, level: startLevel, targetLevel: startLevel, repeat: false });
+            bp.steps.push({
+                build: buildKey,
+                level: startLevel,
+                targetLevel: startLevel,
+                repeat: false,
+            });
             touch(bp);
             render();
             toast(`Added ${adapter.getBuildingName(buildKey)} → ${startLevel}`);
         }
 
-        // ── toast ──────────────────────────────────────────────
+        // ── Toast ──────────────────────────────────────────────
         let _toastT = 0;
         function toast(msg, isErr) {
             const body = document.getElementById("bp-body");
@@ -477,25 +328,19 @@
             _toastT = setTimeout(() => t.classList.remove("is-visible"), 1600);
         }
 
-        // ── handlers ───────────────────────────────────────────
+        // ── Handlers ───────────────────────────────────────────
         const handlers = {
-            onSetTab(tab) {
-                _tab = tab === "global" ? "global" : "blueprint";
-                render();
-            },
-
             async onBulkApply(bp, villageIds, updateStatus) {
-                if (!bp || !Array.isArray(bp.steps) || !bp.steps.length) {
+                const freshBp = getActive();
+                if (!freshBp || !freshBp.steps.length) {
                     throw new Error("Empty blueprint.");
                 }
-                const S = Core.Features.BobBuilderStructure;
-                const bobAdapter = Core.Adapter.KingAge.bobTheBuilder;
-                if (!S || !bobAdapter) throw new Error("Bob adapter not loaded.");
 
-                // Prioritize core buildings first so requirements are met.
-                const priority = ["main", "storage", "farm", "hide", "barracks",
-                    "wall", "market", "stable", "garage", "snob", "smith", "statue"];
-                const steps = [...bp.steps].sort((a, b) => {
+                const priority = [
+                    "main", "storage", "farm", "hide", "barracks",
+                    "wall", "market", "stable", "garage", "snob", "smith", "statue",
+                ];
+                const steps = [...freshBp.steps].sort((a, b) => {
                     const ai = priority.indexOf(a.build);
                     const bi = priority.indexOf(b.build);
                     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
@@ -510,6 +355,7 @@
                 let failVillages = 0;
                 let totalQueued = 0;
                 const total = villageIds.length;
+                const errors = [];
 
                 for (let i = 0; i < total; i++) {
                     const vid = villageIds[i];
@@ -517,129 +363,86 @@
                     updateStatus(`(${i + 1}/${total}) village ${vid}${isCurrent ? " ⭐ (current)" : ""}…`);
 
                     try {
-                        let curLevels = {};
-                        if (isCurrent) {
-                            // Use live DOM — cheaper and more accurate on current page
-                            curLevels = adapter.getCurLevels() || {};
-                        } else {
-                            // Fetch the village's build_main and parse levels
-                            const url = `/game.php?village=${vid}&s=build_main`;
-                            const res = await fetch(url, { credentials: "same-origin" });
-                            if (!res.ok) { failVillages++; continue; }
-                            const html = await res.text();
-                            if (typeof bobAdapter.parseLevelsFromHtml === "function") {
-                                curLevels = bobAdapter.parseLevelsFromHtml(html) || {};
-                            } else if (bobAdapter.parseLevelsFromDoc) {
-                                const doc = new DOMParser().parseFromString(html, "text/html");
-                                curLevels = bobAdapter.parseLevelsFromDoc(doc) || {};
-                            }
+                        let queued = 0;
+                        const hostUpper = window.location.hostname.toUpperCase();
+                        const label = `${hostUpper} ${vid}`;
+
+                        const allQueues = storage.get("bobTheBuilder.queues", {}) || {};
+                        let rawQueue = allQueues[label] || "";
+                        let parts = rawQueue.split("&");
+                        let levelTxt = parts[0] || "";
+                        let existingItems = parts.length > 1 ? parts.slice(1) : [];
+
+                        for (const step of steps) {
+                            const rec = `${step.build}=O=${step.repeat ? "B" : "N"}`;
+                            existingItems.push(rec);
+                            queued++;
                         }
 
-                        let queued = 0;
-                        for (const step of steps) {
-                            const cur = curLevels[step.build] ?? 0;
-                            const target = step.repeat ? S[step.build].maxLevel
-                                : (step.targetLevel ?? step.level);
-                            if (cur >= target) continue; // Already built
+                        allQueues[label] = [levelTxt, ...existingItems].join("&");
+                        storage.set("bobTheBuilder.queues", allQueues);
 
-                            // Fire-and-forget the build URL. KingsAge accepts a GET
-                            // on build_main?build=X which consumes resources and
-                            // queues the build; the server silently no-ops if
-                            // requirements aren't met.
-                            const buildUrl = `/game.php?village=${vid}&s=build_main&build=${encodeURIComponent(step.build)}`;
-                            try {
-                                await fetch(buildUrl, { credentials: "same-origin" });
-                                queued++;
-                            } catch { /* skip failed build */ }
-                            // Polite delay: avoid triggering anti-bot heuristics
-                            await new Promise(r => setTimeout(r, 300));
+                        const ucsLabel = `${hostUpper} UCS`;
+                        const allUcs = storage.get("bobTheBuilder.ucs", {}) || {};
+                        let rawUcs = allUcs[ucsLabel] || "";
+                        const ucsParts = rawUcs.split("&").filter(Boolean);
+                        const vidStr = String(vid);
+                        if (!ucsParts.some(p => p.split("=")[0] === vidStr)) {
+                            const known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
+                            const name = known?.name || "";
+                            const x = String(known?.x || 0);
+                            const y = String(known?.y || 0);
+                            ucsParts.push([vidStr, name, x, y, "", "0"].join("="));
+                            allUcs[ucsLabel] = ucsParts.join("&");
+                            storage.set("bobTheBuilder.ucs", allUcs);
                         }
 
                         totalQueued += queued;
                         okVillages++;
-                        updateStatus(`(${i + 1}/${total}) village ${vid}: queued ${queued} build(s).`);
-                        // Small pause between villages
-                        await new Promise(r => setTimeout(r, 500));
+                        updateStatus(`(${i + 1}/${total}) village ${vid}: queued ${queued} step(s).`);
+                        await new Promise(r => setTimeout(r, 50));
                     } catch (e) {
                         console.warn(`[Blueprint] Bulk apply failed on village ${vid}:`, e);
+                        errors.push(`#${vid}: ${e.message}`);
                         failVillages++;
                     }
                 }
 
-                updateStatus(`✅ Done — ${okVillages}/${total} villages OK, ${totalQueued} total builds queued, ${failVillages} failed.`);
-                toast(`Bulk apply: ${okVillages}/${total} villages, ${totalQueued} builds queued.`);
-            },
-            onToggleAutoImport() {
-                const g = window.__SEED_BobGlobal;
-                if (!g) return;
-                g.setAutoImportOn(!g.isAutoImportOn());
-                toast(`Auto-Import: ${g.isAutoImportOn() ? 'ON' : 'OFF'}`);
-                render();
-            },
-            onAddAllBuildings() {
-                const bridge = window.__SEED_BobBuilderBridge;
-                if (!bridge || !bridge.addAllBuildings) {
-                    toast("Bob the Builder is not running on this page.", true);
-                    return;
+                if (okVillages > 0) {
+                    try {
+                        const ad = Core.Adapter?.KingAge?.bobTheBuilder;
+                        if (ad) {
+                            if (!document.getElementById(ad.QUEUE_PANEL_ID)) {
+                                const saved = modules.getModuleData(MODULE_ID, "queuePanelPos", null);
+                                ad.mountQueuePanel({
+                                    handlers: {
+                                        onClose() { },
+                                        onSavePosition(left, top) {
+                                            modules.setModuleData(MODULE_ID, "queuePanelPos", { left, top });
+                                        },
+                                    },
+                                    savedPos: saved && typeof saved === "object" ? saved : null,
+                                });
+                            }
+                            ad.openQueuePanel();
+                        }
+                    } catch { }
                 }
-                if (!bridge.state || !bridge.state.curLevels) {
-                    toast("Could not read current building levels.", true);
-                    return;
-                }
-                const n = bridge.addAllBuildings(false);
-                if (n === 0) {
-                    toast("Nothing to queue — all buildings are maxed or already queued.");
+
+                if (failVillages > 0) {
+                    updateStatus(`⚠️ ${okVillages}/${total} OK, ${failVillages} failed.`);
+                    toast(`Bulk: ${totalQueued} steps queued, ${failVillages} failed. (${errors[0]})`, true);
                 } else {
-                    toast(`Added ${n} building${n === 1 ? "" : "s"} to the local queue.`);
+                    updateStatus(`✅ Done — Queued into Bob for ${okVillages}/${total} villages.`);
+                    toast(`Bulk apply: Queued ${totalQueued} steps across ${okVillages} villages.`);
                 }
-                render();
+
+                if (villageIds.includes(currentVid)) {
+                    setTimeout(() => location.reload(), 800);
+                }
             },
 
-            onToggleGlobalRun() {
-                const g = window.__SEED_BobGlobal;
-                if (!g) return;
-                g.setPaused(!g.isPaused());
-                render();
-                setTimeout(() => location.reload(), 250);
-            },
-            onClearGlobal() {
-                const g = window.__SEED_BobGlobal;
-                if (!g) return;
-                if (!confirm("Clear the global Bob queue?")) return;
-                g.clearAll();
-                toast("Global queue cleared.");
-                render();
-            },
-            onGlobalMove(i, dir) {
-                window.__SEED_BobGlobal?.moveItem(i, dir);
-                render();
-            },
-            onGlobalRemove(i) {
-                window.__SEED_BobGlobal?.removeAt(i);
-                render();
-            },
-            onToggleVillageExpand(vid) {
-                _globalExpanded = _globalExpanded || {};
-                _globalExpanded[vid] = !_globalExpanded[vid];
-                render();
-            },
-            onGlobalFilter(text) {
-                _globalFilter = text;
-                render();
-                requestAnimationFrame(() => {
-                    const inp = document.getElementById("bp-global-filter");
-                    if (inp) {
-                        inp.focus();
-                        inp.setSelectionRange(inp.value.length, inp.value.length);
-                    }
-                });
-            },
             onClose() { },
-
-            onRefresh() {
-                render();
-            },
-
             onSavePosition(left, top) {
                 if (!modules) return;
                 modules.setModuleData(MODULE_ID, "panelPos", { left, top });
@@ -671,7 +474,7 @@
                 if (!cur) return;
                 const id = newId();
                 _blueprints[id] = {
-                    ...clone(cur),
+                    ...cur,
                     id,
                     name: cur.name + " (copy)",
                     createdAt: Date.now(),
@@ -683,7 +486,7 @@
             },
 
             onRename() {
-                const bp = getActive();
+                const bp = getActiveInternal();
                 if (!bp) return;
                 const newName = prompt("Enter new name for this blueprint:", bp.name);
                 if (newName !== null) {
@@ -697,7 +500,7 @@
             },
 
             onDelete() {
-                const cur = getActive();
+                const cur = getActiveInternal();
                 if (!cur) return;
                 if (!confirm(`Delete blueprint "${cur.name}"?`)) return;
                 delete _blueprints[cur.id];
@@ -716,7 +519,7 @@
 
             onAddStep(step) {
                 const bp = ensureActive();
-                const s = sanitizeStep(step, adapter);
+                const s = S.normalizeStep(step, adapter);
                 if (!s) return;
                 bp.steps.push(s);
                 touch(bp);
@@ -724,7 +527,7 @@
             },
 
             onRemoveStep(i) {
-                const bp = getActive();
+                const bp = getActiveInternal();
                 if (!bp || i < 0 || i >= bp.steps.length) return;
                 bp.steps.splice(i, 1);
                 touch(bp);
@@ -732,7 +535,7 @@
             },
 
             onMoveStep(i, dir) {
-                const bp = getActive();
+                const bp = getActiveInternal();
                 if (!bp) return;
                 const j = i + dir;
                 if (j < 0 || j >= bp.steps.length) return;
@@ -744,13 +547,10 @@
             },
 
             onSetStep(i, patch) {
-                const bp = getActive();
+                const bp = getActiveInternal();
                 if (!bp || !bp.steps[i]) return;
                 const merged = { ...bp.steps[i], ...patch };
-                if (patch.repeat === true) merged.repeat = true;
-                else if (patch.repeat === false) merged.repeat = false;
-
-                const s = sanitizeStep(merged, adapter);
+                const s = S.normalizeStep(merged, adapter);
                 if (!s) return;
                 bp.steps[i] = s;
                 touch(bp);
@@ -768,7 +568,7 @@
             onToast(msg, isErr) { toast(msg, isErr); },
 
             onImport(text) {
-                const result = decodeBlueprint(text, adapter);
+                const result = S.decodeBlueprint(text, adapter);
                 if (!result.ok) return result;
 
                 load();
@@ -790,7 +590,7 @@
 
             onApplyToBob(clearQueue) {
                 const bp = getActive();
-                if (!bp || !Array.isArray(bp.steps) || !bp.steps.length) return;
+                if (!bp || !bp.steps.length) return;
 
                 const bridge = window.__SEED_BobBuilderBridge;
                 if (!bridge) {
@@ -837,7 +637,6 @@
             }
         };
 
-        // ── public ─────────────────────────────────────────────
         function ensurePanel() {
             if (_panelMounted) return;
             const saved = modules ? modules.getModuleData(MODULE_ID, "panelPos", null) : null;
@@ -848,6 +647,7 @@
             _panelMounted = true;
         }
 
+        // ── Public API ─────────────────────────────────────────
         return {
             tick(ctx) {
                 if (_destroyed) return;
@@ -871,25 +671,20 @@
                 }
             },
 
-            loadAll() { load(); return clone(_blueprints); },
-            getActive() { const bp = getActive(); return bp ? clone(bp) : null; },
+            loadAll() {
+                load();
+                // Vrací deep copy – sync.collect() nesmí mutovat interní stav
+                return structuredClone(_blueprints);
+            },
+
+            getActive() {
+                return getActive();
+            },
 
             _replaceAll(map) {
                 if (!map || typeof map !== "object" || Array.isArray(map)) return;
                 load();
-                _blueprints = {};
-                for (const id of Object.keys(map)) {
-                    const bp = map[id];
-                    if (!bp || typeof bp !== "object") continue;
-                    _blueprints[id] = {
-                        id,
-                        name: typeof bp.name === "string" && bp.name ? bp.name : "Blueprint",
-                        notes: typeof bp.notes === "string" ? bp.notes : "",
-                        steps: Array.isArray(bp.steps) ? bp.steps : [],
-                        createdAt: bp.createdAt || Date.now(),
-                        updatedAt: bp.updatedAt || Date.now(),
-                    };
-                }
+                _blueprints = S.normalizeBlueprintMap(map, adapter);
                 if (!_activeId || !_blueprints[_activeId]) {
                     _activeId = Object.keys(_blueprints)[0] || "";
                 }
@@ -899,12 +694,14 @@
 
             encodeActive: function () {
                 const bp = getActive();
-                return bp ? encodeBlueprint(bp) : "";
+                return bp ? S.encodeBlueprint(bp) : "";
             },
+
             computePreview: function () {
                 const bp = getActive();
                 return bp ? computePreview(bp, adapter) : { ok: false, reason: "No active blueprint" };
             },
+
             isCaptureOn() { load(); return _captureOn; },
             _adapter: adapter,
 
@@ -917,6 +714,11 @@
                 if (p && p._bpDetachDrag) { try { p._bpDetachDrag(); } catch { } }
                 adapter.destroyPanel();
                 _panelMounted = false;
+            },
+
+            // ── Dev helper ─────────────────────────────────────
+            _selfCheck() {
+                return S.runSelfCheck(adapter);
             },
         };
     };

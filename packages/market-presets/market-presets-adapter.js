@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/market.js
+// packages/market-presets/market-presets-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

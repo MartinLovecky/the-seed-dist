@@ -1,4 +1,4 @@
-// packages/features/copy-coordinates/index.js
+// packages/copy-coordinates/copy-coordinates-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

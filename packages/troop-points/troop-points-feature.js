@@ -1,4 +1,4 @@
-// packages/features/troop-points/index.js
+// packages/troop-points/troop-points-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

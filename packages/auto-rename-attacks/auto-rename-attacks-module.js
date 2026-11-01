@@ -1,4 +1,4 @@
-// packages/modules/auto-rename-attacks.js
+// packages/auto-rename-attacks/auto-rename-attacks-module.js
 let _autoRenameAttacksFeature = null;
 
 Modules.register({

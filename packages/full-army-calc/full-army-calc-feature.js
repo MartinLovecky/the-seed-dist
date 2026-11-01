@@ -1,4 +1,4 @@
-// packages/features/full-army-calc/index.js
+// packages/full-army-calc/full-army-calc-feature.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

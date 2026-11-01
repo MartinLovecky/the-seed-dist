@@ -1,14 +1,6 @@
-/* ═══════════════════════════════════════════════════════════════
+/* 
    // packages/alliance-coordinates/alliance-coordinates.css/
-   — Alliance & player coordinate
-   extraction UI. Injected into info_ally and info_player pages.
-
-   Depends on shared primitives from troop-points.css:
-     • .kes_progressOuter
-     • .kes_progressInner
-     • .kes_tp_cell-nowrap
-   If troop-points is ever removed, move those rules here.
-   ═══════════════════════════════════════════════════════════════ */
+*/
 
 /* ─── Wrappers ─────────────────────────────────────────── */
 .seed_coords_wrap,

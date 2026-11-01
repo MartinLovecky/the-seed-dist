@@ -1,4 +1,4 @@
-// packages/adapter-kingsage/scr/header-links.js
+// packages/header-links/header-links-adapter.js
 (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});

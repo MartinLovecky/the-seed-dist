@@ -1,4 +1,4 @@
-// packages/modules/settlement-navigator.js
+// packages/settlement-navigator/settlement-navigator-module.js
 let _settlementNavigatorFeature = null;
 
 Modules.register({

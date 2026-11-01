@@ -1,4 +1,4 @@
-// packages/modules/bob-the-builder.js
+// packages/bob-the-builder/bob-the-builder-module.js
 let _bobTheBuilderFeature = null;
 
 Modules.register({
@@ -13,12 +13,25 @@ Modules.register({
         label: "Bob",
         icon: "⚒",
         onClick: () => {
-            if (typeof UI === "undefined") return;
-            if (!UI.isOpen) {
-                UI.currentChapter = BOB_CHAPTER;
-                UI.open();
+            const adapter = Core.Adapter?.KingAge?.bobTheBuilder;
+            if (!adapter) return;
+            if (!document.getElementById(adapter.QUEUE_PANEL_ID)) {
+                const saved = Modules.getModuleData("bob-the-builder", "queuePanelPos", null);
+                adapter.mountQueuePanel({
+                    handlers: {
+                        onClose() { },
+                        onSavePosition(left, top) {
+                            Modules.setModuleData("bob-the-builder", "queuePanelPos", { left, top });
+                        },
+                    },
+                    savedPos: saved && typeof saved === "object" ? saved : null,
+                });
+            }
+
+            if (adapter.isQueuePanelOpen()) {
+                adapter.closeQueuePanel();
             } else {
-                UI._flipTo(BOB_CHAPTER);
+                adapter.openQueuePanel();
             }
         },
     },
@@ -54,15 +67,6 @@ Modules.register({
             });
 
             _bobTheBuilderFeature.setStructure(STRUCTURE);
-
-            if (typeof Core.Features.createBobGlobalFeature === "function") {
-                window.__SEED_BobGlobal = Core.Features.createBobGlobalFeature({
-                    adapter,
-                    storage: Storage,
-                    modules: Modules,
-                    buildFeature: _bobTheBuilderFeature,
-                });
-            }
 
             if (typeof Core.Features.setBobBuilderTranslations === "function") {
                 Core.Features.setBobBuilderTranslations(TRANSLATIONS);
@@ -125,7 +129,9 @@ Modules.register({
             _bobTheBuilderFeature.destroy();
             _bobTheBuilderFeature = null;
         }
+        try {
+            Core.Adapter?.KingAge?.bobTheBuilder?.destroyQueuePanel?.();
+        } catch { }
         delete window.__SEED_BobBuilder_Opts;
-        delete window.__SEED_BobGlobal;
     },
 });

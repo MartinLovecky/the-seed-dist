@@ -1,4 +1,4 @@
-// packages/modules/forum-village-fix.js
+// packages/forum-village-fix/forum-village-fix-module  .js
 let _forumVillageFixFeature = null;
 
 Modules.register({
