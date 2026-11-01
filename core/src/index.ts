@@ -5,7 +5,6 @@ import "./storage";
 import "./entity-sync";
 import "./sync-service";
 import "./sync-scheduler";
-import "./context";
 import "./modules";
 
 import { buildContext } from "./context";

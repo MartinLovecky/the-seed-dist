@@ -90,5 +90,8 @@ declare global {
             Modules?: unknown;
             Tower?: unknown;
         };
+        KES?: {
+            log?: (...args: unknown[]) => void;
+        };
     }
 }
