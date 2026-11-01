@@ -7,11 +7,22 @@ const { execFileSync } = require("child_process");
 const manifest = require("./manifest");
 
 const ROOT = path.resolve(__dirname, "..");
+const NPX = process.platform === "win32" ? "npx.cmd" : "npx";
 
-// Collect every file in the manifest. Build order doesn't matter here;
-// we just want the set of paths to watch.
+// Recursive walker – returns absolute paths.
+function walkDir(dir, exts) {
+    if (!fs.existsSync(dir)) return [];
+    const out = [];
+    for (const name of fs.readdirSync(dir)) {
+        const abs = path.join(dir, name);
+        if (fs.statSync(abs).isDirectory()) out.push(...walkDir(abs, exts));
+        else if (exts.some(e => name.endsWith(e))) out.push(abs);
+    }
+    return out;
+}
+
+// Collect every file in the manifest + core/src/*.ts + core/src/*.js + CSS.
 const allFiles = new Set([
-    ...manifest.core,
     ...manifest.adapters,
     ...manifest.features,
     ...manifest.modules,
@@ -19,22 +30,16 @@ const allFiles = new Set([
     ...manifest.main,
 ]);
 
-// Recursive CSS walker for core/ui/styles.
-function walkCss(dir, prefix = "") {
-    if (!fs.existsSync(dir)) return [];
-    const out = [];
-    for (const name of fs.readdirSync(dir)) {
-        const abs = path.join(dir, name);
-        const rel = prefix ? `${prefix}/${name}` : name;
-        if (fs.statSync(abs).isDirectory()) out.push(...walkCss(abs, rel));
-        else if (name.endsWith(".css")) out.push(rel);
-    }
-    return out;
+// `manifest.core` is now a single bundled file; we also watch the
+// TypeScript sources that produce it.
+for (const abs of walkDir(path.join(ROOT, "core", "src"), [".ts", ".js"])) {
+    allFiles.add(path.relative(ROOT, abs));
 }
 
-const CSS_DIR = path.join(ROOT, "core", "ui", "styles");
-const cssFiles = walkCss(CSS_DIR).map((rel) => path.join("core", "ui", "styles", rel));
-for (const rel of cssFiles) allFiles.add(rel);
+// Core CSS
+for (const abs of walkDir(path.join(ROOT, "core", "ui", "styles"), [".css"])) {
+    allFiles.add(path.relative(ROOT, abs));
+}
 
 console.log(`👀 Watching ${allFiles.size} files...`);
 
@@ -45,9 +50,19 @@ function scheduleBuild() {
     pending = setTimeout(() => {
         pending = null;
         try {
+            console.log("🔨 tsc…");
+            execFileSync(NPX, ["tsc", "-p", "tsconfig.json"], { stdio: "inherit" });
+
+            console.log("🔨 esbuild…");
+            execFileSync(NPX, [
+                "esbuild", "dist/core/index.js",
+                "--bundle", "--format=iife", "--target=es2020",
+                "--outfile=dist/core.bundle.js",
+            ], { stdio: "inherit" });
+
+            console.log("🔨 build.js…");
             execFileSync("node", ["build/build.js"], { stdio: "inherit" });
         } catch (e) {
-            // build.js already prints the reason (invariant, missing file, etc.)
             console.error("❌ Build failed");
         }
     }, 150);
@@ -66,9 +81,7 @@ for (const rel of allFiles) {
 }
 
 // Also watch the build folder itself, so manifest/header edits
-// trigger a rebuild. Note: this won't pick up *new* manifest entries
-// until the watcher restarts — that's intentional, to keep the
-// startup log honest about what's actually being watched.
+// trigger a rebuild.
 fs.watch(path.join(ROOT, "build"), { persistent: true }, scheduleBuild);
 
 if (missing > 0) {

@@ -6,8 +6,7 @@
  *
  * Invariants enforced by build/build.js#assertManifest:
  *   - `bootstrap` runs first, inside the outer IIFE, before any file.
- *   - `core[0]` MUST be seed.js
- *   - `core[last]` MUST be modules.js
+ *   - `core` is a single bundled file (dist/core.bundle.js)
  *   - `main[last]` MUST be boot.js
  */
 const { version } = require("../package.json");
@@ -20,15 +19,7 @@ module.exports = {
     __SEED_NS__.VERSION = ${JSON.stringify(version)};`,
 
     core: [
-        "core/src/seed.js",
-        "core/src/semaphore.js",
-        "core/src/identity.js",
-        "core/src/storage.js",
-        "core/src/entity-sync.js",
-        "core/src/sync-service.js",
-        "core/src/sync-scheduler.js",
-        "core/src/context.js",
-        "core/src/modules.js",
+        "dist/core.bundle.js",
     ],
 
     adapters: [
@@ -86,7 +77,7 @@ module.exports = {
         "packages/bob-the-builder/bob-the-builder-structure.js",
         "packages/bob-the-builder/bob-the-builder-translations.js",
         "packages/bob-the-builder/bob-the-builder-feature.js",
-        "packages/bob-the-builder/bob-the-builder-global-feature.js",
+        "packages/blueprints/blueprint-schema.js",
         "packages/blueprints/blueprint-feature.js",
         "packages/local-aliases/local-aliases-feature.js",
         "packages/copy-coordinates/copy-coordinates-feature.js",
@@ -144,16 +135,6 @@ module.exports = {
 
     invariants: {
         groupOrder: ["core", "adapters", "features", "modules", "ui", "main"],
-
-        coreOrder: [
-            "core/src/seed.js",
-            "core/src/storage.js",
-            "core/src/entity-sync.js",
-            "core/src/sync-service.js",
-            "core/src/sync-scheduler.js",
-            "core/src/context.js",
-            "core/src/modules.js",
-        ],
 
         uiOrder: [
             "core/ui/inject.js",

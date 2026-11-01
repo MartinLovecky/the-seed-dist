@@ -9,14 +9,24 @@ const manifest = require("./manifest");
 const cssBundle = require("./css-bundle");
 
 const ROOT = path.resolve(__dirname, "..");
+const DIST_CORE = path.join(ROOT, "dist", "core");
 const OUT = path.join(ROOT, "dist", "the-seed.user.js");
 const DEBUG_OUT = path.join(ROOT, "dist", "_the-seed.debug.js");
 
 // ── File helpers ─────────────────────────────────────────────────
+function resolveSource(rel) {
+    if (rel.startsWith("dist/")) return path.join(ROOT, rel);
+    if (rel.startsWith("core/src/")) {
+        const distRel = path.join(DIST_CORE, rel.slice("core/src/".length));
+        if (fs.existsSync(distRel)) return distRel;
+    }
+    return path.join(ROOT, rel);
+}
+
 function read(relPath) {
-    const abs = path.join(ROOT, relPath);
+    const abs = resolveSource(relPath);
     if (!fs.existsSync(abs)) {
-        throw new Error(`Manifest references missing file: ${relPath}`);
+        throw new Error(`Manifest references missing file: ${relPath} (resolved to ${abs})`);
     }
     return fs.readFileSync(abs, "utf8");
 }
@@ -40,6 +50,11 @@ function stripInnerBanner(src) {
 }
 
 function collapseBlankLines(src) {
+    if (typeof src !== "string") {
+        throw new TypeError(
+            `collapseBlankLines expected string, got ${typeof src}`
+        );
+    }
     const out = [];
     let i = 0;
     const len = src.length;
@@ -147,6 +162,16 @@ function collapseBlankLines(src) {
 function assertManifest() {
     const inv = manifest.invariants || {};
 
+    // groups MUSÍ být definováno první
+    const groups = [
+        ["core", manifest.core],
+        ["adapters", manifest.adapters],
+        ["features", manifest.features],
+        ["modules", manifest.modules],
+        ["ui", manifest.ui],
+        ["main", manifest.main],
+    ];
+
     if (Array.isArray(inv.groupOrder)) {
         for (const g of inv.groupOrder) {
             if (!Array.isArray(manifest[g])) {
@@ -156,15 +181,6 @@ function assertManifest() {
             }
         }
     }
-
-    const groups = [
-        ["core", manifest.core],
-        ["adapters", manifest.adapters],
-        ["features", manifest.features],
-        ["modules", manifest.modules],
-        ["ui", manifest.ui],
-        ["main", manifest.main],
-    ];
 
     function assertRelativeOrder(groupName, list, orderList) {
         if (!Array.isArray(orderList)) return;
@@ -199,8 +215,11 @@ function assertManifest() {
     if (inv.checkExistence) {
         for (const [name, list] of groups) {
             for (const rel of list) {
-                if (!fs.existsSync(path.join(ROOT, rel))) {
-                    throw new Error(`Manifest ${name}[] references missing file: ${rel}`);
+                if (!fs.existsSync(resolveSource(rel))) {
+                    throw new Error(
+                        `Manifest ${name}[] references missing file: ${rel} ` +
+                        `(resolved to ${resolveSource(rel)})`
+                    );
                 }
             }
         }
@@ -222,14 +241,12 @@ function assertManifest() {
     }
 
     if (inv.lintTopLevelDeclarations) {
-        // Only flag column-0 declarations. Anything indented is inside
-        // an IIFE/function and cannot collide at bundle scope.
         const re = /^(?:const|let|class|var)\s+([A-Za-z_$][\w$]*)/;
         const seen = new Map();
         const warnings = [];
         for (const [name, list] of groups) {
             for (const rel of list) {
-                const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+                const src = fs.readFileSync(resolveSource(rel), "utf8");
                 for (const line of src.split("\n")) {
                     const m = re.exec(line);
                     if (!m) continue;

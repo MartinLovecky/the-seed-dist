@@ -1,7 +1,18 @@
-/* core/ui/context.js */
-"use strict";
+// core/src/context.ts
+export { };
 
-function buildContext() {
+export interface RouterContext {
+    url: string;
+    path: string;
+    search: string;
+    hash: string;
+    s: string;
+    m: string;
+    inta: string;
+    id: string;
+}
+
+export function buildContext(): RouterContext {
     const u = new URL(location.href);
     return {
         url: location.href,
