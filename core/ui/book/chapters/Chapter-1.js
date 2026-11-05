@@ -193,7 +193,7 @@ Object.assign(UI, {
         resetBtn.className = 'sb-btn';
         resetBtn.textContent = 'Restore All';
         resetBtn.addEventListener('click', () => {
-            Storage.del(Modules.settingsKey);
+            Core.Storage.del(Modules.settingsKey);
             Modules._cachedSettings = null;
             this.render();
             Modules.runAll(buildContext());

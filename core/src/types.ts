@@ -1,5 +1,11 @@
 // core/src/types.ts
 
+import type { ModulesApi } from "./modules";
+import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
+import type { LocalAliasesPublicApi } from "../../packages/local-aliases/local-aliases-adapter";
+import type { UIApi } from "./ui-types";
+
+// ── Logger ────────────────────────────────────────────────────────
 export interface SeedLogger {
     version: string;
     name: string;
@@ -11,10 +17,11 @@ export interface SeedLogger {
     fetchWithTimeout(
         url: string,
         opts?: RequestInit,
-        timeoutMs?: number
+        timeoutMs?: number,
     ): Promise<Response>;
 }
 
+// ── Storage ───────────────────────────────────────────────────────
 export interface StorageApi {
     key(k: string): string;
     keys(): string[];
@@ -31,6 +38,7 @@ export interface StorageApi {
     import(data: Record<string, unknown>): void;
 }
 
+// ── Identity ──────────────────────────────────────────────────────
 export interface IdentityApi {
     deviceUid(): string;
     storedPlayerId(): string | null;
@@ -39,81 +47,43 @@ export interface IdentityApi {
     clearPlayerId(): void;
 }
 
-export interface SyncConfig {
-    server: string;
-    token: string;
-    deviceUid: string;
-    world: string;
-    serverAccountId: string | null;
-    version: number;
-    enabled: boolean;
-    lastPush: number;
-    lastPull: number;
+// ── Tower ─────────────────────────────────────────────────────────
+export interface ModuleTowerDef {
+    side: string;
+    label: string;
+    icon?: string;
+    onClick?: () => void;
 }
 
-// Sync entity – jedna položka, kterou posíláme/přijímáme
-export interface SyncItem<T = unknown> {
-    key: string;
-    data: T;
-}
-
-export interface SyncPushResult {
-    cursor: number;
-}
-
-export interface SyncPullResult<T = unknown> {
-    items: SyncItem<T>[];
-    cursor: number;
-    full?: boolean;
-}
-
-export interface SyncServiceApi {
-    cfg(): SyncConfig;
-    setCfg(patch: Partial<SyncConfig>): void;
-    isConfigured(): boolean;
-    register(): Promise<{ token: string; account_id: string }>;
-    createLinkCode(): Promise<string>;
-    claimLinkCode(code: string): Promise<{ token: string; account_id: string }>;
-    push(): Promise<{ version: number }>;
-    pull(): Promise<{ changed: boolean; version: number; data?: Record<string, string> }>;
-    pushEntity(entity: string, items: SyncItem[], since: number): Promise<SyncPushResult>;
-    pullEntity(entity: string, since: number): Promise<SyncPullResult>;
-    status(): { state: "ok" | "off" | "err"; text: string };
-}
-
-// Modul, který umí sync – jen to, co EntitySync potřebuje
-export interface SyncableModule<T = unknown> {
-    id: string;
-    sync: {
-        entity: string;
-        keys: string[];
-        keyOf(row: unknown): string;
-        collect(): T[];
-        apply?(items: T[]): void;
-        onFullPull?(items: T[]): void;
-    };
-}
-
-export interface EntitySyncApi {
-    ownedKeys(): Set<string>;
-    cursorOf(entity: string): number;
-    pushAll(): Promise<{ pushed: number; skipped: number }>;
-    pullAll(): Promise<{ pulled: number }>;
-}
-
-export interface SyncSchedulerApi {
+export interface RouterApi {
     start(): void;
     stop(): void;
-    schedule(): void;
-    pullNow(): Promise<void>;
 }
 
-
-// Minimální rozhraní Modules, aby se EntitySync nemusel vázat na celou implementaci
-export interface ModulesRegistry<T = unknown> {
-    values(): IterableIterator<SyncableModule<T>>;
+export interface TowerApi {
+    register(def: ModuleTowerDef): void;
+    unregister(label: string, side?: string): void;
+    mount(): void;
+    destroy(): void;
 }
 
+// ── CSS injection ─────────────────────────────────────────────────
+export interface CSSApi {
+    /** Return the raw bundled CSS (may be ""). */
+    raw(): string;
+    /** Inject the stylesheet if not already present. Idempotent. */
+    ensure(): void;
+    /** Remove the stylesheet (if present). */
+    remove(): void;
+    /** Remove + re-inject. Useful for hot-reload / devtools. */
+    reload(): void;
+    /** Replace the stylesheet contents in place, injecting if missing. */
+    set(text: string): void;
+    /** True if the <style> node is currently in the DOM. */
+    isInjected(): boolean;
+}
+
+// ── Global augmentation ───────────────────────────────────────────
 declare global {
     interface Window {
         __SEED_CORE__?: {
@@ -125,14 +95,28 @@ declare global {
                 acquire(): Promise<void>;
                 release(): void;
             };
-            EntitySync?: EntitySyncApi;
-            SyncService?: SyncServiceApi;
-            SyncScheduler?: SyncSchedulerApi;
-            Modules?: unknown;
-            Tower?: unknown;
+            Modules?: ModulesApi;
+            Adapter?: AdapterNamespace;
+            Features?: FeaturesNamespace;
+            Tower?: TowerApi;
+            CSS?: CSSApi;
+            __CSS_RAW?: string;
+            __SEED_LocalAliases?: LocalAliasesPublicApi;
+            UI?: UIApi;
+            Router?: RouterApi;
         };
-        KES?: {
-            log?: (...args: unknown[]) => void;
-        };
+        KES?: { log?: (...args: unknown[]) => void };
+        __SEED_LocalAliases?: LocalAliasesPublicApi;
     }
+
+    const GM_xmlhttpRequest: (details: {
+        method: string;
+        url: string;
+        headers?: Record<string, string>;
+        data?: string;
+        timeout?: number;
+        onload?: (res: { status: number; responseText: string }) => void;
+        onerror?: () => void;
+        ontimeout?: () => void;
+    }) => void;
 }

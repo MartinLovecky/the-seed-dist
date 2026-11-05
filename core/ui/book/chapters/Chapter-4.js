@@ -7,7 +7,7 @@ Object.assign(UI, {
             try {
                 const data = typeof json === 'string' ? JSON.parse(json) : json;
                 if (typeof data !== 'object' || data === null) throw new Error('Invalid data');
-                Storage.import(data);
+                Core.Storage.import(data);
                 return true;
             } catch (e) {
                 alert('Import failed: ' + e.message);
@@ -17,14 +17,14 @@ Object.assign(UI, {
 
         const clearAllData = () => {
             if (!confirm('Delete ALL Seed data? This cannot be undone.')) return;
-            Storage.clear();
+            Core.Storage.clear();
             alert('All Seed data cleared. The page will reload.');
             setTimeout(() => location.reload(), 100);
         };
 
         const createNewProfile = () => {
             if (!confirm('Create a new profile? All current data will be lost (unless exported first).')) return;
-            Storage.clear();
+            Core.Storage.clear();
             localStorage.removeItem('SEED:gamePlayerId');
             localStorage.removeItem('SEED:deviceSecret');
             Identity._syncNamespace = null;
@@ -33,10 +33,10 @@ Object.assign(UI, {
             location.reload();
         };
 
-        const allKeys = Storage.keys();
+        const allKeys = Core.Storage.keys();
         const groups = {};
         allKeys.forEach(k => {
-            const mod = Storage.moduleOf(k);
+            const mod = Core.Storage.moduleOf(k);
             if (!groups[mod]) groups[mod] = [];
             groups[mod].push(k);
         });
@@ -299,9 +299,9 @@ Object.assign(UI, {
         autoRow.className = 'dm-check';
         const autoCb = document.createElement('input');
         autoCb.type = 'checkbox';
-        autoCb.checked = Storage.get('sync.auto', true);
+        autoCb.checked = Core.Storage.bool('sync.auto', true);
         autoCb.addEventListener('change', () => {
-            Storage.set('sync.auto', autoCb.checked);
+            Core.Storage.setJson('sync.auto', autoCb.checked);
             if (autoCb.checked) SyncScheduler.start();
             else SyncScheduler.stop();
             this._refreshDataManagementList();
@@ -316,9 +316,9 @@ Object.assign(UI, {
         entityRow.className = 'dm-check';
         const entityCb = document.createElement('input');
         entityCb.type = 'checkbox';
-        entityCb.checked = Storage.get('sync.entitySyncEnabled', true);
+        entityCb.checked = Core.Storage.bool('sync.entitySyncEnabled', true);
         entityCb.addEventListener('change', () => {
-            Storage.set('sync.entitySyncEnabled', entityCb.checked);
+            Core.Storage.setBool('sync.entitySyncEnabled', entityCb.checked);
         });
         const entityLabel = document.createElement('span');
         entityLabel.textContent = 'Structured entity sync (villages, buildings, …)';
@@ -327,7 +327,7 @@ Object.assign(UI, {
         cloudBody.appendChild(entityRow);
 
         const entityStatusEl = document.createElement('div');
-        const cursors = Storage.get('sync.entityCursors', {}) || {};
+        const cursors = Core.Storage.json('sync.entityCursors', {}) || {};
         const entityCount = Object.keys(cursors).length;
         entityStatusEl.id = 'seed-dm-entity-status';
         entityStatusEl.className = 'dm-note';
@@ -345,8 +345,8 @@ Object.assign(UI, {
         resetLink.title = 'Zero out the client version counter. Use if pushes fail with 409.';
         resetLink.addEventListener('click', () => {
             if (!confirm('Reset client sync version to 0? Only do this if push is failing with a version conflict.')) return;
-            Storage.set('sync.version', 0);
-            Storage.set('sync.entityCursors', {});
+            Core.Storage.setNum('sync.version', 0);
+            Storage.setJson('sync.entityCursors', {});
             alert('Client version reset to 0. Try Push now.');
             this._refreshDataManagementList();
         });
@@ -718,7 +718,7 @@ Object.assign(UI, {
 
         const entityStatusEl = document.getElementById('seed-dm-entity-status');
         if (entityStatusEl) {
-            const cursors = Storage.get('sync.entityCursors', {}) || {};
+            const cursors = Storage.json('sync.entityCursors', {}) || {};
             const n = Object.keys(cursors).length;
             entityStatusEl.textContent = n
                 ? `${n} entit${n === 1 ? 'y' : 'ies'} tracking cursors`

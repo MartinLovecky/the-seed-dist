@@ -149,7 +149,7 @@ const BookShell = {
 
     /** The 1080p / 2K toggle button. */
     sizeBtn() {
-        const current = Storage.get('uiSize', 'size-1080');
+        const current = Core.Storage.str('uiSize', 'size-1080');
         const btn = document.createElement('button');
         btn.className = 'sb-size-btn' + (current === 'size-2k' ? ' active-2k' : '');
         btn.textContent = current === 'size-2k' ? '2K' : '1080p';
@@ -159,7 +159,7 @@ const BookShell = {
             const next = panel.classList.contains('size-2k') ? 'size-1080' : 'size-2k';
             panel.classList.remove('size-1080', 'size-2k');
             panel.classList.add(next);
-            Storage.set('uiSize', next);
+            Core.Storage.setStr('uiSize', next);
             btn.textContent = next === 'size-2k' ? '2K' : '1080p';
             btn.className = 'sb-size-btn' + (next === 'size-2k' ? ' active-2k' : '');
         });

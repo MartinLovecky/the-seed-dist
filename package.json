@@ -1,11 +1,10 @@
 {
     "name": "the-seed",
-    "version": "4.3.7",
+    "version": "5.0.0",
     "private": true,
     "scripts": {
-        "build:ts": "tsc -p tsconfig.json",
-        "build:js": "esbuild dist/core/index.js --bundle --format=iife --target=es2020 --outfile=dist/core.bundle.js",
-        "prebuild": "npm run build:ts && npm run build:js",
+        "typecheck": "tsc -p tsconfig.json",
+        "prebuild": "npm run typecheck",
         "build": "node build/build.js",
         "watch": "node build/watch.js"
     },
@@ -18,7 +17,7 @@
     "devDependencies": {
         "esbuild": "^0.28.2",
         "terser": "^5.51.2",
-        "typescript": "^5.9.3"
+        "typescript": "7.0.2"
     },
     "allowScripts": {
         "esbuild@0.28.2": true

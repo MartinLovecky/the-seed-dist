@@ -1,5 +1,5 @@
 // core/src/storage.ts
-export {};
+export { };
 
 import type { StorageApi } from "./types";
 
@@ -12,10 +12,8 @@ import type { StorageApi } from "./types";
         return;
     }
 
-    // Emitted whenever a namespaced (non-sync) key changes.
-    // SyncScheduler (loaded later) subscribes to this.
+    // Emitted whenever a namespaced key changes.
     function emitChanged(k: string): void {
-        if (k.startsWith("sync.")) return;
         window.dispatchEvent(new CustomEvent("seed:storage-changed", {
             detail: { key: k },
         }));
@@ -37,9 +35,9 @@ import type { StorageApi } from "./types";
         },
 
         get<T = unknown>(k: string, fallback: T): T {
+            const raw = localStorage.getItem(this.key(k));
+            if (raw == null) return fallback;
             try {
-                const raw = localStorage.getItem(this.key(k));
-                if (raw == null) return fallback;
                 return JSON.parse(raw) as T;
             } catch {
                 return fallback;
@@ -48,12 +46,6 @@ import type { StorageApi } from "./types";
 
         set(k: string, value: unknown): void {
             try {
-                if (k === "settlementOrder" && typeof value === "string") {
-                    try {
-                        const parsed = JSON.parse(value);
-                        if (Array.isArray(parsed)) value = parsed;
-                    } catch { /* ignore */ }
-                }
                 localStorage.setItem(this.key(k), JSON.stringify(value));
                 emitChanged(k);
             } catch (e) {
@@ -78,8 +70,12 @@ import type { StorageApi } from "./types";
         },
 
         entries(): [string, string | null][] {
-            return this.keys().map(key => [key, localStorage.getItem(key)] as [string, string | null]);
+            return this.keys().map(
+                (key) => [key, localStorage.getItem(key)] as [string, string | null],
+            );
         },
+
+        // ── Raw (import / migration / devtools only) ───────────
 
         rawGet(key: string): string | null {
             return localStorage.getItem(key);
@@ -87,7 +83,6 @@ import type { StorageApi } from "./types";
 
         rawSet(key: string, value: string): void {
             localStorage.setItem(key, value);
-            // Only fire the "namespaced change" event for our own keys.
             const nsPrefix = `${SEED!.prefix}${Identity!.syncNamespace()}:`;
             if (key.startsWith(nsPrefix)) {
                 emitChanged(key.slice(nsPrefix.length));
@@ -103,15 +98,15 @@ import type { StorageApi } from "./types";
         },
 
         clear(): void {
-            this.keys().forEach(key => localStorage.removeItem(key));
+            this.keys().forEach((key) => localStorage.removeItem(key));
             window.dispatchEvent(new CustomEvent("seed:storage-cleared"));
         },
 
         export(): Record<string, string | null> {
             const data: Record<string, string | null> = {};
-            this.entries().forEach(([key, value]) => {
-                data[key] = value;
-            });
+            for (const key of this.keys()) {
+                data[key] = localStorage.getItem(key);
+            }
             return data;
         },
 

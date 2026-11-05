@@ -41,7 +41,7 @@ const PACKAGE_ORDER = [
     "message-center-pro/message-center-pro.css",
     "bob-the-builder/bob-the-builder.css",
     "blueprints/blueprint.css",
-    "barracks-research/barracks-research.css",
+    "research-all/research-all.css",
     "alliance-coordinates/alliance-coordinates.css",
 
     // Notes

@@ -1,14 +1,14 @@
 // core/src/modules.ts
 export { };
 
-interface ModuleTowerDef {
+export interface ModuleTowerDef {
     side: string;
     label: string;
     icon?: string;
     onClick?: () => void;
 }
 
-interface ModuleDefinition {
+export interface ModuleDefinition {
     id: string;
     title?: string;
     group?: string;
@@ -21,16 +21,15 @@ interface ModuleDefinition {
     onDisable?(): void;
     destroy?(): void;
     tower?: ModuleTowerDef;
-    sync?: unknown;
 }
 
-interface Settings {
+export interface Settings {
     ui: { compactButton: boolean };
     modules: Record<string, boolean>;
     _moduleData?: Record<string, Record<string, unknown>>;
 }
 
-interface ModulesApi {
+export interface ModulesApi {
     registry: Map<string, ModuleDefinition>;
     settingsKey: string;
     defaultSettings: Settings;
@@ -210,7 +209,6 @@ interface ModulesApi {
     };
 
     // Invalidate the settings cache when the user nukes storage.
-    // (Previously this lived in core/events.js.)
     window.addEventListener("seed:storage-cleared", () => {
         Modules._cachedSettings = null;
     });
