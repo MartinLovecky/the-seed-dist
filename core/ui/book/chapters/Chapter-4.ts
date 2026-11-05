@@ -209,7 +209,7 @@ interface ChapterFourState {
             idDetails.appendChild(idBody);
             body.appendChild(idDetails);
 
-            // ── Advanced ───────────────────────────────────────
+            // ── Advanced (search + key list) ───────────────────
             const advDetails = document.createElement("details");
             advDetails.className = "dm-collapse";
             advDetails.open = false;
@@ -272,7 +272,20 @@ interface ChapterFourState {
             advBody.appendChild(groupsContainer);
             S._renderDataManagementKeys(groupsContainer);
 
-            // ── Full state export ───────────────────────────────
+            // ── Storage (Backup & Reset) ───────────────────────
+            const storeDetails = document.createElement("details");
+            storeDetails.className = "dm-collapse";
+            storeDetails.open = false;
+
+            const storeSummary = document.createElement("summary");
+            storeSummary.innerHTML = "💾 Storage";
+            storeDetails.appendChild(storeSummary);
+
+            const storeBody = document.createElement("div");
+            storeBody.className = "dm-collapse-body";
+            storeDetails.appendChild(storeBody);
+
+            // ── Full state export ──────────────────────────────
             const fullDetails = document.createElement("details");
             fullDetails.className = "dm-collapse dm-subcollapse";
             fullDetails.open = false;
@@ -356,9 +369,9 @@ interface ChapterFourState {
             fullBody.appendChild(jsonPreview);
             fullBody.appendChild(fullBtnRow);
             fullDetails.appendChild(fullBody);
-            advBody.appendChild(fullDetails);
+            storeBody.appendChild(fullDetails);
 
-            // ── Bottom actions ────────────────────────────────
+            // ── Danger zone: Clear All + New Profile ───────────
             const actions = document.createElement("div");
             actions.className = "dm-btn-row";
             actions.style.marginTop = "12px";
@@ -377,8 +390,11 @@ interface ChapterFourState {
             newProfileBtn.addEventListener("click", createNewProfile);
             actions.appendChild(newProfileBtn);
 
-            advBody.appendChild(actions);
+            storeBody.appendChild(actions);
+
+            // ── Assemble: Identity / Advanced / Storage ────────
             body.appendChild(advDetails);
+            body.appendChild(storeDetails);
 
             pages.appendChild(page);
             book.appendChild(pages);
@@ -538,7 +554,6 @@ interface ChapterFourState {
         },
 
         _refreshDataManagementList(): void {
-            // Only the key list needs refreshing now — Cloud Sync UI is gone.
             const container = document.getElementById("seed-dm-groups");
             if (!container) {
                 S._dmInitialized = false;

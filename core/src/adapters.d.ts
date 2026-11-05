@@ -100,6 +100,7 @@ import type { I18n } from "./i18n";
 import type { IntelArchiveStrings } from "../../packages/intel-archive/intel-archive-i18n";
 import type { AutoRenameStrings } from "../../packages/auto-rename-attacks/auto-rename-attacks-i18n";
 import type { FullArmyCalcStrings } from "../../packages/full-army-calc/full-army-calc-i18n";
+import type { BlueprintStrings } from "../../packages/blueprints/blueprint-i18n";
 
 // ── Namespace definitions ────────────────────────────────────────
 export interface AdapterNamespace {
@@ -191,4 +192,5 @@ export interface FeaturesNamespace {
     intelArchiveI18n?: I18n<IntelArchiveStrings>;
     autoRenameAttacksI18n?: I18n<AutoRenameStrings>;
     fullArmyCalcI18n?: I18n<FullArmyCalcStrings>;
+    blueprintI18n?: I18n<BlueprintStrings>;
 }

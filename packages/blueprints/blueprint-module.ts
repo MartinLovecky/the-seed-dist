@@ -1,9 +1,18 @@
 // packages/blueprints/blueprint-module.ts
 import type { BlueprintAdapter, BlueprintFeature, BlueprintMap } from "./blueprint-types";
+import { createI18n } from "../../core/src/i18n";
+import { i18nTable } from "./blueprint-i18n";
+import { featuresReg } from "../../core/src/registry";
 
 let _blueprintFeature: BlueprintFeature | null = null;
 
 const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+
+// ── i18n ──────────────────────────────────────────────────────────
+// Created once at module load; language persists via Storage key
+// "blueprint.lang" under the current SEED namespace.
+const i18n = createI18n("blueprint", i18nTable);
+featuresReg(Core).blueprintI18n = i18n;
 
 if (Core.Modules) {
     Core.Modules.register({
@@ -75,7 +84,7 @@ if (Core.Modules) {
                     return;
                 }
 
-                const feature = (Core.Features.createBlueprintFeature as any)({
+                const feature = (Core.Features.createBlueprintFeature)({
                     adapter,
                     storage: Core.Storage!,
                     modules: Core.Modules!,

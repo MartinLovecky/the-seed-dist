@@ -1,4 +1,6 @@
 // packages/blueprints/blueprint-types.ts
+import { StorageApi } from "../../core/src/types";
+
 export { };
 
 // ── Schema canonical step ─────────────────────────────────────────
@@ -42,6 +44,7 @@ export type ImportResult =
 export type ImportHandlerResult =
     | { ok: true; blueprint: Blueprint }
     | { ok: false; error: string };
+
 // ── Preview ───────────────────────────────────────────────────────
 export interface PreviewRes {
     stone: number;
@@ -121,6 +124,8 @@ export interface PanelHandlers {
         updateStatus: (msg: string) => void,
     ): Promise<void>;
     onToast?(msg: string, isErr?: boolean): void;
+    /** Called when the user switches language in the panel. */
+    onLangChange?(lang: "en" | "cs"): void;
 }
 
 // ── Panel state ───────────────────────────────────────────────────
@@ -209,13 +214,7 @@ export interface BlueprintAdapter {
 // ── Feature public surface ────────────────────────────────────────
 export interface BlueprintFeatureDeps {
     adapter: BlueprintAdapter;
-    storage: {
-        json<T>(key: string, fallback: T): T;
-        setJson(key: string, value: unknown): void;
-        number(key: string, fallback: number): number;
-        string(key: string, fallback: string): string;
-        bool(key: string, fallback: boolean): boolean;
-    };
+    storage: StorageApi;
     modules: {
         isEnabled(id: string): boolean;
         getModuleData<T>(moduleId: string, key: string, fallback: T): T;

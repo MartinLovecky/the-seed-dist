@@ -1,9 +1,26 @@
 // packages/blueprints/blueprint-feature.ts
 import { featuresReg } from "../../core/src/registry";
+import type { I18n } from "../../core/src/i18n";
+import type { BlueprintStrings } from "./blueprint-i18n";
 import type {
     BlueprintAdapter, BlueprintFeature, BlueprintFeatureDeps, BlueprintMap,
     BlueprintSchemaApi, BlueprintStep, Blueprint, Preview, PreviewOK, PreviewRes,
 } from "./blueprint-types";
+
+// ── i18n bridge ───────────────────────────────────────────────────
+function getI18n(): I18n<BlueprintStrings> | null {
+    const Core = window.__SEED_CORE__;
+    return (Core?.Features as any)?.blueprintI18n ?? null;
+}
+
+function T<K extends keyof BlueprintStrings>(
+    key: K,
+    ...args: BlueprintStrings[K] extends (...a: infer A) => string ? A : never[]
+): string {
+    const i18n = getI18n();
+    if (!i18n) return String(key);
+    return i18n.t(key, ...args);
+}
 
 export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFeature =
     (function () {
@@ -32,8 +49,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
 
             let worldSpeed = 1;
             try {
-                const raw = localStorage.getItem("SEED:bobTheBuilder.worldSpeed");
-                const speedCache = raw ? JSON.parse(raw) : {};
+                const speedCache = (Core.Storage?.get<Record<string, number>>("bobTheBuilder.worldSpeed", {})) ?? {};
                 const host = window.location.hostname;
                 if (typeof speedCache[host] === "number" && speedCache[host] > 0) {
                     worldSpeed = speedCache[host];
@@ -106,7 +122,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
             let _panelMounted = false;
 
             function migrateLegacyKeys(): void {
-                const already = storage.json<unknown>(NS_KEY_MAP, null);
+                const already = storage.get<unknown>(NS_KEY_MAP, null);
                 if (already != null) return;
 
                 let rawMap: unknown = null, rawActive = "", rawCapture = "";
@@ -119,10 +135,10 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 const migrated = S.normalizeBlueprintMap(rawMap, adapter);
                 if (Object.keys(migrated).length === 0) return;
 
-                storage.setJson(NS_KEY_MAP, migrated);
-                storage.setJson(NS_KEY_VERSION, S.SCHEMA_VERSION);
-                if (rawActive) storage.setJson(NS_KEY_ACTIVE, rawActive);
-                if (rawCapture) storage.setJson(NS_KEY_CAPTURE, rawCapture === "true");
+                storage.set(NS_KEY_MAP, migrated);
+                storage.set(NS_KEY_VERSION, S.SCHEMA_VERSION);
+                if (rawActive) storage.set(NS_KEY_ACTIVE, rawActive);
+                if (rawCapture) storage.set(NS_KEY_CAPTURE, rawCapture === "true");
 
                 try {
                     localStorage.removeItem(LEGACY_KEY_MAP);
@@ -136,20 +152,20 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 if (_blueprints !== null) return;
                 migrateLegacyKeys();
 
-                const rawMap = storage.json<unknown>(NS_KEY_MAP, {});
-                const storedVersion = storage.number(NS_KEY_VERSION, 1);
+                const rawMap = storage.get<unknown>(NS_KEY_MAP, {});
+                const storedVersion = storage.get<number>(NS_KEY_VERSION, 1);
 
                 const migrated = S.migrate(rawMap, adapter, storedVersion);
                 _blueprints = migrated.blueprints;
                 if (migrated.version !== storedVersion) {
-                    storage.setJson(NS_KEY_VERSION, migrated.version);
+                    storage.set(NS_KEY_VERSION, migrated.version);
                 }
 
-                _activeId = storage.string(NS_KEY_ACTIVE, "") || "";
+                _activeId = storage.get<string>(NS_KEY_ACTIVE, "") || "";
                 if (_activeId && !_blueprints[_activeId]) _activeId = "";
                 if (!_activeId) _activeId = Object.keys(_blueprints)[0] || "";
 
-                _captureOn = !!storage.bool(NS_KEY_CAPTURE, false);
+                _captureOn = !!storage.get<boolean>(NS_KEY_CAPTURE, false);
             }
 
             function flush(): boolean {
@@ -167,12 +183,12 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 }
 
                 try {
-                    storage.setJson(NS_KEY_MAP, toWrite);
-                    storage.setJson(NS_KEY_VERSION, S.SCHEMA_VERSION);
-                    storage.setJson(NS_KEY_ACTIVE, _activeId || "");
-                    storage.setJson(NS_KEY_CAPTURE, !!_captureOn);
+                    storage.set(NS_KEY_MAP, toWrite);
+                    storage.set(NS_KEY_VERSION, S.SCHEMA_VERSION);
+                    storage.set(NS_KEY_ACTIVE, _activeId || "");
+                    storage.set(NS_KEY_CAPTURE, !!_captureOn);
 
-                    const check = storage.json<unknown>(NS_KEY_MAP, null);
+                    const check = storage.get<unknown>(NS_KEY_MAP, null);
                     if (JSON.stringify(check) !== JSON.stringify(toWrite)) {
                         throw new Error("Blueprint save did not verify after writing.");
                     }
@@ -263,9 +279,9 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                         existing.targetLevel = currentTarget + 1;
                         touch(bp);
                         render();
-                        toast(`Expanded ${adapter.getBuildingName(buildKey)} to Lv ${existing.targetLevel}`);
+                        toast(T("toastExpandedBuilding", adapter.getBuildingName(buildKey), existing.targetLevel));
                     } else {
-                        toast(`${adapter.getBuildingName(buildKey)} is already at max level.`, true);
+                        toast(T("toastAlreadyMax", adapter.getBuildingName(buildKey)), true);
                     }
                     return;
                 }
@@ -276,7 +292,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 if (allExisting.length > 0) {
                     const last = allExisting[allExisting.length - 1];
                     if (last.repeat) {
-                        toast(`${adapter.getBuildingName(buildKey)} is already set to max.`, true);
+                        toast(T("toastAlreadyMaxRepeat", adapter.getBuildingName(buildKey)), true);
                         return;
                     }
                     startLevel = (last.targetLevel ?? last.level) + 1;
@@ -293,7 +309,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 });
                 touch(bp);
                 render();
-                toast(`Added ${adapter.getBuildingName(buildKey)} → ${startLevel}`);
+                toast(T("toastAddedBuilding", adapter.getBuildingName(buildKey), startLevel));
             }
 
             let _toastT: ReturnType<typeof setTimeout> | 0 = 0;
@@ -314,6 +330,12 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
             }
 
             const handlers = {
+                onLangChange(lang: "en" | "cs"): void {
+                    const i18n = getI18n();
+                    if (i18n) i18n.setLang(lang);
+                    render();
+                },
+
                 async onBulkApply(bp: Blueprint, villageIds: number[], updateStatus: (msg: string) => void): Promise<void> {
                     const freshBp = getActive();
                     if (!freshBp || !freshBp.steps.length) throw new Error("Empty blueprint.");
@@ -342,14 +364,14 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     for (let i = 0; i < total; i++) {
                         const vid = villageIds[i];
                         const isCurrent = (vid === currentVid);
-                        updateStatus(`(${i + 1}/${total}) village ${vid}${isCurrent ? " ⭐ (current)" : ""}…`);
+                        updateStatus(`(${i + 1}/${total}) village ${vid}${isCurrent ? " " + T("bulkCurrentMark") + " (current)" : ""}…`);
 
                         try {
                             let queued = 0;
                             const hostUpper = window.location.hostname.toUpperCase();
                             const label = `${hostUpper} ${vid}`;
 
-                            const allQueues = storage.json<Record<string, string>>("bobTheBuilder.queues", {});
+                            const allQueues = storage.get<Record<string, string>>("bobTheBuilder.queues", {});
                             const rawQueue = allQueues[label] || "";
                             const parts = rawQueue.split("&");
                             const levelTxt = parts[0] || "";
@@ -362,10 +384,10 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                             }
 
                             allQueues[label] = [levelTxt, ...existingItems].join("&");
-                            storage.setJson("bobTheBuilder.queues", allQueues);
+                            storage.set("bobTheBuilder.queues", allQueues);
 
                             const ucsLabel = `${hostUpper} UCS`;
-                            const allUcs = storage.json<Record<string, string>>("bobTheBuilder.ucs", {}) || {};
+                            const allUcs = storage.get<Record<string, string>>("bobTheBuilder.ucs", {}) || {};
                             const rawUcs = allUcs[ucsLabel] || "";
                             const ucsParts = rawUcs.split("&").filter(Boolean);
                             const vidStr = String(vid);
@@ -376,7 +398,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                                 const y = String(known?.y || 0);
                                 ucsParts.push([vidStr, name, x, y, "", "0"].join("="));
                                 allUcs[ucsLabel] = ucsParts.join("&");
-                                storage.setJson("bobTheBuilder.ucs", allUcs);
+                                storage.set("bobTheBuilder.ucs", allUcs);
                             }
 
                             totalQueued += queued;
@@ -412,10 +434,10 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     }
 
                     if (failVillages > 0) {
-                        updateStatus(`⚠️ ${okVillages}/${total} OK, ${failVillages} failed.`);
-                        toast(`Bulk: ${totalQueued} steps queued, ${failVillages} failed. (${errors[0]})`, true);
+                        updateStatus(T("bulkFailed", okVillages, total, failVillages));
+                        toast(`${totalQueued} steps queued, ${failVillages} failed. (${errors[0]})`, true);
                     } else {
-                        updateStatus(`✅ Done — Queued into Bob for ${okVillages}/${total} villages.`);
+                        updateStatus(T("bulkDone", okVillages, total));
                         toast(`Bulk apply: Queued ${totalQueued} steps across ${okVillages} villages.`);
                     }
 
@@ -468,7 +490,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 onRename(): void {
                     const bp = getActiveInternal();
                     if (!bp) return;
-                    const newName = prompt("Enter new name for this blueprint:", bp.name);
+                    const newName = prompt(T("promptRename"), bp.name);
                     if (newName !== null) {
                         const trimmed = newName.trim();
                         if (trimmed) {
@@ -482,7 +504,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 onDelete(): void {
                     const cur = getActiveInternal();
                     if (!cur) return;
-                    if (!confirm(`Delete blueprint "${cur.name}"?`)) return;
+                    if (!confirm(T("promptDeleteConfirm", cur.name))) return;
                     delete _blueprints![cur.id];
                     _activeId = Object.keys(_blueprints!)[0] || "";
                     scheduleSave();
@@ -564,7 +586,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     _activeId = id;
                     scheduleSave();
                     render();
-                    toast(`Imported "${result.name}" (${result.steps.length} step${result.steps.length === 1 ? "" : "s"})`);
+                    toast(T("impImported", result.name, result.steps.length));
                     return { ok: true as const, blueprint: _blueprints![id] };
                 },
 
@@ -574,7 +596,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
 
                     const bridge = (window as any).__SEED_BobBuilderBridge;
                     if (!bridge) {
-                        toast("Bob the Builder is not actively running.", true);
+                        toast(T("toastBobNotRunning"), true);
                         return;
                     }
 
@@ -599,20 +621,16 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     });
 
                     if (queued === 0) {
-                        toast("Nothing to queue (levels already reached).", true);
+                        toast(T("toastNothingToQueue"), true);
                         return;
                     }
 
                     if (!flush()) {
-                        toast(
-                            "Queue added, but blueprint save failed. " +
-                            "Check browser storage/privacy settings before reloading.",
-                            true,
-                        );
+                        toast(T("toastSaveFailed"), true);
                         return;
                     }
 
-                    toast(`✅ Queued ${queued} building step(s). Reloading...`);
+                    toast(T("toastQueued", queued));
                     setTimeout(() => window.location.reload(), 500);
                 },
             };

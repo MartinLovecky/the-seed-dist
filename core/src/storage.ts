@@ -98,7 +98,10 @@ import type { StorageApi } from "./types";
         },
 
         clear(): void {
-            this.keys().forEach((key) => localStorage.removeItem(key));
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(SEED!.prefix)) localStorage.removeItem(k);
+            }
             window.dispatchEvent(new CustomEvent("seed:storage-cleared"));
         },
 

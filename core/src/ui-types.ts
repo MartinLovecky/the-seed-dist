@@ -27,6 +27,7 @@ export interface UIApi {
     _dmInitialized: boolean;
     _scSearch: string;
     _scChip: string;
+    _scStatus: "all" | "enabled" | "disabled";
     _scKeyHandler?: ((e: KeyboardEvent) => void) | null;
 
     // ── Lifecycle ───────────────────────────────────────────────

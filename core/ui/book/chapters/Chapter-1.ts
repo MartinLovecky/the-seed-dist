@@ -21,6 +21,7 @@ interface BookShellRef {
 interface ChapterOneState {
     _scSearch: string;
     _scChip: string;
+    _scStatus: "all" | "enabled" | "disabled";
     _scKeyHandler?: ((e: KeyboardEvent) => void) | null;
     isOpen: boolean;
     close(): void;
@@ -42,9 +43,6 @@ interface ChapterOneState {
         return;
     }
 
-    // Use `any`-free access to the UI state fields this file mutates.
-    // The UI object is `UIApi` (typed); the fields `_scSearch`, `_scChip`,
-    // `_scKeyHandler` must be added to UIApi to be writable here.
     const S = UI as unknown as ChapterOneState;
 
     Object.assign(UI, {
@@ -210,6 +208,29 @@ interface ChapterOneState {
                 chips.appendChild(chip);
             });
             page.appendChild(chips);
+
+            // ── Status filter chips (All / Enabled / Disabled) ──
+            const statusChips = document.createElement("div");
+            statusChips.className = "sc-chips";
+            const statusDefs: Array<{ id: "all" | "enabled" | "disabled"; label: string }> = [
+                { id: "all", label: "All" },
+                { id: "enabled", label: "Enabled" },
+                { id: "disabled", label: "Disabled" },
+            ];
+            statusDefs.forEach((s) => {
+                const chip = document.createElement("button");
+                chip.className = "sc-chip" + (S._scStatus === s.id ? " active" : "");
+                chip.textContent = s.label;
+                chip.addEventListener("click", () => {
+                    S._scStatus = s.id;
+                    statusChips.querySelectorAll(".sc-chip").forEach((el) => el.classList.remove("active"));
+                    chip.classList.add("active");
+                    S._renderModuleList(listContainer);
+                });
+                statusChips.appendChild(chip);
+            });
+            page.appendChild(statusChips);
+
             page.appendChild(listContainer);
             S._renderModuleList(listContainer);
 
@@ -250,6 +271,7 @@ interface ChapterOneState {
             const allMods = Array.from(Modules.registry.values());
             const q = (S._scSearch || "").trim();
             const chip = S._scChip || "all";
+            const status = S._scStatus || "all";
 
             const iconFor = (mod: ModuleDefinition): string => {
                 const g = mod.group || "other";
@@ -261,6 +283,8 @@ interface ChapterOneState {
 
             const filtered = allMods.filter((m) => {
                 if (chip !== "all" && (m.group || "other") !== chip) return false;
+                if (status === "enabled" && !Modules.isEnabled(m.id)) return false;
+                if (status === "disabled" && Modules.isEnabled(m.id)) return false;
                 if (!q) return true;
                 const hay = `${m.title || ""} ${m.description || ""}`.toLowerCase();
                 return hay.includes(q);

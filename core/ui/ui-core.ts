@@ -49,6 +49,7 @@ interface UIInternal extends UIApi {
         _dmInitialized: false,
         _scSearch: "",
         _scChip: "all",
+        _scStatus: "all",
         _scKeyHandler: null,
         _cachedBook: null,
         _cachedChapter: null,
@@ -323,6 +324,7 @@ interface UIInternal extends UIApi {
         },
 
         _flipTo(chapter: number): void {
+            if (this.currentChapter === chapter) return;
             const panel = document.getElementById("kes-panel");
             if (!panel) return;
             if (this._flipTimer) {
