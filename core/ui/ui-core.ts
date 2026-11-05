@@ -1,25 +1,14 @@
 // core/ui/ui-core.ts
 export { };
 
-// core/ui/ui-core.ts — line 4-5
+import type { UIApi, UIToggleCb } from "../src/ui-types";
 import type { ModuleDefinition, ModulesApi } from "../src/modules";
 import type { IdentityApi, StorageApi, CSSApi } from "../src/types";
 import { buildContext } from "../src/context";
+import { DATA_CHAPTER } from "./book/constants";
 
-interface UIToggleCb {
-    (): void;
-}
-
-interface UIInternal {
-    rootId: string;
-    cssId: string;
-    isOpen: boolean;
-    currentChapter: number;
-    _dmSearch: string;
-    _dmFilter: string;
-    _dmInitialized: boolean;
-    _scSearch: string;
-    _scChip: string;
+interface UIInternal extends UIApi {
+    // Private implementation state (not part of the public UIApi contract).
     _cachedBook: HTMLElement | null;
     _cachedChapter: number | null;
     _flipTimer: ReturnType<typeof setTimeout> | null;
@@ -30,31 +19,6 @@ interface UIInternal {
     _cornerHTML: string | null;
     _keyboardHandlerInstalled?: boolean;
     _moduleToggleHandler?: ((event: MouseEvent) => void) | null;
-
-    ensureCSS(): void;
-    _cornerSVG(): string;
-    _runeSVG(size?: number, opacity?: number): string;
-    _ornamentSVG(): string;
-    _shieldSVG(): string;
-    mount(): void;
-    open(): void;
-    close(): void;
-    render(): void;
-    _updateIdWarning(): void;
-    _updateModuleToggles(container: HTMLElement): void;
-    _flipTo(chapter: number): void;
-    _renderChapter(
-        chapter: number,
-        updateCbs: UIToggleCb[],
-        totalEl: HTMLElement,
-    ): HTMLElement;
-    _renderModulesSpread(updateCbs: UIToggleCb[], totalEl: HTMLElement): HTMLElement;
-    _renderComingSoon(
-        chapter: number,
-        updateCbs: UIToggleCb[],
-        totalEl: HTMLElement,
-    ): HTMLElement;
-    _refreshDataManagementList(): void;
 }
 
 (function () {
@@ -62,9 +26,9 @@ interface UIInternal {
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
-    // Bind the modules we need as *local* consts so the type checker knows
-    // they're non-null inside every method below, and so that a future
-    // re-assignment of Core.Storage/Modules can't break us mid-lifecycle.
+    // Bind to typed locals so the compiler knows they're non-null inside
+    // every method below, and so a later reassignment of Core.Storage /
+    // Core.Modules cannot pull the rug out mid-lifecycle.
     const Storage: StorageApi = Core.Storage!;
     const Modules: ModulesApi = Core.Modules!;
     const Identity: IdentityApi = Core.Identity!;
@@ -74,8 +38,6 @@ interface UIInternal {
         console.error("[UI] Storage/Modules/Identity not loaded — aborting");
         return;
     }
-
-    const DATA_CHAPTER = 4;
 
     const UI: UIInternal = {
         rootId: "kes-root",
@@ -87,6 +49,7 @@ interface UIInternal {
         _dmInitialized: false,
         _scSearch: "",
         _scChip: "all",
+        _scKeyHandler: null,
         _cachedBook: null,
         _cachedChapter: null,
         _flipTimer: null,
@@ -376,7 +339,7 @@ interface UIInternal {
             }, 290);
         },
 
-        // ── Hooks replaced by ui-chapters mixin ────────────────────
+        // ── Stubs overridden by chapter mixins at bundle-eval time ──
 
         _renderChapter(
             chapter: number,
@@ -387,7 +350,6 @@ interface UIInternal {
         },
 
         _renderModulesSpread(_updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
-            // Overridden by ui-chapters mixin at runtime.
             const el = document.createElement("div");
             el.className = "sb-page";
             el.textContent = "Module spread not loaded";
@@ -405,13 +367,53 @@ interface UIInternal {
             return el;
         },
 
+        _renderMarketPresets(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
+            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        },
+
+        _renderBobBuilder(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
+            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        },
+
+        _renderDataManagement(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
+            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        },
+
+        _renderDataManagementKeys(_container: HTMLElement): void {
+            /* overridden by Chapter-4.ts */
+        },
+
+        _makeModItem(m: ModuleDefinition, _updateCbs: UIToggleCb[]): HTMLElement {
+            const el = document.createElement("div");
+            el.className = "sb-mod";
+            el.textContent = m.title || m.id;
+            return el;
+        },
+
+        _makeGroup(_grp: unknown, _updateCbs: UIToggleCb[]): HTMLElement | null {
+            return null;
+        },
+
+        _renderModuleList(_container: HTMLElement): void {
+            /* overridden by Chapter-1.ts */
+        },
+
         _refreshDataManagementList(): void {
-            // Implemented by ui-chapters mixin.
+            /* overridden by Chapter-4.ts */
         },
     };
 
     Core.UI = UI;
-
-    // Legacy global for the chapter mixin which still uses `UI.mount()`.
-    (window as unknown as { UI: UIInternal }).UI = UI;
 })();

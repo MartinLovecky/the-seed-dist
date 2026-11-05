@@ -6,7 +6,7 @@
 //
 // Only `UIApi` is public. Concrete implementation state (caches,
 // DOM handler references, flip timer, …) lives on the object but is
-// not part of this contract — see `UIState` inside `ui-core.ts`.
+// not part of this contract — see `UIInternal` inside `ui-core.ts`.
 
 export interface UIToggleCb {
     (): void;
@@ -27,6 +27,7 @@ export interface UIApi {
     _dmInitialized: boolean;
     _scSearch: string;
     _scChip: string;
+    _scKeyHandler?: ((e: KeyboardEvent) => void) | null;
 
     // ── Lifecycle ───────────────────────────────────────────────
     ensureCSS(): void;
@@ -60,4 +61,73 @@ export interface UIApi {
     _refreshDataManagementList(): void;
     _updateModuleToggles(container: HTMLElement): void;
     _updateIdWarning(): void;
+
+    // ── Per-chapter renderers (installed by Chapter-1..4) ──────
+    _renderMarketPresets(
+        chapter: number,
+        updateCbs: UIToggleCb[],
+        totalEl: HTMLElement,
+    ): HTMLElement;
+    _renderBobBuilder(
+        chapter: number,
+        updateCbs: UIToggleCb[],
+        totalEl: HTMLElement,
+    ): HTMLElement;
+    _renderDataManagement(
+        chapter: number,
+        updateCbs: UIToggleCb[],
+        totalEl: HTMLElement,
+    ): HTMLElement;
+    _renderDataManagementKeys(container: HTMLElement): void;
+
+    // ── Chapter I helpers ───────────────────────────────────────
+    _makeModItem(
+        m: import("./modules").ModuleDefinition,
+        updateCbs: UIToggleCb[],
+    ): HTMLElement;
+    _makeGroup(
+        grp: {
+            ids: string[];
+            label: string;
+            rune?: string;
+            cols?: number;
+            note?: string;
+        },
+        updateCbs: UIToggleCb[],
+    ): HTMLElement | null;
+    _renderModuleList(container: HTMLElement): void;
+}
+
+// ── BookShell (internal helper, published on Core.BookShell) ─────
+export interface BookShellNavOpts {
+    page: string;
+    prev?: number | null;
+    next?: number;
+    nextDisabled?: boolean;
+    home?: boolean;
+    data?: boolean;
+}
+
+export interface BookShellBuildOpts {
+    page: string;
+    pageNum: number;
+    title?: string;
+    subtitle?: string;
+    body(content: HTMLElement): void;
+    prev?: number | null;
+    next?: number;
+    nextDisabled?: boolean;
+    home?: boolean;
+    data?: boolean;
+}
+
+export interface BookShellApi {
+    _cornerInner: string | null;
+    cornerInner(): string;
+    decoratePage(page: HTMLElement, opts?: { rune?: boolean }): HTMLElement;
+    page(side?: "l" | "r", opts?: { rune?: boolean }): HTMLElement;
+    build(opts: BookShellBuildOpts): HTMLElement;
+    nav(opts: BookShellNavOpts): HTMLElement;
+    sizeBtn(): HTMLButtonElement;
+    dataBtn(): HTMLButtonElement;
 }

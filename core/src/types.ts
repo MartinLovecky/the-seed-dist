@@ -3,7 +3,7 @@
 import type { ModulesApi } from "./modules";
 import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
 import type { LocalAliasesPublicApi } from "../../packages/local-aliases/local-aliases-adapter";
-import type { UIApi } from "./ui-types";
+import type { UIApi, BookShellApi } from "./ui-types";
 
 // ── Logger ────────────────────────────────────────────────────────
 export interface SeedLogger {
@@ -103,6 +103,7 @@ declare global {
             __CSS_RAW?: string;
             __SEED_LocalAliases?: LocalAliasesPublicApi;
             UI?: UIApi;
+            BookShell?: BookShellApi;
             Router?: RouterApi;
         };
         KES?: { log?: (...args: unknown[]) => void };
