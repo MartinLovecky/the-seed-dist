@@ -1,5 +1,5 @@
 // core/src/seed.ts
-export {};
+export { };
 
 import type { SeedLogger } from "./types";
 

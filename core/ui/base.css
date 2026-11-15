@@ -1,4 +1,4 @@
-/* core/ui/styles/base.css */
+/* core/ui/base.css */
 #kes-fab,
 #kes-overlay,
 #kes-panel {
@@ -316,7 +316,9 @@
     overflow: hidden;
 }
 
-.seed-panel.is-open { display: flex; }
+.seed-panel.is-open {
+    display: flex;
+}
 
 .seed-panel__header {
     display: flex;
@@ -352,6 +354,7 @@
     cursor: pointer;
     transition: all var(--seed-t-fast);
 }
+
 .seed-panel__close:hover {
     background: var(--seed-err-bg);
     color: var(--seed-err-lo);
@@ -383,6 +386,7 @@
     margin: var(--seed-s-sm) 0;
     overflow: hidden;
 }
+
 .seed-progress__bar {
     height: 100%;
     width: 0%;
@@ -398,8 +402,14 @@
     min-height: 16px;
     margin-top: var(--seed-s-sm);
 }
-.seed-status.is-ok { color: var(--seed-ok); }
-.seed-status.is-err { color: var(--seed-err); }
+
+.seed-status.is-ok {
+    color: var(--seed-ok);
+}
+
+.seed-status.is-err {
+    color: var(--seed-err);
+}
 
 /* ─── Log list ─────────────────────────────────────────────── */
 .seed-log {
@@ -411,14 +421,43 @@
     font-family: var(--seed-font-mono);
     font-size: var(--seed-fs-xs);
 }
+
 .seed-log__row {
     padding: 2px 0;
     border-bottom: 1px solid var(--seed-log-bg-2);
     line-height: 1.4;
     color: var(--seed-log-text);
 }
-.seed-log__row:last-child { border-bottom: none; }
+
+.seed-log__row:last-child {
+    border-bottom: none;
+}
+
 .seed-log__ts {
     color: var(--seed-log-ts-2);
     margin-right: var(--seed-s-xs);
+}
+
+.kes_progressOuter {
+    border: 1px solid var(--seed-accent-brd);
+    overflow: hidden;
+    width: 120px;
+    height: 10px;
+    background: var(--seed-accent-brd);
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: var(--seed-s-sm);
+    border-radius: var(--seed-r-sm);
+}
+
+.kes_progressInner {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--seed-accent-lo);
+    transition: width 0.3s ease;
+}
+
+.kes_tp_cell-nowrap {
+    white-space: nowrap;
 }

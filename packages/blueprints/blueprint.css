@@ -28,13 +28,14 @@
 #seed-bp-panel .bp-hdr {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
+    padding: 0px 16px;
     background: linear-gradient(180deg, var(--seed-bg-3), var(--seed-bg-2));
     border-bottom: 1px solid var(--seed-border-2);
     cursor: move;
     user-select: none;
     flex-shrink: 0;
+    height: 42px;
+    gap: 4px;
 }
 
 #seed-bp-panel .bp-title {
@@ -44,14 +45,62 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    margin-right: 16px;
 }
 
 #seed-bp-panel .bp-close {
+    margin-left: auto;
     cursor: pointer;
     font-size: 18px;
     line-height: 1;
     color: var(--seed-text-mute);
     transition: color var(--seed-t-fast);
+    padding: 8px;
+}
+
+#seed-bp-panel .bp-tabs {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    gap: 2px;
+}
+
+#seed-bp-panel .bp-tab {
+    cursor: pointer;
+    padding: 8px 16px;
+    font-size: var(--seed-fs-sm);
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text-mute);
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: var(--seed-r-sm) var(--seed-r-sm) 0 0;
+    transition: all var(--seed-t-fast);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    top: 1px; 
+}
+
+#seed-bp-panel .bp-tab:hover {
+    color: var(--seed-text);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#seed-bp-panel .bp-tab.is-active {
+    color: var(--seed-accent-lo);
+    background: var(--seed-bg-2); 
+    border-color: var(--seed-border-2);
+    border-bottom-color: var(--seed-bg-2); 
+}
+
+#seed-bp-panel .bp-tab-badge {
+    font-size: 10px;
+    background: var(--seed-accent);
+    color: #000;
+    border-radius: 10px;
+    padding: 1px 5px;
+    font-weight: bold;
 }
 
 #seed-bp-panel .bp-close:hover {

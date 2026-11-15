@@ -63,13 +63,18 @@ export interface UIApi {
     _updateModuleToggles(container: HTMLElement): void;
     _updateIdWarning(): void;
 
-    // ── Per-chapter renderers (installed by Chapter-1..4) ──────
+    // ── Per-chapter renderers (installed by Chapter-1..5) ──────
     _renderMarketPresets(
         chapter: number,
         updateCbs: UIToggleCb[],
         totalEl: HTMLElement,
     ): HTMLElement;
     _renderBobBuilder(
+        chapter: number,
+        updateCbs: UIToggleCb[],
+        totalEl: HTMLElement,
+    ): HTMLElement;
+    _renderLanguage(
         chapter: number,
         updateCbs: UIToggleCb[],
         totalEl: HTMLElement,

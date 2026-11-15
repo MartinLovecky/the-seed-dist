@@ -59,7 +59,8 @@ import type { createMessageCenterProFeature } from "../../packages/message-cente
 
 import type { SettlementNavigatorAdapter } from "../../packages/settlement-navigator/settlement-navigator-adapter";
 import type { createSettlementNavigatorFeature } from "../../packages/settlement-navigator/settlement-navigator-feature";
-
+import type { ResourceTransportsAdapter } from "../../packages/resource-transports/resource-transports-adapter";
+import type { createResourceTransportsFeature } from "../../packages/resource-transports/resource-transports-feature";
 import type { QuickNotesVillageAdapter } from "../../packages/quick-notes/quick-notes-adapter-village";
 import type { QuickNotesMapAdapter } from "../../packages/quick-notes/quick-notes-adapter-map";
 import type { createQuickNotesFeature } from "../../packages/quick-notes/quick-notes-feature";
@@ -95,12 +96,12 @@ import type { createBattleModeFeature } from "../../packages/battle-mode/battle-
 import type { FullArmyCalcAdapter } from "../../packages/full-army-calc/full-army-calc-adapter";
 import type { createFullArmyCalcFeature } from "../../packages/full-army-calc/full-army-calc-feature";
 
-
 import type { I18n } from "./i18n";
 import type { IntelArchiveStrings } from "../../packages/intel-archive/intel-archive-i18n";
 import type { AutoRenameStrings } from "../../packages/auto-rename-attacks/auto-rename-attacks-i18n";
 import type { FullArmyCalcStrings } from "../../packages/full-army-calc/full-army-calc-i18n";
 import type { BlueprintStrings } from "../../packages/blueprints/blueprint-i18n";
+import type { ResourceTransportsStrings } from "../../packages/resource-transports/resource-transports-i18n";
 
 // ── Namespace definitions ────────────────────────────────────────
 export interface AdapterNamespace {
@@ -132,6 +133,7 @@ export interface AdapterNamespace {
         groupMembership: GroupMembershipAdapter;
         bobTheBuilder: BobAdapter;
         blueprint: BlueprintAdapter;
+        resourceTransports: ResourceTransportsAdapter;
 
         // Tier 3
         silentSpySender: SilentSpySenderAdapter;
@@ -170,6 +172,7 @@ export interface FeaturesNamespace {
     createQuickNotesFeature: typeof createQuickNotesFeature;
     createGroupMembershipFeature: typeof createGroupMembershipFeature;
     createBobTheBuilderFeature: typeof createBobTheBuilderFeature;
+    createResourceTransportsFeature: typeof createResourceTransportsFeature;
 
     // Bob the Builder data registries (published by *-structure / *-translations)
     BobBuilderStructure?: BobBuilderStructure;
@@ -193,4 +196,5 @@ export interface FeaturesNamespace {
     autoRenameAttacksI18n?: I18n<AutoRenameStrings>;
     fullArmyCalcI18n?: I18n<FullArmyCalcStrings>;
     blueprintI18n?: I18n<BlueprintStrings>;
+    resourceTransportsI18n?: I18n<ResourceTransportsStrings>;
 }

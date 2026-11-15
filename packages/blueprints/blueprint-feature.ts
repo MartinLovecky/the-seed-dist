@@ -391,14 +391,85 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                             const rawUcs = allUcs[ucsLabel] || "";
                             const ucsParts = rawUcs.split("&").filter(Boolean);
                             const vidStr = String(vid);
-                            if (!ucsParts.some(p => p.split("=")[0] === vidStr)) {
-                                const known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
-                                const name = known?.name || "";
-                                const x = String(known?.x || 0);
-                                const y = String(known?.y || 0);
+
+                            const existingIdx = ucsParts.findIndex(p => p.split("=")[0] === vidStr);
+                            if (existingIdx < 0) {
+                                // Zkusíme najít vesnici v našich lokálních seznamech
+                                let known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
+
+                                // Záloha: Pokud je to aktuální vesnice, zkusíme ji načíst přímo z DOM (Bob to tak dělá)
+                                let name = known?.name || "";
+                                let x = known?.x || 0;
+                                let y = known?.y || 0;
+
+                                if (vid === currentVid) {
+                                    try {
+                                        const bobAdapter = Core.Adapter?.KingAge?.bobTheBuilder;
+                                        if (bobAdapter && typeof bobAdapter.parseLevelsFromDoc === "function") {
+                                            // Můžeme použít Bobovu metodu pro čtení Settlementu, ale ta čte jen levely.
+                                            // Zkusíme přímo DOM element "settlement"
+                                            const div = document.getElementById("settlement");
+                                            if (div) {
+                                                const parts = div.innerHTML.split("|");
+                                                if (parts.length >= 3) {
+                                                    x = parseInt(parts[0], 10) || x;
+                                                    y = parseInt(parts[1], 10) || y;
+                                                    name = (parts[2] || "").trim() || name;
+                                                }
+                                            }
+                                        }
+                                    } catch { /* ignore */ }
+                                }
+
+                                // Pokud stále nemáme jméno, zkusíme ho vyparsovat z <title> nebo nadpisu stránky,
+                                // ale to funguje jen pro aktuální vesnici. Pro ostatní prostě necháme prázdné.
+                                if (!name && vid === currentVid) {
+                                    try {
+                                        const h1 = document.querySelector("h1");
+                                        if (h1) {
+                                            const match = h1.textContent?.match(/^([^(]+)/);
+                                            if (match) name = match[1].trim();
+                                        }
+                                    } catch { /* ignore */ }
+                                }
+
                                 ucsParts.push([vidStr, name, x, y, "", "0"].join("="));
                                 allUcs[ucsLabel] = ucsParts.join("&");
                                 storage.set("bobTheBuilder.ucs", allUcs);
+                            } else {
+                                // Pokud už tam je, ale má prázdné jméno nebo 0|0, zkusíme aktualizovat
+                                const parts = ucsParts[existingIdx].split("=");
+                                if (!parts[1] || parts[2] === "0" || parts[3] === "0") {
+                                    let known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
+                                    let name = parts[1] || known?.name || "";
+                                    let x = parseInt(parts[2], 10) || known?.x || 0;
+                                    let y = parseInt(parts[3], 10) || known?.y || 0;
+
+                                    if (vid === currentVid) {
+                                        const div = document.getElementById("settlement");
+                                        if (div) {
+                                            const domParts = div.innerHTML.split("|");
+                                            if (domParts.length >= 3) {
+                                                x = parseInt(domParts[0], 10) || x;
+                                                y = parseInt(domParts[1], 10) || y;
+                                                name = (domParts[2] || "").trim() || name;
+                                            }
+                                        }
+                                        if (!name) {
+                                            const h1 = document.querySelector("h1");
+                                            if (h1) {
+                                                const match = h1.textContent?.match(/^([^(]+)/);
+                                                if (match) name = match[1].trim();
+                                            }
+                                        }
+                                    }
+
+                                    if (name || x > 0 || y > 0) {
+                                        ucsParts[existingIdx] = [vidStr, name, x, y, "", "0"].join("=");
+                                        allUcs[ucsLabel] = ucsParts.join("&");
+                                        storage.set("bobTheBuilder.ucs", allUcs);
+                                    }
+                                }
                             }
 
                             totalQueued += queued;
@@ -589,7 +660,20 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     toast(T("impImported", result.name, result.steps.length));
                     return { ok: true as const, blueprint: _blueprints![id] };
                 },
-
+                onOpenBobQueue(container: HTMLElement): void {
+                    const ad = Core.Adapter?.KingAge?.bobTheBuilder as any;
+                    if (!ad) {
+                        container.innerHTML = `<div style="padding:20px; color:var(--seed-text-mute); text-align:center;">Bob the Builder není načten.</div>`;
+                        return;
+                    }
+                    container.innerHTML = "";
+                    container.id = "seed-bob-queue-panel";
+                    container.innerHTML = `
+                        <div class="bq-body" style="padding:12px 16px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;"></div>`;
+                    if (typeof ad.renderQueuePanel === "function") {
+                        ad.renderQueuePanel();
+                    }
+                },
                 onApplyToBob(clearQueue: boolean): void {
                     const bp = getActive();
                     if (!bp || !bp.steps.length) return;

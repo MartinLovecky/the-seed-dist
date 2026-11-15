@@ -15,26 +15,32 @@ const OUT = path.join(ROOT, "dist", "the-seed.user.js");
 const DEBUG_OUT = path.join(ROOT, "dist", "_the-seed.debug.js");
 
 function assertCSSIntegrity() {
-    const stylesDir = path.join(ROOT, "core", "ui", "styles");
-    if (!fs.existsSync(stylesDir)) return;
-    const walk = (dir, prefix = "") => {
-        const out = [];
-        for (const name of fs.readdirSync(dir)) {
-            const abs = path.join(dir, name);
-            const rel = prefix ? `${prefix}/${name}` : name;
-            if (fs.statSync(abs).isDirectory()) out.push(...walk(abs, rel));
-            else if (name.endsWith(".css")) out.push(rel);
-        }
-        return out;
-    };
-    for (const rel of walk(stylesDir)) {
-        const content = fs.readFileSync(path.join(stylesDir, rel), "utf8");
-        const open = (content.match(/\{/g) || []).length;
-        const close = (content.match(/\}/g) || []).length;
-        if (open !== close) {
-            throw new Error(`CSS brace mismatch in ${rel}: ${open} open, ${close} close`);
+    const dirs = [
+        path.join(ROOT, "core", "ui"),     
+        path.join(ROOT, "packages"),        
+    ];
+    for (const dir of dirs) {
+        if (!fs.existsSync(dir)) continue;
+        for (const rel of walkCSS(dir)) {
+            const content = fs.readFileSync(path.join(dir, rel), "utf8");
+            const open = (content.match(/\{/g) || []).length;
+            const close = (content.match(/\}/g) || []).length;
+            if (open !== close) {
+                throw new Error(`CSS brace mismatch in ${path.join(dir, rel)}: ${open} open, ${close} close`);
+            }
         }
     }
+}
+
+function walkCSS(dir, prefix = "") {
+    const out = [];
+    for (const name of fs.readdirSync(dir)) {
+        const abs = path.join(dir, name);
+        const rel = prefix ? `${prefix}/${name}` : name;
+        if (fs.statSync(abs).isDirectory()) out.push(...walkCSS(abs, rel));
+        else if (name.endsWith(".css")) out.push(rel);
+    }
+    return out;
 }
 
 async function build() {

@@ -20,9 +20,12 @@ function walk(dir, exts) {
 
 const files = [
     ...walk(path.join(ROOT, "core", "src"), [".ts", ".js"]),
-    ...walk(path.join(ROOT, "core", "ui", "styles"), [".css"]),
-    ...walk(path.join(ROOT, "packages"), [".ts"]),
+    ...walk(path.join(ROOT, "core", "ui"), [".css"]),
+    ...walk(path.join(ROOT, "packages"), [".ts", ".css"]),
     path.join(ROOT, "build", "entry.ts"),
+    path.join(ROOT, "build", "build.js"),
+    path.join(ROOT, "build", "css-bundle.js"),
+    path.join(ROOT, "build", "header.js"),
 ];
 
 console.log(`👀 Watching ${files.length} files...`);
@@ -43,4 +46,3 @@ for (const abs of files) {
     if (!fs.existsSync(abs)) { console.warn(`⚠️  Missing: ${abs}`); continue; }
     fs.watch(abs, { persistent: true }, schedule);
 }
-fs.watch(path.join(ROOT, "build"), { persistent: true }, schedule);

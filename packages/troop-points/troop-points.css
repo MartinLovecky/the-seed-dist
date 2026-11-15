@@ -7,31 +7,6 @@
    Load order: this file MUST come before alliance-coordinates.css.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ─── Shared primitives ────────────────────────────────── */
-
-.kes_progressOuter {
-    border: 1px solid var(--seed-accent-brd);
-    overflow: hidden;
-    width: 120px;
-    height: 10px;
-    background: var(--seed-accent-brd);
-    display: inline-block;
-    vertical-align: middle;
-    margin-left: var(--seed-s-sm);
-    border-radius: var(--seed-r-sm);
-}
-
-.kes_progressInner {
-    width: 0;
-    height: 10px;
-    background: var(--seed-accent-lo);
-    transition: width 0.3s ease;
-}
-
-.kes_tp_cell-nowrap {
-    white-space: nowrap;
-}
-
 /* ─── Troop points — wrapper + table ───────────────────── */
 
 .kes_tp_wrap {

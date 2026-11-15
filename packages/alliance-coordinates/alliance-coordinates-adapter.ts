@@ -2,10 +2,68 @@
 export { };
 
 import { adapterReg } from "../../core/src/registry";
+import { createI18n } from "../../core/src/i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
-    
+
+const i18n = createI18n("allianceCoordinates", {
+    en: {
+        playerBtn:      "Show player coordinates",
+        allyBtn:        "Get alliance coordinates",
+        exportLabel:    "Export: ",
+        bbCode:         "(kes) BB-Code",
+        csvExport:      "CSV Export",
+        coordsOnly:     "Coords Only",
+        allFilter:      "All",
+        attackFilter:   "⚔️ Attackable only",
+        settlementCol:  "Settlement",
+        coordsCol:      "Coordinates",
+        pointsCol:      "Points",
+        totalPointsHeader: "Total Points",
+        totalRow:       "Total",
+        totalSuffix:    "settlements",
+        playerCol:      "Player",
+        statusCol:      "Status",
+        sleepTag:       "💤 Sleep",
+        tooBigTag:      "🛡️ 10:1",
+        okTag:          "⚔️ OK",
+        loading:        "Loading",
+        cancel:         "Cancel",
+        canceling:      "Canceling…",
+        allyBB:         "Alliance",
+    },
+    cs: {
+        playerBtn:      "Zobrazit souřadnice hráče",
+        allyBtn:        "Získat souřadnice celé aliance",
+        exportLabel:    "Export: ",
+        bbCode:         "(kes) BB-Code",
+        csvExport:      "CSV Export",
+        coordsOnly:     "Jen souřadnice",
+        allFilter:      "Vše",
+        attackFilter:   "⚔️ Pouze napadnutelní",
+        settlementCol:  "Osada",
+        coordsCol:      "Souřadnice",
+        pointsCol:      "Body",
+        totalPointsHeader: "Body celkem",
+        totalRow:       "Celkem",
+        totalSuffix:    "osad",
+        playerCol:      "Hráč",
+        statusCol:      "Stav",
+        sleepTag:       "💤 Spánek",
+        tooBigTag:      "🛡️ 10:1",
+        okTag:          "⚔️ OK",
+        loading:        "Načítám",
+        cancel:         "Zrušit",
+        canceling:      "Ruším…",
+        allyBB:         "Aliance",
+    },
+});
+
+function t(key: Parameters<typeof i18n.t>[0]): string {
+    return i18n.t(key);
+}
+
 // ── Domain types ──────────────────────────────────────────────────
 export interface Settlement {
     name: string;
@@ -36,8 +94,6 @@ export interface PlayerRowHandles {
 
 export interface AllianceCoordinatesAdapter {
     readonly STYLE_ID: string;
-    readonly LANG: "cs" | "en";
-    t(key: keyof typeof T): string;
 
     // Utility
     prettyNumber(n: number): string;
@@ -85,36 +141,6 @@ const LANG: "cs" | "en" = (() => {
     if (h1 && /^Player\b/i.test(h1.textContent?.trim() ?? "")) return "en";
     return "cs";
 })();
-
-const T = {
-    playerBtn: { cs: "Zobrazit souřadnice hráče", en: "Show player coordinates" },
-    allyBtn: { cs: "Získat souřadnice celé aliance", en: "Get alliance coordinates" },
-    exportLabel: { cs: "Export: ", en: "Export: " },
-    bbCode: { cs: "(kes) BB-Code", en: "(kes) BB-Code" },
-    csvExport: { cs: "CSV Export", en: "CSV Export" },
-    coordsOnly: { cs: "Jen souřadnice", en: "Coords Only" },
-    allFilter: { cs: "Vše", en: "All" },
-    attackFilter: { cs: "⚔️ Pouze napadnutelní", en: "⚔️ Attackable only" },
-    settlementCol: { cs: "Osada", en: "Settlement" },
-    coordsCol: { cs: "Souřadnice", en: "Coordinates" },
-    pointsCol: { cs: "Body", en: "Points" },
-    totalPointsHeader: { cs: "Body celkem", en: "Total Points" },
-    totalRow: { cs: "Celkem", en: "Total" },
-    totalSuffix: { cs: "osad", en: "settlements" },
-    playerCol: { cs: "Hráč", en: "Player" },
-    statusCol: { cs: "Stav", en: "Status" },
-    sleepTag: { cs: "💤 Spánek", en: "💤 Sleep" },
-    tooBigTag: { cs: "🛡️ 10:1", en: "🛡️ 10:1" },
-    okTag: { cs: "⚔️ OK", en: "⚔️ OK" },
-    loading: { cs: "Načítám", en: "Loading" },
-    cancel: { cs: "Zrušit", en: "Cancel" },
-    canceling: { cs: "Ruším…", en: "Canceling…" },
-    allyBB: { cs: "Aliance", en: "Alliance" },
-} as const;
-
-function t(key: keyof typeof T): string {
-    return T[key][LANG];
-}
 
 // ── Utility ───────────────────────────────────────────────────────
 function prettyNumber(n: number): string {
@@ -393,6 +419,7 @@ function makeRowHandles(tr: HTMLTableRowElement, btnSelector: string): PlayerRow
     const btn = tr.querySelector<HTMLElement>(btnSelector);
     if (!btn) throw new Error(`[allianceCoordinates] injected row missing ${btnSelector}`);
     let wired = false;
+    let progressBuilt = false;
 
     return {
         tr,
@@ -404,24 +431,29 @@ function makeRowHandles(tr: HTMLTableRowElement, btnSelector: string): PlayerRow
         },
 
         setProgress(done: number, total: number): void {
-            tr.innerHTML = `<td class="kes_tp_cell-nowrap">${t("loading")}: ${done}/${total}</td>
-                <td class="kes_tp_cell-nowrap">
-                    <span class="kes_progressOuter"><span id="kes_coords_progress" class="kes_progressInner"></span></span>
-                    <span id="seed_coords_cancel" class="seed_coords_cancel">${t("cancel")}</span>
-                </td>`;
-            const bar = tr.querySelector<HTMLElement>("#kes_coords_progress");
-            if (bar) bar.style.width = `${total > 0 ? (done * 100) / total : 0}%`;
+            if (!progressBuilt) {
+                progressBuilt = true;
+                tr.innerHTML = `
+                    <td class="kes_tp_cell-nowrap">
+                        <span data-seed-coords-label>${t("loading")}: 0/0</span>
+                    </td>
+                    <td class="kes_tp_cell-nowrap">
+                        <span class="kes_progressOuter"><span class="kes_progressInner"></span></span>
+                        <span class="seed_coords_cancel">${t("cancel")}</span>
+                    </td>`;
+            }
+            this.updateProgress(done, total);
         },
 
         updateProgress(done: number, total: number): void {
-            const left = tr.querySelector("td:first-child");
-            const bar = tr.querySelector<HTMLElement>("#kes_coords_progress");
-            if (left) left.textContent = `${t("loading")}: ${done}/${total}`;
+            const label = tr.querySelector<HTMLElement>("[data-seed-coords-label]");
+            const bar = tr.querySelector<HTMLElement>(".kes_progressInner");
+            if (label) label.textContent = `${t("loading")}: ${done}/${total}`;
             if (bar) bar.style.width = `${total > 0 ? (done * 100) / total : 0}%`;
         },
 
         setCancelPending(): void {
-            const el = tr.querySelector<HTMLElement>("#seed_coords_cancel");
+            const el = tr.querySelector<HTMLElement>(".seed_coords_cancel");
             if (!el) return;
             el.textContent = t("canceling");
             el.style.pointerEvents = "none";
@@ -429,7 +461,7 @@ function makeRowHandles(tr: HTMLTableRowElement, btnSelector: string): PlayerRow
         },
 
         getCancelButton(): HTMLElement | null {
-            return tr.querySelector<HTMLElement>("#seed_coords_cancel");
+            return tr.querySelector<HTMLElement>(".seed_coords_cancel");
         },
 
         remove(): void {
@@ -447,7 +479,6 @@ function showSinglePlayer(
 ): void {
     ensureStyles();
     document.querySelectorAll(".seed_coords_wrap_player").forEach((n) => n.remove());
-    document.querySelectorAll(".kes_tp_wrap").forEach((n) => n.remove());
 
     const wrap = document.createElement("div");
     wrap.className = "seed_coords_wrap seed_coords_wrap_player";
@@ -565,7 +596,6 @@ function showAllianceData(
 ): void {
     ensureStyles();
     document.querySelectorAll(".seed_coords_wrap").forEach((n) => n.remove());
-    document.querySelectorAll(".kes_tp_wrap").forEach((n) => n.remove());
 
     playerData.sort((a, b) => b.settlements.length - a.settlements.length);
 
@@ -757,7 +787,7 @@ function cleanup(): void {
 const STYLE_ID = "seed-coords-style";
 
 const adapter: AllianceCoordinatesAdapter = {
-    STYLE_ID, LANG, t,
+    STYLE_ID,
     prettyNumber, textNum, escapeHtml, getCurrentVillageId,
     findSettlementsTableFromDoc, findPropertiesTableFromDoc, findPropertiesTable,
     extractPlayerNameFromPlayerDoc, extractSleepModeFromPlayerDoc,

@@ -38,7 +38,12 @@ import type { StorageApi } from "./types";
             const raw = localStorage.getItem(this.key(k));
             if (raw == null) return fallback;
             try {
-                return JSON.parse(raw) as T;
+                const parsed = JSON.parse(raw) as T;
+                // Debug
+                if (k === "resourceTransports.list") {
+                    console.log("[STORAGE] get", k, "→ parsed:", parsed, "isArray:", Array.isArray(parsed));
+                }
+                return parsed;
             } catch {
                 return fallback;
             }
@@ -46,7 +51,11 @@ import type { StorageApi } from "./types";
 
         set(k: string, value: unknown): void {
             try {
-                localStorage.setItem(this.key(k), JSON.stringify(value));
+                const json = JSON.stringify(value);
+                if (k === "resourceTransports.list") {
+                    console.log("[STORAGE] set", k, "→ JSON:", json);
+                }
+                localStorage.setItem(this.key(k), json);
                 emitChanged(k);
             } catch (e) {
                 SEED!.warn("Storage set failed:", e);

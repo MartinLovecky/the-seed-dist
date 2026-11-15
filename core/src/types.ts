@@ -19,6 +19,8 @@ export interface SeedLogger {
         opts?: RequestInit,
         timeoutMs?: number,
     ): Promise<Response>;
+    debugCore?(): void;
+    debugResourceTransports?(): void;
 }
 
 // ── Storage ───────────────────────────────────────────────────────

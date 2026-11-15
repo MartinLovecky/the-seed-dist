@@ -104,6 +104,7 @@ export interface PanelSavedPos {
 }
 
 export interface PanelHandlers {
+    onOpenBobQueue?(container: HTMLElement): void;
     onClose?(): void;
     onSavePosition?(left: string, top: string): void;
     onSelect?(id: string): void;

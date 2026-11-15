@@ -19,35 +19,6 @@ if (Core.Modules) {
         description: "Virtual auto-build queue",
         defaultEnabled: true,
 
-        tower: {
-            side: "left",
-            label: "Bob",
-            icon: "⚒",
-            onClick: () => {
-                const adapter = getAdapter();
-                if (!adapter) return;
-                if (!document.getElementById(adapter.QUEUE_PANEL_ID)) {
-                    const saved = Core.Modules!.getModuleData<{ left: string; top: string } | null>(
-                        "bob-the-builder", "queuePanelPos", null,
-                    );
-                    adapter.mountQueuePanel({
-                        handlers: {
-                            onClose() { /* no-op */ },
-                            onSavePosition(left: string, top: string) {
-                                Core.Modules!.setModuleData("bob-the-builder", "queuePanelPos", { left, top });
-                            },
-                        },
-                        savedPos: saved && typeof saved === "object" ? saved : null,
-                    });
-                }
-
-                if (adapter.isQueuePanelOpen()) {
-                    adapter.closeQueuePanel();
-                } else {
-                    adapter.openQueuePanel();
-                }
-            },
-        },
         init() {
             if (_bobTheBuilderFeature) return;
 

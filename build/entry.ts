@@ -37,6 +37,7 @@ import "../packages/attack-spam/attack-spam-adapter";
 import "../packages/message-center-pro/message-center-pro-adapter";
 import "../packages/arrival-time/arrival-time-adapter";
 import "../packages/research-all/research-all-adapter";
+import "../packages/resource-transports/resource-transports-adapter";
 
 // ── Features (publish onto Core.Features.*) ───────────────────────
 import "../packages/market-presets/market-presets-domain";
@@ -71,6 +72,7 @@ import "../packages/alliance-coordinates/alliance-coordinates-feature";
 import "../packages/attack-spam/attack-spam-feature";
 import "../packages/message-center-pro/message-center-pro-feature";
 import "../packages/arrival-time/arrival-time-feature";
+import "../packages/resource-transports/resource-transports-feature";
 
 // ── Modules (register into Modules.registry) ──────────────────────
 import "../packages/market-presets/market-presets-module";
@@ -99,6 +101,8 @@ import "../packages/alliance-coordinates/alliance-coordinates-module";
 import "../packages/attack-spam/attack-spam-module";
 import "../packages/message-center-pro/message-center-pro-module";
 import "../packages/arrival-time/arrival-time-module";
+import "../packages/resource-transports/resource-transports-module";
+
 
 // ── UI (Tower, panel, book) ───────────────────────────────────────
 import "../core/ui/inject";
@@ -106,10 +110,11 @@ import "../core/ui/tower";
 import "../core/ui/ui-core";
 import "../core/ui/book/shell";
 import "../core/ui/book/chapters";
-import "../core/ui/book/chapters/Chapter-1";
-import "../core/ui/book/chapters/Chapter-2";
-import "../core/ui/book/chapters/Chapter-3";
-import "../core/ui/book/chapters/Chapter-4";
+import "../core/ui/book/chapters/Chapter-1-modules";
+import "../core/ui/book/chapters/Chapter-2-preset";
+import "../core/ui/book/chapters/Chapter-3-bob";
+import "../core/ui/book/chapters/Chapter-4-language";
+import "../core/ui/book/chapters/Chapter-5-data";
 
 // ── Main (Router + boot) ──────────────────────────────────────────
 import "../core/router";

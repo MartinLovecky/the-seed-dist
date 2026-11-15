@@ -1,9 +1,10 @@
-// core/ui/book/chapters/Chapter-3.ts
+// core/ui/book/chapters/Chapter-3-bob.ts
+
 export { };
 
 import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import type { ModulesApi } from "../../../src/modules";
-import { MARKET_CHAPTER, DATA_CHAPTER } from "../constants";
+import { MARKET_CHAPTER, LANGUAGE_CHAPTER } from "../constants";
 
 interface BobOpts {
     showAllBuildings: boolean;
@@ -138,7 +139,7 @@ interface BookShellRef {
                 wrap.appendChild(BookShell.nav({
                     page: "Chapter III — Bob the Builder",
                     prev: MARKET_CHAPTER,
-                    next: DATA_CHAPTER,
+                    next: LANGUAGE_CHAPTER,
                 }));
                 return wrap;
             }
@@ -300,7 +301,7 @@ interface BookShellRef {
             wrap.appendChild(BookShell.nav({
                 page: "Chapter III — Bob the Builder",
                 prev: MARKET_CHAPTER,
-                next: DATA_CHAPTER,
+                next: LANGUAGE_CHAPTER,
             }));
             return wrap;
         },

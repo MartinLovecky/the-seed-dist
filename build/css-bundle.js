@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const CORE_DIR = path.join(ROOT, "core", "ui", "styles");
+const CORE_DIR = path.join(ROOT, "core", "ui");
 const PACKAGES_DIR = path.join(ROOT, "packages");
 
 // ── Core order (loaded first) ────────────────────────────────────
@@ -14,10 +14,11 @@ const CORE_ORDER = [
     "base.css",
     "tower.css",
     "book/book-shell.css",
-    "book/chapters/Chapter-1.css",
-    "book/chapters/Chapter-2.css",
-    "book/chapters/Chapter-3.css",
-    "book/chapters/Chapter-4.css",
+    "book/chapters/Chapter-1-modules.css",
+    "book/chapters/Chapter-2-preset.css",
+    "book/chapters/Chapter-3-bob.css",
+    "book/chapters/Chapter-4-language.css",
+    "book/chapters/Chapter-5-data.css",
 ];
 
 // ── Package CSS order (loaded after core) ────────────────────────
@@ -49,6 +50,7 @@ const PACKAGE_ORDER = [
     "quick-notes/quick-notes-map.css",
     "intel-system/intel-system.css",
     "intel-archive/intel-archive.css",
+    "resource-transports/resource-transports.css"
 ];
 
 // ── Recursive CSS walker ─────────────────────────────────────────

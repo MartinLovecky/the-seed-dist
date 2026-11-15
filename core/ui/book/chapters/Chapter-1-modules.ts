@@ -1,4 +1,4 @@
-// core/ui/book/chapters/Chapter-1.ts
+// core/ui/book/chapters/Chapter-1-modules.ts 
 export { };
 
 import type { UIApi, UIToggleCb } from "../../../src/ui-types";

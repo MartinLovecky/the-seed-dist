@@ -1,6 +1,13 @@
 // core/src/modules.ts
 export { };
 
+export type SupportedLang = "cs" | "en" | string;
+
+export interface ModuleI18n {
+    languages: SupportedLang[];
+    labels?: Record<SupportedLang, string>;
+}
+
 export interface ModuleTowerDef {
     side: string;
     label: string;
@@ -21,6 +28,7 @@ export interface ModuleDefinition {
     onDisable?(): void;
     destroy?(): void;
     tower?: ModuleTowerDef;
+    i18n?: ModuleI18n;
 }
 
 export interface Settings {

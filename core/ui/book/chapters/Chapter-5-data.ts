@@ -1,9 +1,9 @@
-// core/ui/book/chapters/Chapter-4.ts
+// core/ui/book/chapters/Chapter-5-data.ts 
 export { };
 
 import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import type { StorageApi } from "../../../src/types";
-import { BOB_CHAPTER } from "../constants";
+import { LANGUAGE_CHAPTER } from "../constants";
 
 interface BookShellRef {
     nav(opts: {
@@ -401,8 +401,8 @@ interface ChapterFourState {
             wrap.appendChild(book);
 
             wrap.appendChild(BookShell.nav({
-                page: "Chapter IV — Data Management",
-                prev: BOB_CHAPTER,
+                page: "Chapter V — Data Management",
+                prev: LANGUAGE_CHAPTER,
                 nextDisabled: true,
                 data: false,
             }));

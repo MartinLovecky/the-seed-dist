@@ -121,6 +121,7 @@ export function createTroopPointsFeature(
         abortController = new AbortController();
         const signal = abortController.signal;
 
+        // Build progress DOM once, then bind cancel listener to the stable element.
         handles.setProgress(0, 0);
         handles.getCancelButton()?.addEventListener("click", () => {
             cancelRequested = true;
@@ -155,7 +156,7 @@ export function createTroopPointsFeature(
         const semaphore = new semaphoreCls(CONCURRENCY);
         let completed = 0;
 
-        handles.setProgress(0, len);
+        handles.setProgress(0, len);   // first call after build → just updates label/width
 
         const tasks = memberHrefs.map((url) =>
             (async (): Promise<PlayerProfile | null> => {
@@ -164,7 +165,7 @@ export function createTroopPointsFeature(
                     if (cancelRequested) return null;
                     const data = await fetchMember(url, signal);
                     completed++;
-                    handles.setProgress(completed, len);
+                    handles.updateProgress(completed, len);   // ← animates smoothly
                     if (!cancelRequested) await sleep(RATE_LIMIT_MS);
                     return data;
                 } finally {
@@ -186,7 +187,6 @@ export function createTroopPointsFeature(
             cacheSet(allyKey, { allyName, data: allyTroopPoints });
         }
     }
-
     // ── Page handlers ──────────────────────────────────────────
     function runPlayerPage(): void {
         adapter.injectPlayerLine();

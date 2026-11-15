@@ -2,6 +2,7 @@
 export { };
 
 import { adapterReg } from "../../core/src/registry";
+import { createI18n } from "../../core/src/i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -10,6 +11,37 @@ const Core: NonNullable<Window["__SEED_CORE__"]> =
 const WRAP_CLASS = "kes_tp_wrap";
 const TP_ROW_ATTR = "data-kes-tp";
 const TP_ROW_ID = "kes_getAllyTroopPoints";
+
+const i18n = createI18n("trooppoints-calc", {
+    en: {
+        playerBtn:      "Calculate trooppoints of alliance",
+        troopPointsLbl: "Trooppoints:",
+        playerCol:      "Player",
+        troopPointsCol: "Trooppoints",
+        overall:        "Overall",
+        loading:        "Loading",
+        cancel:         "Cancel",
+        canceling:      "Canceling…",
+        bbCode:         "(kes) BB-Code",
+        allyFallback:   "Alliance",
+    },
+    cs: {
+        playerBtn:      "Spočítat trooppoints aliance",
+        troopPointsLbl: "Trooppoints:",
+        playerCol:      "Hráč",
+        troopPointsCol: "Trooppoints",
+        overall:        "Celkem",
+        loading:        "Načítám",
+        cancel:         "Zrušit",
+        canceling:      "Ruším…",
+        bbCode:         "(kes) BB-Code",
+        allyFallback:   "Aliance",
+    },
+});
+
+function t(key: Parameters<typeof i18n.t>[0]): string {
+    return i18n.t(key);
+}
 
 // ── Public types ──────────────────────────────────────────────────
 export type TroopScore = [troopPoints: number, maxPoints: number];
@@ -23,6 +55,7 @@ export interface AllianceRowHandles {
     tr: HTMLTableRowElement;
     setOnClick(fn: () => void): void;
     setProgress(done: number, total: number): void;
+    updateProgress(done: number, total: number): void;
     setCancelPending(): void;
     getCancelButton(): HTMLElement | null;
     remove(): void;
@@ -299,7 +332,7 @@ function injectPlayerLine(): void {
 
     const tr = document.createElement("tr");
     tr.setAttribute(TP_ROW_ATTR, "1");
-    tr.innerHTML = `<td>Trooppoints:</td><td>${prettyNumber(tp)} (${pct.toFixed(2)}%)</td>`;
+    tr.innerHTML = `<td>${t("troopPointsLbl")}</td><td>${prettyNumber(tp)} (${pct.toFixed(2)}%)</td>`;
     table.appendChild(tr);
 }
 
@@ -330,12 +363,13 @@ function injectAllianceLine(): AllianceRowHandles | null {
     if (table.querySelector(`#${TP_ROW_ID}`)) return null;
 
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td colspan="2"><span id="${TP_ROW_ID}" class="kes_tp_btnlike">Calculate trooppoints of alliance</span></td>`;
+    tr.innerHTML = `<td colspan="2"><span id="${TP_ROW_ID}" class="kes_tp_btnlike">${t("playerBtn")}</span></td>`;
     table.appendChild(tr);
 
     const btn = tr.querySelector<HTMLElement>(`#${TP_ROW_ID}`);
     if (!btn) throw new Error("[troopPoints] injected row missing button");
     let wired = false;
+    let progressBuilt = false;
 
     return {
         tr,
@@ -347,22 +381,40 @@ function injectAllianceLine(): AllianceRowHandles | null {
         },
 
         setProgress(done: number, total: number): void {
-            tr.innerHTML = `<td class="kes_tp_cell-nowrap">Loading: ${done}/${total}</td><td class="kes_tp_cell-nowrap">
-            <span class="kes_progressOuter"><span id="kes_progress" class="kes_progressInner"></span></span>
-            <span id="kes_cancel" class="kes_tp_cancel">Cancel</span></td>`;
-            const bar = tr.querySelector<HTMLElement>("#kes_progress");
+            if (!progressBuilt) {
+                progressBuilt = true;
+                tr.innerHTML = `
+                    <td class="kes_tp_cell-nowrap">
+                        <span data-kes-tp-label>${t("loading")}: 0/0</span>
+                    </td>
+                    <td class="kes_tp_cell-nowrap">
+                        <span class="kes_progressOuter"><span class="kes_progressInner"></span></span>
+                        <span class="kes_tp_cancel">${t("cancel")}</span>
+                    </td>`;
+            }
+            // Initial width is 0%; updateProgress applies the real value.
+            const bar = tr.querySelector<HTMLElement>(".kes_progressInner");
+            if (bar) bar.style.width = `${total > 0 ? (done * 100) / total : 0}%`;
+            const label = tr.querySelector<HTMLElement>("[data-kes-tp-label]");
+            if (label) label.textContent = `${t("loading")}: ${done}/${total}`;
+        },
+
+        updateProgress(done: number, total: number): void {
+            const label = tr.querySelector<HTMLElement>("[data-kes-tp-label]");
+            const bar = tr.querySelector<HTMLElement>(".kes_progressInner");
+            if (label) label.textContent = `${t("loading")}: ${done}/${total}`;
             if (bar) bar.style.width = `${total > 0 ? (done * 100) / total : 0}%`;
         },
 
         setCancelPending(): void {
-            const el = tr.querySelector<HTMLElement>("#kes_cancel");
+            const el = tr.querySelector<HTMLElement>(".kes_tp_cancel");
             if (!el) return;
-            el.textContent = "Canceling…";
+            el.textContent = t("canceling");
             el.classList.add("is-pending");
         },
 
         getCancelButton(): HTMLElement | null {
-            return tr.querySelector<HTMLElement>("#kes_cancel");
+            return tr.querySelector<HTMLElement>(".kes_tp_cancel");
         },
 
         remove(): void {
@@ -377,8 +429,6 @@ function showAllianceData(
     allyTroopPoints: Array<[string, TroopScore]>,
 ): void {
     document.querySelectorAll(`.${WRAP_CLASS}`).forEach((n) => n.remove());
-    document.querySelectorAll(".seed_coords_wrap").forEach((n) => n.remove());
-    document.querySelectorAll(".seed_coords_wrap_player").forEach((n) => n.remove());
 
     allyTroopPoints.sort((a, b) => (b[1][0] || 0) - (a[1][0] || 0));
 
@@ -390,7 +440,7 @@ function showAllianceData(
 
     const toggle = document.createElement("span");
     toggle.className = "kes_tp_btnlike";
-    toggle.textContent = "(kes) Show as BB-Code";
+    toggle.textContent = t("bbCode");
 
     const bb = document.createElement("textarea");
     bb.className = "kes_bbcode_box";
@@ -399,10 +449,10 @@ function showAllianceData(
     table.className = "borderlist kes_tp_table";
 
     const head = document.createElement("tr");
-    head.innerHTML = `<th>Player</th><th>Trooppoints</th>`;
+    head.innerHTML = `<th>${t("playerCol")}</th><th>${t("troopPointsCol")}</th>`;
     table.appendChild(head);
 
-    let bbText = `[b]${allyName || "Alliance"}[/b]\n`;
+    let bbText = `[b]${allyName || t("allyFallback")}[/b]\n`;
 
     for (const [name, score] of allyTroopPoints) {
         const tp = score?.[0] || 0;
@@ -418,9 +468,9 @@ function showAllianceData(
 
     const overallPct = allDenom > 0 ? (allTroopPoints / allDenom) * 100 : 0;
     const overall = document.createElement("tr");
-    overall.innerHTML = `<th>Overall</th><th>${prettyNumber(allTroopPoints)} (${overallPct.toFixed(2)}%)</th>`;
+    overall.innerHTML = `<th>${t("overall")}</th><th>${prettyNumber(allTroopPoints)} (${overallPct.toFixed(2)}%)</th>`;
     table.appendChild(overall);
-    bbText += `\n[b]Overall[/b] ${prettyNumber(allTroopPoints)} (${overallPct.toFixed(2)}%)\n`;
+    bbText += `\n[b]${t("overall")}[/b] ${prettyNumber(allTroopPoints)} (${overallPct.toFixed(2)}%)\n`;
     bb.value = bbText;
 
     toggle.addEventListener("click", () => {
@@ -440,9 +490,8 @@ function showAllianceData(
 // ── Cleanup ───────────────────────────────────────────────────────
 function cleanup(): void {
     document.querySelectorAll(`[${TP_ROW_ATTR}="1"]`).forEach((el) => el.remove());
-    document.querySelectorAll(`#${TP_ROW_ID}`).forEach((el) => el.remove());
+    document.querySelectorAll(`#${TP_ROW_ID}`).forEach((el) => el.closest("tr")?.remove());
     document.querySelectorAll(`.${WRAP_CLASS}`).forEach((el) => el.remove());
-    document.querySelectorAll(".seed_coords_wrap, .seed_coords_wrap_player").forEach((el) => el.remove());
 }
 
 // ── Adapter object ────────────────────────────────────────────────

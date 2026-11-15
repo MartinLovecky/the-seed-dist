@@ -1,0 +1,332 @@
+/* packages/resource-transports/resource-transports.css */
+
+#seed-resource-transports-panel {
+    width: 560px;
+    height: auto;
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#seed-resource-transports-panel .seed-panel__body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#seed-resource-transports-panel .rt-btn-header {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--seed-text-mute);
+    transition: all var(--seed-t-fast);
+    cursor: pointer;
+    border-radius: var(--seed-r-sm);
+}
+
+#seed-resource-transports-panel .rt-btn-header:hover {
+    background: var(--seed-bg-button-h);
+    border-color: var(--seed-border-3);
+    color: var(--seed-text);
+}
+
+#seed-resource-transports-panel .rt-table-wrap {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#seed-resource-transports-panel .rt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#seed-resource-transports-panel .rt-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--seed-accent-lo);
+    background: var(--seed-bg-3);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--seed-border-2);
+}
+
+#seed-resource-transports-panel .rt-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--seed-border);
+    vertical-align: middle;
+    color: var(--seed-text-2);
+}
+
+#seed-resource-transports-panel .rt-table tr:last-child td {
+    border-bottom: none;
+}
+
+#seed-resource-transports-panel .rt-row:hover {
+    background: rgba(56, 189, 248, 0.04);
+}
+
+#seed-resource-transports-panel .rt-row.is-done {
+    opacity: 0.55;
+}
+
+#seed-resource-transports-panel .rt-row.is-done .rt-target-name {
+    text-decoration: line-through;
+    color: var(--seed-text-mute);
+}
+
+#seed-resource-transports-panel .rt-target-name {
+    font-weight: 600;
+    color: var(--seed-text);
+    font-size: 12px;
+}
+
+#seed-resource-transports-panel .rt-target-sub {
+    font-size: 10px;
+    color: var(--seed-text-mute);
+    margin-top: 2px;
+}
+
+#seed-resource-transports-panel .rt-progress {
+    margin-top: 6px;
+    height: 4px;
+    background: var(--seed-bg-input);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+#seed-resource-transports-panel .rt-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.4), var(--seed-accent));
+    border-radius: 2px;
+    transition: width 1s linear;
+    position: relative;
+}
+
+#seed-resource-transports-panel .rt-progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+    border-radius: 2px;
+}
+
+#seed-resource-transports-panel .rt-progress.is-imminent .rt-progress-bar {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.4), var(--seed-warn));
+}
+
+#seed-resource-transports-panel .rt-progress.is-done .rt-progress-bar {
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.4), var(--seed-ok));
+}
+
+#seed-resource-transports-panel .rt-progress.is-done .rt-progress-bar::after {
+    display: none;
+}
+
+#seed-resource-transports-panel .rt-res {
+    display: flex;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+}
+
+#seed-resource-transports-panel .rt-res-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--seed-text-2);
+    white-space: nowrap;
+}
+
+#seed-resource-transports-panel .rt-res-item img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+#seed-resource-transports-panel .rt-donkeys {
+    font-size: 10px;
+    color: var(--seed-text-mute);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+#seed-resource-transports-panel .rt-donkeys img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+#seed-resource-transports-panel .rt-arrival {
+    font-variant-numeric: tabular-nums;
+    color: var(--seed-text-dim);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+#seed-resource-transports-panel .rt-status {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+#seed-resource-transports-panel .rt-status.is-active {
+    color: var(--seed-accent-lo);
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+#seed-resource-transports-panel .rt-status.is-done {
+    color: var(--seed-ok);
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+#seed-resource-transports-panel .rt-status.is-arrived {
+    color: var(--seed-text-mute);
+    background: transparent;
+    border: 1px solid var(--seed-border-2);
+}
+
+#seed-resource-transports-panel .rt-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+#seed-resource-transports-panel .rt-btn-action {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid var(--seed-border-3);
+    border-radius: var(--seed-r-xs);
+    background: transparent;
+    color: var(--seed-text-mute);
+    font-size: 12px;
+    transition: all var(--seed-t-fast);
+}
+
+#seed-resource-transports-panel .rt-btn-action:hover {
+    background: var(--seed-bg-button-h);
+    border-color: var(--seed-accent);
+    color: var(--seed-text);
+}
+
+#seed-resource-transports-panel .rt-btn-action.rt-btn-done:hover {
+    border-color: var(--seed-ok);
+    color: var(--seed-ok);
+}
+
+#seed-resource-transports-panel .rt-btn-action.rt-btn-del:hover {
+    border-color: var(--seed-err);
+    color: var(--seed-err);
+}
+
+#seed-resource-transports-panel .rt-total-row td {
+    background: var(--seed-bg-2);
+    border-top: 2px solid var(--seed-border-2);
+    border-bottom: none;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: var(--seed-text);
+}
+
+#seed-resource-transports-panel .rt-total-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--seed-text-mute);
+}
+
+#seed-resource-transports-panel .rt-total-label small {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-style: italic;
+    opacity: 0.7;
+    margin-left: 4px;
+}
+
+#seed-resource-transports-panel .rt-total-res {
+    display: flex;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    color: var(--seed-accent-lo);
+}
+
+#seed-resource-transports-panel .rt-total-res .rt-res-item img {
+    opacity: 0.9;
+}
+
+#seed-resource-transports-panel .rt-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--seed-text-mute);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+#seed-resource-transports-panel .rt-toast {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    padding: 8px 16px;
+    border-radius: var(--seed-r-sm);
+    background: var(--seed-bg-3);
+    border: 1px solid var(--seed-border-4);
+    color: var(--seed-text);
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 200ms ease;
+    z-index: 10;
+}
+
+#seed-resource-transports-panel .rt-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#seed-resource-transports-panel .rt-table-wrap::-webkit-scrollbar {
+    width: 6px;
+}
+
+#seed-resource-transports-panel .rt-table-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#seed-resource-transports-panel .rt-table-wrap::-webkit-scrollbar-thumb {
+    background: var(--seed-border-3);
+    border-radius: 3px;
+}

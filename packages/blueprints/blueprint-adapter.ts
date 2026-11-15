@@ -399,17 +399,42 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
             }
 
             panel.innerHTML = `
-                <div class="bp-hdr" id="bp-hdr">
-                    <span class="bp-title">${esc(T("panelTitle"))}</span>
-                    <span class="bp-close" id="bp-close">✕</span>
-                </div>
-                <div class="bp-body" id="bp-body"></div>
+            <div class="bp-hdr" id="bp-hdr">
+                <span class="bp-title">${esc(T("panelTitle"))}</span>
+            <div class="bp-tabs">
+                <div class="bp-tab is-active" id="bp-tab-builder">🏗 Blueprint</div>
+                <div class="bp-tab" id="bp-tab-bob">⚒ Bob's Queue</div>
+            </div>
+            <span class="bp-close" id="bp-close">✕</span>
+            </div>
+            <div class="bp-body" id="bp-body"></div>
+            <div class="bp-body" id="bp-bob-body" style="display:none;"></div>
             `;
 
             document.body.appendChild(panel);
 
             const hdr = panel.querySelector("#bp-hdr") as HTMLElement;
             let dragging = false, ox = 0, oy = 0;
+            const tabBuilder = panel.querySelector("#bp-tab-builder") as HTMLElement;
+            const tabBob = panel.querySelector("#bp-tab-bob") as HTMLElement;
+            const bodyBuilder = panel.querySelector("#bp-body") as HTMLElement;
+            const bodyBob = panel.querySelector("#bp-bob-body") as HTMLElement;
+            const switchTab = (tab: "builder" | "bob") => {
+                if (tab === "builder") {
+                    tabBuilder.classList.add("is-active");
+                    tabBob.classList.remove("is-active");
+                    bodyBuilder.style.display = "flex";
+                    bodyBob.style.display = "none";
+                } else {
+                    tabBob.classList.add("is-active");
+                    tabBuilder.classList.remove("is-active");
+                    bodyBuilder.style.display = "none";
+                    bodyBob.style.display = "block";
+                    handlers.onOpenBobQueue?.(bodyBob);
+                }
+            };
+            tabBuilder.addEventListener("click", () => switchTab("builder"));
+            tabBob.addEventListener("click", () => switchTab("bob"));
             const onDown = (ev: MouseEvent) => {
                 if ((ev.target as HTMLElement).id === "bp-close") return;
                 dragging = true;

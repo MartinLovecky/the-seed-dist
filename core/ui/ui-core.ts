@@ -377,6 +377,14 @@ interface UIInternal extends UIApi {
             return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
         },
 
+        _renderLanguage(
+            chapter: number,
+            updateCbs: UIToggleCb[],
+            totalEl: HTMLElement,
+        ): HTMLElement {
+            return this._renderComingSoon(chapter, updateCbs, totalEl);
+        },
+
         _renderBobBuilder(
             _chapter: number,
             _updateCbs: UIToggleCb[],
