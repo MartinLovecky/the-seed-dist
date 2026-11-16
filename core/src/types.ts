@@ -1,9 +1,66 @@
 // core/src/types.ts
-
-import type { ModulesApi } from "./modules";
+//
+// The full public contract for window.__SEED_CORE__. Everything the
+// module layer, UI layer, router, and boot need to type themselves
+// against, in one place.
 import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
 import type { LocalAliasesPublicApi } from "../../packages/local-aliases/local-aliases-adapter";
 import type { UIApi, BookShellApi } from "./ui-types";
+
+// ── Module contract ───────────────────────────────────────────────
+export type SupportedLang = "cs" | "en" | string;
+
+export interface ModuleI18n {
+    languages: SupportedLang[];
+    labels?: Record<SupportedLang, string>;
+}
+
+export interface ModuleTowerDef {
+    side: string;
+    label: string;
+    icon?: string;
+    onClick?: () => void;
+}
+
+export interface ModuleDefinition {
+    id: string;
+    title?: string;
+    group?: string;
+    description?: string;
+    defaultEnabled?: boolean;
+    init?(): void;
+    run?(ctx: unknown): void;
+    when?(ctx: unknown): boolean;
+    onEnable?(): void;
+    onDisable?(): void;
+    destroy?(): void;
+    tower?: ModuleTowerDef;
+    i18n?: ModuleI18n;
+}
+
+export interface Settings {
+    ui: { compactButton: boolean };
+    modules: Record<string, boolean>;
+    _moduleData?: Record<string, Record<string, unknown>>;
+}
+
+export interface ModulesApi {
+    registry: Map<string, ModuleDefinition>;
+    settingsKey: string;
+    defaultSettings: Settings;
+    settings(): Settings;
+    saveSettings(next: Settings): void;
+    isEnabled(id: string): boolean;
+    setEnabled(id: string, enabled: boolean): boolean;
+    toggle(id: string): boolean;
+    invalidateCache(): void;
+    destroy(id: string): void;
+    getModuleData<T = unknown>(moduleId: string, key: string, fallback: T): T;
+    setModuleData(moduleId: string, key: string, value: unknown): void;
+    register(def: ModuleDefinition): void;
+    initAll(): void;
+    runAll(ctx: unknown): void;
+}
 
 // ── Logger ────────────────────────────────────────────────────────
 export interface SeedLogger {
@@ -49,14 +106,7 @@ export interface IdentityApi {
     clearPlayerId(): void;
 }
 
-// ── Tower ─────────────────────────────────────────────────────────
-export interface ModuleTowerDef {
-    side: string;
-    label: string;
-    icon?: string;
-    onClick?: () => void;
-}
-
+// ── Router / Tower ────────────────────────────────────────────────
 export interface RouterApi {
     start(): void;
     stop(): void;
@@ -71,17 +121,11 @@ export interface TowerApi {
 
 // ── CSS injection ─────────────────────────────────────────────────
 export interface CSSApi {
-    /** Return the raw bundled CSS (may be ""). */
     raw(): string;
-    /** Inject the stylesheet if not already present. Idempotent. */
     ensure(): void;
-    /** Remove the stylesheet (if present). */
     remove(): void;
-    /** Remove + re-inject. Useful for hot-reload / devtools. */
     reload(): void;
-    /** Replace the stylesheet contents in place, injecting if missing. */
     set(text: string): void;
-    /** True if the <style> node is currently in the DOM. */
     isInjected(): boolean;
 }
 

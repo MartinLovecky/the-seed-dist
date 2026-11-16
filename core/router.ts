@@ -3,11 +3,7 @@ export { };
 
 import type { ModulesApi } from "./src/modules";
 import type { RouterApi } from "./src/types";
-import { buildContext, type RouterContext } from "./src/context";
-
-interface RouterInternal extends RouterApi {
-    _debugLastKey(): string;
-}
+import { buildContext, ctxKey, type RouterContext } from "./src/context";
 
 (function () {
     "use strict";
@@ -23,10 +19,6 @@ interface RouterInternal extends RouterApi {
     let observer: MutationObserver | null = null;
     let lastKey = "";
     let _scheduledRun = false;
-
-    function ctxKey(ctx: RouterContext): string {
-        return `${ctx.s || ""}|${ctx.m || ""}|${ctx.inta || ""}|${ctx.id || ""}`;
-    }
 
     function isOurOwnMutation(mutations: MutationRecord[]): boolean {
         for (const m of mutations) {
@@ -71,7 +63,7 @@ interface RouterInternal extends RouterApi {
     function handleChange(mutations: MutationRecord[]): void {
         if (mutations && isOurOwnMutation(mutations)) return;
 
-        const ctx = buildContext();
+        const ctx: RouterContext = buildContext();
         const key = ctxKey(ctx);
         if (key !== lastKey) {
             lastKey = key;
@@ -79,7 +71,7 @@ interface RouterInternal extends RouterApi {
         }
     }
 
-    const Router: RouterInternal = {
+    const Router: RouterApi = {
         start(): void {
             if (observer) return;
             lastKey = ctxKey(buildContext());
@@ -95,10 +87,6 @@ interface RouterInternal extends RouterApi {
                 observer.disconnect();
                 observer = null;
             }
-        },
-
-        _debugLastKey(): string {
-            return lastKey;
         },
     };
 

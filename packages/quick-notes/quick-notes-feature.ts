@@ -3,7 +3,7 @@ export { };
 
 import type { QuickNotesVillageAdapter } from "./quick-notes-adapter-village";
 import type { QuickNotesMapAdapter } from "./quick-notes-adapter-map";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -109,5 +109,5 @@ export function createQuickNotesFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createQuickNotesFeature = createQuickNotesFeature;

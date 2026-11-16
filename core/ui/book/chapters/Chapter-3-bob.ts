@@ -1,10 +1,9 @@
 // core/ui/book/chapters/Chapter-3-bob.ts
-
 export { };
 
-import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import type { ModulesApi } from "../../../src/modules";
 import { MARKET_CHAPTER, LANGUAGE_CHAPTER } from "../constants";
+import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
 interface BobOpts {
     showAllBuildings: boolean;
@@ -42,7 +41,14 @@ interface BobQueuePanel {
 }
 
 interface BookShellRef {
-    nav(opts: { page: string; prev?: number | null; next?: number; nextDisabled?: boolean; home?: boolean; data?: boolean }): HTMLElement;
+    nav(opts: {
+        page: string;
+        prev?: number | null;
+        next?: number;
+        nextDisabled?: boolean;
+        home?: boolean;
+        data?: boolean;
+    }): HTMLElement;
 }
 
 (function () {
@@ -59,8 +65,13 @@ interface BookShellRef {
     }
 
     Object.assign(UI, {
-        _renderBobBuilder(_chapter: number, _updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
-            const Bob = (window as unknown as { __SEED_BobBuilder_Opts?: BobBuilderBridge }).__SEED_BobBuilder_Opts;
+        _renderBobBuilder(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
+            const Bob = (window as unknown as { __SEED_BobBuilder_Opts?: BobBuilderBridge })
+                .__SEED_BobBuilder_Opts;
             const opts = Bob ? Bob.load() : null;
             const langList = Bob && opts ? Bob.getLanguageList() : { "-": "Auto-detect" };
 
@@ -305,5 +316,5 @@ interface BookShellRef {
             }));
             return wrap;
         },
-    } as Partial<UIApi>);
+    } as Partial<UIInternal>);
 })();

@@ -1,7 +1,7 @@
 // packages/market-presets/market-presets-adapter.ts
 export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -605,6 +605,6 @@ const adapter: MarketPresetsAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.market = adapter;

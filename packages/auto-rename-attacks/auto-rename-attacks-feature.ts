@@ -7,7 +7,7 @@ import type {
     PanelHandles,
     ParsedAttack,
 } from "./auto-rename-attacks-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import { createI18n } from "../../core/src/i18n";
 import type { AutoRenameStrings } from "./auto-rename-attacks-i18n";
 import { i18nTable } from "./auto-rename-attacks-i18n";
@@ -429,5 +429,5 @@ export function createAutoRenameAttacksFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createAutoRenameAttacksFeature = createAutoRenameAttacksFeature;

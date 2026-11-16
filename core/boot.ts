@@ -11,14 +11,6 @@ import type { ModulesApi } from "./src/modules";
 import type { UIApi } from "./src/ui-types";
 import { buildContext } from "./src/context";
 
-interface SyncServiceLike {
-    isConfigured(): boolean;
-    pullNow(): Promise<unknown>;
-}
-interface SyncSchedulerLike {
-    start(): void;
-}
-
 async function boot(): Promise<void> {
     const Core = window.__SEED_CORE__;
     if (!Core) {
@@ -64,23 +56,6 @@ async function boot(): Promise<void> {
     Modules.initAll();
     Modules.runAll(buildContext());
     Router.start();
-
-    // SyncService / SyncScheduler are not part of Core yet — read them
-    // off window so this file compiles until they're migrated.
-    const w = window as unknown as {
-        SyncService?: SyncServiceLike;
-        SyncScheduler?: SyncSchedulerLike;
-    };
-    const SyncService = w.SyncService;
-    const SyncScheduler = w.SyncScheduler;
-
-    if (SyncService?.isConfigured() && SyncScheduler) {
-        SyncScheduler.start();
-        SyncService.pullNow().catch((err: unknown) => {
-            const msg = err instanceof Error ? err.message : String(err);
-            SEED.warn("Auto-pull failed:", msg);
-        });
-    }
 
     SEED.log("Booted successfully");
 }

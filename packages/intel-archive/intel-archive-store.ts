@@ -1,7 +1,7 @@
 // packages/intel-archive/intel-archive-store.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -269,7 +269,7 @@ export function createIntelStore(): IntelStore {
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createIntelStore = createIntelStore;
 reg.intelStoreUtils = {
     parseCoord,

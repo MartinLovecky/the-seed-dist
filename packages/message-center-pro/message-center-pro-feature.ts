@@ -5,7 +5,7 @@ import type {
     MessageCenterProAdapter,
     MessageType,
 } from "./message-center-pro-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -33,12 +33,12 @@ export function createMessageCenterProFeature(
     { adapter }: FeatureDeps,
 ): MessageCenterProFeature {
     // Selection is a transient UI state; no persistence.
-    const selected = new Set < string > ();
+    const selected = new Set<string>();
 
     let lastUrl: string | null = null;
 
     // Bound checkboxes tracker — WeakSet instead of expando property
-    const boundCheckboxes = new WeakSet < HTMLInputElement > ();
+    const boundCheckboxes = new WeakSet<HTMLInputElement>();
 
     // Watchdog state
     let _bodyObserver: MutationObserver | null = null;
@@ -245,5 +245,5 @@ export function createMessageCenterProFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createMessageCenterProFeature = createMessageCenterProFeature;

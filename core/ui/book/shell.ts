@@ -7,14 +7,14 @@ import type {
     BookShellNavOpts,
 } from "../../src/ui-types";
 import type { StorageApi } from "../../src/types";
-import type { UIApi } from "../../src/ui-types";
 import { MODULE_CHAPTER, DATA_CHAPTER } from "./constants";
+import type { UIInternal } from "../ui-internal";
 
 (function () {
     "use strict";
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    const UI: UIApi | undefined = Core.UI;
+    const UI = Core.UI as UIInternal | undefined;
     const Storage: StorageApi | undefined = Core.Storage;
 
     if (!UI) {

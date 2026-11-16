@@ -6,7 +6,7 @@ import type { IntelArchiveAdapter } from "./intel-archive-adapter";
 import type { IntelStore } from "./intel-archive-store";
 import { createI18n } from "../../core/src/i18n";
 import { i18nTable } from "./intel-archive-i18n";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -15,7 +15,7 @@ const Core: NonNullable<Window["__SEED_CORE__"]> =
 const i18n = createI18n("intel-archive", i18nTable);
 
 // Publish i18n helper for the adapter
-const features = featuresReg(Core);
+const features = getFeaturesReg();
 features.intelArchiveI18n = i18n;
 
 // ── Module registration ───────────────────────────────────────────

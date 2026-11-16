@@ -5,7 +5,7 @@ import type {
     MarketPresetsDomain,
     Preset,
 } from "./market-presets-domain";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -191,5 +191,5 @@ export function renderMarketPresetsEditor(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.renderMarketPresetsEditor = renderMarketPresetsEditor;

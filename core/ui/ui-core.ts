@@ -1,14 +1,15 @@
 // core/ui/ui-core.ts
 export { };
 
-import type { UIApi, UIToggleCb } from "../src/ui-types";
+import type { UIApi } from "../src/ui-types";
 import type { ModuleDefinition, ModulesApi } from "../src/modules";
 import type { IdentityApi, StorageApi, CSSApi } from "../src/types";
+import type { UIInternal, UIToggleCb } from "./ui-internal";
 import { buildContext } from "../src/context";
 import { DATA_CHAPTER } from "./book/constants";
 
-interface UIInternal extends UIApi {
-    // Private implementation state (not part of the public UIApi contract).
+interface UIConcrete extends UIInternal {
+    // Private implementation state — not in UIInternal.
     _cachedBook: HTMLElement | null;
     _cachedChapter: number | null;
     _flipTimer: ReturnType<typeof setTimeout> | null;
@@ -26,9 +27,6 @@ interface UIInternal extends UIApi {
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
-    // Bind to typed locals so the compiler knows they're non-null inside
-    // every method below, and so a later reassignment of Core.Storage /
-    // Core.Modules cannot pull the rug out mid-lifecycle.
     const Storage: StorageApi = Core.Storage!;
     const Modules: ModulesApi = Core.Modules!;
     const Identity: IdentityApi = Core.Identity!;
@@ -39,11 +37,12 @@ interface UIInternal extends UIApi {
         return;
     }
 
-    const UI: UIInternal = {
+    const UI: UIConcrete = {
         rootId: "kes-root",
         cssId: "kes-style",
         isOpen: false,
         currentChapter: 0,
+
         _dmSearch: "",
         _dmFilter: "all",
         _dmInitialized: false,
@@ -51,6 +50,7 @@ interface UIInternal extends UIApi {
         _scChip: "all",
         _scStatus: "all",
         _scKeyHandler: null,
+
         _cachedBook: null,
         _cachedChapter: null,
         _flipTimer: null,
@@ -64,8 +64,7 @@ interface UIInternal extends UIApi {
             CSS?.ensure();
         },
 
-        // ── SVG helpers ────────────────────────────────────────────
-
+        // ── SVG helpers ──────────────────────────────────────────
         _cornerSVG(): string {
             if (!this._cornerHTML) {
                 this._cornerHTML = `<svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,8 +126,7 @@ interface UIInternal extends UIApi {
             </svg>`;
         },
 
-        // ── Mount ──────────────────────────────────────────────────
-
+        // ── Mount ─────────────────────────────────────────────────
         mount(): void {
             if (document.getElementById(this.rootId)) return;
             this.ensureCSS();
@@ -192,8 +190,7 @@ interface UIInternal extends UIApi {
             }
         },
 
-        // ── Open / Close ───────────────────────────────────────────
-
+        // ── Open / Close ──────────────────────────────────────────
         open(): void {
             this.isOpen = true;
             const overlay = document.getElementById("kes-overlay");
@@ -223,8 +220,7 @@ interface UIInternal extends UIApi {
             }, 350);
         },
 
-        // ── Render ─────────────────────────────────────────────────
-
+        // ── Render ────────────────────────────────────────────────
         render(): void {
             const panel = document.getElementById("kes-panel");
             if (!panel) return;
@@ -341,89 +337,45 @@ interface UIInternal extends UIApi {
             }, 290);
         },
 
-        // ── Stubs overridden by chapter mixins at bundle-eval time ──
-
-        _renderChapter(
-            chapter: number,
-            updateCbs: UIToggleCb[],
-            totalEl: HTMLElement,
-        ): HTMLElement {
+        // ── Stubs overridden by chapter mixins at bundle-eval time ─
+        _renderChapter(chapter, updateCbs, totalEl): HTMLElement {
             return this._renderComingSoon(chapter, updateCbs, totalEl);
         },
-
-        _renderModulesSpread(_updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
+        _renderModulesSpread(_u, _t): HTMLElement {
             const el = document.createElement("div");
             el.className = "sb-page";
             el.textContent = "Module spread not loaded";
             return el;
         },
-
-        _renderComingSoon(
-            _chapter: number,
-            _updateCbs: UIToggleCb[],
-            _totalEl: HTMLElement,
-        ): HTMLElement {
+        _renderComingSoon(_c, _u, _t): HTMLElement {
             const el = document.createElement("div");
             el.className = "sb-page";
             el.textContent = "Coming soon…";
             return el;
         },
-
-        _renderMarketPresets(
-            _chapter: number,
-            _updateCbs: UIToggleCb[],
-            _totalEl: HTMLElement,
-        ): HTMLElement {
-            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        _renderMarketPresets(_c, _u, _t): HTMLElement {
+            return this._renderComingSoon(_c, _u, _t);
         },
-
-        _renderLanguage(
-            chapter: number,
-            updateCbs: UIToggleCb[],
-            totalEl: HTMLElement,
-        ): HTMLElement {
-            return this._renderComingSoon(chapter, updateCbs, totalEl);
+        _renderLanguage(c, u, t): HTMLElement {
+            return this._renderComingSoon(c, u, t);
         },
-
-        _renderBobBuilder(
-            _chapter: number,
-            _updateCbs: UIToggleCb[],
-            _totalEl: HTMLElement,
-        ): HTMLElement {
-            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        _renderBobBuilder(_c, _u, _t): HTMLElement {
+            return this._renderComingSoon(_c, _u, _t);
         },
-
-        _renderDataManagement(
-            _chapter: number,
-            _updateCbs: UIToggleCb[],
-            _totalEl: HTMLElement,
-        ): HTMLElement {
-            return this._renderComingSoon(_chapter, _updateCbs, _totalEl);
+        _renderDataManagement(_c, _u, _t): HTMLElement {
+            return this._renderComingSoon(_c, _u, _t);
         },
-
-        _renderDataManagementKeys(_container: HTMLElement): void {
-            /* overridden by Chapter-4.ts */
-        },
-
-        _makeModItem(m: ModuleDefinition, _updateCbs: UIToggleCb[]): HTMLElement {
+        _renderDataManagementKeys(_container: HTMLElement): void { /* Chapter-5 */ },
+        _makeModItem(m: ModuleDefinition, _u): HTMLElement {
             const el = document.createElement("div");
             el.className = "sb-mod";
             el.textContent = m.title || m.id;
             return el;
         },
-
-        _makeGroup(_grp: unknown, _updateCbs: UIToggleCb[]): HTMLElement | null {
-            return null;
-        },
-
-        _renderModuleList(_container: HTMLElement): void {
-            /* overridden by Chapter-1.ts */
-        },
-
-        _refreshDataManagementList(): void {
-            /* overridden by Chapter-4.ts */
-        },
+        _makeGroup(_g: unknown, _u): HTMLElement | null { return null; },
+        _renderModuleList(_c: HTMLElement): void { /* Chapter-1 */ },
+        _refreshDataManagementList(): void { /* Chapter-5 */ },
     };
 
-    Core.UI = UI;
+    Core.UI = UI as UIApi;
 })();

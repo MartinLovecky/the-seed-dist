@@ -2,6 +2,7 @@
 export { };
 
 import type { StorageApi } from "./types";
+import { IDENTITY_KEYS } from "./identity";
 
 (function () {
     "use strict";
@@ -38,13 +39,9 @@ import type { StorageApi } from "./types";
             const raw = localStorage.getItem(this.key(k));
             if (raw == null) return fallback;
             try {
-                const parsed = JSON.parse(raw) as T;
-                // Debug
-                if (k === "resourceTransports.list") {
-                    console.log("[STORAGE] get", k, "→ parsed:", parsed, "isArray:", Array.isArray(parsed));
-                }
-                return parsed;
-            } catch {
+                return JSON.parse(raw) as T;
+            } catch (e) {
+                SEED!.warn(`Storage parse failed for "${k}"`, e);
                 return fallback;
             }
         },
@@ -52,9 +49,6 @@ import type { StorageApi } from "./types";
         set(k: string, value: unknown): void {
             try {
                 const json = JSON.stringify(value);
-                if (k === "resourceTransports.list") {
-                    console.log("[STORAGE] set", k, "→ JSON:", json);
-                }
                 localStorage.setItem(this.key(k), json);
                 emitChanged(k);
             } catch (e) {
@@ -127,7 +121,7 @@ import type { StorageApi } from "./types";
             for (const [key, value] of Object.entries(data)) {
                 if (typeof value !== "string") continue;
                 if (!key.startsWith(SEED!.prefix)) continue;
-                if (key === "SEED:gamePlayerId" || key === "SEED:deviceSecret") continue;
+                if (IDENTITY_KEYS.has(key)) continue;
 
                 let shortKey: string;
                 if (key.startsWith(nsPrefix)) {

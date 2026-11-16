@@ -1,7 +1,7 @@
 // packages/bob-the-builder/bob-the-builder-translations.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -307,6 +307,6 @@ export function createCaption(hostname: string): BobCaption {
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.BobBuilderTranslations = TRANSLATIONS;
 reg.createCaption = createCaption;

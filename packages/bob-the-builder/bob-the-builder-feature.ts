@@ -1,7 +1,7 @@
 // packages/bob-the-builder/bob-the-builder-feature.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import type {
     BobAdapter, BobFeature, BobFeatureDeps, BobOptions, BobState,
     BobBuilderStructure, BobContext, ResourceKey
@@ -938,7 +938,7 @@ import type {
         };
     }
 
-    const reg = featuresReg(Core);
+    const reg = getFeaturesReg();
     reg.createBobTheBuilderFeature = createBobTheBuilderFeature;
 })();
 

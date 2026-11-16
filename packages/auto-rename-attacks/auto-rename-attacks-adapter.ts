@@ -1,7 +1,7 @@
 // packages/auto-rename-attacks/auto-rename-attacks-adapter.ts
-export {};
+export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -435,6 +435,6 @@ const adapter: AutoRenameAttacksAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.autoRenameAttacks = adapter;

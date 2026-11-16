@@ -1,7 +1,7 @@
 // packages/resource-transports/resource-transports-adapter.ts
 export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type {
     ResourceTransportsAdapter, TransportRecord, TransportResources, ParseOutcome,
 } from "./resource-transports-types";
@@ -353,7 +353,7 @@ const adapter: ResourceTransportsAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.resourceTransports = adapter;
 

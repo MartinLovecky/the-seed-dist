@@ -204,13 +204,11 @@ interface TowerInternal extends TowerApi {
         },
 
         render(): void {
-            this.ensureCSS();
             this._renderSide(this.LEFT_ID, "left");
             this._renderSide(this.RIGHT_ID, "right");
         },
 
         mount(): void {
-            this.ensureCSS();
             this.render();
         },
 

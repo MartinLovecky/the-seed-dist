@@ -11,7 +11,7 @@ import type {
     SendMode,
     PanelStatusHandles,
 } from "./attack-planner-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -1272,5 +1272,5 @@ export function createAttackPlannerFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createAttackPlannerFeature = createAttackPlannerFeature;

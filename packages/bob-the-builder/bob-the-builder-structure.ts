@@ -1,7 +1,7 @@
 // packages/bob-the-builder/bob-the-builder-structure.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -714,7 +714,7 @@ export const STRUCTURE: BobBuilderStructure = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.BobBuilderStructure = STRUCTURE;
 reg.BobBuilderBuildingKeys = BUILDING_KEYS;
 reg.BUILDING_ORDER = BUILDING_ORDER;

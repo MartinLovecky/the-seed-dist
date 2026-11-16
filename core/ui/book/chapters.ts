@@ -1,14 +1,14 @@
 // core/ui/book/chapters.ts
 export { };
 
-import type { UIApi, UIToggleCb } from "../../src/ui-types";
+import type { UIInternal, UIToggleCb } from "../ui-internal";
 import { MARKET_CHAPTER, BOB_CHAPTER, LANGUAGE_CHAPTER, DATA_CHAPTER } from "./constants";
 
 (function () {
     "use strict";
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    const UI: UIApi | undefined = Core.UI;
+    const UI = Core.UI as UIInternal | undefined;
 
     if (!UI) {
         console.error("[chapters] Core.UI not loaded — aborting dispatcher");

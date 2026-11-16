@@ -1,16 +1,4 @@
 // core/src/registry.ts
-//
-// The runtime namespace is one object that is populated over the course of
-// the bundle. During load it's a half-built dictionary; by the time any
-// module runs, every package has published and it satisfies
-// AdapterNamespace / FeaturesNamespace from adapters.d.ts.
-//
-// `reg` gives publishers the permissive view (open dictionary).
-// `Adapter` / `Features` on Window.__SEED_CORE__ give consumers the
-// fully-typed view.
-//
-// This file is the ONLY place that knows both views exist.
-
 import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
 
 export interface AdapterRegistry {
@@ -21,26 +9,37 @@ export interface FeaturesRegistry {
     [feature: string]: unknown;
 }
 
+const adapterRegistry: AdapterRegistry = {};
+const featuresRegistry: FeaturesRegistry = {};
+
 /** Publisher view of Core.Adapter — open dictionary, safe to mutate. */
-export function adapterReg(core: { Adapter?: unknown }): AdapterRegistry {
-    const reg = (core.Adapter ??= {}) as AdapterRegistry;
-    core.Adapter = reg;
-    return reg;
+export function getAdapterReg(): AdapterRegistry {
+    return adapterRegistry;
 }
 
 /** Publisher view of Core.Features — open dictionary, safe to mutate. */
-export function featuresReg(core: { Features?: unknown }): FeaturesRegistry {
-    const reg = (core.Features ??= {}) as FeaturesRegistry;
-    core.Features = reg;
-    return reg;
+export function getFeaturesReg(): FeaturesRegistry {
+    return featuresRegistry;
 }
 
-/** Consumer view of Core.Adapter — fully typed. */
-export function getAdapter(core: { Adapter?: unknown }): AdapterNamespace {
-    return core.Adapter as AdapterNamespace;
+/**
+ * Consumer view of Core.Adapter — fully typed.
+ *
+ * The cast goes through `unknown` because at module-eval time the
+ * registry is empty (`{}`), and `AdapterNamespace` requires a
+ * `KingAge` field. Publishers fill it in before any consumer reads
+ * it — see `core/src/index.ts`, which publishes the registry onto
+ * `Core.Adapter` after every adapter has run.
+ */
+export function getAdapter(): AdapterNamespace {
+    return adapterRegistry as unknown as AdapterNamespace;
 }
 
-/** Consumer view of Core.Features — fully typed. */
-export function getFeatures(core: { Features?: unknown }): FeaturesNamespace {
-    return core.Features as FeaturesNamespace;
+/**
+ * Consumer view of Core.Features — fully typed.
+ *
+ * Same rationale as `getAdapter()`.
+ */
+export function getFeatures(): FeaturesNamespace {
+    return featuresRegistry as unknown as FeaturesNamespace;
 }

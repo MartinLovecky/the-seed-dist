@@ -14,10 +14,12 @@ const ENTRY = path.join(ROOT, "build", "entry.ts");
 const OUT = path.join(ROOT, "dist", "the-seed.user.js");
 const DEBUG_OUT = path.join(ROOT, "dist", "_the-seed.debug.js");
 
+const DEBUG = process.env.SEED_DEBUG === "1";
+
 function assertCSSIntegrity() {
     const dirs = [
-        path.join(ROOT, "core", "ui"),     
-        path.join(ROOT, "packages"),        
+        path.join(ROOT, "core", "ui"),
+        path.join(ROOT, "packages"),
     ];
     for (const dir of dirs) {
         if (!fs.existsSync(dir)) continue;
@@ -54,22 +56,16 @@ async function build() {
         target: "es2020",
         platform: "browser",
         write: false,
-        sourcemap: false,
+        // Inline sourcemap only in debug builds — keeps the release clean.
+        sourcemap: DEBUG ? "inline" : false,
         logLevel: "warning",
         loader: { ".ts": "ts" },
     });
 
     let body = result.outputFiles[0].text;
 
-    // ── Bootstrap: version + CSS string, prepended before the bundle ──
-    const { raw: cssRaw } = cssBundle.bundleCSS();
-    const bootstrap =
-        `window.__SEED_CORE__ = window.__SEED_CORE__ || {};\n` +
-        `window.__SEED_CORE__.VERSION = ${JSON.stringify(pkg.version)};\n` +
-        `window.__SEED_CORE__.__CSS_RAW = ${JSON.stringify(cssRaw)};\n`;
-    body = bootstrap + body;
-
-    // ── Sanity check pre-minify ─────────────────────────────────────
+    // ── Syntax check on the esbuild output ONLY, before we prepend
+    //    the bootstrap. Errors point to where esbuild produced them.
     try {
         new Function(body);
     } catch (err) {
@@ -80,20 +76,30 @@ async function build() {
         throw err;
     }
 
-    // ── Minify ──────────────────────────────────────────────────────
-    const beautify = process.env.SEED_DEBUG === "1";
-    console.log(`   Running terser${beautify ? " (debug)" : ""}…`);
+    // ── Bootstrap: version + CSS string + debug flag ─────────────
+    const { raw: cssRaw } = cssBundle.bundleCSS();
+    const bootstrap =
+        `window.__SEED_CORE__ = window.__SEED_CORE__ || {};\n` +
+        `window.__SEED_CORE__.VERSION = ${JSON.stringify(pkg.version)};\n` +
+        `window.__SEED_CORE__.__CSS_RAW = ${JSON.stringify(cssRaw)};\n` +
+        (DEBUG ? `window.__SEED_DEBUG__ = true;\n` : "");
+    body = bootstrap + body;
+
+    // ── Minify ──────────────────────────────────────────────────
+    console.log(`   Running terser${DEBUG ? " (debug)" : ""}…`);
     const minResult = await minify(body, {
         compress: { passes: 2, drop_debugger: true, ecma: 2020 },
         mangle: { toplevel: false, eval: false },
-        format: { comments: false, beautify, ecma: 2020 },
+        format: { comments: false, beautify: DEBUG, ecma: 2020 },
         ecma: 2020,
+        // Preserve the inline map through terser so debug builds map back.
+        sourceMap: DEBUG ? { content: "inline", url: "inline" } : false,
     });
     if (minResult.error) throw minResult.error;
     body = minResult.code;
     if (!body.endsWith("\n")) body += "\n";
 
-    // ── Prepend userscript header ───────────────────────────────────
+    // ── Prepend userscript header ───────────────────────────────
     const finalOutput = header(pkg.version) + "\n" + body;
 
     fs.mkdirSync(path.dirname(OUT), { recursive: true });

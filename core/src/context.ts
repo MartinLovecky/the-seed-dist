@@ -25,3 +25,12 @@ export function buildContext(): RouterContext {
         id: u.searchParams.get("id") || "",
     };
 }
+
+/**
+ * The set of fields that define a "page". If this changes, the router
+ * re-runs every module. Keep in sync with RouterContext if new route
+ * params are added.
+ */
+export function ctxKey(ctx: RouterContext): string {
+    return `${ctx.s || ""}|${ctx.m || ""}|${ctx.inta || ""}|${ctx.id || ""}`;
+}

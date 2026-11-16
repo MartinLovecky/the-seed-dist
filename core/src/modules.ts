@@ -46,6 +46,8 @@ export interface ModulesApi {
     isEnabled(id: string): boolean;
     setEnabled(id: string, enabled: boolean): boolean;
     toggle(id: string): boolean;
+    /** Drop the in-memory settings cache. Next `settings()` re-reads storage. */
+    invalidateCache(): void;
     destroy(id: string): void;
     getModuleData<T = unknown>(moduleId: string, key: string, fallback: T): T;
     setModuleData(moduleId: string, key: string, value: unknown): void;
@@ -63,32 +65,26 @@ export interface ModulesApi {
         return;
     }
 
-    const Modules: ModulesApi & {
-        _cachedSettings: Settings | null;
-        _loadSettings(): void;
-        _mergeDefaults(s: Partial<Settings> | null): Settings;
-    } = {
+    // Closure state — not part of ModulesApi.
+    let cachedSettings: Settings | null = null;
+
+    const Modules: ModulesApi = {
         registry: new Map<string, ModuleDefinition>(),
         settingsKey: "settings",
         defaultSettings: { ui: { compactButton: true }, modules: {} },
 
-        _cachedSettings: null,
-
-        _loadSettings(): void {
-            const raw = Storage!.get<Partial<Settings> | null>(this.settingsKey, null);
-            this._cachedSettings = raw
-                ? this._mergeDefaults(raw)
-                : structuredClone(this.defaultSettings);
-        },
-
         settings(): Settings {
-            if (!this._cachedSettings) this._loadSettings();
-            return this._cachedSettings!;
+            if (!cachedSettings) loadSettings();
+            return cachedSettings!;
         },
 
         saveSettings(next: Settings): void {
-            this._cachedSettings = this._mergeDefaults(next);
-            Storage!.set(this.settingsKey, this._cachedSettings);
+            cachedSettings = mergeDefaults(next);
+            Storage!.set(this.settingsKey, cachedSettings);
+        },
+
+        invalidateCache(): void {
+            cachedSettings = null;
         },
 
         isEnabled(id: string): boolean {
@@ -182,8 +178,6 @@ export interface ModulesApi {
         },
 
         runAll(ctx: unknown): void {
-            // Lazy lookup — Tower is defined later in the bundle
-            // (core/ui group). When runAll runs at boot, it's already there.
             const Tower = Core.Tower as
                 | {
                     register(def: ModuleTowerDef): void;
@@ -202,23 +196,31 @@ export interface ModulesApi {
                 }
             }
         },
-
-        _mergeDefaults(s: Partial<Settings> | null): Settings {
-            const out = structuredClone(this.defaultSettings);
-            if (s && typeof s === "object") {
-                if (s.ui && typeof s.ui === "object") out.ui = { ...out.ui, ...s.ui };
-                if (s.modules && typeof s.modules === "object")
-                    out.modules = { ...out.modules, ...s.modules };
-                if (s._moduleData && typeof s._moduleData === "object")
-                    out._moduleData = { ...s._moduleData };
-            }
-            return out;
-        },
     };
+
+    // ── Closure helpers ────────────────────────────────────────
+    function loadSettings(): void {
+        const raw = Storage!.get<Partial<Settings> | null>(Modules.settingsKey, null);
+        cachedSettings = raw
+            ? mergeDefaults(raw)
+            : structuredClone(Modules.defaultSettings);
+    }
+
+    function mergeDefaults(s: Partial<Settings> | null): Settings {
+        const out = structuredClone(Modules.defaultSettings);
+        if (s && typeof s === "object") {
+            if (s.ui && typeof s.ui === "object") out.ui = { ...out.ui, ...s.ui };
+            if (s.modules && typeof s.modules === "object")
+                out.modules = { ...out.modules, ...s.modules };
+            if (s._moduleData && typeof s._moduleData === "object")
+                out._moduleData = { ...s._moduleData };
+        }
+        return out;
+    }
 
     // Invalidate the settings cache when the user nukes storage.
     window.addEventListener("seed:storage-cleared", () => {
-        Modules._cachedSettings = null;
+        Modules.invalidateCache();
     });
 
     Core.Modules = Modules;

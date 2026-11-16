@@ -1,7 +1,7 @@
 // packages/alliance-coordinates/alliance-coordinates-adapter.ts
 export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import { createI18n } from "../../core/src/i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
@@ -9,54 +9,54 @@ const Core: NonNullable<Window["__SEED_CORE__"]> =
 
 const i18n = createI18n("allianceCoordinates", {
     en: {
-        playerBtn:      "Show player coordinates",
-        allyBtn:        "Get alliance coordinates",
-        exportLabel:    "Export: ",
-        bbCode:         "(kes) BB-Code",
-        csvExport:      "CSV Export",
-        coordsOnly:     "Coords Only",
-        allFilter:      "All",
-        attackFilter:   "⚔️ Attackable only",
-        settlementCol:  "Settlement",
-        coordsCol:      "Coordinates",
-        pointsCol:      "Points",
+        playerBtn: "Show player coordinates",
+        allyBtn: "Get alliance coordinates",
+        exportLabel: "Export: ",
+        bbCode: "(kes) BB-Code",
+        csvExport: "CSV Export",
+        coordsOnly: "Coords Only",
+        allFilter: "All",
+        attackFilter: "⚔️ Attackable only",
+        settlementCol: "Settlement",
+        coordsCol: "Coordinates",
+        pointsCol: "Points",
         totalPointsHeader: "Total Points",
-        totalRow:       "Total",
-        totalSuffix:    "settlements",
-        playerCol:      "Player",
-        statusCol:      "Status",
-        sleepTag:       "💤 Sleep",
-        tooBigTag:      "🛡️ 10:1",
-        okTag:          "⚔️ OK",
-        loading:        "Loading",
-        cancel:         "Cancel",
-        canceling:      "Canceling…",
-        allyBB:         "Alliance",
+        totalRow: "Total",
+        totalSuffix: "settlements",
+        playerCol: "Player",
+        statusCol: "Status",
+        sleepTag: "💤 Sleep",
+        tooBigTag: "🛡️ 10:1",
+        okTag: "⚔️ OK",
+        loading: "Loading",
+        cancel: "Cancel",
+        canceling: "Canceling…",
+        allyBB: "Alliance",
     },
     cs: {
-        playerBtn:      "Zobrazit souřadnice hráče",
-        allyBtn:        "Získat souřadnice celé aliance",
-        exportLabel:    "Export: ",
-        bbCode:         "(kes) BB-Code",
-        csvExport:      "CSV Export",
-        coordsOnly:     "Jen souřadnice",
-        allFilter:      "Vše",
-        attackFilter:   "⚔️ Pouze napadnutelní",
-        settlementCol:  "Osada",
-        coordsCol:      "Souřadnice",
-        pointsCol:      "Body",
+        playerBtn: "Zobrazit souřadnice hráče",
+        allyBtn: "Získat souřadnice celé aliance",
+        exportLabel: "Export: ",
+        bbCode: "(kes) BB-Code",
+        csvExport: "CSV Export",
+        coordsOnly: "Jen souřadnice",
+        allFilter: "Vše",
+        attackFilter: "⚔️ Pouze napadnutelní",
+        settlementCol: "Osada",
+        coordsCol: "Souřadnice",
+        pointsCol: "Body",
         totalPointsHeader: "Body celkem",
-        totalRow:       "Celkem",
-        totalSuffix:    "osad",
-        playerCol:      "Hráč",
-        statusCol:      "Stav",
-        sleepTag:       "💤 Spánek",
-        tooBigTag:      "🛡️ 10:1",
-        okTag:          "⚔️ OK",
-        loading:        "Načítám",
-        cancel:         "Zrušit",
-        canceling:      "Ruším…",
-        allyBB:         "Aliance",
+        totalRow: "Celkem",
+        totalSuffix: "osad",
+        playerCol: "Hráč",
+        statusCol: "Stav",
+        sleepTag: "💤 Spánek",
+        tooBigTag: "🛡️ 10:1",
+        okTag: "⚔️ OK",
+        loading: "Načítám",
+        cancel: "Zrušit",
+        canceling: "Ruším…",
+        allyBB: "Aliance",
     },
 });
 
@@ -800,6 +800,6 @@ const adapter: AllianceCoordinatesAdapter = {
 };
 
 
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.allianceCoordinates = adapter;

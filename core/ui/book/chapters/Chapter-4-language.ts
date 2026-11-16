@@ -2,7 +2,6 @@
 export { };
 
 import "../../../src/types";
-import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import {
     getRegisteredI18nModules,
     getGlobalDefaultLang,
@@ -15,6 +14,7 @@ import {
     type LangSetting,
 } from "../../../src/i18n";
 import { BOB_CHAPTER, DATA_CHAPTER } from "../constants";
+import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
 interface BookShellRef {
     nav(opts: {
@@ -49,7 +49,11 @@ function labelFor(lang: Lang): string {
     }
 
     Object.assign(UI, {
-        _renderLanguage(_chapter: number, _updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
+        _renderLanguage(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
             const wrap = document.createElement("div");
             wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
 
@@ -219,5 +223,5 @@ function labelFor(lang: Lang): string {
 
             return wrap;
         },
-    } as Partial<UIApi>);
+    } as Partial<UIInternal>);
 })();

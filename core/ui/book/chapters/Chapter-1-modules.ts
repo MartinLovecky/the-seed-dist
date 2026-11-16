@@ -1,11 +1,11 @@
-// core/ui/book/chapters/Chapter-1-modules.ts 
+// core/ui/book/chapters/Chapter-1-modules.ts
 export { };
 
-import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import type { ModulesApi, ModuleDefinition } from "../../../src/modules";
 import type { StorageApi } from "../../../src/types";
 import { buildContext } from "../../../src/context";
 import { MARKET_CHAPTER } from "../constants";
+import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
 interface BookShellRef {
     nav(opts: {
@@ -16,17 +16,6 @@ interface BookShellRef {
         home?: boolean;
         data?: boolean;
     }): HTMLElement;
-}
-
-interface ChapterOneState {
-    _scSearch: string;
-    _scChip: string;
-    _scStatus: "all" | "enabled" | "disabled";
-    _scKeyHandler?: ((e: KeyboardEvent) => void) | null;
-    isOpen: boolean;
-    close(): void;
-    render(): void;
-    _renderModuleList(container: HTMLElement): void;
 }
 
 (function () {
@@ -43,7 +32,7 @@ interface ChapterOneState {
         return;
     }
 
-    const S = UI as unknown as ChapterOneState;
+    const S = UI as UIInternal;
 
     Object.assign(UI, {
         _makeModItem(m: ModuleDefinition, _updateCbs: UIToggleCb[]): HTMLElement {
@@ -97,7 +86,7 @@ interface ChapterOneState {
 
             const grid = document.createElement("div");
             grid.className = `sb-grid sbg${grp.cols || 5}`;
-            mods.forEach((m) => grid.appendChild((this as UIApi)._makeModItem(m, updateCbs)));
+            mods.forEach((m) => grid.appendChild((this as UIInternal)._makeModItem(m, updateCbs)));
             wrap.appendChild(grid);
 
             if (grp.note) {
@@ -241,7 +230,7 @@ interface ChapterOneState {
             resetBtn.textContent = "Restore All";
             resetBtn.addEventListener("click", () => {
                 Storage.del(Modules.settingsKey);
-                (Modules as unknown as { _cachedSettings: unknown })._cachedSettings = null;
+                Modules.invalidateCache();
                 S.render();
                 Modules.runAll(buildContext());
             });
@@ -351,5 +340,5 @@ interface ChapterOneState {
                 container.appendChild(row);
             });
         },
-    } as Partial<UIApi>);
+    } as Partial<UIInternal>);
 })();

@@ -1,7 +1,7 @@
 // packages/intel-archive/intel-archive-adapter.ts
-export {};
+export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { IntelArchiveStrings } from "./intel-archive-i18n";
 import type {
@@ -859,6 +859,6 @@ const adapter: IntelArchiveAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.intelArchive = adapter;

@@ -17,8 +17,19 @@
     },
     "include": [
         "build/entry.ts",
+        // core/src/ — pure logic + contracts
         "core/src/**/*.ts",
         "core/src/**/*.js",
-        "packages/**/*.ts"
+        // core/ui/ — panels, tower, book, chapters
+        "core/ui/**/*.ts",
+        // core/ top level — router, boot
+        "core/*.ts",
+        // packages/ — adapters, features, modules
+        "packages/**/*.ts",
+        "packages/**/*.js"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
     ]
 }

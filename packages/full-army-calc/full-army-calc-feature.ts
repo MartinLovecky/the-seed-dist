@@ -10,7 +10,7 @@ import type {
 } from "./full-army-calc-adapter";
 import { createI18n } from "../../core/src/i18n";
 import { i18nTable } from "./full-army-calc-i18n";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -76,7 +76,7 @@ export function createFullArmyCalcFeature(
     const t = i18n.t.bind(i18n);
 
     // Expose i18n for UI / future consumers
-    featuresReg(Core).fullArmyCalcI18n = i18n;
+    getFeaturesReg().fullArmyCalcI18n = i18n;
 
     let saveTimer: ReturnType<typeof setTimeout> | null = null;
     let panelHandles: PanelHandles | null = null;
@@ -225,5 +225,5 @@ export function createFullArmyCalcFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createFullArmyCalcFeature = createFullArmyCalcFeature;

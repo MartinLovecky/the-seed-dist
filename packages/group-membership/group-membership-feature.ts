@@ -5,7 +5,7 @@ import type {
     GroupMembershipAdapter,
     GroupToggleHandler,
 } from "./group-membership-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -112,5 +112,5 @@ export function createGroupMembershipFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createGroupMembershipFeature = createGroupMembershipFeature;

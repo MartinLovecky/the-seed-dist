@@ -1,9 +1,9 @@
-// core/ui/book/chapters/Chapter-5-data.ts 
+// core/ui/book/chapters/Chapter-5-data.ts
 export { };
 
-import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import type { StorageApi } from "../../../src/types";
 import { LANGUAGE_CHAPTER } from "../constants";
+import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
 interface BookShellRef {
     nav(opts: {
@@ -16,6 +16,13 @@ interface BookShellRef {
     }): HTMLElement;
 }
 
+/**
+ * Identity internals — these are exposed on Core.Identity but not
+ * part of the public IdentityApi. The Data Management chapter pokes
+ * them directly to fully reset the profile. If they ever become part
+ * of IdentityApi (they should — see types.ts), drop this interface
+ * and cast.
+ */
 interface IdentityWithInternals {
     storedPlayerId(): string | null;
     syncNamespace(): string;
@@ -23,15 +30,6 @@ interface IdentityWithInternals {
     clearPlayerId(): void;
     _syncNamespace: string | null;
     _deviceUid: string | null;
-}
-
-interface ChapterFourState {
-    _dmSearch: string;
-    _dmFilter: string;
-    _dmInitialized: boolean;
-    _renderDataManagementKeys(container: HTMLElement): void;
-    _refreshDataManagementList(): void;
-    render(): void;
 }
 
 (function () {
@@ -44,14 +42,18 @@ interface ChapterFourState {
     const BookShell: BookShellRef | undefined = Core.BookShell;
 
     if (!UI || !Storage || !Identity || !BookShell) {
-        console.error("[Chapter-4] missing Core deps — aborting");
+        console.error("[Chapter-5] missing Core deps — aborting");
         return;
     }
 
-    const S = UI as unknown as ChapterFourState;
+    const S = UI as UIInternal;
 
     Object.assign(UI, {
-        _renderDataManagement(_chapter: number, _updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
+        _renderDataManagement(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
             const importData = (json: string | object): boolean => {
                 try {
                     const data = typeof json === "string" ? JSON.parse(json) : json;
@@ -562,5 +564,5 @@ interface ChapterFourState {
             }
             S._renderDataManagementKeys(container);
         },
-    } as Partial<UIApi>);
+    } as Partial<UIInternal>);
 })();

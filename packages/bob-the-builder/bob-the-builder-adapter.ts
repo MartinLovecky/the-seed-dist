@@ -1,5 +1,5 @@
 // packages/bob-the-builder/bob-the-builder-adapter.ts
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type {
     BobAdapter, BobState, BobOptions, BobCaption, BobBuilderStructure,
     QueuePanelHandlers, QueuePanelSavedPos, ResourceKey,
@@ -1605,7 +1605,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 // ── Publish ───────────────────────────────────────────────────────
 {
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    const reg = adapterReg(Core);
+    const reg = getAdapterReg();
     reg.KingAge = reg.KingAge || {};
     reg.KingAge.bobTheBuilder = bobTheBuilderAdapter;
 }

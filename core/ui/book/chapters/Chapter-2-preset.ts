@@ -1,13 +1,20 @@
-// core/ui/book/chapters/Chapter-2-preset.ts 
-
+// core/ui/book/chapters/Chapter-2-preset.ts
 export { };
 
-import type { UIApi, UIToggleCb } from "../../../src/ui-types";
 import { MODULE_CHAPTER, BOB_CHAPTER } from "../constants";
+import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
 interface BookShellRef {
-    nav(opts: { page: string; prev?: number | null; next?: number; nextDisabled?: boolean; home?: boolean; data?: boolean }): HTMLElement;
+    nav(opts: {
+        page: string;
+        prev?: number | null;
+        next?: number;
+        nextDisabled?: boolean;
+        home?: boolean;
+        data?: boolean;
+    }): HTMLElement;
 }
+
 interface MarketPresetsFeature {
     createMarketPresetsDomain(deps: { kv: Storage; emit(): void }): unknown;
     renderMarketPresetsEditor(host: HTMLElement, opts: { domain: unknown; css: null }): void;
@@ -27,7 +34,11 @@ interface MarketPresetsFeature {
     }
 
     Object.assign(UI, {
-        _renderMarketPresets(_chapter: number, _updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
+        _renderMarketPresets(
+            _chapter: number,
+            _updateCbs: UIToggleCb[],
+            _totalEl: HTMLElement,
+        ): HTMLElement {
             const wrap = document.createElement("div");
             wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
 
@@ -87,5 +98,5 @@ interface MarketPresetsFeature {
 
             return wrap;
         },
-    } as Partial<UIApi>);
+    } as Partial<UIInternal>);
 })();

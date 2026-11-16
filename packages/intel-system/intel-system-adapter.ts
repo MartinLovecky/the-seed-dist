@@ -1,7 +1,7 @@
 // packages/intel-system/intel-system-adapter.ts
-export {};
+export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type {
     IntelRecord,
     IntelResources,
@@ -804,6 +804,6 @@ const adapter: IntelSystemAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.intelSystem = adapter;

@@ -1,5 +1,5 @@
 // packages/blueprints/blueprint-feature.ts
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { BlueprintStrings } from "./blueprint-i18n";
 import type {
@@ -808,5 +808,5 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
 // ── Publish ───────────────────────────────────────────────────────
 {
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    featuresReg(Core).createBlueprintFeature = createBlueprintFeature;
+    getFeaturesReg().createBlueprintFeature = createBlueprintFeature;
 }

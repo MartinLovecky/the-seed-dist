@@ -1,7 +1,7 @@
 // packages/blueprints/blueprint-schema.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import type {
     Blueprint, BlueprintMap, BlueprintStep, BlueprintSchemaApi,
     BlueprintAdapter, CompactPayload, CompactStep, ImportResult,
@@ -270,5 +270,5 @@ import type {
         runSelfCheck,
     };
 
-    featuresReg(Core).BlueprintSchema = api;
+    getFeaturesReg().BlueprintSchema = api;
 })();

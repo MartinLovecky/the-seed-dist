@@ -3,6 +3,16 @@ export { };
 
 import type { IdentityApi } from "./types";
 
+/**
+ * Keys that belong to device/player identity and must NEVER be
+ * namespaced, migrated, imported, or cleared by the Storage API.
+ * Single source of truth for `storage.ts` import/clear skips.
+ */
+export const IDENTITY_KEYS: ReadonlySet<string> = new Set([
+  "SEED:deviceSecret",
+  "SEED:gamePlayerId",
+]);
+
 (function () {
   "use strict";
   const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
@@ -12,6 +22,14 @@ import type { IdentityApi } from "./types";
     return;
   }
 
+  /**
+   * Move every key from `oldNs` to `newNs`.
+   *
+   * Collision policy: if the target key already exists, we keep the
+   * TARGET value and drop the source. This is intentional — the
+   * caller (setPlayerId) only triggers this on an anon→real-id
+   * transition, where the real-id bucket is authoritative.
+   */
   function _migrateNamespace(oldNs: string, newNs: string): number {
     if (oldNs === newNs) return 0;
 

@@ -9,7 +9,7 @@ import type {
     IntelRecord,
 } from "./intel-archive-store";
 import type { IntelSystemAdapter } from "../intel-system/intel-system-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -204,5 +204,5 @@ export function createIntelArchiveFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createIntelArchiveFeature = createIntelArchiveFeature;

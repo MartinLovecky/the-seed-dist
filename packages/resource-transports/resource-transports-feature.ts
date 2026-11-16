@@ -1,7 +1,7 @@
 // packages/resource-transports/resource-transports-feature.ts
 export { };
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { ResourceTransportsStrings } from "./resource-transports-i18n";
 import type { ResourceTransportsAdapter, TransportRecord } from "./resource-transports-types";
@@ -450,4 +450,4 @@ export function createResourceTransportsFeature(
     };
 }
 
-featuresReg(Core).createResourceTransportsFeature = createResourceTransportsFeature;
+getFeaturesReg().createResourceTransportsFeature = createResourceTransportsFeature;

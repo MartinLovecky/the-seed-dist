@@ -2,7 +2,7 @@
 export { };
 
 import type { ResourceWarningAdapter } from "./resource-warning-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -38,5 +38,5 @@ export function createResourceWarningFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createResourceWarningFeature = createResourceWarningFeature;

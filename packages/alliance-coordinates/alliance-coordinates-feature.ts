@@ -1,12 +1,12 @@
 // packages/alliance-coordinates/alliance-coordinates-feature.ts
-export {};
+export { };
 
 import type {
     AllianceCoordinatesAdapter,
     PlayerScan,
 } from "./alliance-coordinates-adapter";
 
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -251,5 +251,5 @@ export function createAllianceCoordinatesFeature(
     return { tick, destroy };
 }
 
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createAllianceCoordinatesFeature = createAllianceCoordinatesFeature;

@@ -4,14 +4,14 @@ export { };
 import type { ModuleDefinition } from "../../core/src/modules";
 import { createI18n } from "../../core/src/i18n";
 import { i18nTable } from "./resource-transports-i18n";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 import type { ResourceTransportsAdapter } from "./resource-transports-types";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
 
 const i18n = createI18n("resource-transports", i18nTable);
-featuresReg(Core).resourceTransportsI18n = i18n;
+getFeaturesReg().resourceTransportsI18n = i18n;
 
 type Feature = ReturnType<
     NonNullable<typeof Core.Features>["createResourceTransportsFeature"]

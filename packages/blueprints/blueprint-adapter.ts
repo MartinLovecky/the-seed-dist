@@ -1,5 +1,5 @@
 // packages/blueprints/blueprint-adapter.ts
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { BlueprintStrings } from "./blueprint-i18n";
 import type {
@@ -921,7 +921,7 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
 // ── Publish ───────────────────────────────────────────────────────
 {
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
-    const reg = adapterReg(Core);
+    const reg = getAdapterReg();
     reg.KingAge = reg.KingAge || {};
     reg.KingAge.blueprint = blueprintAdapter;
 }

@@ -19,9 +19,11 @@ function walk(dir, exts) {
 }
 
 const files = [
-    ...walk(path.join(ROOT, "core", "src"), [".ts", ".js"]),
-    ...walk(path.join(ROOT, "core", "ui"), [".css"]),
+    // core/ — includes core/router.ts, core/boot.ts, core/src/*, core/ui/*
+    ...walk(path.join(ROOT, "core"), [".ts", ".js", ".css"]),
+    // packages/ — adapters, features, modules
     ...walk(path.join(ROOT, "packages"), [".ts", ".css"]),
+    // build/
     path.join(ROOT, "build", "entry.ts"),
     path.join(ROOT, "build", "build.js"),
     path.join(ROOT, "build", "css-bundle.js"),

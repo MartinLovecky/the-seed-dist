@@ -9,7 +9,7 @@ import type {
     LocalAliasesPublicApi,
     PanelHandles,
 } from "./local-aliases-adapter";
-import { featuresReg } from "../../core/src/registry";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -473,5 +473,5 @@ export function createLocalAliasesFeature(
 }
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = featuresReg(Core);
+const reg = getFeaturesReg();
 reg.createLocalAliasesFeature = createLocalAliasesFeature;

@@ -1,7 +1,7 @@
 // packages/full-army-calc/full-army-calc-adapter.ts
 export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import type { FullArmyCalcStrings } from "./full-army-calc-i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
@@ -642,6 +642,6 @@ const adapter: FullArmyCalcAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.fullArmyCalc = adapter;

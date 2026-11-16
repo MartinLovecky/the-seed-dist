@@ -1,7 +1,7 @@
 // packages/troop-points/troop-points-adapter.ts
 export { };
 
-import { adapterReg } from "../../core/src/registry";
+import { getAdapterReg } from "../../core/src/registry";
 import { createI18n } from "../../core/src/i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
@@ -14,28 +14,28 @@ const TP_ROW_ID = "kes_getAllyTroopPoints";
 
 const i18n = createI18n("trooppoints-calc", {
     en: {
-        playerBtn:      "Calculate trooppoints of alliance",
+        playerBtn: "Calculate trooppoints of alliance",
         troopPointsLbl: "Trooppoints:",
-        playerCol:      "Player",
+        playerCol: "Player",
         troopPointsCol: "Trooppoints",
-        overall:        "Overall",
-        loading:        "Loading",
-        cancel:         "Cancel",
-        canceling:      "Canceling…",
-        bbCode:         "(kes) BB-Code",
-        allyFallback:   "Alliance",
+        overall: "Overall",
+        loading: "Loading",
+        cancel: "Cancel",
+        canceling: "Canceling…",
+        bbCode: "(kes) BB-Code",
+        allyFallback: "Alliance",
     },
     cs: {
-        playerBtn:      "Spočítat trooppoints aliance",
+        playerBtn: "Spočítat trooppoints aliance",
         troopPointsLbl: "Trooppoints:",
-        playerCol:      "Hráč",
+        playerCol: "Hráč",
         troopPointsCol: "Trooppoints",
-        overall:        "Celkem",
-        loading:        "Načítám",
-        cancel:         "Zrušit",
-        canceling:      "Ruším…",
-        bbCode:         "(kes) BB-Code",
-        allyFallback:   "Aliance",
+        overall: "Celkem",
+        loading: "Načítám",
+        cancel: "Zrušit",
+        canceling: "Ruším…",
+        bbCode: "(kes) BB-Code",
+        allyFallback: "Aliance",
     },
 });
 
@@ -508,6 +508,6 @@ const adapter: TroopPointsAdapter = {
 };
 
 // ── Publish ───────────────────────────────────────────────────────
-const reg = adapterReg(Core);
+const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.troopPoints = adapter;
