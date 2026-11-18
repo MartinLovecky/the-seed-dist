@@ -61,7 +61,7 @@ function extractCommandId(row: HTMLTableRowElement): string | null {
     const cmdLink = row.querySelector<HTMLAnchorElement>('a[href*="s=info_command"]');
     if (!cmdLink) return null;
     const m = cmdLink.href.match(/[?&]id=(\d+)/);
-    return m ? m[1] : null;
+    return m ? (m[1] ?? null) : null;
 }
 
 function collectPendingRows(alreadyQueued: ReadonlySet<string>): PendingEntry[] {
@@ -105,12 +105,11 @@ async function fetchCommandHtml(url: string, signal?: AbortSignal): Promise<stri
 function parseArrivalFromHtml(html: string): string | null {
     let arrivalText: string | null = null;
 
-    // 1) Look for the "Příjezd:" / "Arrival:" row
     const labelRegex =
-        /<td[^>]*>(Příjezd|Arrival)[^<]*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i;
-    const labelMatch = html.match(labelRegex);
-    if (labelMatch) {
-        arrivalText = labelMatch[2].replace(/<[^>]+>/g, "").trim();
+        /<td[^>]*>(?:Příjezd|Arrival)[^<]*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i;
+    const arrivalCell = html.match(labelRegex)?.[1];
+    if (arrivalCell !== undefined) {
+        arrivalText = arrivalCell.replace(/<[^>]+>/g, "").trim();
     }
 
     // 2) Fallback: anchored regex over the whole HTML
@@ -136,9 +135,10 @@ function parseArrivalFromHtml(html: string): string | null {
     );
 
     if (timeMatch) {
-        const [h, m, s] = timeMatch[1].split(":");
-        const formattedTime =
-            String(parseInt(h, 10)).padStart(2, "0") + ":" + m + ":" + s;
+        const timeStr = timeMatch[1];
+        if (timeStr === undefined) return null;
+        const [h = "0", m = "00", s = "00"] = timeStr.split(":");
+        const formattedTime = h.padStart(2, "0") + ":" + m + ":" + s;
 
         if (dateMatch && dateMatch[1]) {
             let dateStr = dateMatch[1]

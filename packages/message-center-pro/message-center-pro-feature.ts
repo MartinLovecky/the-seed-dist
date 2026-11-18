@@ -7,8 +7,7 @@ import type {
 } from "./message-center-pro-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Public types ──────────────────────────────────────────────────
 export interface FeatureDeps {
@@ -18,11 +17,6 @@ export interface FeatureDeps {
 export interface MessageCenterProFeature {
     tick(ctx: unknown): void;
     destroy(): void;
-}
-
-interface RouterCtx {
-    s: string;
-    m: string;
 }
 
 // ── Constants ─────────────────────────────────────────────────────
@@ -214,8 +208,8 @@ export function createMessageCenterProFeature(
     }
 
     // ── Tick ───────────────────────────────────────────────────
-    function tick(rawCtx: unknown): void {
-        const _ctx = rawCtx as RouterCtx;
+    function tick(_rawCtx: unknown): void {
+       
         const currentUrl = location.href;
         if (currentUrl !== lastUrl) {
             lastUrl = currentUrl;

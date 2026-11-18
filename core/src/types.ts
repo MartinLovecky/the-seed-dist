@@ -1,13 +1,4 @@
 // core/src/types.ts
-//
-// The full public contract for window.__SEED_CORE__. Everything the
-// module layer, UI layer, router, and boot need to type themselves
-// against, in one place.
-import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
-import type { LocalAliasesPublicApi } from "../../packages/local-aliases/local-aliases-adapter";
-import type { UIApi, BookShellApi } from "./ui-types";
-
-// ── Module contract ───────────────────────────────────────────────
 export type SupportedLang = "cs" | "en" | string;
 
 export interface ModuleI18n {
@@ -104,6 +95,7 @@ export interface IdentityApi {
     syncNamespace(): string;
     setPlayerId(id: string): { oldNs: string; newNs: string; migrated: number } | null;
     clearPlayerId(): void;
+    reset(): void;
 }
 
 // ── Router / Tower ────────────────────────────────────────────────
@@ -127,43 +119,4 @@ export interface CSSApi {
     reload(): void;
     set(text: string): void;
     isInjected(): boolean;
-}
-
-// ── Global augmentation ───────────────────────────────────────────
-declare global {
-    interface Window {
-        __SEED_CORE__?: {
-            VERSION?: string;
-            SEED?: SeedLogger;
-            Storage?: StorageApi;
-            Identity?: IdentityApi;
-            Semaphore?: new (max: number) => {
-                acquire(): Promise<void>;
-                release(): void;
-            };
-            Modules?: ModulesApi;
-            Adapter?: AdapterNamespace;
-            Features?: FeaturesNamespace;
-            Tower?: TowerApi;
-            CSS?: CSSApi;
-            __CSS_RAW?: string;
-            __SEED_LocalAliases?: LocalAliasesPublicApi;
-            UI?: UIApi;
-            BookShell?: BookShellApi;
-            Router?: RouterApi;
-        };
-        KES?: { log?: (...args: unknown[]) => void };
-        __SEED_LocalAliases?: LocalAliasesPublicApi;
-    }
-
-    const GM_xmlhttpRequest: (details: {
-        method: string;
-        url: string;
-        headers?: Record<string, string>;
-        data?: string;
-        timeout?: number;
-        onload?: (res: { status: number; responseText: string }) => void;
-        onerror?: () => void;
-        ontimeout?: () => void;
-    }) => void;
 }

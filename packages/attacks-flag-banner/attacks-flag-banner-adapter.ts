@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Element IDs ───────────────────────────────────────────────────
 const WRAPPER_ID = "kes_attacks_wrapper";
@@ -223,11 +222,11 @@ function escapeHtml(s: unknown): string {
 
 function parseCoords(text: string | null | undefined): string | null {
     const m = String(text ?? "").match(/(\d{3}\|\d{3})/);
-    return m ? m[1] : null;
+    return m ? m[1]! : null;
 }
 
 function coordsToXY(coords: string): { x: number; y: number } {
-    const [x, y] = coords.split("|").map(Number);
+    const [x = 0, y = 0] = coords.split("|").map(Number);
     return { x, y };
 }
 
@@ -240,7 +239,7 @@ function calculateDistance(source: string, target: string): number {
 }
 
 function buildMapUrl(coords: string): string {
-    const [x, y] = String(coords).split("|");
+    const [x = "", y = ""] = String(coords).split("|");
     const p = new URLSearchParams(location.search);
     const villageId = p.get("village") ?? "";
     const u = new URL(location.origin + "/game.php");
@@ -372,9 +371,9 @@ function parseAttackRow(tr: HTMLTableRowElement, serverTimestamp: number): Parse
     if (!tds || tds.length < 5) return null;
 
     const orderCell = tds[0];
-    const destinationCell = tds[1];
-    const originCell = tds[2];
-    const remainingCell = tds[4];
+    const destinationCell = tds[1]!;
+    const originCell = tds[2]!;
+    const remainingCell = tds[4]!;
 
     const orderText = (orderCell?.textContent ?? "")
         .trim()
@@ -436,14 +435,14 @@ function parseAttackRow(tr: HTMLTableRowElement, serverTimestamp: number): Parse
 // ── Row parsing (from fetched HTML) ───────────────────────────────
 function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): ParsedAttack[] {
     const stMatch = html.match(/id="servertime"[^>]*time="(\d+)"/);
-    const pageServerTime = stMatch ? parseInt(stMatch[1], 10) : fallbackServerTime;
+    const pageServerTime = stMatch ? parseInt(stMatch[1]!, 10) : fallbackServerTime;
 
     const tableRe = /<table[^>]*class="borderlist"[^>]*>([\s\S]*?)<\/table>/gi;
     let bestTableHtml: string | null = null;
     let bestCount = -1;
     let match: RegExpExecArray | null;
     while ((match = tableRe.exec(html)) !== null) {
-        const content = match[1];
+        const content = match[1]!;
         const coordMatches = content.match(/\d{3}\|\d{3}/g);
         const count = coordMatches ? coordMatches.length : 0;
         if (count > bestCount) {
@@ -461,14 +460,14 @@ function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): Pars
         const allCells: string[] = [];
         let cm: RegExpExecArray | null;
         while ((cm = allCellRe.exec(fullRowHtml)) !== null) {
-            allCells.push(cm[1]);
+            allCells.push(cm[1]!);
         }
         if (allCells.length < 5) continue;
 
-        const orderCell = allCells[0];
-        const destCell = allCells[1];
-        const originCell = allCells[2];
-        const remainCell = allCells[4];
+        const orderCell = allCells[0]!;
+        const destCell = allCells[1]!;
+        const originCell = allCells[2]!;
+        const remainCell = allCells[4]!;
 
         const orderText = decodeHtmlEntities(
             orderCell.replace(/<[^>]+>/g, "").trim().replace(/\s+/g, " "),
@@ -482,7 +481,7 @@ function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): Pars
         const timeMatch = remainCell.match(/time="(\d+)"/);
         let remaining: number;
         if (timeMatch) {
-            remaining = parseInt(timeMatch[1], 10);
+            remaining = parseInt(timeMatch[1]!, 10);
         } else {
             const tmMatch = remainCell.match(/(\d{1,2}):(\d{2}):(\d{2})/);
             if (!tmMatch) continue;
@@ -497,8 +496,8 @@ function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): Pars
         const defLinkMatch = destCell.match(
             /<a[^>]*href="([^"]*info_player[^"]*)"[^>]*>([^<]*)<\/a>/,
         );
-        const defender = defLinkMatch ? defLinkMatch[2].trim() : "";
-        const defenderHref = defLinkMatch ? defLinkMatch[1] : "";
+        const defender = defLinkMatch ? defLinkMatch[2]!.trim() : "";
+        const defenderHref = defLinkMatch ? defLinkMatch[1]! : "";
 
         const defVillMatch = destCell.match(
             /<a[^>]*href="[^"]*info_village[^"]*"[^>]*title="([^"]*)"[^>]*>([^<]*)<\/a>/,
@@ -510,8 +509,8 @@ function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): Pars
         const attLinkMatch = originCell.match(
             /<a[^>]*href="([^"]*info_player[^"]*)"[^>]*>([^<]*)<\/a>/,
         );
-        const attacker = attLinkMatch ? attLinkMatch[2].trim() : "";
-        const attackerHref = attLinkMatch ? attLinkMatch[1] : "";
+        const attacker = attLinkMatch ? attLinkMatch[2]!.trim() : "";
+        const attackerHref = attLinkMatch ? attLinkMatch[1]! : "";
 
         const attVillMatch = originCell.match(
             /<a[^>]*href="[^"]*info_village[^"]*"[^>]*title="([^"]*)"[^>]*>([^<]*)<\/a>/,
@@ -523,12 +522,12 @@ function parseAttackRowsFromHtml(html: string, fallbackServerTime: number): Pars
         const allyMatch = originCell.match(
             /<a[^>]*href="([^"]*info_ally[^"]*)"[^>]*>\[?([^\]<]*)\]?<\/a>/,
         );
-        const attackingAlliance = allyMatch ? allyMatch[2].trim() : "";
-        const attackingAllianceHref = allyMatch ? allyMatch[1] : "";
+        const attackingAlliance = allyMatch ? allyMatch[2]!.trim() : "";
+        const attackingAllianceHref = allyMatch ? allyMatch[1]! : "";
 
         attacks.push({
-            source: sourceCoord[1],
-            target: targetCoord[1],
+            source: sourceCoord[1]!,
+            target: targetCoord[1]!,
             timeRemaining: remaining,
             arrivalTimestamp,
             orderText,
@@ -801,7 +800,7 @@ function renderVisibleRows(opts: RenderVisibleRowsOpts): RenderVisibleRowsResult
 
     const newRange: VisibleRange = { start: startIdx, end: endIdx };
     const serverNow = opts.serverNow;
-    const showNames = opts.items.length ? opts.items[0].showNames : false;
+    const showNames = opts.items.length ? opts.items[0]!.showNames : false;
 
     const fragments: string[] = [];
     if (startIdx > 0) {
@@ -972,7 +971,7 @@ function showIgnoreOriginsModal(currentOrigins: string[], handlers: IgnoreOrigin
                 .map((l) => {
                     const m = l.match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
                     if (!m) return null;
-                    return `${m[1].padStart(3, "0")}|${m[2].padStart(3, "0")}`;
+                    return `${m[1]!.padStart(3, "0")}|${m[2]!.padStart(3, "0")}`;
                 })
                 .filter((v): v is string => v !== null);
             handlers.onSave([...new Set(lines)]);
@@ -1048,8 +1047,8 @@ function prefillRuntimeCalculator(data: RuntimePrefillData): void {
     if (!data.source || !data.target) return;
     if (Date.now() - (data.ts || 0) > 120000) return;
 
-    const [sx, sy] = data.source.split("|");
-    const [tx, ty] = data.target.split("|");
+    const [sx = "", sy = ""] = data.source.split("|");
+    const [tx = "", ty = ""] = data.target.split("|");
 
     const startX = document.getElementById("start_x") as HTMLInputElement | null;
     const startY = document.getElementById("start_y") as HTMLInputElement | null;

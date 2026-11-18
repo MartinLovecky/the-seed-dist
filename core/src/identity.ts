@@ -61,7 +61,13 @@ export const IDENTITY_KEYS: ReadonlySet<string> = new Set([
   } = {
     _deviceUid: null,
     _syncNamespace: null,
-
+    
+    reset(): void {
+      localStorage.removeItem("SEED:gamePlayerId");
+      localStorage.removeItem("SEED:deviceSecret");
+      this._syncNamespace = null;
+      this._deviceUid = null;
+    },
     deviceUid(): string {
       if (this._deviceUid) return this._deviceUid;
 

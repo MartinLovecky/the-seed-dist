@@ -40,7 +40,6 @@ export interface MarketPresetsDomain {
 
 // ── Constants ─────────────────────────────────────────────────────
 const RAW_KEY = "marketPresets.presets";
-const STORAGE_PREFIX = "marketPresets.";
 const DEFAULT_PRESET_ID = "1k";
 
 const DEFAULT_PRESETS: readonly Preset[] = Object.freeze([
@@ -116,18 +115,18 @@ export function createMarketPresetsDomain(
 
         update(id: string, patch: PresetPatch): boolean {
             const list = load();
-            const idx = list.findIndex((p) => p.id === id);
-            if (idx < 0) return false;
-            list[idx] = { ...list[idx], ...patch };
+            const preset = list.find((p) => p.id === id);
+            if (!preset) return false;
+            Object.assign(preset, patch);
             save(list);
             return true;
         },
 
         toggle(id: string): boolean {
             const list = load();
-            const idx = list.findIndex((p) => p.id === id);
-            if (idx < 0) return false;
-            list[idx].enabled = !list[idx].enabled;
+            const preset = list.find((p) => p.id === id);
+            if (!preset) return false;
+            preset.enabled = !preset.enabled;
             save(list);
             return true;
         },

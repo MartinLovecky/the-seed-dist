@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const PANEL_ID = "seed-alias-panel";
@@ -104,7 +103,7 @@ function el(id: string): HTMLElement | null {
 
 function vidFromHref(href: string | null | undefined): string | null {
     const m = String(href ?? "").match(/[?&]village=(\d+)/);
-    return m ? m[1] : null;
+    return m ? (m[1] ?? null) : null;
 }
 
 // ── Current village ID ────────────────────────────────────────────
@@ -165,7 +164,10 @@ function scrapeVisibleCoords(): CoordEntry[] {
         if (!link) return;
         const vm = (link.getAttribute("href") ?? "").match(/village=(\d+)/);
         if (!vm) return;
-        out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+        const [, cx = "", cy = ""] = cm;
+        const [, vid = ""] = vm;
+        if (!cx || !cy || !vid) return;
+        out.push({ coord: `${cx}|${cy}`, vid });
     });
     return out;
 }
@@ -178,9 +180,14 @@ function scrapeCoordsFromHtml(html: string): CoordEntry[] {
         if (!cm) return;
         const link = td.querySelector<HTMLAnchorElement>("a[href*='village=']");
         if (!link) return;
-        const vm = (link.getAttribute("href") ?? "").match(/village=(\d+)/);
-        if (!vm) return;
-        out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+
+        const [, cx = "", cy = ""] = cm;
+        if (!cx || !cy) return;
+
+        const vid = new URL(link.href).searchParams.get("village");
+        if (!vid) return;
+
+        out.push({ coord: `${cx}|${cy}`, vid });
     });
     return out;
 }
@@ -195,10 +202,16 @@ function scrapeCoordsFromOverview(): CoordEntry[] {
         const link = tr.querySelector<HTMLAnchorElement>("a[href*='village=']");
         const td = tr.querySelector<HTMLTableCellElement>("td[title]");
         if (!link || !td) return;
-        const vm = (link.getAttribute("href") ?? "").match(/village=(\d+)/);
+
         const cm = (td.getAttribute("title") ?? "").match(/\((\d+)\|(\d+)\)/);
-        if (!vm || !cm) return;
-        out.push({ coord: `${cm[1]}|${cm[2]}`, vid: vm[1] });
+        if (!cm) return;
+        const [, cx = "", cy = ""] = cm;
+        if (!cx || !cy) return;
+
+        const vid = new URL(link.href).searchParams.get("village");
+        if (!vid) return;
+
+        out.push({ coord: `${cx}|${cy}`, vid });
     });
     return out;
 }
@@ -329,7 +342,7 @@ function applyToCommandText(map: AliasMap, coordVidMap: CoordVidMap): void {
             if (!match) return;
 
             const coordPart = match[2];
-            const cm = coordPart.match(/\((\d+)\|(\d+)\)/);
+            const cm = coordPart?.match(/\((\d+)\|(\d+)\)/);
             if (!cm) return;
 
             const key = `${cm[1]}|${cm[2]}`;
@@ -377,8 +390,12 @@ function applyToDocumentTitle(map: AliasMap, currentVid: string): void {
     if (!document.title) return;
 
     const m = document.title.match(/^(.+?)(\s*-\s*.+)$/);
-    if (m && m[1].trim() !== map[currentVid]) {
-        document.title = map[currentVid] + m[2];
+    if (!m) return;
+    const [, name = "", suffix = ""] = m;
+    const newName = map[currentVid];
+    if (newName === undefined) return;
+    if (name.trim() !== newName) {
+        document.title = newName + suffix;
     }
 }
 
@@ -487,6 +504,7 @@ function applyOrder(table: HTMLTableElement, order: string[]): void {
     const headerRows = rows.filter((r) => r.querySelector("th"));
     for (let i = 0; i < desired.length; i++) {
         const target = desired[i];
+        if (!target) continue;
         const idx = settlementRows.indexOf(target);
         if (idx === i) continue;
 

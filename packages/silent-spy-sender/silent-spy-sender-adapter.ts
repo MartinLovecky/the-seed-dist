@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const IDS = {
@@ -158,6 +157,7 @@ function extractPointsFromDOM(target: Element, debug = false): number | null {
 
     for (let i = 1; i < cells.length; i++) {
         const cell = cells[i];
+        if (!cell) continue;
         if (cell.querySelector(".seed-tag-chip")) continue;
         const text = (cell.textContent ?? "").trim();
         if (text.includes("|")) continue;
@@ -195,7 +195,9 @@ function tryExtract(
         const omo = anchor.getAttribute("onmouseover") ?? "";
         const coordMatch = omo.match(/\((\d{2,3})\|(\d{2,3})\)/);
         if (coordMatch) {
-            coords = `${parseInt(coordMatch[1], 10)}|${parseInt(coordMatch[2], 10)}`;
+            const cx = coordMatch[1] ?? "";
+            const cy = coordMatch[2] ?? "";
+            coords = `${parseInt(cx, 10)}|${parseInt(cy, 10)}`;
             points = extractPointsFromOnmouseover(omo);
         }
     }

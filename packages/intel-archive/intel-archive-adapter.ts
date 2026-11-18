@@ -5,8 +5,7 @@ import { getAdapterReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { IntelArchiveStrings } from "./intel-archive-i18n";
 import type {
-    IntelRecord,
-    IntelMap,
+    IntelRecord
 } from "./intel-archive-store";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
@@ -200,7 +199,7 @@ function applyFilters(records: IntelRecord[], filters: ArchiveFilters): IntelRec
         }
         if (filters.unitType !== -1) {
             const units = Array.isArray(r.units) ? r.units : [];
-            if (!(units[filters.unitType] > 0)) return false;
+            if (!((units[filters.unitType] ?? 0) > 0)) return false;
         }
         if (!q) return true;
 
@@ -320,7 +319,7 @@ function buildShell(): HTMLElement {
     const titles = adapter?.UNIT_TITLES || [];
     const unitOptions: Array<[string, string]> = [["-1", T("allUnits")]];
     for (let i = 0; i < titles.length; i++) {
-        unitOptions.push([String(i), titles[i]]);
+        unitOptions.push([String(i), titles[i] ?? ""]);
     }
 
     const filterUnit = h("select", {
@@ -746,7 +745,7 @@ function navigateRow(delta: number): void {
     const nextIdx = idx === -1
         ? (delta > 0 ? 0 : state.visible.length - 1)
         : Math.max(0, Math.min(state.visible.length - 1, idx + delta));
-    const nextVid = state.visible[nextIdx].villageId;
+    const nextVid = state.visible[nextIdx]!.villageId;
     selectRow(nextVid);
 
     const row = state.el.listScroll?.querySelector<HTMLElement>(`.ia-row[data-vid="${nextVid}"]`);
@@ -762,7 +761,7 @@ function refreshList(): void {
         state.selectedVid = state.visible[0]?.villageId || null;
     }
     if (!state.selectedVid && state.visible.length) {
-        state.selectedVid = state.visible[0].villageId;
+        state.selectedVid = state.visible[0]!.villageId;
     }
     const rec = state.visible.find((r) => r.villageId === state.selectedVid) || null;
     if (state.el.listScroll) {

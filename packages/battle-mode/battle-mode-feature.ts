@@ -260,7 +260,7 @@ export function createBattleModeFeature(
             try {
                 handles?.setStatus(`Restoring ${done + 1}/${total}…`);
                 handles?.setProgress(done, total);
-                await renameVillage(vid, realNames[vid]);
+                await renameVillage(vid, realNames[vid]!);
                 done++;
             } catch (e) {
                 errors++;

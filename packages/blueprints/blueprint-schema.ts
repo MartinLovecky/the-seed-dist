@@ -9,7 +9,7 @@ import type {
 
 (function () {
     "use strict";
-    const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    window.__SEED_CORE__ ??= {};
 
     const SCHEMA_VERSION = 2;
 
@@ -144,7 +144,7 @@ import type {
     function toBase64Url(str: string): string {
         const bytes = new TextEncoder().encode(str);
         let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]!);
         return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
     function fromBase64Url(b64: string): string {

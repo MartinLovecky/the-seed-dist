@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const BAR_ID = "msg_pro_bar";

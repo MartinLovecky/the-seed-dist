@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const ROW_CLASS = "seed-market-total-row";
@@ -41,10 +40,11 @@ function sumResources(
         if (row === headerRow) continue;
         if (row.classList.contains(ROW_CLASS)) continue;
         const cells = row.querySelectorAll<HTMLTableCellElement>("td");
-        if (cells.length < 6) continue;
-        stone += parseResource(cells[3].textContent);
-        wood += parseResource(cells[4].textContent);
-        iron += parseResource(cells[5].textContent);
+        const [, , , stoneCell, woodCell, ironCell] = cells;
+        if (!stoneCell || !woodCell || !ironCell) continue;
+        stone += parseResource(stoneCell.textContent);
+        wood += parseResource(woodCell.textContent);
+        iron += parseResource(ironCell.textContent);
     }
     return { stone, wood, iron };
 }

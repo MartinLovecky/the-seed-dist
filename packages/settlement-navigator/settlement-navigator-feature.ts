@@ -21,13 +21,7 @@ export interface SettlementNavigatorFeature {
     refresh(): void;
 }
 
-interface RouterCtx {
-    s: string;
-    m: string;
-}
-
 // ── Constants ─────────────────────────────────────────────────────
-const MODULE_ID = "settlementNavigator";
 const STORAGE_PREFIX = "settlementNavigator.";
 const REFRESH_TTL_MS = 30 * 60 * 1000;
 
@@ -149,8 +143,8 @@ export function createSettlementNavigatorFeature(
         const suffix = adapter.getPageParamsSuffix();
         const total = ordered.length;
 
-        const prev = ordered[(idx - 1 + total) % total];
-        const next = ordered[(idx + 1) % total];
+        const prev = ordered[(idx - 1 + total) % total]!;
+        const next = ordered[(idx + 1) % total]!;
 
         const prevHref = `?village=${prev.vid}${suffix}`;
         const nextHref = `?village=${next.vid}${suffix}`;
@@ -197,8 +191,7 @@ export function createSettlementNavigatorFeature(
     }
 
     // ── Tick ───────────────────────────────────────────────────
-    async function tick(rawCtx: unknown): Promise<void> {
-        const _ctx = rawCtx as RouterCtx;
+    async function tick(_rawCtx: unknown): Promise<void> {
         wireLifecycle();
 
         if (needsRefresh()) {

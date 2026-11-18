@@ -457,7 +457,9 @@ function openExportModal({ reportCount, chunks }: ExportModalOpts): void {
     copyBtn.textContent = "📋 Kopírovat tuto zprávu";
 
     function selectChunk(i: number): void {
-        ta.value = chunks[i];
+        const chunk = chunks[i];
+        if (chunk === undefined) return;
+        ta.value = chunk;
         Array.from(tabs.children).forEach((b, idx) => {
             b.classList.toggle("is-active", idx === i);
         });
@@ -502,6 +504,7 @@ function parseSpyReport(): ParsedSpyReport | null {
     if (villageLinks.length < 2) return null;
 
     const defenderLink = villageLinks[1];
+    if (!defenderLink) return null;
     const villageId = new URL(defenderLink.href).searchParams.get("id");
     const villageName = (defenderLink.textContent ?? "").trim();
     if (!villageId) return null;
@@ -512,32 +515,36 @@ function parseSpyReport(): ParsedSpyReport | null {
     const units: number[] = [];
     const unitOrder: number[] = [];
 
-    // Find the row with unit images to establish order.
-    // `:has()` selector isn't in older TS libs' querySelector typing, so
-    // use a manual find over rows.
     const allRows = Array.from(defTable.querySelectorAll<HTMLTableRowElement>("tr"));
     const headerRow = allRows.find((row) => row.querySelector("img[src*='unit_']"));
     if (headerRow) {
         const imgs = headerRow.querySelectorAll<HTMLImageElement>("img");
         imgs.forEach((img) => {
             const src = img.getAttribute("src") ?? "";
-            const idx = UNIT_IMGS.indexOf(src);
-            unitOrder.push(idx);
+            unitOrder.push(UNIT_IMGS.indexOf(src));
         });
     }
 
     for (const row of Array.from(defTable.querySelectorAll<HTMLTableRowElement>("tr"))) {
         const cells = row.querySelectorAll<HTMLTableCellElement>("td");
         if (!cells.length) continue;
-        const label = (cells[0]?.textContent ?? "").trim().replace(/:$/, "");
+        const firstCell = cells[0];
+        if (!firstCell) continue;
+        const label = (firstCell.textContent ?? "").trim().replace(/:$/, "");
         if (label === "Amount" || label === "Množství") {
             for (let i = 0; i < 11; i++) units[i] = 0;
 
             for (let i = 1; i < cells.length; i++) {
-                const val = parseInt(
-                    (cells[i].textContent ?? "").trim().replace(/\./g, "").replace(/,/g, ""),
-                    10,
-                ) || 0;
+                const cell = cells[i];
+                if (!cell) continue;
+                const val =
+                    parseInt(
+                        (cell.textContent ?? "")
+                            .trim()
+                            .replace(/\./g, "")
+                            .replace(/,/g, ""),
+                        10,
+                    ) || 0;
 
                 const targetIndex = unitOrder[i - 1];
                 if (targetIndex !== undefined && targetIndex !== -1) {
@@ -554,7 +561,8 @@ function parseSpyReport(): ParsedSpyReport | null {
     const tsMatch = document.body.innerText.match(
         /(?:Received|Obdrženo):\s*(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}:\d{2})/,
     );
-    if (tsMatch) timestamp = tsMatch[1];
+    const ts = tsMatch?.[1];
+    if (ts !== undefined) timestamp = ts;
 
     let resources: IntelResources = { stone: 0, wood: 0, ore: 0, warehouse: 0 };
     const resHeader = Array.from(document.querySelectorAll<HTMLElement>("th")).find((th) => {
@@ -564,11 +572,13 @@ function parseSpyReport(): ParsedSpyReport | null {
     if (resHeader) {
         const resTable = resHeader.closest<HTMLTableElement>("table");
         if (resTable) {
-            const tds = resTable.querySelectorAll<HTMLTableCellElement>("tr:nth-child(2) td");
+            const tds = Array.from(
+                resTable.querySelectorAll<HTMLTableCellElement>("tr:nth-child(2) td"),
+            );
             if (tds.length >= 7) {
-                const n = (td: HTMLTableCellElement): number =>
+                const n = (td: HTMLTableCellElement | undefined): number =>
                     parseInt(
-                        (td.textContent ?? "").replace(/\./g, "").replace(/,/g, "").trim(),
+                        (td?.textContent ?? "").replace(/\./g, "").replace(/,/g, "").trim(),
                         10,
                     ) || 0;
                 resources = {
@@ -592,9 +602,11 @@ function parseSpyReport(): ParsedSpyReport | null {
     if (bldHeader) {
         const bldTable = bldHeader.closest<HTMLTableElement>("table");
         if (bldTable) {
-            const rows = bldTable.querySelectorAll<HTMLTableRowElement>("tr");
+            const rows = Array.from(bldTable.querySelectorAll<HTMLTableRowElement>("tr"));
             for (let i = 1; i < rows.length; i++) {
-                const td = rows[i].querySelector<HTMLTableCellElement>("td");
+                const row = rows[i];
+                if (!row) continue;
+                const td = row.querySelector<HTMLTableCellElement>("td");
                 if (!td) continue;
 
                 const img = td.querySelector<HTMLImageElement>("img");
@@ -608,7 +620,8 @@ function parseSpyReport(): ParsedSpyReport | null {
                 let level = 0;
                 if (bold) {
                     const match = (bold.textContent ?? "").trim().match(/\d+/);
-                    if (match) level = parseInt(match[0], 10);
+                    const digits = match?.[0];
+                    if (digits !== undefined) level = parseInt(digits, 10);
                 }
 
                 if (level > 0) {
@@ -631,7 +644,7 @@ function parseSpyReport(): ParsedSpyReport | null {
 
     if (wallLevel === 0 && buildings.length > 0) {
         const first = buildings[0];
-        if (first <= 20) wallLevel = first;
+        if (first !== undefined && first <= 20) wallLevel = first;
     }
 
     return {

@@ -289,8 +289,8 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                 let startLevel: number;
                 const cur = (adapter.getCurLevels() || {})[buildKey];
                 const allExisting = bp.steps.filter(s => s.build === buildKey);
-                if (allExisting.length > 0) {
-                    const last = allExisting[allExisting.length - 1];
+                const last = allExisting[allExisting.length - 1];
+                if (last) {
                     if (last.repeat) {
                         toast(T("toastAlreadyMaxRepeat", adapter.getBuildingName(buildKey)), true);
                         return;
@@ -336,7 +336,7 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     render();
                 },
 
-                async onBulkApply(bp: Blueprint, villageIds: number[], updateStatus: (msg: string) => void): Promise<void> {
+                async onBulkApply(_bp: Blueprint, villageIds: number[], updateStatus: (msg: string) => void): Promise<void> {
                     const freshBp = getActive();
                     if (!freshBp || !freshBp.steps.length) throw new Error("Empty blueprint.");
 
@@ -410,11 +410,11 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                                             // Zkusíme přímo DOM element "settlement"
                                             const div = document.getElementById("settlement");
                                             if (div) {
-                                                const parts = div.innerHTML.split("|");
-                                                if (parts.length >= 3) {
-                                                    x = parseInt(parts[0], 10) || x;
-                                                    y = parseInt(parts[1], 10) || y;
-                                                    name = (parts[2] || "").trim() || name;
+                                                const [px, py, pname] = div.innerHTML.split("|");
+                                                if (px !== undefined && py !== undefined && pname !== undefined) {
+                                                    x = parseInt(px, 10) || x;
+                                                    y = parseInt(py, 10) || y;
+                                                    name = pname.trim() || name;
                                                 }
                                             }
                                         }
@@ -428,7 +428,8 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                                         const h1 = document.querySelector("h1");
                                         if (h1) {
                                             const match = h1.textContent?.match(/^([^(]+)/);
-                                            if (match) name = match[1].trim();
+                                            const captured = match?.[1];
+                                            if (captured !== undefined) name = captured.trim();
                                         }
                                     } catch { /* ignore */ }
                                 }
@@ -438,28 +439,30 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                                 storage.set("bobTheBuilder.ucs", allUcs);
                             } else {
                                 // Pokud už tam je, ale má prázdné jméno nebo 0|0, zkusíme aktualizovat
-                                const parts = ucsParts[existingIdx].split("=");
-                                if (!parts[1] || parts[2] === "0" || parts[3] === "0") {
-                                    let known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
-                                    let name = parts[1] || known?.name || "";
-                                    let x = parseInt(parts[2], 10) || known?.x || 0;
-                                    let y = parseInt(parts[3], 10) || known?.y || 0;
+                                const existing = ucsParts[existingIdx];
+                                if (existing === undefined) return;
+                                const [, p1 = "", p2 = "", p3 = ""] = existing.split("=");
+                                if (!p1 || p2 === "0" || p3 === "0") {
+                                    const known = adapter.getKnownVillagesForBulk().find(v => String(v.vid) === vidStr);
+                                    let name = p1 || known?.name || "";
+                                    let x = parseInt(p2, 10) || known?.x || 0;
+                                    let y = parseInt(p3, 10) || known?.y || 0;
 
                                     if (vid === currentVid) {
                                         const div = document.getElementById("settlement");
                                         if (div) {
-                                            const domParts = div.innerHTML.split("|");
-                                            if (domParts.length >= 3) {
-                                                x = parseInt(domParts[0], 10) || x;
-                                                y = parseInt(domParts[1], 10) || y;
-                                                name = (domParts[2] || "").trim() || name;
+                                            const [px, py, pname] = div.innerHTML.split("|");
+                                            if (px !== undefined && py !== undefined && pname !== undefined) {
+                                                x = parseInt(px, 10) || x;
+                                                y = parseInt(py, 10) || y;
+                                                name = pname.trim() || name;
                                             }
                                         }
                                         if (!name) {
                                             const h1 = document.querySelector("h1");
                                             if (h1) {
-                                                const match = h1.textContent?.match(/^([^(]+)/);
-                                                if (match) name = match[1].trim();
+                                                const captured = h1.textContent?.match(/^([^(]+)/)?.[1];
+                                                if (captured !== undefined) name = captured.trim();
                                             }
                                         }
                                     }
@@ -612,9 +615,11 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
                     if (!bp) return;
                     const j = i + dir;
                     if (j < 0 || j >= bp.steps.length) return;
-                    const t = bp.steps[i];
-                    bp.steps[i] = bp.steps[j];
-                    bp.steps[j] = t;
+                    const a = bp.steps[i];
+                    const b = bp.steps[j];
+                    if (!a || !b) return;
+                    bp.steps[i] = b;
+                    bp.steps[j] = a;
                     touch(bp);
                     render();
                 },
@@ -807,6 +812,6 @@ export const createBlueprintFeature: (deps: BlueprintFeatureDeps) => BlueprintFe
 
 // ── Publish ───────────────────────────────────────────────────────
 {
-    const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    window.__SEED_CORE__ ??= {};
     getFeaturesReg().createBlueprintFeature = createBlueprintFeature;
 }

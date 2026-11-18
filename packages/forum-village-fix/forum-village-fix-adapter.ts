@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const FIXED_ATTR = "villageFixed";
@@ -51,7 +50,7 @@ function detectCurrentVillageId(): string {
     if (headerLink) {
         const href = headerLink.getAttribute("href") ?? "";
         const m = href.match(/village=(\d+)/);
-        if (m) return m[1];
+        if (m) return m[1]!;
     }
 
     try {
@@ -70,7 +69,7 @@ function detectCurrentVillageId(): string {
     try {
         for (const script of Array.from(document.querySelectorAll<HTMLScriptElement>("script:not([src])"))) {
             const match = (script.textContent ?? "").match(/\bvillage\s*=\s*['"]?(\d+)['"]?[;,]/);
-            if (match) return match[1];
+            if (match) return match[1]!;
         }
     } catch { /* ignore */ }
 

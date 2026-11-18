@@ -4,7 +4,7 @@ export { };
 import { getFeaturesReg } from "../../core/src/registry";
 import type { I18n } from "../../core/src/i18n";
 import type { ResourceTransportsStrings } from "./resource-transports-i18n";
-import type { ResourceTransportsAdapter, TransportRecord } from "./resource-transports-types";
+import type { ResourceTransportsAdapter } from "./resource-transports-types";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -39,7 +39,8 @@ function parseDurationMs(s: string): number {
     if (!s) return 0;
     const m = s.match(/(\d+):(\d{2}):(\d{2})/);
     if (!m) return 0;
-    return (parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10)) * 1000;
+    const [, h = '0', min = '0', sec = '0'] = m;
+    return (parseInt(h, 10) * 3600 + parseInt(min, 10) * 60 + parseInt(sec, 10)) * 1000;
 }
 
 function formatRemaining(ms: number): string {
@@ -57,7 +58,6 @@ function formatRemaining(ms: number): string {
 export function createResourceTransportsFeature(
     { adapter, i18n }: ResourceTransportsFeatureDeps,
 ): ResourceTransportsFeature {
-    let _panelMounted = false;
     let _destroyed = false;
     let _refreshTimer: ReturnType<typeof setInterval> | null = null;
     let _lastProcessedUrl = "";
@@ -65,7 +65,6 @@ export function createResourceTransportsFeature(
     function ensurePanel(): HTMLElement | null {
         let panel = document.getElementById(PANEL_ID);
         if (panel) {
-            _panelMounted = true;
             return panel;
         }
 
@@ -149,7 +148,6 @@ export function createResourceTransportsFeature(
             toast(i18n.t("purgeDone", n));
         });
 
-        _panelMounted = true;
         return panel;
     }
 
@@ -445,7 +443,6 @@ export function createResourceTransportsFeature(
                 if (detach) try { detach(); } catch { /* ignore */ }
                 p.remove();
             }
-            _panelMounted = false;
         },
     };
 }

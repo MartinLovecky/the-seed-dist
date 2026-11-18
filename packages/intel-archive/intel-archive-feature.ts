@@ -5,8 +5,7 @@ import type {
     IntelArchiveAdapter,
 } from "./intel-archive-adapter";
 import type {
-    IntelStore,
-    IntelRecord,
+    IntelStore
 } from "./intel-archive-store";
 import type { IntelSystemAdapter } from "../intel-system/intel-system-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
@@ -114,7 +113,10 @@ export function createIntelArchiveFeature(
             return;
         }
 
-        const newOnly = vids.filter((v) => !intelMap[v].exportedAt);
+        const newOnly = vids.filter((v) => {
+            const entry = intelMap[v];
+            return entry !== undefined && !entry.exportedAt;
+        });
         const allCount = vids.length;
         const newCount = newOnly.length;
 
@@ -139,8 +141,8 @@ export function createIntelArchiveFeature(
         const toExport = choice === "new" ? newOnly : vids;
 
         toExport.sort((a, b) => {
-            const na = intelMap[a].villageName ?? "";
-            const nb = intelMap[b].villageName ?? "";
+            const na = intelMap[a]!.villageName ?? "";
+            const nb = intelMap[b]!.villageName ?? "";
             return na.localeCompare(nb);
         });
 

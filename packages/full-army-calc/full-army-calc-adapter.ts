@@ -4,8 +4,7 @@ export { };
 import { getAdapterReg } from "../../core/src/registry";
 import type { FullArmyCalcStrings } from "./full-army-calc-i18n";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const WRAPPER_ID = "army-calculator-wrapper";
@@ -198,11 +197,11 @@ function buildBodyTableHTML(
     for (const unit of Object.keys(unitData)) {
         const val = savedCounts[unit] ?? 0;
         html += `<tr data-unit-name="${unit}">
-            <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit]}"></td>
-            <td class="cell-right">${unitData[unit].toFixed(2)}</td>
-            <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]}"></td>
-            <td class="unit-total cell-right">0.00</td>
-        </tr>`;
+        <td class="unit-icon-cell"><img src="${getBaseUrl()}${UNIT_IMAGE_FILES[unit] ?? ""}"></td>
+        <td class="cell-right">${unitData[unit]!.toFixed(2)}</td>
+        <td><input type="number" min="0" value="${val}" class="unit-count" data-points="${unitData[unit]!}"></td>
+        <td class="unit-total cell-right">0.00</td>
+    </tr>`;
     }
     html += `</tbody><tfoot>
         <tr class="total-row">
@@ -451,7 +450,8 @@ function scrapeAndFillDynCounts(): boolean {
     unitLinks.forEach((link) => {
         const m = (link.href ?? "").match(/unit=([^&]+)/);
         if (!m) return;
-        const mapped = UNIT_KEY_MAP[m[1]];
+        const key = m[1]!;
+        const mapped = UNIT_KEY_MAP[key];
         if (!mapped) return;
 
         const val = parseInt((link.parentElement?.textContent ?? "").replace(/\./g, "").trim(), 10) || 0;

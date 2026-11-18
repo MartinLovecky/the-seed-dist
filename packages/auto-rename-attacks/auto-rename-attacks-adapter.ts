@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const PANEL_ID = "ara_panel";
@@ -111,7 +110,7 @@ function getAvSuffix(): string {
 
 function urlParam(url: string | null | undefined, key: string): string | null {
     const m = String(url ?? "").match(new RegExp("[?&]" + key + "=([^&]+)"));
-    return m ? decodeURIComponent(m[1]) : null;
+    return m ? decodeURIComponent(m[1]!) : null;
 }
 
 // ── Text helpers ──────────────────────────────────────────────────
@@ -121,12 +120,12 @@ function sanitise(s: unknown): string {
 
 function parseCoords(text: string | null | undefined): string | null {
     const m = String(text ?? "").match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
-    return m ? m[1].padStart(3, "0") + "|" + m[2].padStart(3, "0") : null;
+    return m ? m[1]!.padStart(3, "0") + "|" + m[2]!.padStart(3, "0") : null;
 }
 
 function normalizeTime(t: string): string {
     const parts = t.split(":");
-    return String(parseInt(parts[0], 10)).padStart(2, "0") + ":" + parts[1] + ":" + parts[2];
+    return String(parseInt(parts[0]!, 10)).padStart(2, "0") + ":" + parts[1] + ":" + parts[2];
 }
 
 // ── Attacks page parsing ──────────────────────────────────────────
@@ -138,7 +137,7 @@ function parseAttacksPage(html: string, pageServerTime: number): ParsedAttack[] 
 
     if (tables[3]) candidates.push(tables[3]);
     for (let i = 0; i < tables.length; i++) {
-        if (i !== 3) candidates.push(tables[i]);
+        if (i !== 3) candidates.push(tables[i]!);
     }
 
     for (const tbl of candidates) {
@@ -146,48 +145,48 @@ function parseAttacksPage(html: string, pageServerTime: number): ParsedAttack[] 
         let found = 0;
 
         for (let r = 1; r < rows.length; r++) {
-            const tds = rows[r].querySelectorAll<HTMLTableCellElement>("td");
-            if (tds.length < 5 || tds[0].getAttribute("colspan")) continue;
+            const tds = rows[r]!.querySelectorAll<HTMLTableCellElement>("td");
+            if (tds.length < 5 || tds[0]!.getAttribute("colspan")) continue;
 
-            const cmdA = tds[0].querySelector<HTMLAnchorElement>("a[href*='id=']");
+            const cmdA = tds[0]!.querySelector<HTMLAnchorElement>("a[href*='id=']");
             if (!cmdA) continue;
 
             const commandId = urlParam(cmdA.getAttribute("href"), "id");
             if (!commandId) continue;
 
-            const labelSpan = tds[0].querySelector<HTMLElement>("span[id^='qeText']");
+            const labelSpan = tds[0]!.querySelector<HTMLElement>("span[id^='qeText']");
             const currentLabel = labelSpan
                 ? (labelSpan.getAttribute("title") ?? labelSpan.textContent ?? "").trim()
-                : (tds[0].textContent ?? "").trim().split(/\s+/)[0] || "Attack";
+                : (tds[0]!.textContent ?? "").trim().split(/\s+/)[0] || "Attack";
 
-            const tgtCoords = parseCoords(tds[1].textContent);
+            const tgtCoords = parseCoords(tds[1]!.textContent);
 
-            const originLinks = tds[2].querySelectorAll<HTMLAnchorElement>("a");
+            const originLinks = tds[2]!.querySelectorAll<HTMLAnchorElement>("a");
             let originName = "";
             let srcCoords: string | null = null;
 
             if (originLinks.length >= 1) {
                 originName = (
-                    originLinks[0].getAttribute("title") ??
-                    originLinks[0].textContent ??
+                    originLinks[0]!.getAttribute("title") ??
+                    originLinks[0]!.textContent ??
                     ""
                 ).trim();
             }
             if (originLinks.length >= 2) {
                 srcCoords =
-                    parseCoords(originLinks[1].textContent) ||
-                    parseCoords(tds[2].textContent);
+                    parseCoords(originLinks[1]!.textContent) ||
+                    parseCoords(tds[2]!.textContent);
             } else {
-                srcCoords = parseCoords(tds[2].textContent);
+                srcCoords = parseCoords(tds[2]!.textContent);
             }
 
             let remaining = 0;
-            const timeSpan = tds[4].querySelector<HTMLElement>("span[time]");
+            const timeSpan = tds[4]!.querySelector<HTMLElement>("span[time]");
             if (timeSpan) {
                 remaining = parseInt(timeSpan.getAttribute("time") ?? "0", 10) || 0;
             } else {
-                const m = (tds[4].textContent ?? "").match(/(\d+):(\d+):(\d+)/);
-                if (m) remaining = +m[1] * 3600 + +m[2] * 60 + +m[3];
+                const m = (tds[4]!.textContent ?? "").match(/(\d+):(\d+):(\d+)/);
+                if (m) remaining = +m[1]! * 3600 + +m[2]! * 60 + +m[3]!;
             }
 
             if (!commandId || !srcCoords || !tgtCoords || remaining <= 0) continue;
@@ -210,7 +209,7 @@ function parseAttacksPage(html: string, pageServerTime: number): ParsedAttack[] 
 
 function extractServerTime(html: string): number {
     const m = html.match(/id="servertime"[^>]*time="(\d+)"/);
-    if (m) return parseInt(m[1], 10);
+    if (m) return parseInt(m[1]!, 10);
 
     const live = document.getElementById("servertime");
     const t = live ? parseInt(live.getAttribute("time") ?? "", 10) : 0;
@@ -229,9 +228,9 @@ function extractMaxStart(html: string): number {
 
 function parseExactArrival(html: string): string | null {
     let m = html.match(/at\s+(\d{1,2}:\d{2}:\d{2})\s+O'Clock/i);
-    if (m) return normalizeTime(m[1]);
+    if (m) return normalizeTime(m[1]!);
     m = html.match(/v\s+(\d{1,2}:\d{2}:\d{2})(?:\s+hodin)?/i);
-    if (m) return normalizeTime(m[1]);
+    if (m) return normalizeTime(m[1]!);
     return null;
 }
 

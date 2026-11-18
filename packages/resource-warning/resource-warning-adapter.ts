@@ -3,13 +3,11 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const STYLE_ID = "seed-res-warn-style";
 const ALL_CLASSES = ["seed-res-1", "seed-res-2", "seed-res-3", "seed-res-4"] as const;
-type LevelClass = typeof ALL_CLASSES[number];
 
 // ── Public types ──────────────────────────────────────────────────
 export interface ResourceWarningAdapter {
@@ -47,11 +45,14 @@ function highlight(): void {
         const cells = row.querySelectorAll<HTMLTableCellElement>("td");
         if (cells.length < 6) continue;
 
-        const warehouse = parseRes(cells[5].textContent);
+        const wCell = cells[5];
+        if (!wCell) continue;
+        const warehouse = parseRes(wCell.textContent);
         if (!warehouse || isNaN(warehouse)) continue;
 
         for (const idx of [2, 3, 4] as const) {
             const cell = cells[idx];
+            if (!cell) continue;
             const res = parseRes(cell.textContent);
             if (isNaN(res)) continue;
             cell.classList.remove(...ALL_CLASSES);

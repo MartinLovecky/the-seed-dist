@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const TOOLBOX_ID = "seed_attackSpam_toolbox";
@@ -118,7 +117,7 @@ function getSessionToken(): string | null {
     } catch { /* ignore */ }
 
     const hInputs = document.querySelectorAll<HTMLInputElement>('input[name="h"]');
-    if (hInputs.length > 0) return hInputs[0].value;
+    if (hInputs.length > 0) return hInputs[0]!.value;
 
     for (const form of Array.from(document.querySelectorAll<HTMLFormElement>("form"))) {
         for (const input of Array.from(form.querySelectorAll<HTMLInputElement>('input[type="hidden"]'))) {

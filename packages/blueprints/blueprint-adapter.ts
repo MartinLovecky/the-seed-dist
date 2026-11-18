@@ -155,8 +155,8 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
             const base = S
                 ? Object.keys(S).map(key => ({
                     key,
-                    name: S[key].name || key,
-                    maxLevel: S[key].maxLevel || 1,
+                    name: S[key]!.name || key,
+                    maxLevel: S[key]!.maxLevel || 1,
                 }))
                 : FALLBACK_CATALOG.slice();
 
@@ -195,7 +195,7 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
             }
             try {
                 const m = window.location.href.match(/[?&]village=(\d+)/i);
-                if (m) return parseInt(m[1], 10);
+                if (m) return parseInt(m[1]!, 10);
             } catch { /* ignore */ }
             return -1;
         },
@@ -252,7 +252,7 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
                     if (anchor) {
                         const href = anchor.getAttribute("href") || "";
                         const m = href.match(/[?&]build=([a-z]+)/i);
-                        if (m) key = m[1];
+                        if (m) key = m[1]!;
                     }
                 }
 
@@ -368,7 +368,7 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
                         let x = 0, y = 0;
                         if (v.coords) {
                             const m = String(v.coords).match(/(\d{1,3})\s*\|\s*(\d{1,3})/);
-                            if (m) { x = +m[1]; y = +m[2]; }
+                            if (m) { x = +m[1]!; y = +m[2]!; }
                         }
                         put(v.vid, v.name, x, y, false);
                     }
@@ -920,7 +920,7 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
 
 // ── Publish ───────────────────────────────────────────────────────
 {
-    const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    window.__SEED_CORE__ ??= {};
     const reg = getAdapterReg();
     reg.KingAge = reg.KingAge || {};
     reg.KingAge.blueprint = blueprintAdapter;

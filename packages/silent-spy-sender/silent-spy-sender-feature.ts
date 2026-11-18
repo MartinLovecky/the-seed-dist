@@ -307,7 +307,7 @@ export function createSilentSpySenderFeature(
             }
 
             await performSequentialBurst(
-                index, targets, targetX, targetY,
+                index, targetX, targetY,
                 spyCount, vilnum, multi, burstDelayMs, h,
             );
         } catch (e) {
@@ -318,7 +318,6 @@ export function createSilentSpySenderFeature(
 
     async function performSequentialBurst(
         index: number,
-        targets: string[],
         targetX: number,
         targetY: number,
         spyCount: number,
@@ -328,8 +327,8 @@ export function createSilentSpySenderFeature(
         h: string,
     ): Promise<void> {
         const sendUrl = `${location.origin}/game.php?village=${vilnum}&s=build_barracks&m=command&sub=send`;
-        let pCode: string;
         let confirmH = h;
+        let pCode: string;
 
         try {
             const formData = new URLSearchParams();
@@ -351,7 +350,7 @@ export function createSilentSpySenderFeature(
 
             const actionUrl = form.action;
             const pMatch = actionUrl.match(/[?&]p=([^&]+)/);
-            pCode = pMatch ? pMatch[1] : "";
+            pCode = pMatch?.[1] ?? "";
             if (!pCode) throw new Error("No p code");
 
             const hInput = confirmDoc.querySelector<HTMLInputElement>('input[name="h"]');

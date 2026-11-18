@@ -94,7 +94,9 @@ export interface IntelStore {
 function parseCoord(name: string): [number, number] {
     const m = name.match(/\((\d+)\|(\d+)\)/);
     if (!m) return [0, 0];
-    return [parseInt(m[1], 10), parseInt(m[2], 10)];
+    const [, x, y] = m;
+    if (x === undefined || y === undefined) return [0, 0];
+    return [parseInt(x, 10), parseInt(y, 10)];
 }
 
 function upgradeRecord(

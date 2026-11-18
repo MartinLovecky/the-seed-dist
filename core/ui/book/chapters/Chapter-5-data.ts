@@ -16,29 +16,13 @@ interface BookShellRef {
     }): HTMLElement;
 }
 
-/**
- * Identity internals — these are exposed on Core.Identity but not
- * part of the public IdentityApi. The Data Management chapter pokes
- * them directly to fully reset the profile. If they ever become part
- * of IdentityApi (they should — see types.ts), drop this interface
- * and cast.
- */
-interface IdentityWithInternals {
-    storedPlayerId(): string | null;
-    syncNamespace(): string;
-    setPlayerId(id: string): { oldNs: string; newNs: string; migrated: number } | null;
-    clearPlayerId(): void;
-    _syncNamespace: string | null;
-    _deviceUid: string | null;
-}
-
 (function () {
     "use strict";
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     const UI = Core.UI;
     const Storage: StorageApi | undefined = Core.Storage;
-    const Identity = Core.Identity as unknown as IdentityWithInternals | undefined;
+    const Identity = Core.Identity;
     const BookShell: BookShellRef | undefined = Core.BookShell;
 
     if (!UI || !Storage || !Identity || !BookShell) {
@@ -76,10 +60,7 @@ interface IdentityWithInternals {
             const createNewProfile = (): void => {
                 if (!confirm("Create a new profile? All current data will be lost (unless exported first).")) return;
                 Storage.clear();
-                localStorage.removeItem("SEED:gamePlayerId");
-                localStorage.removeItem("SEED:deviceSecret");
-                Identity._syncNamespace = null;
-                Identity._deviceUid = null;
+                Identity.reset();
                 alert("New profile created. The page will reload.");
                 location.reload();
             };
@@ -432,7 +413,7 @@ interface IdentityWithInternals {
 
             sortedModules.forEach((mod) => {
                 if (filterModule !== "all" && filterModule !== mod) return;
-                const keys = groups[mod];
+                const keys = groups[mod] ?? [];
                 let filteredKeys = keys;
                 if (searchTerm) {
                     filteredKeys = keys.filter((k) => {

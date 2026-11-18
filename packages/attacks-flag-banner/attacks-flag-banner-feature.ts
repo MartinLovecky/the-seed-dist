@@ -223,10 +223,10 @@ export function createAttacksFlagBannerFeature(
                 for (const row of Array.from(table.querySelectorAll<HTMLTableRowElement>("tr"))) {
                     const cells = row.querySelectorAll<HTMLTableCellElement>("td");
                     if (cells.length < 2) continue;
-                    const label = (cells[0].textContent ?? "").trim().toLowerCase();
+                    const label = (cells[0]!.textContent ?? "").trim().toLowerCase();
                     if (label.includes("speed") || label.includes("rychlost")) {
                         const value = parseFloat(
-                            (cells[1].textContent ?? "").trim().replace(",", "."),
+                            (cells[1]!.textContent ?? "").trim().replace(",", "."),
                         );
                         if (Number.isFinite(value) && value > 0) {
                             Storage.set(STORAGE_PREFIX + "worldSpeed", value);
@@ -276,7 +276,7 @@ export function createAttacksFlagBannerFeature(
     ): UnitKey {
         const max = Object.keys(units_speed_sorted).length - 1;
         for (let i = 0; i <= max; i++) {
-            const u = units_speed_sorted[i];
+            const u = units_speed_sorted[i]!;
             const t = calculateTravelTimeInSeconds(source, target, u);
             if (t != null && t >= timeRemainingSeconds) return u;
         }
@@ -382,7 +382,7 @@ export function createAttacksFlagBannerFeature(
         const serverNow = Math.floor(getServerNowSeconds());
         let changed = false;
         for (const key of Object.keys(memory)) {
-            if (memory[key].arrivalTimestamp < serverNow - 300) {
+            if (memory[key]!.arrivalTimestamp < serverNow - 300) {
                 delete memory[key];
                 changed = true;
             }
@@ -401,7 +401,7 @@ export function createAttacksFlagBannerFeature(
                     .map((v) => {
                         const m = String(v || "").match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
                         if (!m) return null;
-                        return `${m[1].padStart(3, "0")}|${m[2].padStart(3, "0")}`;
+                        return `${m[1]!.padStart(3, "0")}|${m[2]!.padStart(3, "0")}`;
                     })
                     .filter((v): v is string => v !== null),
             ),
@@ -421,7 +421,7 @@ export function createAttacksFlagBannerFeature(
                     .map((v) => {
                         const m = String(v || "").match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
                         if (!m) return null;
-                        return `${m[1].padStart(3, "0")}|${m[2].padStart(3, "0")}`;
+                        return `${m[1]!.padStart(3, "0")}|${m[2]!.padStart(3, "0")}`;
                     })
                     .filter((v): v is string => v !== null),
             ),
@@ -646,7 +646,7 @@ export function createAttacksFlagBannerFeature(
         let snobCount = 0;
 
         for (let i = 0; i < _processedAttacks.length; i++) {
-            const item = _processedAttacks[i];
+            const item = _processedAttacks[i]!;
             if (item.attack.arrivalTimestamp < serverNow) continue;
             if (countsOnly && !item.isSnob) continue;
 
@@ -697,7 +697,7 @@ export function createAttacksFlagBannerFeature(
 
         let pruned = false;
         while (_filteredIndices.length > 0) {
-            const firstIdx = _filteredIndices[0];
+            const firstIdx = _filteredIndices[0]!;
             const item = _processedAttacks[firstIdx];
             if (item && item.attack.arrivalTimestamp < serverNow) {
                 _filteredIndices.shift();

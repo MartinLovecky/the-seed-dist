@@ -3,12 +3,10 @@ export { };
 
 import type {
     GroupMembershipAdapter,
-    GroupToggleHandler,
 } from "./group-membership-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Public types ──────────────────────────────────────────────────
 export interface FeatureDeps {
@@ -18,11 +16,6 @@ export interface FeatureDeps {
 export interface GroupMembershipFeature {
     tick(ctx: unknown): void;
     destroy(): void;
-}
-
-interface RouterCtx {
-    s: string;
-    m: string;
 }
 
 // ── Factory ───────────────────────────────────────────────────────
@@ -55,11 +48,8 @@ export function createGroupMembershipFeature(
         }
     }
 
-    const onToggle: GroupToggleHandler = (checkedIds) => save(currentVillageId, checkedIds);
-    let currentVillageId = "";
 
-    function tick(rawCtx: unknown): void {
-        const _ctx = rawCtx as RouterCtx;
+    function tick(_rawCtx: unknown): void {
         const villageId = adapter.getVillageId();
         if (!villageId) return;
 
@@ -105,7 +95,6 @@ export function createGroupMembershipFeature(
         adapter.cleanup();
         fetchInFlight = false;
         lastVillageId = null;
-        currentVillageId = "";
     }
 
     return { tick, destroy };

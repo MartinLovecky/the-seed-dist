@@ -3,13 +3,13 @@ export { };
 
 import { getFeaturesReg } from "../../core/src/registry";
 import type {
-    BobAdapter, BobFeature, BobFeatureDeps, BobOptions, BobState,
+    BobFeature, BobFeatureDeps, BobOptions, BobState,
     BobBuilderStructure, BobContext, ResourceKey
 } from "./bob-the-builder-types";
 
 (function () {
     "use strict";
-    const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    window.__SEED_CORE__ ??= {};
     const SPEED_KEY = "bobTheBuilder.worldSpeed";
     const SPEED_FETCHED_KEY = "bobTheBuilder.speedFetched";
     const OPTS_KEY = "bobTheBuilder.opts";
@@ -35,12 +35,10 @@ import type {
         limitPremiumQueue: 0,
     };
 
-    function createBobTheBuilderFeature({ adapter, storage, modules, translations }: BobFeatureDeps): BobFeature {
+    function createBobTheBuilderFeature({ adapter, storage, translations }: BobFeatureDeps): BobFeature {
         const {
             B, BUILDING_ORDER, SPRTR, ITEM_SPRTR, SETT_SPRTR,
-            EXCL, NO_EXCL, AT_END, NO_SETT, MS_OF_DAY,
-            ICON_LOCK, ICON_UNLOCK,
-            RESOURCES,
+            EXCL, NO_EXCL, AT_END, NO_SETT,
         } = adapter;
 
         const TRANSLATIONS = translations || {};
@@ -85,8 +83,8 @@ import type {
                     for (const row of Array.from(rows)) {
                         const cells = row.querySelectorAll("td");
                         if (cells.length < 2) continue;
-                        const k = (cells[0].textContent || "").trim().toLowerCase();
-                        const v = parseFloat((cells[1].textContent || "").trim());
+                        const k = (cells[0]!.textContent || "").trim().toLowerCase();
+                        const v = parseFloat((cells[1]!.textContent || "").trim());
                         if (!isNaN(v) && v > 0 && v < 100 &&
                             (k === "speed" || k === "geschwindigkeit" ||
                                 k === "rychlost" || k === "prędkość" ||
@@ -102,7 +100,7 @@ import type {
                         for (const row of Array.from(rows)) {
                             const cells = row.querySelectorAll("td");
                             if (cells.length < 2) continue;
-                            const v = parseFloat((cells[1].textContent || "").trim());
+                            const v = parseFloat((cells[1]!.textContent || "").trim());
                             if (!isNaN(v) && v > 0 && v <= 50 && Number.isInteger(v)) {
                                 speed = v;
                                 break;
@@ -122,15 +120,15 @@ import type {
             const bDef = STRUCTURE[_B];
             if (!bDef || _L < 1 || _L - 1 >= bDef.maxLevel) return 0;
             _L--;
-            const castle = STRUCTURE[B.castle];
-            const curLevel = (state ? state.curLevels[B.castle] : -1) - 1;
+            const castle = STRUCTURE[B.castle]!;
+            const curLevel = (state ? state.curLevels[B.castle]! : -1) - 1;
             const maxLevel = castle.maxLevel - 1;
             let cIdx = _C - 1;
             if (cIdx < curLevel || cIdx > maxLevel) cIdx = curLevel;
             if (cIdx < 0) cIdx = 0;
             const timeStr = bDef.buildTime?.[_L];
             if (!timeStr) return 0;
-            const ms = (adapter.getMilliseconds(timeStr) * castle.special!.value[cIdx]) / castle.special!.value[maxLevel];
+            const ms = (adapter.getMilliseconds(timeStr) * castle.special!.value[cIdx]!) / castle.special!.value[maxLevel]!;
             const speed = state && state.worldSpeed > 0 ? state.worldSpeed : 1;
             return ms / speed;
         }
@@ -171,8 +169,8 @@ import type {
                 const div = document.getElementById("settlement");
                 if (div) {
                     const parts = div.innerHTML.split(SETT_SPRTR);
-                    this.x = parseInt(parts[0]) || this.x;
-                    this.y = parseInt(parts[1]) || this.y;
+                    this.x = parseInt(parts[0]!) || this.x;
+                    this.y = parseInt(parts[1]!) || this.y;
                     this.name = (parts[2] || "").trim() || this.name;
                 }
             }
@@ -195,10 +193,10 @@ import type {
             putSett(id: string | number, name: string, x: number, y: number, ch: boolean, wl: number): void {
                 const ix = this.getSettIndex(id);
                 if (ix !== NO_SETT) {
-                    this.Queue[ix].setName(name);
-                    if (this.Queue[ix].wLevel !== wl) {
-                        if (this.Queue[ix].wLevel !== 0) this.Queue[ix].changed = true;
-                        this.Queue[ix].wLevel = parseInt(String(wl)) || 0;
+                    this.Queue[ix]!.setName(name);
+                    if (this.Queue[ix]!.wLevel !== wl) {
+                        if (this.Queue[ix]!.wLevel !== 0) this.Queue[ix]!.changed = true;
+                        this.Queue[ix]!.wLevel = parseInt(String(wl)) || 0;
                     }
                 } else {
                     this.Queue.push(new Settlement(id, name, x, y, ch, wl));
@@ -208,9 +206,9 @@ import type {
             putSettStr(str: string): void {
                 const a = str.split(ITEM_SPRTR);
                 this.putSett(
-                    a[0], a[1], parseInt(a[2]), parseInt(a[3]),
+                    a[0]!, a[1]!, parseInt(a[2]!), parseInt(a[3]!),
                     a.length > 4 ? a[4] === EXCL : false,
-                    a.length > 5 ? parseInt(a[5]) : 0,
+                    a.length > 5 ? parseInt(a[5]!) : 0,
                 );
             }
             removeSett(id: string | number): void {
@@ -238,7 +236,7 @@ import type {
             getSettIndex(id: string | number): number {
                 const idN = parseInt(String(id));
                 for (let i = 0; i < this.Queue.length; i++) {
-                    if (this.Queue[i].ID === idN) return i;
+                    if (this.Queue[i]!.ID === idN) return i;
                 }
                 return NO_SETT;
             }
@@ -255,7 +253,7 @@ import type {
                 if (ix !== NO_SETT) {
                     this.readQueue();
                     const ix2 = this.getSettIndex(id);
-                    if (ix2 !== NO_SETT) this.Queue[ix2].changed = true;
+                    if (ix2 !== NO_SETT) this.Queue[ix2]!.changed = true;
                 }
             }
             clearChange(id: string | number): void {
@@ -263,12 +261,12 @@ import type {
                 if (ix !== NO_SETT) {
                     this.readQueue();
                     const ix2 = this.getSettIndex(id);
-                    if (ix2 !== NO_SETT) this.Queue[ix2].changed = false;
+                    if (ix2 !== NO_SETT) this.Queue[ix2]!.changed = false;
                 }
             }
             isChanged(id: string | number): boolean {
                 const ix = this.getSettIndex(id);
-                return ix !== NO_SETT && this.Queue[ix].changed === true;
+                return ix !== NO_SETT && this.Queue[ix]!.changed === true;
             }
         }
 
@@ -294,7 +292,7 @@ import type {
             }
             fromRec(rec: string, IS: string): void {
                 const a = rec.split(IS);
-                this.build = a[0];
+                this.build = a[0]!;
                 if (a.length > 1) this.doNotOvertake = a[1] === "N";
                 if (a.length > 2) this.autoBuild = a[2] === "B";
             }
@@ -304,12 +302,12 @@ import type {
             changeOvertaking(): void { this.doNotOvertake = !this.doNotOvertake; }
             buildAutomatically(): boolean { return this.autoBuild === true; }
             changeAutobuilding(): void { this.autoBuild = !this.autoBuild; }
-            getName(): string { return STRUCTURE[this.build].name; }
+            getName(): string { return STRUCTURE[this.build]!.name; }
             getType(): string { return this.build; }
-            getImg(): string { return STRUCTURE[this.build].littleImg; }
+            getImg(): string { return STRUCTURE[this.build]!.littleImg; }
             getDuration(_C: number, state: BobState): number {
                 let lvl = this.getLevel();
-                const s = STRUCTURE[this.build];
+                const s = STRUCTURE[this.build]!;
                 if (this.buildAutomatically()) {
                     let ms = 0;
                     let castle = _C;
@@ -327,49 +325,51 @@ import type {
             }
             getAmount(resource: ResourceKey): number {
                 let lvl = this.getLevel() - 1;
-                const s = STRUCTURE[this.build];
+                const s = STRUCTURE[this.build]!;
                 const arr = s.limit && s.limit[resource];
                 if (!arr) return 0;
                 if (this.buildAutomatically()) {
                     let x = 0;
-                    while (lvl < s.maxLevel && lvl < arr.length) x += arr[lvl++];
+                    while (lvl < s.maxLevel && lvl < arr.length) x += arr[lvl++]!;
                     return x;
                 }
                 return arr[lvl] ?? 0;
             }
             setMinLevel(state: BobState): void {
-                if (this.getLevel() <= state.curLevels[this.build]) {
-                    this.level = state.curLevels[this.build] + 1;
+                if (this.getLevel() <= state.curLevels[this.build]!) {
+                    this.level = state.curLevels[this.build]! + 1;
                 }
             }
             settlersNeeded(state: BobState): boolean {
                 const lvl = this.getLevel() - 1;
-                return (STRUCTURE[this.build].limit!.workers!)[lvl] > state.resources.workers.amount;
+                const struct = STRUCTURE[this.build];
+                if (!struct?.limit?.workers) return false;
+                return struct.limit.workers[lvl]! > state.resources.workers.amount;
             }
             resourcesNeeded(state: BobState): boolean {
                 const lvl = this.getLevel() - 1;
-                const s = STRUCTURE[this.build];
-                return (s.limit!.stone!)[lvl] > state.resources.stone.amount ||
-                    (s.limit!.wood!)[lvl] > state.resources.wood.amount ||
-                    (s.limit!.iron!)[lvl] > state.resources.iron.amount;
+                const s = STRUCTURE[this.build]!;
+                return (s.limit!.stone!)[lvl]! > state.resources.stone.amount ||
+                    (s.limit!.wood!)[lvl]! > state.resources.wood.amount ||
+                    (s.limit!.iron!)[lvl]! > state.resources.iron.amount;
             }
             readyForBuilding(state: BobState): boolean {
                 return !this.resourcesNeeded(state) && this.requirementsMet(state);
             }
             requirementsMet(state: BobState): boolean {
-                const s = STRUCTURE[this.build];
+                const s = STRUCTURE[this.build]!;
                 if (!s.requirements) return true;
                 const cl = state?.curLevels || {};
                 for (let i = 0; i < BUILDING_ORDER.length; i++) {
-                    const req = s.requirements[i];
-                    if (req > 0 && (cl[BUILDING_ORDER[i]] ?? -1) < req) return false;
+                    const req = s.requirements[i]!;
+                    if (req > 0 && (cl[BUILDING_ORDER[i]!] ?? -1) < req) return false;
                 }
                 return true;
             }
             getWorkersFutureNumber(): number {
-                const millerMax = STRUCTURE[B.miller].maxLevel;
+                const millerMax = STRUCTURE[B.miller]!.maxLevel;
                 const lvl = this.buildAutomatically() ? millerMax : this.getLevel();
-                return STRUCTURE[B.miller].special!.value[lvl - 1];
+                return STRUCTURE[B.miller]!.special!.value[lvl - 1]!;
             }
         }
 
@@ -392,25 +392,25 @@ import type {
                 if (!this.isFilled()) return;
                 const curLevels = state.curLevels || {};
                 for (let i = 0; i < this.Queue.length; i++) {
-                    const build = this.Queue[i].build;
+                    const build = this.Queue[i]!.build;
                     const cur = typeof curLevels[build] === "number" ? curLevels[build] : 0;
                     let maxL = this.cq.getMaxLevel(build, cur);
                     if (maxL < 0) maxL = 0;
-                    if (maxL >= STRUCTURE[this.Queue[i].build].maxLevel) {
+                    if (maxL >= STRUCTURE[this.Queue[i]!.build]!.maxLevel) {
                         this.Queue.splice(i, 1);
                         i--;
                     } else {
-                        this.Queue[i].level = maxL + 1;
+                        this.Queue[i]!.level = maxL + 1;
                     }
                 }
                 if (this.Queue.length > 1) {
                     for (let i = 1; i < this.Queue.length; i++) {
                         for (let j = 0; j < i; j++) {
-                            if (this.Queue[i].build === this.Queue[j].build) {
-                                ++this.Queue[i].level;
+                            if (this.Queue[i]!.build === this.Queue[j]!.build) {
+                                ++this.Queue[i]!.level;
                             }
                         }
-                        if (this.Queue[i].level > STRUCTURE[this.Queue[i].build].maxLevel) {
+                        if (this.Queue[i]!.level > STRUCTURE[this.Queue[i]!.build]!.maxLevel) {
                             this.Queue.splice(i, 1);
                             i--;
                         }
@@ -446,9 +446,9 @@ import type {
             moveBuildingUp(num: number, state: BobState): void {
                 if (num > 0 && num < this.Queue.length) {
                     const o = new WaitingBuilding(
-                        this.Queue[num].build,
-                        !this.Queue[num].isOvertakeble(),
-                        this.Queue[num].buildAutomatically(),
+                        this.Queue[num]!.build,
+                        !this.Queue[num]!.isOvertakeble(),
+                        this.Queue[num]!.buildAutomatically(),
                     );
                     this.Queue.splice(num, 1);
                     this.Queue.splice(num - 1, 0, o);
@@ -458,9 +458,9 @@ import type {
             moveBuildingDown(num: number, state: BobState): void {
                 if (num > -1 && num < this.Queue.length - 1) {
                     const o = new WaitingBuilding(
-                        this.Queue[num].build,
-                        !this.Queue[num].isOvertakeble(),
-                        this.Queue[num].buildAutomatically(),
+                        this.Queue[num]!.build,
+                        !this.Queue[num]!.isOvertakeble(),
+                        this.Queue[num]!.buildAutomatically(),
                     );
                     this.Queue.splice(num, 1);
                     this.Queue.splice(num + 1, 0, o);
@@ -468,7 +468,7 @@ import type {
                 }
             }
             changeOvertaking(num: number): void {
-                if (num > -1 && num < this.Queue.length) this.Queue[num].changeOvertaking();
+                if (num > -1 && num < this.Queue.length) this.Queue[num]!.changeOvertaking();
             }
             setAllOvertaking(doNotOvertake: boolean): void {
                 for (const wb of this.Queue) {
@@ -476,12 +476,12 @@ import type {
                 }
             }
             changeAutobuilding(num: number): void {
-                if (num > -1 && num < this.Queue.length) this.Queue[num].changeAutobuilding();
+                if (num > -1 && num < this.Queue.length) this.Queue[num]!.changeAutobuilding();
             }
             canOvertake(num: number): boolean {
                 if (num > -1 && num < this.Queue.length) {
                     for (let i = 0; i < num; i++) {
-                        if (!this.Queue[i].isOvertakeble()) return false;
+                        if (!this.Queue[i]!.isOvertakeble()) return false;
                     }
                     return true;
                 }
@@ -491,9 +491,9 @@ import type {
                 const raw = (this._map[this.label] || "").trim();
                 if (!raw) return;
                 const parts = raw.split(SPRTR);
-                this.levelTXT = parts[0];
+                this.levelTXT = parts[0]!;
                 for (let i = 1; i < parts.length; i++) {
-                    this.putBuildingStr(parts[i], state);
+                    this.putBuildingStr(parts[i]!, state);
                 }
                 this._checkLevel(state);
             }
@@ -511,23 +511,23 @@ import type {
             getMaxLevel(BT: string, state: BobState): number {
                 let maxLevel = this.cq.getMaxLevel(BT, state.curLevels[BT]);
                 for (let i = this.Queue.length - 1; i >= 0; i--) {
-                    if (this.Queue[i].build === BT) {
-                        if (this.Queue[i].buildAutomatically()) {
-                            maxLevel = STRUCTURE[BT].maxLevel;
+                    if (this.Queue[i]!.build === BT) {
+                        if (this.Queue[i]!.buildAutomatically()) {
+                            maxLevel = STRUCTURE[BT]!.maxLevel;
                         } else {
-                            maxLevel = this.Queue[i].getLevel();
+                            maxLevel = this.Queue[i]!.getLevel();
                         }
                         break;
                     }
                 }
                 return maxLevel;
             }
-            getActLevel(BT: string, state: BobState): number { return state.curLevels[BT]; }
+            getActLevel(BT: string, state: BobState): number { return state.curLevels[BT]!; }
             findLevelTXT(): void {
                 const nodes = adapter.xpath(document, "//table/tbody/tr/td/h1");
                 if (nodes.snapshotLength === 1) {
                     const m = (nodes.snapshotItem(0) as Element).innerHTML.match(/\((\D{1,}) (\d{1,})\)/);
-                    if (m && m.length === 3) this.levelTXT = m[1];
+                    if (m && m.length === 3) this.levelTXT = m[1]!;
                 }
             }
         }
@@ -549,13 +549,13 @@ import type {
 
                 if (this.thereIsCT) {
                     for (let i = 1; i < ctTable!.rows.length; i++) {
-                        const row = ctTable!.rows[i];
+                        const row = ctTable!.rows[i]!;
                         if (row.cells.length >= adapter.CT_COMPLETION) {
-                            const build = adapter.getBuildingTypeFromCell(row.cells[adapter.CT_CONTRACT]);
-                            const level = adapter.getBuildingLevelFromCell(row.cells[adapter.CT_CONTRACT]);
+                            const build = adapter.getBuildingTypeFromCell(row.cells[adapter.CT_CONTRACT]!);
+                            const level = adapter.getBuildingLevelFromCell(row.cells[adapter.CT_CONTRACT]!);
                             const c: any = {
                                 build,
-                                completion: row.cells[adapter.CT_COMPLETION].innerHTML,
+                                completion: row.cells[adapter.CT_COMPLETION]!.innerHTML,
                                 level,
                             };
                             c.isDemolition = function (this: any): boolean { return this.level === 0; };
@@ -601,7 +601,7 @@ import type {
             u.readQueue();
             const cs = new Settlement(
                 villageID, "", 0, 0, false,
-                state.curLevels[B.warehouse],
+                state.curLevels[B.warehouse]!,
             );
             cs.readFromPage();
             u.putSett(villageID, cs.name, cs.x, cs.y, false, cs.wLevel);
@@ -687,15 +687,15 @@ import type {
                 worldSpeed,
                 curLevels: {},
                 resources: {
-                    stone: { amount: 0, img: adapter.RES_IMG.stone, missing: 0 },
-                    wood: { amount: 0, img: adapter.RES_IMG.wood, missing: 0 },
-                    iron: { amount: 0, img: adapter.RES_IMG.iron, missing: 0 },
-                    workers: { amount: 0, img: adapter.RES_IMG.workers, missing: -1 },
+                    stone: { amount: 0, img: adapter.RES_IMG.stone!, missing: 0 },
+                    wood: { amount: 0, img: adapter.RES_IMG.wood!, missing: 0 },
+                    iron: { amount: 0, img: adapter.RES_IMG.iron!, missing: 0 },
+                    workers: { amount: 0, img: adapter.RES_IMG.workers!, missing: -1 },
                 },
             };
 
             for (const k of BUILDING_ORDER) {
-                state.curLevels[k] = STRUCTURE[k].startsAtZero ? 0 : -1;
+                state.curLevels[k] = STRUCTURE[k]!.startsAtZero ? 0 : -1;
             }
 
             let upgradeLink = "";
@@ -736,7 +736,7 @@ import type {
 
             const currSett = new Settlement(
                 villageID, "", 0, 0, false,
-                state.curLevels[B.warehouse],
+                state.curLevels[B.warehouse]!,
             );
             currSett.readFromPage();
 
@@ -765,7 +765,7 @@ import type {
                     let added = 0;
                     for (const key of BUILDING_ORDER) {
                         const cur = state.curLevels[key];
-                        const max = STRUCTURE[key].maxLevel;
+                        const max = STRUCTURE[key]!.maxLevel;
                         if (cur == null || cur < 0) continue;
                         if (!includeMaxed && cur >= max) continue;
                         if (wq.Queue.some(wb => wb.build === key)) continue;
@@ -822,7 +822,7 @@ import type {
                         const xDiv = outer.snapshotItem(i) as Element;
                         const t = adapter.getBuildingTypeFromCell(
                             adapter.getFirstChildEl(xDiv)!);
-                        if (t && wq.getActLevel(t, state) >= STRUCTURE[t].maxLevel) {
+                        if (t && wq.getActLevel(t, state) >= STRUCTURE[t]!.maxLevel) {
                             xDiv.parentNode!.removeChild(xDiv);
                         } else {
                             adapter.removeMultipleBR(xDiv);
@@ -832,8 +832,8 @@ import type {
                         const inner = adapter.getInnerTable(oTable as HTMLTableElement);
                         if (!inner) continue;
                         const t = adapter.getBuildingTypeFromCell(
-                            (inner as HTMLTableElement).rows[0].cells[adapter.BT_BUILDINGS]);
-                        if (t && wq.getActLevel(t, state) >= STRUCTURE[t].maxLevel) {
+                            (inner as HTMLTableElement).rows[0]!.cells[adapter.BT_BUILDINGS]!);
+                        if (t && wq.getActLevel(t, state) >= STRUCTURE[t]!.maxLevel) {
                             oTable.parentNode!.removeChild(oTable);
                         }
                     }
@@ -870,15 +870,15 @@ import type {
                     for (let i = 0; i < wq.Queue.length; i++) {
                         if (i !== 0 && !wq.canOvertake(i)) continue;
 
-                        const item = wq.Queue[i];
+                        const item = wq.Queue[i]!;
                         if (opts.automaticallyAddMiller &&
                             item.settlersNeeded(state) &&
                             !item.resourcesNeeded(state) &&
                             item.requirementsMet(state)) {
-                            wq.putBuilding(B.miller, false, false, i, state);
+                            wq.putBuilding(B.miller!, false, false, i, state);
                         }
 
-                        const item2 = wq.Queue[i];
+                        const item2 = wq.Queue[i]!;
                         if (item2.readyForBuilding(state) && upgradeLink) {
                             const tmpBuild = item2.build;
                             if (_isNavigating()) return;
@@ -886,7 +886,7 @@ import type {
                             const targetUrl = adapter.replaceUrlParam(upgradeLink, "build", tmpBuild);
                             if (targetUrl === window.location.href) return;
                             if (!item2.buildAutomatically() ||
-                                item2.getLevel() >= STRUCTURE[item2.build].maxLevel) {
+                                item2.getLevel() >= STRUCTURE[item2.build]!.maxLevel) {
                                 wq.removeBuilding(i, state);
                                 wq.saveQueue();
                                 if (!wq.isFilled()) ucsList.removeSett(villageID);
@@ -898,7 +898,7 @@ import type {
                             return;
                         }
                     }
-                    if (wq.Queue.length === 1 && wq.Queue[0].build === B.memorial) {
+                    if (wq.Queue.length === 1 && wq.Queue[0]!.build === B.memorial) {
                         if (_refreshTimer) clearTimeout(_refreshTimer);
                     }
                 } else {

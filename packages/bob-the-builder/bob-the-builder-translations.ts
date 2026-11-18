@@ -3,8 +3,7 @@ export { };
 
 import { getFeaturesReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Public types ──────────────────────────────────────────────────
 // A nested translation tree: any node is either a string leaf or a
@@ -251,7 +250,7 @@ class CaptionImpl implements BobCaption {
     }
 
     private _byKey(path: string, lang: string): string {
-        const idxKey = this.languageIndex[lang];
+        const idxKey = this.languageIndex[lang]!;
         // `idxKey` may be undefined if lang not in index; fall back to "en"
         const root = this._txt[idxKey] ?? this._txt["en"];
         let r: string | NestedStrings | undefined = root;
@@ -287,13 +286,13 @@ class CaptionImpl implements BobCaption {
 
     getAutomaticLanguage(): NestedStrings {
         const idx = this.languageIndex[this.automaticLanguageID];
-        return this._txt[idx] ?? this._txt["en"];
+        return this._txt[idx!] ?? this._txt["en"]!;
     }
 
     getLanguageList(): Record<string, string> {
         const out: Record<string, string> = {};
         for (const k in this.languageIndex) {
-            const val = this.languageIndex[k];
+            const val = this.languageIndex[k]!;
             if (!(val in out)) {
                 out[val] = this._byKey("languageName", k);
             }

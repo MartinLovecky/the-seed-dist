@@ -4,8 +4,7 @@ export { };
 import { getAdapterReg } from "../../core/src/registry";
 import { createI18n } from "../../core/src/i18n";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 const i18n = createI18n("allianceCoordinates", {
     en: {
@@ -135,13 +134,6 @@ export interface AllianceCoordinatesAdapter {
     cleanup(): void;
 }
 
-// ── i18n ──────────────────────────────────────────────────────────
-const LANG: "cs" | "en" = (() => {
-    const h1 = document.querySelector("h1");
-    if (h1 && /^Player\b/i.test(h1.textContent?.trim() ?? "")) return "en";
-    return "cs";
-})();
-
 // ── Utility ───────────────────────────────────────────────────────
 function prettyNumber(n: number): string {
     const s = String(Math.floor(Number(n) || 0));
@@ -234,14 +226,16 @@ function extractSleepModeFromPlayerDoc(doc: Document): boolean {
     for (const r of Array.from(props.querySelectorAll("tr"))) {
         const cells = r.querySelectorAll("td");
         if (cells.length < 2) continue;
-        const label = (cells[0].textContent ?? "").toLowerCase().trim();
+        const [labelCell, valueCell] = cells;
+        if (!labelCell || !valueCell) continue;
+        const label = (labelCell.textContent ?? "").toLowerCase().trim();
         if (
             label.includes("režim spánku") ||
             label.includes("spánek") ||
             label.includes("sleep mode") ||
             label.includes("sleep")
         ) {
-            const value = (cells[1].textContent ?? "").toLowerCase();
+            const value = (valueCell.textContent ?? "").toLowerCase();
             return (
                 value.includes("aktivní") ||
                 value.includes("ano") ||
@@ -261,7 +255,9 @@ function extractPlayerPointsFromDoc(doc: Document): number {
     for (const r of Array.from(props.querySelectorAll("tr"))) {
         const cells = r.querySelectorAll("td");
         if (cells.length < 2) continue;
-        const label = (cells[0].textContent ?? "").toLowerCase().trim();
+        const labelCell = cells[0];
+        if (!labelCell) continue;
+        const label = (labelCell.textContent ?? "").toLowerCase().trim();
         if (
             (label.includes("body") &&
                 !label.includes("průměr") &&
@@ -274,7 +270,9 @@ function extractPlayerPointsFromDoc(doc: Document): number {
                 !label.includes("troop") &&
                 !label.includes("settlement"))
         ) {
-            return textNum(cells[1].textContent);
+            const valueCell = cells[1];
+            if (!valueCell) return 0;
+            return textNum(valueCell.textContent ?? "");
         }
     }
     return 0;
@@ -351,9 +349,10 @@ function parsePlayerIdFromHref(href: string): string | null {
         const id = u.searchParams.get("id");
         return id ? String(id) : null;
     } catch {
-        if (!String(href).match(/[?&]s=info_player\b/)) return null;
-        const idm = String(href).match(/[?&]id=(\d+)/);
-        return idm ? idm[1] : null;
+        const hrefStr = String(href);
+        if (!hrefStr.match(/[?&]s=info_player\b/)) return null;
+        const idm = hrefStr.match(/[?&]id=(\d+)/);
+        return idm ? (idm[1] ?? null) : null;
     }
 }
 
@@ -516,6 +515,7 @@ function showSinglePlayer(
 
         for (let i = 0; i < settlements.length; i++) {
             const sett = settlements[i];
+            if (!sett) continue;
             const tr = document.createElement("tr");
             if (tooBig) tr.classList.add("seed_coords_row_toobig");
 
@@ -665,6 +665,7 @@ function showAllianceData(
 
             for (let j = 0; j < player.settlements.length; j++) {
                 const sett = player.settlements[j];
+                if (!sett) continue;
                 const tr = document.createElement("tr");
                 if (sleeping) tr.classList.add("seed_coords_row_sleep");
                 else if (tooBig) tr.classList.add("seed_coords_row_toobig");

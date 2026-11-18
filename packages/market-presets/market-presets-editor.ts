@@ -7,8 +7,7 @@ import type {
 } from "./market-presets-domain";
 import { getFeaturesReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Public types ──────────────────────────────────────────────────
 export interface EditorCssClasses {
@@ -80,7 +79,7 @@ export function renderMarketPresetsEditor(
             const list = domain.load();
             const idx = findIdx(list);
             if (idx < 0) return;
-            const on = list[idx].enabled;
+            const on = list[idx]?.enabled;
             card.className = K.card + (on ? "" : " " + K.cardDisabled);
             seal.className = K.seal + (on ? " " + K.sealOn : "");
             seal.textContent = on ? "✦" : "·";

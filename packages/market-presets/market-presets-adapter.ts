@@ -84,9 +84,11 @@ function findSendInputs(): HTMLInputElement[] {
 function applyResources(stone: number, wood: number, ore: number): void {
     const inputs = findSendInputs();
     if (inputs.length !== 3) return;
-    inputs[0].value = String(stone);
-    inputs[1].value = String(wood);
-    inputs[2].value = String(ore);
+    const [stoneInput, woodInput, oreInput] = inputs;
+    if (!stoneInput || !woodInput || !oreInput) return;
+    stoneInput.value = String(stone);
+    woodInput.value = String(wood);
+    oreInput.value = String(ore);
     for (const el of inputs) {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -97,12 +99,15 @@ function applyResources(stone: number, wood: number, ore: number): void {
 function getAvailableResources(): [number, number, number] {
     const inputs = findSendInputs();
     if (inputs.length !== 3) return [0, 0, 0];
-    const row = inputs[0].closest("tr") ?? inputs[0].closest("table") ?? document;
+    const firstInput = inputs[0];
+    if (!firstInput) return [0, 0, 0];
+    const row = firstInput.closest("tr") ?? firstInput.closest("table") ?? document;
     const t = (row.textContent ?? "").replace(/\s+/g, " ");
     const matches = Array.from(t.matchAll(/\(([\d.]+)\)/g)).map(
         (m) => Number(String(m[1]).replace(/\./g, "")) || 0,
     );
-    if (matches.length >= 3) return [matches[0], matches[1], matches[2]];
+    const [a = 0, b = 0, c = 0] = matches;
+    if (matches.length >= 3) return [a, b, c];
     return [0, 0, 0];
 }
 
@@ -139,7 +144,10 @@ function mountButtonBar(
     const inputs = findSendInputs();
     if (inputs.length !== 3) return () => { /* noop */ };
 
-    const table = inputs[0].closest<HTMLTableElement>("table.borderlist") ?? inputs[0].closest("table");
+    const firstInput = inputs[0];
+    if (!firstInput) return () => { /* noop */ };
+
+    const table = firstInput.closest<HTMLTableElement>("table.borderlist") ?? firstInput.closest("table");
     if (!table) return () => { /* noop */ };
 
     const existing = document.getElementById("kes-market-presets");
@@ -245,14 +253,15 @@ function wireSettlementDropdown(): () => void {
         if (!opt) return;
         const m = (opt.textContent ?? "").match(/\((\d+)\|(\d+)\)/);
         if (!m) return;
+        const [, mx = "", my = ""] = m;
         const { x, y } = getMarketXY();
         if (x) {
-            x.value = m[1];
+            x.value = mx;
             x.dispatchEvent(new Event("input", { bubbles: true }));
             x.dispatchEvent(new Event("change", { bubbles: true }));
         }
         if (y) {
-            y.value = m[2];
+            y.value = my;
             y.dispatchEvent(new Event("input", { bubbles: true }));
             y.dispatchEvent(new Event("change", { bubbles: true }));
         }
@@ -336,7 +345,6 @@ function aliasAndSortDropdown(): () => void {
     }
 
     try {
-        // NOTE: legacy raw keys — left as-is, they're read-only here
         const rawOrder = localStorage.getItem("SEED:settlementOrder");
         const rawCoordVid = localStorage.getItem("SEED:coordToVid");
         if (!rawOrder || !rawCoordVid) return () => { delete sel.dataset.seedAliased; dropdownSorted = false; };
@@ -354,7 +362,10 @@ function aliasAndSortDropdown(): () => void {
         }
 
         const opts: HTMLOptionElement[] = [];
-        for (let i = 1; i < sel.options.length; i++) opts.push(sel.options[i]);
+        for (let i = 1; i < sel.options.length; i++) {
+            const opt = sel.options[i];
+            if (opt) opts.push(opt);
+        }
         opts.sort((a, b) => {
             const ca = a.value || "";
             const cb = b.value || "";
@@ -377,10 +388,10 @@ function wireTargetSaveAndPrefill(): () => void {
 
     const lastTarget = Storage.get<string>(STORAGE_LAST_TARGET, "");
     if (lastTarget && String(x.value || "") === "" && String(y.value || "") === "") {
-        const parts = lastTarget.split("|");
-        if (parts.length >= 2) {
-            x.value = parts[0];
-            y.value = parts[1];
+        const [px, py] = lastTarget.split("|");
+        if (px !== undefined && py !== undefined) {
+            x.value = px;
+            y.value = py;
         }
     }
 
@@ -451,7 +462,8 @@ async function fetchFavourites(): Promise<FavouriteTarget[]> {
             }
             if (!targetTable) {
                 const allSpans = doc.querySelectorAll<HTMLElement>('span[onclick*="propagateTarget"]');
-                if (allSpans.length) targetTable = allSpans[0].closest<HTMLTableElement>("table");
+                const firstSpan = allSpans[0];
+                if (firstSpan) targetTable = firstSpan.closest<HTMLTableElement>("table");
             }
 
             const list: FavouriteTarget[] = [];
@@ -539,7 +551,7 @@ function buildFavouritesDropdown(): () => void {
 
     const changeHandler = (): void => {
         if (!select.value) return;
-        const [x, y] = select.value.split("|");
+        const [x = "", y = ""] = select.value.split("|");
         const { x: xInput, y: yInput } = getMarketXY();
         if (xInput) {
             xInput.value = x;

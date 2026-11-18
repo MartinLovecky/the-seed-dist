@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const NAV_BAR_ID = "seed-nav-corridor";
@@ -145,7 +144,7 @@ function parsePlayerVillagesFromHtml(html: string): VillageEntry[] {
         if (row) {
             const cells = row.querySelectorAll<HTMLTableCellElement>("td");
             if (cells.length >= 2) {
-                const m = (cells[1].textContent ?? "").match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
+                const m = (cells[1]?.textContent ?? "").match(/(\d{2,3})\s*\|\s*(\d{2,3})/);
                 if (m) coords = m[0];
             }
         }

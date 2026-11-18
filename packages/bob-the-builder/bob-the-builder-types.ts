@@ -3,6 +3,7 @@ export { };
 
 import type { ModuleDefinition } from "../../core/src/modules";
 import type { StorageApi } from "../../core/src/types";
+import type {BKeys } from "./bob-the-builder-adapter";
 
 // ── Building keys ─────────────────────────────────────────────────
 export type BuildingKey =
@@ -120,7 +121,7 @@ export interface QueuePanelSavedPos {
 // ── Adapter public surface (what Core.Adapter.KingAge.bobTheBuilder exposes) ──
 export interface BobAdapter {
     // constants
-    B: Record<string, string>;
+    B: BKeys;
     BUILDING_ORDER: readonly string[];
     BT_BUILDINGS: number;
     BT_LEVEL: number;

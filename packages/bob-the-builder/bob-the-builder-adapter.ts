@@ -4,29 +4,29 @@ import type {
     BobAdapter, BobState, BobOptions, BobCaption, BobBuilderStructure,
     QueuePanelHandlers, QueuePanelSavedPos, ResourceKey,
 } from "./bob-the-builder-types";
-
+export const B = {
+    castle: "main",
+    quarry: "stone",
+    sawmill: "wood",
+    oreMine: "iron",
+    warehouse: "storage",
+    miller: "farm",
+    hideout: "hide",
+    barracks: "barracks",
+    townWall: "wall",
+    market: "market",
+    donkeyStable: "stable",
+    alchemist: "garage",
+    residence: "snob",
+    goldsmith: "smith",
+    memorial: "statue",
+} as const;
+export type BKeys = typeof B;
 export const bobTheBuilderAdapter: BobAdapter = (function () {
     "use strict";
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
 
     // ── Building keys ──────────────────────────────────────────────
-    const B: Record<string, string> = {
-        castle: "main",
-        quarry: "stone",
-        sawmill: "wood",
-        oreMine: "iron",
-        warehouse: "storage",
-        miller: "farm",
-        hideout: "hide",
-        barracks: "barracks",
-        townWall: "wall",
-        market: "market",
-        donkeyStable: "stable",
-        alchemist: "garage",
-        residence: "snob",
-        goldsmith: "smith",
-        memorial: "statue",
-    };
 
     const BUILDING_ORDER: readonly string[] = [
         B.castle, B.quarry, B.sawmill, B.oreMine, B.warehouse,
@@ -104,23 +104,31 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         const safeName = name.replace(/[\[]/g, "\\[").replace(/[\]]/g, "\\]").toUpperCase();
         const re = new RegExp("[\\?&]" + safeName + "=([^&#]*)");
         const m = re.exec(upper);
-        return m ? m[1] : "";
+        return m?.[1] ?? "";
     }
 
     function replaceUrlParam(url: string, name: string, newValue: string): string {
-        const arr = url.split("?");
-        if (arr.length < 2) return url;
-        const params = arr[1].split("&");
+        const qIndex = url.indexOf("?");
+        if (qIndex < 0) return url;
+
+        const base = url.slice(0, qIndex);
+        const params = url.slice(qIndex + 1).split("&");
+
         let i = 0;
         while (i < params.length) {
-            const kv = params[i].split("=");
-            if (kv[0] === name) {
-                if (newValue !== "") params[i] = kv[0] + "=" + newValue;
-                else { params.splice(i, 1); continue; }
+            const kv = (params[i] ?? "").split("=");
+            const key = kv[0] ?? "";
+            if (key === name) {
+                if (newValue !== "") {
+                    params[i] = `${key}=${newValue}`;
+                } else {
+                    params.splice(i, 1);
+                    continue;
+                }
             }
             i++;
         }
-        return arr[0] + "?" + params.join("&");
+        return base + "?" + params.join("&");
     }
 
     function removeMultipleBR(node: Node): void {
@@ -291,22 +299,44 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
     }
 
     function getBuildingsList(LoB: Element, modern: boolean): XPathResult {
-        return modern
-            ? xpath(LoB, 'child::div[(@class="box") or (@class="boxDone")]')
-            : xpath((LoB as HTMLTableElement).rows[1].cells[0], 'child::table[@class="noborder"]');
+        if (modern) {
+            return xpath(LoB, 'child::div[(@class="box") or (@class="boxDone")]');
+        }
+        if (!(LoB instanceof HTMLTableElement)) {
+            return xpath(document, 'self::seed-no-match');
+        }
+        const row = LoB.rows[1];
+        const cell = row?.cells[0];
+        if (!cell) {
+            return xpath(document, 'self::seed-no-match');
+        }
+        return xpath(cell, 'child::table[@class="noborder"]');
     }
 
     function getInnerTable(outer: HTMLTableElement): HTMLTableElement | null {
-        return getFirstChildEl(outer.rows[0].cells[1]) as HTMLTableElement | null;
+        const row = outer.rows[0];
+        const cell = row?.cells[1];
+        if (!cell) return null;
+        const child = getFirstChildEl(cell);
+        return child instanceof HTMLTableElement ? child : null;
     }
 
     function getBuildingTypeFromCell(cell: Element): string | null {
         const img = getFirstChildEl(cell) as HTMLImageElement | null;
         if (!img || !img.src) return null;
+
         let m = img.src.match(/\/([a-z]{1,})\.png$/i);
-        if (m && STRUCTURE[m[1]] !== undefined) return m[1];
+        if (m) {
+            const name = m[1] ?? "";
+            if (STRUCTURE[name] !== undefined) return name;
+        }
+
         m = img.src.match(/\/([a-z]{1,})(\d{1})\.png$/i);
-        if (m && STRUCTURE[m[1]] !== undefined) return m[1];
+        if (m) {
+            const name = m[1] ?? "";
+            if (STRUCTURE[name] !== undefined) return name;
+        }
+
         return null;
     }
 
@@ -330,9 +360,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             } else {
                 const inner = getInnerTable(outer.snapshotItem(i) as HTMLTableElement);
                 if (inner) {
-                    const bt = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                    const bt = getBuildingTypeFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                     if (bt) {
-                        state.curLevels[bt] = getBuildingLevelFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                        state.curLevels[bt] = getBuildingLevelFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                     }
                 }
             }
@@ -348,8 +378,8 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
     function readSupplies(state: BobState, gameVer: BobState["gameVer"]): void {
         for (let i = 0; i < 3; i++) {
-            state.resources[RESOURCES[i]].amount = getAmountFromNode(
-                document.getElementById(RESOURCES[i]),
+            state.resources[RESOURCES[i]!].amount = getAmountFromNode(
+                document.getElementById(RESOURCES[i]!),
             );
         }
         state.resources.workers.amount = -1;
@@ -369,9 +399,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         if (r.snapshotLength === 1) {
             const parts = (r.snapshotItem(0) as Element).innerHTML.split(".");
             return {
-                big: parseInt(parts[0]) || 0,
-                mid: parseInt(parts[1]) || 0,
-                low: parseInt(parts[2]) || 0,
+                big: parseInt(parts[0] ?? "0") || 0,
+                mid: parseInt(parts[1] ?? "0") || 0,
+                low: parseInt(parts[2] ?? "0") || 0,
             };
         }
         return { big: 0, mid: 0, low: 0 };
@@ -379,9 +409,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
     function compareGameVersion(v: BobState["gameVer"], str: string): number {
         const a = str.split(".");
-        const big = parseInt(a[0]) || 0;
-        const mid = parseInt(a[1]) || 0;
-        const low = parseInt(a[2]) || 0;
+        const big = parseInt(a[0] ?? "0") || 0;
+        const mid = parseInt(a[1] ?? "0") || 0;
+        const low = parseInt(a[2] ?? "0") || 0;
         if (v.big < big) return -1;
         if (v.big > big) return 1;
         if (v.mid < mid) return -1;
@@ -455,11 +485,11 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
         private _byKey(txt: string, langID: string): string {
             const lang = this.languageIndex[langID];
-            let obj: unknown = (this._txt as Record<string, unknown>)[lang];
+            let obj: unknown = (this._txt as Record<string, unknown>)[lang!];
             const tokens = txt.split(".");
             for (let i = 0; i < tokens.length; i++) {
-                if (obj && typeof (obj as Record<string, unknown>)[tokens[i]] !== "undefined") {
-                    obj = (obj as Record<string, unknown>)[tokens[i]];
+                if (obj && typeof (obj as Record<string, unknown>)[tokens[i]!] !== "undefined") {
+                    obj = (obj as Record<string, unknown>)[tokens[i]!];
                 } else {
                     return langID === this._unknownLanguage
                         ? this._unknownSomething
@@ -482,12 +512,12 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         getTranslation(txt: string): string { return this._byKey(txt, this._languageID); }
         getOriginalText(txt: string): string { return this._byKey(txt, this.automaticLanguageID); }
         getAutomaticLanguage(): unknown {
-            return (this._txt as Record<string, unknown>)[this.languageIndex[this.automaticLanguageID]];
+            return (this._txt as Record<string, unknown>)[this.languageIndex[this.automaticLanguageID]!];
         }
         getLanguageList(): Record<string, string> {
             const out: Record<string, string> = {};
             for (const key in this.languageIndex) {
-                const acro = this.languageIndex[key];
+                const acro = this.languageIndex[key]!;
                 if (!(acro in out)) out[acro] = this._byKey("languageName", key);
             }
             return out;
@@ -509,15 +539,15 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         const head = t.insertRow(0);
         for (let i = 0; i < 5; i++) head.appendChild(document.createElement("th"));
 
-        head.cells[0].innerHTML = caption.getTranslation("constructionTable.buildingContract");
-        head.cells[1].style.width = "205px";
-        head.cells[1].innerHTML = caption.getTranslation("constructionTable.buildingProgress");
-        head.cells[2].style.width = "100px";
-        head.cells[2].style.textAlign = "center";
-        head.cells[2].innerHTML = caption.getTranslation("constructionTable.duration");
-        head.cells[3].style.width = "200px";
-        head.cells[3].innerHTML = caption.getTranslation("constructionTable.completion");
-        head.cells[4].innerHTML = caption.getTranslation("constructionTable.abort");
+        head.cells[0]!.innerHTML = caption.getTranslation("constructionTable.buildingContract");
+        head.cells[1]!.style.width = "205px";
+        head.cells[1]!.innerHTML = caption.getTranslation("constructionTable.buildingProgress");
+        head.cells[2]!.style.width = "100px";
+        head.cells[2]!.style.textAlign = "center";
+        head.cells[2]!.innerHTML = caption.getTranslation("constructionTable.duration");
+        head.cells[3]!.style.width = "200px";
+        head.cells[3]!.innerHTML = caption.getTranslation("constructionTable.completion");
+        head.cells[4]!.innerHTML = caption.getTranslation("constructionTable.abort");
 
         p2i.parentNode!.insertBefore(t, p2i);
         const br1 = document.createElement("br");
@@ -533,12 +563,12 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             if (modern) {
                 const xDiv = getFirstChildEl(outer.snapshotItem(i));
                 const t = getBuildingTypeFromCell(xDiv!);
-                if (t && (waitingQueue as any).getMaxLevel(t, state) < STRUCTURE[t].maxLevel) return true;
+                if (t && (waitingQueue as any).getMaxLevel(t, state) < STRUCTURE[t]!.maxLevel) return true;
             } else {
                 const inner = getInnerTable(outer.snapshotItem(i) as HTMLTableElement);
                 if (!inner) continue;
-                const t = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
-                if (t && (waitingQueue as any).getMaxLevel(t, state) < STRUCTURE[t].maxLevel) return true;
+                const t = getBuildingTypeFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
+                if (t && (waitingQueue as any).getMaxLevel(t, state) < STRUCTURE[t]!.maxLevel) return true;
             }
         }
         return false;
@@ -702,9 +732,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                 } else {
                     const inner = getInnerTable(outer.snapshotItem(i) as HTMLTableElement);
                     if (!inner) continue;
-                    t = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                    t = getBuildingTypeFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                 }
-                if (t && (wq as any).getMaxLevel(t, state) < STRUCTURE[t].maxLevel) {
+                if (t && (wq as any).getMaxLevel(t, state) < STRUCTURE[t]!.maxLevel) {
                     (wq as any).putBuilding(t, false, true, AT_END, state);
                 }
             }
@@ -729,16 +759,16 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                 } else {
                     const inner = getInnerTable(node as unknown as HTMLTableElement);
                     if (!inner) continue;
-                    t = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                    t = getBuildingTypeFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                 }
                 if (!t) continue;
                 const curLvl = state.curLevels[t] ?? 0;
-                const maxLvl = STRUCTURE[t].maxLevel;
+                const maxLvl = STRUCTURE[t]!.maxLevel;
                 if (curLvl >= maxLvl) {
                     node.style.display = "none";
-                } else if (STRUCTURE[t].requirements) {
-                    const reqMet = STRUCTURE[t].requirements!.every((req, j) =>
-                        req === 0 || (state.curLevels[BUILDING_ORDER[j]] ?? 0) >= req
+                } else if (STRUCTURE[t]!.requirements) {
+                    const reqMet = STRUCTURE[t]!.requirements!.every((req, j) =>
+                        req === 0 || (state.curLevels[BUILDING_ORDER[j]!] ?? 0) >= req
                     );
                     if (!reqMet) node.style.display = "none";
                 }
@@ -761,7 +791,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                 const xDiv = getFirstChildEl(myLines.snapshotItem(i));
                 const t = getBuildingTypeFromCell(xDiv!);
                 if (!t) continue;
-                if ((wq as any).getMaxLevel(t, state) >= STRUCTURE[t].maxLevel) continue;
+                if ((wq as any).getMaxLevel(t, state) >= STRUCTURE[t]!.maxLevel) continue;
                 if (premium && !opts.showAllLinksInPA && !thereIsNoLink) continue;
                 const inner = getFirstChildEl(btnDiv.snapshotItem(0));
                 if (!inner) continue;
@@ -770,7 +800,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                     newCell.style.textAlign = "right";
                     newCell.style.verticalAlign = "top";
                     newCell.appendChild(createPlusLink(state, wq, t, helpers));
-                    (inner as HTMLTableElement).rows[0].appendChild(newCell);
+                    (inner as HTMLTableElement).rows[0]!.appendChild(newCell);
                 } else if (inner.nodeName === "A") {
                     const newTable = document.createElement("table");
                     newTable.insertRow(0);
@@ -778,12 +808,12 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                     newTable.cellSpacing = "0";
                     newTable.cellPadding = "0";
                     newTable.width = "100%";
-                    newTable.rows[0].insertCell(0);
-                    newTable.rows[0].insertCell(1);
-                    newTable.rows[0].cells[0].style.textAlign = "center";
-                    newTable.rows[0].cells[0].appendChild(inner.cloneNode(true));
-                    newTable.rows[0].cells[1].style.textAlign = "right";
-                    newTable.rows[0].cells[1].appendChild(createPlusLink(state, wq, t, helpers));
+                    newTable.rows[0]!.insertCell(0);
+                    newTable.rows[0]!.insertCell(1);
+                    newTable.rows[0]!.cells[0]!.style.textAlign = "center";
+                    newTable.rows[0]!.cells[0]!.appendChild(inner.cloneNode(true));
+                    newTable.rows[0]!.cells[1]!.style.textAlign = "right";
+                    newTable.rows[0]!.cells[1]!.appendChild(createPlusLink(state, wq, t, helpers));
                     inner.parentNode!.replaceChild(newTable, inner);
                 }
             }
@@ -791,13 +821,13 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             for (let i = 0; i < myLines.snapshotLength; i++) {
                 const inner = getInnerTable(myLines.snapshotItem(i) as HTMLTableElement);
                 if (!inner) continue;
-                const myLine = inner.rows[0];
-                const t = getBuildingTypeFromCell(myLine.cells[BT_BUILDINGS]);
+                const myLine = inner.rows[0]!;
+                const t = getBuildingTypeFromCell(myLine.cells[BT_BUILDINGS]!);
                 if (!t) continue;
-                if ((wq as any).getMaxLevel(t, state) >= STRUCTURE[t].maxLevel) continue;
+                if ((wq as any).getMaxLevel(t, state) >= STRUCTURE[t]!.maxLevel) continue;
                 let thereIsNoLink: Element | null = null;
                 if (myLine.cells.length > BT_LEVEL) {
-                    thereIsNoLink = getFirstChildEl(myLine.cells[BT_LEVEL]);
+                    thereIsNoLink = getFirstChildEl(myLine.cells[BT_LEVEL]!);
                 }
                 const noLink = !thereIsNoLink || thereIsNoLink.nodeName !== "A";
                 if (premium && !opts.showAllLinksInPA && !noLink) continue;
@@ -832,13 +862,13 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             myTable.cellSpacing = "0";
             myTable.cellPadding = "0";
             myTable.insertRow(0);
-            let cur = myTable.rows[0].insertCell(0);
+            let cur = myTable.rows[0]!.insertCell(0);
             cur.innerHTML = '<img src="' + winHost + '/img/tabs/menue_s_left.png" >';
-            cur = myTable.rows[0].insertCell(1);
+            cur = myTable.rows[0]!.insertCell(1);
             cur.style.backgroundImage = "url(img/tabs/menue_s_back.png)";
             cur.innerHTML = '<a href="' + winHost + "/game.php?village=" + villageID +
                 '&s=build_main&m=build">' + caption.getTranslation("buildTab") + "</a>";
-            cur = myTable.rows[0].insertCell(2);
+            cur = myTable.rows[0]!.insertCell(2);
             cur.innerHTML = '<img src="' + winHost + '/img/tabs/menue_s_right.png" >';
         }
     }
@@ -939,20 +969,20 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             if (ctSpace) {
                 const lastRow = ctTable.insertRow(-1);
                 lastRow.insertCell(0);
-                lastRow.cells[0].colSpan = ctTable.rows[0].cells.length;
-                lastRow.cells[0].innerHTML =
+                lastRow.cells[0]!.colSpan = ctTable.rows[0]!.cells.length;
+                lastRow.cells[0]!.innerHTML =
                     caption.getTranslation("constructionTable.additionalCosts") +
                     '<b>0%</b><br><span class="text_info">' +
                     caption.getTranslation("constructionTable.willBeRefunded") +
                     "</span>";
             } else {
-                let lastRow = ctTable.rows[ctTable.rows.length - 1];
+                let lastRow = ctTable.rows[ctTable.rows.length - 1]!;
                 if (lastRow.cells.length > 1) {
                     lastRow = ctTable.insertRow(-1);
                     lastRow.insertCell(-1);
-                    lastRow.cells[0].colSpan = ctTable.rows[0].cells.length;
+                    lastRow.cells[0]!.colSpan = ctTable.rows[0]!.cells.length;
                 }
-                lastRow.cells[0].innerHTML =
+                lastRow.cells[0]!.innerHTML =
                     '<a href="' + window.location.href.replace(
                         window.location.search,
                         "?village=" + villageID + "&s=premium",
@@ -960,77 +990,79 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             }
         } else if (
             !state.premium && cq.thereIsCT &&
-            (ctSpace || ctTable.rows[ctTable.rows.length - 1].cells.length > CT_ABORT)
+            (ctSpace || ctTable.rows[ctTable.rows.length - 1]!.cells.length > CT_ABORT)
         ) {
             const lastLine = ctTable.insertRow(-1);
             lastLine.insertCell(0);
-            lastLine.cells[0].colSpan = CT_ABORT + 1;
-            lastLine.cells[0].innerHTML =
+            lastLine.cells[0]!.colSpan = CT_ABORT + 1;
+            lastLine.cells[0]!.innerHTML =
                 caption.getTranslation("constructionTable.additionalCosts") +
                 '<b>0%</b><br><span class="text_info">' +
                 caption.getTranslation("constructionTable.willBeRefunded") +
                 "</span>";
         }
 
-        const numCells = ctTable.rows[0].cells.length;
+        const numCells = ctTable.rows[0]!.cells.length;
         let finishTime = "";
         let castleFutureLevel = state.curLevels[B.castle];
         const lng = caption.getAutomaticLanguage() as any;
 
         for (let i = 0; i < ctTable.rows.length; i++) {
-            for (let j = 0; j < ctTable.rows[i].cells.length; j++) {
-                ctTable.rows[i].cells[j].style.width = "";
+            const row = ctTable.rows[i]!;
+            for (let j = 0; j < row.cells.length; j++) {
+                row.cells[j]!.style.width = "";
             }
-            if (ctTable.rows[i].cells.length >= numCells) {
-                ctTable.rows[i].cells[numCells - 1].style.textAlign = "center";
+            if (row.cells.length >= numCells) {
+                row.cells[numCells - 1]!.style.textAlign = "center";
             }
-            if (ctTable.rows[i].cells.length >= CT_COMPLETION) {
-                const timeCell = ctTable.rows[i].cells[CT_COMPLETION];
+            if (row.cells.length >= CT_COMPLETION) {
+                const timeCell = row.cells[CT_COMPLETION]!;
                 timeCell.style.textAlign = "center";
                 if (i > 0) {
                     if (lng && lng.constructionTable && lng.constructionTable.timeColumn &&
                         lng.constructionTable.timeColumn.toDelete) {
                         for (const k in lng.constructionTable.timeColumn.toDelete) {
                             timeCell.innerHTML = timeCell.innerHTML.replace(
-                                lng.constructionTable.timeColumn.toDelete[k], "");
+                                lng.constructionTable.timeColumn.toDelete[k]!, "");
                         }
                     }
                     if (i === 1) {
                         finishTime = timeCell.innerHTML = getFinishTime(
                             timeCell.innerHTML, 0, opts, caption);
                     } else {
-                        const cqItem = cq.Queue[i - 1];
+                        const cqItem = cq.Queue[i - 1]!;
                         let tDuration: number;
                         if (cqItem.isDemolition()) {
-                            tDuration = getMilliseconds(ctTable.rows[i].cells[CT_DURATION].innerHTML);
+                            tDuration = getMilliseconds(row.cells[CT_DURATION]!.innerHTML);
                         } else {
                             tDuration = cqItem.getDuration(castleFutureLevel, state);
-                            ctTable.rows[i].cells[CT_DURATION].innerHTML = millisecondsToString(tDuration, true);
+                            row.cells[CT_DURATION]!.innerHTML = millisecondsToString(tDuration, true);
                         }
                         finishTime = timeCell.innerHTML = getFinishTime(
                             finishTime, tDuration, opts, caption);
                     }
                     const cqItem = cq.Queue[i - 1];
                     if (cqItem && cqItem.getType() === B.castle) {
-                        if (cqItem.isDemolition()) --castleFutureLevel;
-                        else ++castleFutureLevel;
+                        if (cqItem.isDemolition()) --castleFutureLevel!;
+                        else ++castleFutureLevel!;
                     }
                 }
             }
         }
 
-        ctTable.rows[0].cells[CT_CONTRACT].style.width = "190px";
-        ctTable.rows[0].cells[CT_PROGRESS].style.width = "250px";
-        ctTable.rows[0].cells[CT_DURATION].style.width = "100px";
-        ctTable.rows[0].cells[CT_ABORT].style.width = "130px";
+        const headerRow = ctTable.rows[0]!;
+        headerRow.cells[CT_CONTRACT]!.style.width = "190px";
+        headerRow.cells[CT_PROGRESS]!.style.width = "250px";
+        headerRow.cells[CT_DURATION]!.style.width = "100px";
+        headerRow.cells[CT_ABORT]!.style.width = "130px";
 
         if (wq.isFilled()) {
-            const millerCur = STRUCTURE[B.miller].special!.value[Math.max(0, state.curLevels[B.miller])];
+            const millerCur = STRUCTURE[B.miller]!.special!.value[Math.max(0, state.curLevels[B.miller]!)];
             let workersFutureNumber = millerCur;
 
             for (let i = cq.Queue.length - 1; i >= 0; i--) {
                 if (cq.Queue[i].getType() === B.miller) {
-                    workersFutureNumber = STRUCTURE[B.miller].special!.value[cq.Queue[i].getLevel() - 1];
+                    workersFutureNumber = STRUCTURE[B.miller]!.special!.value[cq.Queue[i].getLevel() - 1];
                     break;
                 }
             }
@@ -1045,21 +1077,21 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                         cell.addEventListener("mouseover", function (this: HTMLTableCellElement) {
                             const tr = this.parentNode as HTMLTableRowElement;
                             for (let k = 0; k < tr.cells.length; k++) {
-                                tr.cells[k].style.backgroundImage = "url(img/layout/bg_table_head.png)";
+                                tr.cells[k]!.style.backgroundImage = "url(img/layout/bg_table_head.png)";
                             }
                         }, true);
                         cell.addEventListener("mouseout", function (this: HTMLTableCellElement) {
                             const tr = this.parentNode as HTMLTableRowElement;
                             for (let k = 0; k < tr.cells.length; k++) {
-                                tr.cells[k].style.backgroundImage = "url(img/layout/bg_table_cell.jpg)";
+                                tr.cells[k]!.style.backgroundImage = "url(img/layout/bg_table_cell.jpg)";
                             }
                         }, true);
                     }
                 }
                 const wb = wq.Queue[i];
-                lastRow.cells[CT_CONTRACT].innerHTML =
+                lastRow.cells[CT_CONTRACT]!.innerHTML =
                     '<img src="' + wb.getImg() + '" /> ' +
-                    caption.getTranslation(STRUCTURE[wb.getType()].indexToTexty) +
+                    caption.getTranslation(STRUCTURE[wb.getType()]!.indexToTexty) +
                     " (" + wq.levelTXT + " " + wb.getLevel() + ")";
 
                 if (wb.requirementsMet(state)) {
@@ -1072,36 +1104,36 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                         } else {
                             state.resources[rsrc].missing = needed;
                         }
-                        const future = present + (rsrc === "workers" ? workersFutureNumber - millerCur : 0);
+                        const future = present + (rsrc === "workers" ? workersFutureNumber! - millerCur! : 0);
                         inner += '<td class="nowrap">' +
                             (state.resources[rsrc].missing > present
                                 ? '<img src="' + winHost + state.resources[rsrc].img + '" />' +
                                 amountToLesserString(state.resources[rsrc].missing, present, future)
                                 : " ") + "</td>";
                     }
-                    lastRow.cells[CT_PROGRESS].innerHTML = inner + "</tr></tbody></table>";
+                    lastRow.cells[CT_PROGRESS]!.innerHTML = inner + "</tr></tbody></table>";
                 } else {
-                    lastRow.cells[CT_PROGRESS].className = "notice_small";
-                    lastRow.cells[CT_PROGRESS].style.textAlign = "center";
-                    lastRow.cells[CT_PROGRESS].style.verticalAlign = "middle";
-                    lastRow.cells[CT_PROGRESS].innerHTML = caption.getTranslation("constructionTable.requirementsNotMet");
+                    lastRow.cells[CT_PROGRESS]!.className = "notice_small";
+                    lastRow.cells[CT_PROGRESS]!.style.textAlign = "center";
+                    lastRow.cells[CT_PROGRESS]!.style.verticalAlign = "middle";
+                    lastRow.cells[CT_PROGRESS]!.innerHTML = caption.getTranslation("constructionTable.requirementsNotMet");
                 }
 
                 if (wb.getType() === B.miller) workersFutureNumber = wb.getWorkersFutureNumber();
 
                 const tDuration = wb.getDuration(cFL, state);
                 if (wb.getType() === B.castle) {
-                    if (wb.buildAutomatically()) cFL = STRUCTURE[B.castle].maxLevel;
+                    if (wb.buildAutomatically()) cFL = STRUCTURE[B.castle]!.maxLevel;
                     else cFL++;
                 }
-                lastRow.cells[CT_DURATION].innerHTML = millisecondsToString(tDuration, true);
-                lastRow.cells[CT_DURATION].style.textAlign = "center";
+                lastRow.cells[CT_DURATION]!.innerHTML = millisecondsToString(tDuration, true);
+                lastRow.cells[CT_DURATION]!.style.textAlign = "center";
                 if (i > 0) {
-                    finishTime = ctTable.rows[ctTable.rows.length - 2].cells[CT_COMPLETION].innerHTML;
+                    finishTime = ctTable.rows[ctTable.rows.length - 2]!.cells[CT_COMPLETION]!.innerHTML;
                 }
-                lastRow.cells[CT_COMPLETION].innerHTML = getFinishTime(finishTime, tDuration, opts, caption);
-                lastRow.cells[CT_COMPLETION].style.textAlign = "center";
-                lastRow.cells[CT_ABORT].style.textAlign = "center";
+                lastRow.cells[CT_COMPLETION]!.innerHTML = getFinishTime(finishTime, tDuration, opts, caption);
+                lastRow.cells[CT_COMPLETION]!.style.textAlign = "center";
+                lastRow.cells[CT_ABORT]!.style.textAlign = "center";
 
                 const aHref = window.location.href.replace(
                     window.location.search,
@@ -1204,7 +1236,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                     wq.saveQueue();
                 });
                 iconContainer.appendChild(repeat);
-                lastRow.cells[4].appendChild(iconContainer);
+                lastRow.cells[4]!.appendChild(iconContainer);
             }
         }
 
@@ -1253,7 +1285,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
     function setCurrentLevelsFromDoc(_doc: Document, LoB: Element, modern: boolean, state: { curLevels: Record<string, number> }): void {
         const outerX = modern
             ? xpath(LoB, 'child::div[(@class="box") or (@class="boxDone")]')
-            : xpath((LoB as HTMLTableElement).rows[1].cells[0], 'child::table[@class="noborder"]');
+            : xpath((LoB as HTMLTableElement).rows[1]!.cells[0]!, 'child::table[@class="noborder"]');
 
         for (let i = 0; i < outerX.snapshotLength; i++) {
             if (modern) {
@@ -1266,9 +1298,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             } else {
                 const inner = getInnerTable(outerX.snapshotItem(i) as HTMLTableElement);
                 if (inner) {
-                    const bt = getBuildingTypeFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                    const bt = getBuildingTypeFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                     if (bt) {
-                        state.curLevels[bt] = getBuildingLevelFromCell(inner.rows[0].cells[BT_BUILDINGS]);
+                        state.curLevels[bt] = getBuildingLevelFromCell(inner.rows[0]!.cells[BT_BUILDINGS]!);
                     }
                 }
             }
@@ -1494,7 +1526,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             // Sort by name
             const rows = ucsRecs
                 .map(rec => {
-                    const [vid, name, x, y] = rec.split("=");
+                    const [vid = "", name, x, y] = rec.split("=");
                     return { vid, name: name || "(unnamed)", x, y, steps: stepCountByVid.get(vid) ?? 0 };
                 })
                 .sort((a, b) => a.name.localeCompare(b.name));
@@ -1604,7 +1636,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
 // ── Publish ───────────────────────────────────────────────────────
 {
-    const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
+    window.__SEED_CORE__ ??= {};
     const reg = getAdapterReg();
     reg.KingAge = reg.KingAge || {};
     reg.KingAge.bobTheBuilder = bobTheBuilderAdapter;

@@ -90,9 +90,10 @@ export function createAttackPlannerFeature(
             const t = document.getElementById("servertime")?.textContent?.trim();
             const m = t?.match(/(\d{1,2}):(\d{2}):(\d{2})/);
             if (!m) return false;
+            const [, hs = "0", ms = "0", ss = "0"] = m;
             const now = Date.now();
             const sv = new Date(now);
-            sv.setHours(+m[1], +m[2], +m[3], 0);
+            sv.setHours(Number(hs), Number(ms), Number(ss), 0);
             let d = sv.getTime() - now;
             if (d > 43200000) d -= 86400000;
             if (d < -43200000) d += 86400000;
@@ -244,14 +245,15 @@ export function createAttackPlannerFeature(
         const map = loadSendModeMap();
         const am = arrivalText.match(/(\d{1,2}):(\d{2}):(\d{2})/);
         if (am) {
+            const [, ah = "0", amnt = "00", asec = "00"] = am;
             const ts = serializeTroopsFromUrl(urlParams);
-            const k = `${sx}|${sy}|${tx}|${ty}|${am[1].padStart(2, "0")}:${am[2]}:${am[3]}|${ts}`;
+            const k = `${sx}|${sy}|${tx}|${ty}|${ah.padStart(2, "0")}:${amnt}:${asec}|${ts}`;
             const hit = map[k];
             if (hit) {
-                const parts = hit.split("|");
+                const [modePart, kataPart] = hit.split("|");
                 return {
-                    mode: (parts[0] as SendMode) || "attack",
-                    kata: (parts[1] as KataTarget) || "main",
+                    mode: (modePart as SendMode) || "attack",
+                    kata: (kataPart as KataTarget) || "main",
                 };
             }
         }
@@ -298,7 +300,6 @@ export function createAttackPlannerFeature(
 
     // ── Panel state ────────────────────────────────────────────
     let panelHandles: PanelStatusHandles | null = null;
-    let panelOpen = false;
 
     function loadSavedState(): SavedPanelState {
         return {
@@ -334,7 +335,7 @@ export function createAttackPlannerFeature(
             defaults,
             savedState,
 
-            onClose: () => { panelOpen = false; },
+            onClose: () => { },
             onSavePanelPos: (left, top, w, h) => {
                 storageSet("panelPos", { left, top, w, h });
             },
@@ -373,17 +374,18 @@ export function createAttackPlannerFeature(
                 return opts.map((o) => {
                     const coordMatch = (o.value || "").match(/^(\d+)\|(\d+)$/);
                     let label = o.textContent ?? "";
-                    if (coordMatch && api?.resolveByCoords) {
-                        const coordKey = `${coordMatch[1]}|${coordMatch[2]}`;
-                        const alias = api.resolveByCoords(coordKey);
-                        if (alias) label = alias + " (" + coordKey + ")";
+                    if (coordMatch) {
+                        const [, cx = "", cy = ""] = coordMatch;
+                        const coordKey = `${cx}|${cy}`;
+                        if (api?.resolveByCoords) {
+                            const alias = api.resolveByCoords(coordKey);
+                            if (alias) label = alias + " (" + coordKey + ")";
+                        }
                     }
                     return { value: o.value, label };
                 });
             },
         });
-
-        panelOpen = true;
 
         const restoredLogs = storageGet<Array<{ msg: string; isErr: boolean; ts: number }>>("logLines", []);
         if (restoredLogs.length) {
@@ -403,7 +405,6 @@ export function createAttackPlannerFeature(
             return;
         }
         panelHandles.toggleVisibility();
-        panelOpen = panelHandles._panel.classList.contains("seed-ap-visible");
     }
 
     // ── Copy page → panel ──────────────────────────────────────
@@ -574,8 +575,12 @@ export function createAttackPlannerFeature(
             .map((s) => s.trim())
             .filter(Boolean)) {
             const m = line.match(/^(\d+)\s*[|,\s]\s*(\d+)$/);
-            if (m) out.push({ x: +m[1], y: +m[2] });
-            else bad.push(line);
+            if (m) {
+                const [, xs = "0", ys = "0"] = m;
+                out.push({ x: Number(xs), y: Number(ys) });
+            } else {
+                bad.push(line);
+            }
         }
         return { targets: out, bad };
     }
@@ -608,18 +613,20 @@ export function createAttackPlannerFeature(
         let soonest = Infinity;
         for (const tr of Array.from(document.querySelectorAll<HTMLTableRowElement>("table.borderlist tr"))) {
             const cells = tr.querySelectorAll<HTMLTableCellElement>("td");
-            if (cells.length < 5) continue;
+            if (cells.length < 6) continue;
             if (!tr.querySelector('a[href*="build_barracks"][href*="send_x"]')) continue;
             if ((cells[5]?.textContent ?? "").toLowerCase().includes("overdue")) continue;
             const m = (cells[3]?.textContent ?? "").match(/(\d{1,2}):(\d{2}):(\d{2})/);
             if (!m) continue;
-            const t = new Date(serverNow());
-            t.setHours(+m[1], +m[2], +m[3], 0);
-            const d = t.getTime() - serverNow();
+            const [, hs = "0", ms = "0", ss = "0"] = m;
+            const now = serverNow();
+            const t = new Date(now);
+            t.setHours(Number(hs), Number(ms), Number(ss), 0);
+            const d = t.getTime() - now;
             if (d < -5000) continue;
             if (d < soonest) soonest = d;
         }
-        return soonest === Infinity ? Infinity : Math.max(0, soonest);
+        return Math.max(0, soonest);
     }
 
     // ── Log ────────────────────────────────────────────────────
@@ -722,8 +729,15 @@ export function createAttackPlannerFeature(
                 return;
             }
 
+            const [, actionRaw = ""] = am;
+            if (!actionRaw) {
+                prefetchInFlight.delete(row.uid);
+                debugLog("PREFETCH", `Fail – empty form action`, { htmlSnippet: html.substring(0, 200) });
+                return;
+            }
+
             const fullUrl = ((x: string) => (x.startsWith("http") ? x : location.origin + x))(
-                am[1].replace(/&amp;/g, "&"),
+                actionRaw.replace(/&amp;/g, "&"),
             );
             const doc = new DOMParser().parseFromString(html, "text/html");
             const cf = doc.querySelector<HTMLFormElement>('form[action*="a=sendTroop"]');
@@ -875,8 +889,14 @@ export function createAttackPlannerFeature(
                 return;
             }
 
+            const [, actionRaw = ""] = am;
+            if (!actionRaw) {
+                debugLog("FALLBACK", `Empty form action`, { htmlSnippet: html.substring(0, 200) });
+                return;
+            }
+
             const fullUrl = ((x: string) => (x.startsWith("http") ? x : location.origin + x))(
-                am[1].replace(/&amp;/g, "&"),
+                actionRaw.replace(/&amp;/g, "&"),
             );
             const doc = new DOMParser().parseFromString(html, "text/html");
             const cf = doc.querySelector<HTMLFormElement>('form[action*="a=sendTroop"]');
@@ -1002,9 +1022,11 @@ export function createAttackPlannerFeature(
             pendingBursts.delete(bucket);
             const attacks = burstGroups.get(bucket);
             if (!attacks || attacks.length === 0) continue;
+            const first = attacks[0];
+            if (!first) continue;
 
             const ST = Math.max(getStaggerMs(), MIN_ATTACK_DELAY_MS);
-            const firstCache = prefetchCache.get(attacks[0]?.uid ?? "");
+            const firstCache = prefetchCache.get(first.uid);
 
             // One-way latency estimate. RTT/2 is the closest thing we have without
             // an NTP sync; errs late rather than early when the server is slow.
@@ -1013,7 +1035,7 @@ export function createAttackPlannerFeature(
             const totalStagger = (attacks.length - 1) * ST;
             const safetyBuffer = 200;
             const totalLead = oneWayLead + totalStagger + safetyBuffer;
-            const msUntilFirstTarget = attacks[0].targetDate.getTime() - serverNow();
+            const msUntilFirstTarget = first.targetDate.getTime() - serverNow();
             const msUntilBurstArm = Math.max(0, msUntilFirstTarget - totalLead);
 
             debugLog("BURST", `Arming ${attacks.length} attacks for ${new Date(bucket).toLocaleTimeString()} (lead=${totalLead}ms, arm in ${msUntilBurstArm}ms)`);
@@ -1064,12 +1086,16 @@ export function createAttackPlannerFeature(
             return;
         }
         inp.style.borderColor = "#3a2a15";
-        const coord = m[1] + "|" + m[2];
+        const [, cx = "", cy = ""] = m;
+        const coord = cx + "|" + cy;
         const colour = adapter.form.getHlPaletteColour();
         const rules = loadHlRules();
-        const idx = rules.findIndex((r) => r.coord === coord);
-        if (idx >= 0) rules[idx].colour = colour;
-        else rules.push({ coord, colour });
+        const existing = rules.find((r) => r.coord === coord);
+        if (existing) {
+            existing.colour = colour;
+        } else {
+            rules.push({ coord, colour });
+        }
         saveHlRules(rules);
         inp.value = "";
         adapter.renderHlRows(rules);
@@ -1203,7 +1229,6 @@ export function createAttackPlannerFeature(
         adapter.cleanup();
 
         panelHandles = null;
-        panelOpen = false;
         started = false;
         plannerRunning = false;
         plannerStop = false;

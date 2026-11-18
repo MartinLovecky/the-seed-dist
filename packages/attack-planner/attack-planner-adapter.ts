@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const PANEL_ID = "seed_ap2_panel";
@@ -286,7 +285,7 @@ function readFormDefaults(): FormDefaults | null {
 // ── Form accessors ────────────────────────────────────────────────
 function getSelectedHlColour(): string {
     const sel = el("ap2_hlpal")?.querySelector<HTMLElement>(".ap2-swatch.sel");
-    return sel?.dataset.c ?? HL_PALETTE[0];
+    return sel?.dataset.c ?? HL_PALETTE[0] ?? "#ffffff";
 }
 
 function getFormAccessors(): FormAccessors {
@@ -321,9 +320,12 @@ function getFormAccessors(): FormAccessors {
             const box = document.getElementById("ap2_multibox");
             if (!box) return [];
             return Array.from(box.querySelectorAll<HTMLInputElement>('input[data-coords="1"]:checked'))
-                .map((c) => {
+                .map((c): { x: number; y: number } | null => {
                     const m = (c.value || "").match(/^(\d+)\|(\d+)$/);
-                    return m ? { x: +m[1], y: +m[2] } : null;
+                    if (!m) return null;
+                    const [, xs, ys] = m;
+                    if (xs === undefined || ys === undefined) return null;
+                    return { x: Number(xs), y: Number(ys) };
                 })
                 .filter((v): v is { x: number; y: number } => v !== null);
         },
@@ -737,7 +739,7 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
 }
 
 // ── Child control wiring ─────────────────────────────────────────
-function wirePlannerControls(defaults: FormDefaults, opts: MountPanelOpts): void {
+function wirePlannerControls(_defaults: FormDefaults, opts: MountPanelOpts): void {
     el("ap2_targets")?.addEventListener("input", () =>
         opts.onSaveSetting("targets", (el("ap2_targets") as HTMLTextAreaElement).value),
     );
@@ -787,14 +789,16 @@ function wirePlannerControls(defaults: FormDefaults, opts: MountPanelOpts): void
         opts.onSaveSetting("multiSel", sel.join(","));
     });
 
-    el("ap2_startsel")?.addEventListener("change", () => {
-        const val = (el("ap2_startsel") as HTMLSelectElement).value || "";
-        const m = val.match(/^(\d+)\|(\d+)$/);
-        if (m) {
-            (el("ap2_sx") as HTMLInputElement).value = m[1];
-            (el("ap2_sy") as HTMLInputElement).value = m[2];
-            opts.onStartSelChanged?.(+m[1], +m[2]);
-        }
+    const startSel = el("ap2_startsel") as HTMLSelectElement | null;
+    startSel?.addEventListener("change", () => {
+        const m = startSel.value.match(/^(\d+)\|(\d+)$/);
+        if (!m) return;
+        const [, xs = "0", ys = "0"] = m;
+        const sx = el("ap2_sx") as HTMLInputElement | null;
+        const sy = el("ap2_sy") as HTMLInputElement | null;
+        if (sx) sx.value = xs;
+        if (sy) sy.value = ys;
+        opts.onStartSelChanged?.(Number(xs), Number(ys));
     });
 
     el("ap2_copyfp")?.addEventListener("click", () => opts.onCopyPage());
@@ -912,7 +916,9 @@ function applyHighlights(rules: HlRule[], mode: HighlightMode): void {
             const rows = t.querySelectorAll("tr");
             let cnt = 0;
             for (let i = 0; i < rows.length && i < 10; i++) {
-                if (rows[i].querySelectorAll("td").length >= 6) cnt++;
+                const row = rows[i];
+                if (!row) continue;
+                if (row.querySelectorAll("td").length >= 6) cnt++;
             }
             if (cnt >= 2) tbl = t;
         }
@@ -920,7 +926,9 @@ function applyHighlights(rules: HlRule[], mode: HighlightMode): void {
 
         for (const row of Array.from(tbl.querySelectorAll<HTMLTableRowElement>("tr"))) {
             const tds = row.querySelectorAll<HTMLTableCellElement>("td");
-            if (tds.length < 6 || tds[0].getAttribute("colspan")) continue;
+            if (tds.length < 6) continue;
+            const first = tds[0];
+            if (!first || first.getAttribute("colspan")) continue;
 
             const m = (tds[colIdx]?.textContent ?? "").match(/(\d{2,3})\|(\d{2,3})/);
             const coord = m ? m[1] + "|" + m[2] : null;
@@ -982,8 +990,9 @@ function parsePlannerRows(serverNow: () => number, lookupSendMode: SendModeLooku
         const tm = startTimeText.match(/(\d{1,2}):(\d{2}):(\d{2})/);
         if (!tm) continue;
 
+        const [, h = "0", m = "0", s = "0"] = tm;
         const target = new Date(serverNow());
-        target.setHours(+tm[1], +tm[2], +tm[3], 0);
+        target.setHours(Number(h), Number(m), Number(s), 0);
 
         const lc = startTimeText.toLowerCase();
         const isTomorrow = TOMORROW_WORDS.some((w) => lc.includes(w));
@@ -995,14 +1004,12 @@ function parsePlannerRows(serverNow: () => number, lookupSendMode: SendModeLooku
         const ty = hrefUrl.searchParams.get("send_y") ?? "0";
 
         const sm = cells[1]?.textContent?.match(/\((\d{1,3})\|(\d{1,3})\)/);
-        const sx = sm ? sm[1] : "0";
-        const sy = sm ? sm[2] : "0";
-
+        const [, sx = "0", sy = "0"] = sm ?? [];
         const modeData = lookupSendMode(sx, sy, tx, ty, arrivalText, hrefUrl.searchParams);
 
         const abort = tr.querySelector<HTMLAnchorElement>('a[href*="attackPlanerDelete"]');
         const um = abort?.getAttribute("href")?.match(/[?&]id=(\d+)/);
-        const uid = um ? um[1] : href + startTimeText;
+        const uid = um?.[1] ?? href + startTimeText;
 
         rows.push({
             uid,
@@ -1117,7 +1124,8 @@ function refreshDropdowns(
         const idMatch = (a.getAttribute("href") ?? "").match(/[?&]id=(\d+)/);
         if (!idMatch) return;
         const api = window.__SEED_LocalAliases;
-        const alias = api?.resolveOrReal(idMatch[1], "") ?? "";
+        const id = idMatch?.[1];
+        const alias = id !== undefined ? api?.resolveOrReal(id, "") ?? "" : "";
         if (!alias || alias === (a.textContent ?? "").trim()) return;
         if (!a.hasAttribute("data-seed-orig")) {
             a.setAttribute("data-seed-orig", a.textContent ?? "");

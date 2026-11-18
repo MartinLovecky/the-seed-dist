@@ -4,8 +4,7 @@ export { };
 import { getAdapterReg } from "../../core/src/registry";
 import { createI18n } from "../../core/src/i18n";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const WRAP_CLASS = "kes_tp_wrap";
@@ -207,8 +206,8 @@ function calculateTroopScoreFromDoc(doc: Document): TroopScore {
         for (const r of rows) {
             const cells = r.querySelectorAll<HTMLTableCellElement>("td");
             if (cells.length < 2) continue;
-            const label = cleanLabel(cells[0].textContent);
-            if (exactLabels.has(label)) return textNum(cells[1].textContent);
+            const label = cleanLabel(cells[0]?.textContent);
+            if (exactLabels.has(label)) return textNum(cells[1]?.textContent ?? "");
         }
         return 0;
     };
@@ -221,7 +220,7 @@ function calculateTroopScoreFromDoc(doc: Document): TroopScore {
         for (const r of rows) {
             const cells = r.querySelectorAll<HTMLTableCellElement>("td");
             if (cells.length < 2) continue;
-            const label = cleanLabel(cells[0].textContent);
+            const label = cleanLabel(cells[0]?.textContent);
 
             if (
                 !totalScore &&
@@ -230,7 +229,7 @@ function calculateTroopScoreFromDoc(doc: Document): TroopScore {
                 !label.includes("settlement") &&
                 !label.includes("osad")
             ) {
-                totalScore = textNum(cells[1].textContent);
+                totalScore = textNum(cells[1]?.textContent);
             }
             if (
                 !cities &&
@@ -238,7 +237,7 @@ function calculateTroopScoreFromDoc(doc: Document): TroopScore {
                 !label.includes("average") &&
                 !label.includes("point")
             ) {
-                cities = textNum(cells[1].textContent);
+                cities = textNum(cells[1]?.textContent);
             }
             if (totalScore && cities) break;
         }
@@ -253,13 +252,13 @@ function calculateTroopScoreFromDoc(doc: Document): TroopScore {
     const rows = Array.from(cityTable.querySelectorAll<HTMLTableRowElement>("tr"));
     let startIndex = -1;
     for (let i = 0; i < rows.length; i++) {
-        if (rows[i].querySelector("th:last-child")) { startIndex = i; break; }
+        if (rows[i]?.querySelector("th:last-child")) { startIndex = i; break; }
     }
     if (startIndex < 0) startIndex = 0;
 
     let cityScore = 0;
     for (let i = startIndex + 1; i < rows.length; i++) {
-        const lastTd = rows[i].querySelector<HTMLTableCellElement>("td:last-child");
+        const lastTd = rows[i]?.querySelector<HTMLTableCellElement>("td:last-child");
         if (lastTd) cityScore += textNum(lastTd.textContent);
     }
 
@@ -290,7 +289,7 @@ function parsePlayerIdFromHref(href: string): string | null {
     } catch {
         if (!String(href).match(/[?&]s=info_player\b/)) return null;
         const idm = String(href).match(/[?&]id=(\d+)/);
-        return idm ? idm[1] : null;
+        return idm?.[1] ?? null;
     }
 }
 

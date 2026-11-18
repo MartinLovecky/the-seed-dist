@@ -93,7 +93,6 @@ interface TowerInternal extends TowerApi {
         _archSVG(filled: boolean): string {
             const s1 = "#908878";
             const s2 = "#706458";
-            const s3 = "#585048"; // eslint-disable-line @typescript-eslint/no-unused-vars
             const hi = "#b0a898";
             const rc = filled ? "#0c0804" : "#0a0804";
             return `<svg class="tw-svg" viewBox="0 0 58 50" xmlns="http://www.w3.org/2000/svg">
@@ -194,7 +193,9 @@ interface TowerInternal extends TowerApi {
             const count = Math.min(entries.length, this.MAX_SLOTS);
             const frag = document.createDocumentFragment();
             for (let i = 0; i < count; i++) {
-                frag.appendChild(this._makeWindow(entries[i]));
+                const entry = entries[i];
+                if (!entry) continue;
+                frag.appendChild(this._makeWindow(entry));
             }
             for (let i = 0; i < this.MAX_SLOTS - count; i++) {
                 frag.appendChild(this._makeEmptyWindow());
@@ -224,6 +225,5 @@ interface TowerInternal extends TowerApi {
     };
 
     // Publish to both the global window (legacy) and the typed Core namespace.
-    (window as unknown as { Tower: TowerInternal }).Tower = Tower;
     Core.Tower = Tower;
 })();

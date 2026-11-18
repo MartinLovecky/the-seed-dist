@@ -3,7 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 import type {
-    ResourceTransportsAdapter, TransportRecord, TransportResources, ParseOutcome,
+    ResourceTransportsAdapter, TransportRecord, TransportResources,
 } from "./resource-transports-types";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
@@ -11,7 +11,6 @@ const Core: NonNullable<Window["__SEED_CORE__"]> =
 
 const STORAGE_PREFIX = "resourceTransports.item.";
 const DEDUPE_TOLERANCE_MS = 5_000;
-const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 // ── Helpers ───────────────────────────────────────────────────────
 function parseNumber(s: string | undefined | null): number {
@@ -24,7 +23,9 @@ function parseDurationMs(s: string | undefined | null): number {
     if (!s) return 0;
     const m = s.match(/(\d+):(\d{2}):(\d{2})/);
     if (!m) return 0;
-    return (parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10)) * 1000;
+    const [, h, min, sec] = m;
+    if (h === undefined || min === undefined || sec === undefined) return 0;
+    return (parseInt(h, 10) * 3600 + parseInt(min, 10) * 60 + parseInt(sec, 10)) * 1000;
 }
 
 /**
@@ -36,9 +37,10 @@ function parseArrival(text: string, serverTimestampSec: number): number {
     const m = text.match(/(\d{1,2}):(\d{2}):(\d{2})/);
     if (!m) return 0;
 
-    const hours = parseInt(m[1], 10);
-    const mins = parseInt(m[2], 10);
-    const secs = parseInt(m[3], 10);
+    const [, h = '0', min = '0', sec = '0'] = m;
+    const hours = parseInt(h, 10);
+    const mins = parseInt(min, 10);
+    const secs = parseInt(sec, 10);
 
     const arrivalSecondsOfDay = hours * 3600 + mins * 60 + secs;
     const serverSecondsOfDay = serverTimestampSec % 86400;
@@ -124,13 +126,15 @@ const adapter: ResourceTransportsAdapter = {
                 const tds = row.querySelectorAll("td");
                 if (tds.length < 2) return;
 
-                const key = (tds[0].textContent || "").trim().replace(/:$/, "");
-                const val = (tds[1].textContent || "").trim();
+                const td0 = tds[0];
+                const td1 = tds[1];
+                if (!td0 || !td1) return;
+                const key = (td0.textContent || "").trim().replace(/:$/, "");
+                const val = (td1.textContent || "").trim();
                 if (key) data[key] = val;
-
-                // ── OPRAVA: Parsování surovin z HTML obrázků ─────────────
                 if (key === "Resources" || key === "Suroviny") {
-                    const imgs = tds[1].querySelectorAll("img");
+                    const imgs = tds[1]?.querySelectorAll("img");
+                    if (!imgs) return;
                     imgs.forEach(img => {
                         const title = img.getAttribute("title") || "";
                         // Projdeme textové uzly, které následují hned za obrázkem
@@ -168,12 +172,19 @@ const adapter: ResourceTransportsAdapter = {
                 return "";
             };
 
-            const destText = pick("Destination", "Cíl", "Cieľ");
+            const destText = pick("Destination", "Cíl");
             const destMatch = destText.match(/(.+?)\s*\((\d+)\|(\d+)\)/);
-            const targetName = destMatch ? destMatch[1].trim() : "(unknown)";
-            const targetCoords = destMatch
-                ? `${destMatch[2]}|${destMatch[3]}`
-                : `${targetX}|${targetY}`;
+
+            let targetName: string;
+            let targetCoords: string;
+            if (destMatch) {
+                const [, name = "", x = "", y = ""] = destMatch;
+                targetName = name.trim();
+                targetCoords = `${x}|${y}`;
+            } else {
+                targetName = "(unknown)";
+                targetCoords = `${targetX}|${targetY}`;
+            }
 
             const donkeys = parseNumber(pick("Required donkeys", "Potřební osli", "Potrební osli"));
             const durationText = pick(

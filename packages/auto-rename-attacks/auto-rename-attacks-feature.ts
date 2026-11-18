@@ -8,7 +8,6 @@ import type {
     ParsedAttack,
 } from "./auto-rename-attacks-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
-import { createI18n } from "../../core/src/i18n";
 import type { AutoRenameStrings } from "./auto-rename-attacks-i18n";
 import { i18nTable } from "./auto-rename-attacks-i18n";
 
@@ -70,18 +69,15 @@ const UNIT_DISPLAY: Readonly<Record<string, string>> = {
 const DEFAULT_LABELS: ReadonlySet<string> = new Set([
     "attack", "Attack", "ATTACK", "ram", "Ram", "RAM",
     "spy", "Spy", "SPY", "spear", "Spear", "support", "Support",
-    "Angriff", "Ataque", "Attacco", "Saldiri", "Atak",
+    "Ataque",
     "Útok", "útok", "ÚTOK",
     "Špionáž", "špionáž", "ŠPIONÁŽ",
     "Podpora", "podpora", "PODPORA",
     "Zpět", "zpět", "ZPĚT",
     "Beranidlo", "beranidlo",
     "Špeh", "špeh",
-    "Oštěp", "oštěp",
 ]);
 
-const i18n = createI18n("auto-rename-attacks", i18nTable);
-const t = i18n.t.bind(i18n);
 
 // ── Factory ───────────────────────────────────────────────────────
 export function createAutoRenameAttacksFeature(

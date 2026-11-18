@@ -3,8 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Constants ─────────────────────────────────────────────────────
 const BTN_ID = "seed-research-all-btn";
@@ -59,9 +58,6 @@ function getLinks(): string[] {
         .filter((h): h is string => !!h);
 }
 
-// ── Button mount / unmount ────────────────────────────────────────
-let _active: HTMLButtonElement | null = null;
-
 function mountButton(onClick: (btn: HTMLButtonElement) => void): boolean {
     if (document.getElementById(BTN_ID)) return true;
 
@@ -93,14 +89,12 @@ function mountButton(onClick: (btn: HTMLButtonElement) => void): boolean {
         wrap.appendChild(btn);
         contentpane.appendChild(wrap);
     }
-    _active = btn;
     return true;
 }
 
 function unmountButton(): void {
     const existing = document.getElementById(BTN_ID);
     if (!existing) {
-        _active = null;
         return;
     }
     const wrapper = existing.parentElement;
@@ -114,7 +108,6 @@ function unmountButton(): void {
     } else {
         existing.remove();
     }
-    _active = null;
 }
 
 // ── Button state ──────────────────────────────────────────────────

@@ -4,8 +4,7 @@ export { };
 import type { DefaultTabAdapter } from "./default-tab-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+window.__SEED_CORE__ ??= {};
 
 // ── Public types ──────────────────────────────────────────────────
 export interface FeatureDeps {

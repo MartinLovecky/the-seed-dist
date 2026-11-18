@@ -253,7 +253,7 @@ interface BookShellRef {
                 for (const v in optionsMap) {
                     const o = document.createElement("option");
                     o.value = v;
-                    o.textContent = optionsMap[v];
+                    o.textContent = optionsMap[v]!;
                     if (String(opts[key]) === v) o.selected = true;
                     sel.appendChild(o);
                 }
@@ -294,7 +294,7 @@ interface BookShellRef {
             const langOptions: Record<string, string> = { "-": "Auto-detect from server domain" };
             for (const code in langList) {
                 if (code === "-") continue;
-                langOptions[code] = langList[code];
+                langOptions[code] = langList[code]!;
             }
             addSelectRow(sLang, "forcedLanguage", "Display language", langOptions);
             scroll.appendChild(sLang);
