@@ -34,11 +34,20 @@ export function createMessageCenterProFeature(
     // Bound checkboxes tracker — WeakSet instead of expando property
     const boundCheckboxes = new WeakSet<HTMLInputElement>();
 
+    // Native "Select all" checkbox tracker
+    let _boundSelectAll: HTMLInputElement | null = null;
+
     // Watchdog state
     let _bodyObserver: MutationObserver | null = null;
     let _watchdogTimer: ReturnType<typeof setTimeout> | null = null;
     let _watchdogRunning = false;
     let _pageshowHandler: (() => void) | null = null;
+
+    // ── URL Check Helper ───────────────────────────────────────
+    function isInputMode(): boolean {
+        const params = new URLSearchParams(location.search);
+        return params.get("m") === "in";
+    }
 
     // ── Selection ──────────────────────────────────────────────
     function syncRowFromState(row: HTMLTableRowElement): void {
@@ -101,8 +110,34 @@ export function createMessageCenterProFeature(
         });
     }
 
+    // ── Native "Select all" binding ────────────────────────────
+    //
+    // The game ships its own "Select all" checkbox (name="confbox")
+    // that toggles every mid[] checkbox natively. Our renderAll()
+    // would otherwise uncheck them because `selected` was empty.
+    // This listener keeps `selected` in sync with the native toggle.
+    function bindSelectAll(): void {
+        const selectAllCb = document.querySelector<HTMLInputElement>(
+            'input[name="confbox"]',
+        );
+        if (!selectAllCb || selectAllCb === _boundSelectAll) return;
+        _boundSelectAll = selectAllCb;
+
+        selectAllCb.addEventListener("change", () => {
+            selected.clear();
+            if (selectAllCb.checked) {
+                adapter.getRows().forEach((row) => {
+                    const id = adapter.getId(row);
+                    if (id) selected.add(id);
+                });
+            }
+            renderAll();
+        });
+    }
+
     // ── UI mount ───────────────────────────────────────────────
     function ensureBulkBar(): void {
+        if (isInputMode()) return;
         adapter.mountBulkBar({
             onSelectByType: selectByType,
             onSelectAll: selectAll,
@@ -112,38 +147,25 @@ export function createMessageCenterProFeature(
     }
 
     function ensureSingleBar(): void {
+        if (isInputMode()) return;
         adapter.mountSingleBar({
             onSingleDelete: singleDelete,
         });
     }
 
     // ── Watchdog ───────────────────────────────────────────────
-    //
-    // The game re-renders the message list in place after delete.
-    // Depending on the KingAge build it either:
-    //   (a) AJAX-replaces the <table> inside the form, leaving our
-    //       #msg_pro_bar intact, or
-    //   (b) replaces the whole content pane, blowing our bar away.
-    //
-    // Case (b) is the reported bug: toolbar gone, refresh serves
-    // the same DOM, only a real URL change brings it back.
-    //
-    // The observer below catches both. It watches <body> with
-    // childList+subtree and re-mounts on a debounce. It is
-    // intentionally NOT gated on adapter.findMessageForm(),
-    // because the form may be missing for a few frames while the
-    // game rebuilds it — ensureBulkBar() is internally guarded
-    // and safe to call when no form exists.
-
     function runWatchdog(): void {
         if (_watchdogRunning) return;
         _watchdogRunning = true;
         try {
-            if (!document.getElementById("msg_pro_bar")) ensureBulkBar();
-            if (!document.getElementById("msg_single_bar")) ensureSingleBar();
+            if (!isInputMode()) {
+                if (!document.getElementById("msg_pro_bar")) ensureBulkBar();
+                if (!document.getElementById("msg_single_bar")) ensureSingleBar();
+            }
 
             if (adapter.findMessageForm()) {
                 bindCheckboxes();
+                bindSelectAll();
                 renderAll();
             }
             adapter.addNavigationButtons();
@@ -177,9 +199,12 @@ export function createMessageCenterProFeature(
             _pageshowHandler = () => {
                 setTimeout(() => {
                     if (adapter.findMessageForm()) {
-                        if (!document.getElementById("msg_pro_bar")) ensureBulkBar();
-                        if (!document.getElementById("msg_single_bar")) ensureSingleBar();
+                        if (!isInputMode()) {
+                            if (!document.getElementById("msg_pro_bar")) ensureBulkBar();
+                            if (!document.getElementById("msg_single_bar")) ensureSingleBar();
+                        }
                         bindCheckboxes();
+                        bindSelectAll();
                         renderAll();
                     }
                     adapter.addNavigationButtons();
@@ -204,23 +229,25 @@ export function createMessageCenterProFeature(
             clearTimeout(_watchdogTimer);
             _watchdogTimer = null;
         }
+        _boundSelectAll = null;
         _watchdogRunning = false;
     }
 
     // ── Tick ───────────────────────────────────────────────────
     function tick(_rawCtx: unknown): void {
-       
         const currentUrl = location.href;
         if (currentUrl !== lastUrl) {
             lastUrl = currentUrl;
         }
 
-        ensureBulkBar();
-        ensureSingleBar();
+        if (!isInputMode()) {
+            ensureBulkBar();
+            ensureSingleBar();
+        }
 
         if (adapter.findMessageForm()) {
             bindCheckboxes();
-            renderAll();
+            bindSelectAll();
         }
         adapter.addNavigationButtons();
 

@@ -1,6 +1,6 @@
 {
     "name": "the-seed",
-    "version": "5.1.4",
+    "version": "5.1.5",
     "private": true,
     "scripts": {
         "typecheck": "tsc -p tsconfig.json",
@@ -16,7 +16,7 @@
     "type": "commonjs",
     "devDependencies": {
         "esbuild": "^0.28.2",
-        "terser": "^5.51.2",
+        "terser": "^5.51.4",
         "typescript": "7.0.2"
     },
     "allowScripts": {

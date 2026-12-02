@@ -5,6 +5,7 @@ import type { I18nTable } from "../../core/src/i18n";
 
 // ── Type for this package's strings ──────────────────────────────
 export type IntelArchiveStrings = {
+    sectionUnitsOutside: string,
     title: string;
     reset: string;
     resetTitle: string;
@@ -69,6 +70,7 @@ export type IntelArchiveStrings = {
 // ── Data ─────────────────────────────────────────────────────────
 export const i18nTable: I18nTable<IntelArchiveStrings> = {
     en: {
+        sectionUnitsOutside: "Units outside",
         title: "Intel Archive",
         reset: "reset",
         resetTitle: "Reset export flags",
@@ -130,6 +132,7 @@ export const i18nTable: I18nTable<IntelArchiveStrings> = {
         deleteAllConfirm: "Are you sure you want to delete ALL reports? This cannot be undone.",
     },
     cs: {
+        sectionUnitsOutside: "Jednotky venku",
         title: "Intel Archive",
         reset: "reset",
         resetTitle: "Reset export flagů",

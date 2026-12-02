@@ -516,7 +516,7 @@ function renderDetail(rec: IntelRecord | null): void {
         : null;
 
     const detailHeader = h("div", { class: "ia-detail-header" }, nameEl, tagEl);
-
+    const outsideGrid = buildUnitGrid(rec.unitsOutside || []);
     const metaLine = h("div", { class: "ia-meta-line" },
         h("span", { title: T("metaReported") }, "📡", rec.reportedAt || "—"),
         h("span", { title: T("metaSaved") }, "💾", fmtDateTime(rec.savedAt)),
@@ -529,6 +529,11 @@ function renderDetail(rec: IntelRecord | null): void {
         detailHeader,
         metaLine,
         buildUnitsSection(rec),
+        outsideGrid
+        ? h("div", { class: "ia-section" },
+              h("div", { class: "ia-section-title", text: T("sectionUnitsOutside") }),
+              outsideGrid)
+        : null,
         buildResourcesSection(rec),
         buildBuildingsSection(rec),
         buildNotesSection(rec),
@@ -571,6 +576,25 @@ function buildUnitsSection(rec: IntelRecord): HTMLElement {
         h("div", { class: "ia-section-title", text: T("sectionUnits") }),
         grid,
     );
+}
+
+function buildUnitGrid(units: number[]): HTMLElement | null {
+    const adapter = Core.Adapter?.KingAge?.intelSystem;
+    const imgs = adapter?.UNIT_IMGS || [];
+    const titles = adapter?.UNIT_TITLES || [];
+
+    const grid = h("div", { class: "ia-units-grid" });
+    for (let i = 0; i < units.length; i++) {
+        const val = units[i] || 0;
+        if (val === 0) continue;
+        const img = imgs[i];
+        const label = titles[i] || `u${i}`;
+        const cell = h("div", { class: "ia-unit-cell", title: label });
+        if (img) cell.appendChild(h("img", { src: img, alt: label }));
+        cell.appendChild(h("span", { class: "ia-unit-val", text: fmtNum(val) }));
+        grid.appendChild(cell);
+    }
+    return grid.children.length ? grid : null;
 }
 
 function buildResourcesSection(rec: IntelRecord): HTMLElement {

@@ -121,14 +121,15 @@ function normalizeNewlines(s) {
  *
  * Steps:
  *   1. Extract & protect strings ("...", '...') and url(...)
- *   2. Strip /* ... * / comments (keep /*! ... * / licenses)
- *   3. Collapse whitespace
- *   4. Strip space around structural punctuation { } : ; , > + ~
- *   5. Collapse trailing semicolons, duplicate semicolons
- *   6. Strip leading zeros on decimals (0.5 → .5)
- *   7. Shorten hex colors (#ffffff → #fff)
- *   8. Normalize !important spacing
- *   9. Restore protected strings
+ *   2. Strip comments (keep licenses)
+ *   3. Strip safe zero units (0px -> 0) — before whitespace collapse
+ *   4. Collapse whitespace
+ *   5. Strip space around structural punctuation { } : ; , > + ~
+ *   6. Collapse trailing/duplicate semicolons
+ *   7. Strip leading zeros on decimals (0.5 -> .5)
+ *   8. Shorten hex colors — 6->3 and 8->4, with lookahead
+ *   9. Normalize !important spacing
+ *  10. Restore protected strings
  */
 function minifyCSS(css) {
     const protectedChunks = [];
@@ -158,6 +159,16 @@ function minifyCSS(css) {
     // Strip regular comments.
     out = out.replace(/\/\*[\s\S]*?\*\//g, "");
 
+    // ── Strip zero units (0px -> 0) ─────────────────────────────
+    // Safe for lengths, but NOT for %, s, ms, deg, turn, rad, fr.
+    // We exclude those units. Guard against property names ending
+    // in "0" by requiring a non-word char (or start) before the 0.
+    // Note: not safe inside calc(), but this codebase doesn't use it.
+    out = out.replace(
+        /(^|[^\w-])0(?:px|em|rem|ex|ch|vw|vh|vmin|vmax|cm|mm|in|pt|pc|q)(?![a-z%])/gi,
+        "$10"
+    );
+
     // Collapse whitespace.
     out = out.replace(/\s+/g, " ");
 
@@ -170,8 +181,17 @@ function minifyCSS(css) {
     // Leading zeros on decimals (0.5 → .5) — outside protected chunks.
     out = out.replace(/(^|[^\d.])0\.(\d)/g, "$1.$2");
 
-    // Shorten hex colors (#ffffff → #fff, #AABBCC → #ABC).
-    out = out.replace(/#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3\b/gi, "#$1$2$3");
+    // ── Shorten hex colors ──────────────────────────────────────
+    // 6 → 3, with a lookahead so we never eat the prefix of an
+    // 8-digit hex. Run 8 → 4 first so both passes are unambiguous.
+    out = out.replace(
+        /#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3([0-9a-f])\4(?![0-9a-f])/gi,
+        "#$1$2$3$4"
+    );
+    out = out.replace(
+        /#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3(?![0-9a-f])/gi,
+        "#$1$2$3"
+    );
 
     // Normalize !important spacing.
     out = out.replace(/\s*!\s*important/g, "!important");
@@ -236,6 +256,7 @@ function bundleCSS() {
     }
 
     // Join with newline (acts as a delimiter between files), then minify.
+    // NOTE: `raw` is historical naming — this is already minified.
     const raw = parts.join("\n");
     return { raw: minifyCSS(raw) };
 }

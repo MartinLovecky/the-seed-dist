@@ -66,6 +66,7 @@ export interface ParsedSpyReport {
     wallLevel: number;
     hasMemorial: boolean;
     anchorTable: HTMLTableElement;
+    unitsOutside: number[];
 }
 
 export interface ChipHandlers {
@@ -556,7 +557,49 @@ function parseSpyReport(): ParsedSpyReport | null {
             break;
         }
     }
+    let unitsOutside: number[] = [];
+    const outsideHeader = Array.from(
+        document.querySelectorAll<HTMLElement>("th")
+    ).find((th) => {
+        const t = (th.textContent ?? "").trim();
+        return t === "Units outside:" || t === "Jednotky venku:";
+    });
 
+    if (outsideHeader) {
+        const outsideTable = outsideHeader.closest<HTMLTableElement>("table");
+        if (outsideTable) {
+            // row[1] = header with unit images, row[2] = numbers
+            const rows = outsideTable.querySelectorAll<HTMLTableRowElement>("tr");
+            const imgRow = rows[1];
+            const numRow = rows[2];
+
+            if (imgRow && numRow) {
+                const order: number[] = [];
+                imgRow.querySelectorAll<HTMLImageElement>("img").forEach((img) => {
+                    const src = img.getAttribute("src") ?? "";
+                    order.push(UNIT_IMGS.indexOf(src));
+                });
+
+                for (let i = 0; i < 11; i++) unitsOutside[i] = 0;
+
+                numRow.querySelectorAll<HTMLTableCellElement>("td").forEach((td, i) => {
+                    const val = parseInt(
+                        (td.textContent ?? "")
+                            .trim()
+                            .replace(/\./g, "")
+                            .replace(/,/g, ""),
+                        10,
+                    ) || 0;
+                    const target = order[i];
+                    if (target !== undefined && target !== -1) {
+                        unitsOutside[target] = val;
+                    } else {
+                        unitsOutside[i] = val;
+                    }
+                });
+            }
+        }
+    }
     let timestamp = "";
     const tsMatch = document.body.innerText.match(
         /(?:Received|Obdrženo):\s*(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}:\d{2})/,
@@ -652,6 +695,7 @@ function parseSpyReport(): ParsedSpyReport | null {
         villageName,
         timestamp,
         units,
+        unitsOutside,
         resources,
         buildings,
         wallLevel,

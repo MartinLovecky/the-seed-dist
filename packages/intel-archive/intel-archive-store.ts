@@ -40,6 +40,7 @@ export interface IntelRecord {
     exportedAt?: number;
     notes: string;
     sourcePage: string;
+    unitsOutside: number[];
 }
 
 export interface IntelRaw {
@@ -61,6 +62,7 @@ export interface IntelRaw {
     exportedAt?: number;
     notes?: string;
     sourcePage?: string;
+    unitsOutside?: number[] | string;
 }
 
 export type IntelMap = Record<string, IntelRaw>;
@@ -120,7 +122,12 @@ function upgradeRecord(
             : []);
 
     const totalUnits = units.reduce((a, b) => a + (Number(b) || 0), 0);
-
+    const unitsOutside: number[] = Array.isArray(src.unitsOutside)
+    ? src.unitsOutside.slice()
+    : (typeof src.unitsOutside === "string"
+        ? (() => { try { const p = JSON.parse(src.unitsOutside);
+              return Array.isArray(p) ? p : []; } catch { return []; } })()
+        : []);
     return {
         v: SCHEMA_VERSION,
 
@@ -136,6 +143,7 @@ function upgradeRecord(
         updatedAt: Number(src.updatedAt) || Number(src.savedAt) || 0,
 
         units,
+        unitsOutside,
         wallLevel: Number(src.wallLevel) || 0,
         hasMemorial: Boolean(src.hasMemorial),
         totalUnits,

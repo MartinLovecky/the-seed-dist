@@ -89,6 +89,7 @@ export function createIntelSystemFeature(
                 savedAt: Date.now(),
                 updatedAt: Date.now(),
                 units: JSON.parse(JSON.stringify(parsed.units)) as number[],
+                unitsOutside: JSON.parse(JSON.stringify(parsed.unitsOutside)) as number[],
                 wallLevel: parsed.wallLevel,
                 hasMemorial: parsed.hasMemorial,
                 totalUnits: parsed.units.reduce((a, b) => a + (Number(b) || 0), 0),

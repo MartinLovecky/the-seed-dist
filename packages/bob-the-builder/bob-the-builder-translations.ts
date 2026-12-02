@@ -15,7 +15,7 @@ export type NestedStrings = {
 // Top-level structure: one entry per language ID.
 export type BobBuilderTranslations = Record<string, NestedStrings>;
 
-export type BobLanguageId = "en" | "cz" | "sk" | "unknownLanguage";
+export type BobLanguageId = "en" | "cz" | "unknownLanguage";
 
 export interface BobCaption {
     languageIndex: Record<string, string>;
@@ -112,7 +112,6 @@ export const TRANSLATIONS = {
             limitPremiumQueue: "Limit of Premium building queue",
             noLimitPremiumQueue: "no limit",
             highlightRow: "Highlight row under cursor in KA Mason queue",
-            replaceTime: "Use computer time instead of server time",
             changeNotification:
                 "Notify of changes in KA Mason queue (exclamation mark in page's title)",
             hideMaxLevelBuilding: "Hide buildings of maximum level",
@@ -123,7 +122,7 @@ export const TRANSLATIONS = {
     cz: {
         languageName: "Čeština",
         constructionTable: {
-            buildingContract: "Stavební úkol",
+            buildingContract: "Stavební fronta",
             buildingProgress: "Průběh výstavby",
             duration: "Doba trvání",
             completion: "Dokončení",
@@ -138,12 +137,12 @@ export const TRANSLATIONS = {
                 tomorrow: "zítra",
             },
             forgetAboutPremium:
-                "Zabudni na neobmedzenú stavebnú frontu Prémiového účtu. ",
+                "Zapomeň na neomezenou stavební frontu Prémiového účtu. ",
             additionalCosts:
-                "Dodatočné platby spôsobené čakaním v stavebnej fronte KA Stavbára:",
+                "Dodatečná cena způsobená čekáním ve stavební frontě:",
             willBeRefunded:
-                "Ak sa stavba zruší, dodatočné suroviny KA Stavbára budú uhradené ;)",
-            requirementsNotMet: "Podmienky neboli splnené",
+                "Pokud bude stavba zrušena, dodatečné suroviny budou vráceny ;)",
+            requirementsNotMet: "Podmínky nejsou splněny",
         },
         buildingName: {
             castle: "Hrad",
@@ -152,7 +151,7 @@ export const TRANSLATIONS = {
             oreMine: "Rudný důl",
             warehouse: "Skladiště",
             hideout: "Skrýš",
-            miller: "Mlynýř",
+            miller: "Mlynář",
             barracks: "Kasárna",
             townWall: "Hradby",
             donkeyStable: "Oslí stáje",
@@ -164,53 +163,52 @@ export const TRANSLATIONS = {
         },
         listOfBuildings: { buildingTime: "Doba stavby:", requires: "Vyžaduje:" },
         titleText: { level: "Úroveň", duration: "výstavba" },
-        buildTab: "Budovať",
-        masonSettingsTab: "Nastavenia KA Stavbára",
-        buildAll: "Budovať všetko",
-        buildAllTitle: "Pridať všetky budovy do stavebnej fronty KA Stavbára",
-        cancelAll: "Zrušiť všetko",
-        cancelAllTitle: "Odstrániť všetky budovy zo stavebnej fronty KA Stavbára",
+        buildTab: "Stavět",
+        masonSettingsTab: "Nastavení",
+        buildAll: "Stavět vše",
+        buildAllTitle: "Přidat všechny budovy do stavební fronty",
+        cancelAll: "Zrušit vše",
+        cancelAllTitle: "Odstranit všechny budovy ze stavební fronty",
         lockAll: "Zamknout vše",
-        lockAllTitle: "Zamknout všechny budovy ve frontě (zabránit předbíhání)",
+        lockAllTitle: "Zamknout všechny budovy ve frontě",
         unlockAll: "Odemknout vše",
         unlockAllTitle: "Odemknout všechny budovy ve frontě",
-        showAll: "Zobraziť všetko",
-        showAllTitle: "V zozname budov zobraz všetky budovy",
-        doNotShowAll: "Nezobraziť všetko",
+        showAll: "Zobrazit vše",
+        showAllTitle: "V seznamu budov zobrazí všechny budovy",
+        doNotShowAll: "Nezobrazovat vše",
         doNotShowAllTitle:
-            "V zozname budov zobraz len budovy s takmer splnenými podmienkami",
-        acknowledgeChanges: "Potvrdiť zmeny",
-        acknowledgeChangesTitle: "Odstráni výkričník z titulu stránky",
-        turnOnUCSBrowsingTitle: "Zapnúť listovanie cez práve budované osady",
-        turnOffUCSBrowsingTitle: "Vypnúť listovanie cez práve budované osady",
+            "V seznamu budov zobrazí jen budovy s téměř splněnými podmínkami",
+        acknowledgeChanges: "Potvrdit změny",
+        acknowledgeChangesTitle: "Odstraní vykřičník z titulku stránky",
+        turnOnUCSBrowsingTitle: "Zapnout listování přes právě stavěné osady",
+        turnOffUCSBrowsingTitle: "Vypnout listování přes právě stavěné osady",
         options: {
-            legend: "Nastavenia KA Stavbára",
-            numberOfDays: 'Namiesto dátumu zobraziť v stĺpci "Ukončenie" počet dní',
+            legend: "Nastavení",
+            numberOfDays: 'Namísto data zobrazit ve sloupci "Dokončení" počet dní',
             numberButNotTomorrow:
-                "Namiesto 'zajtra' zobraziť v stĺpci \"Ukončenie\" '+1'",
-            summarizeMissingResources: "Spočítavať chýbajúce suroviny",
-            showAllBuildings: "V zozname budov zobraziť všetky budovy",
+                "Namísto 'zítra' zobrazit ve sloupci \"Dokončení\" '+1'",
+            summarizeMissingResources: "Sčítat chybějící suroviny",
+            showAllBuildings: "V seznamu budov zobrazit všechny budovy",
             showAllLinksInPA:
-                "Povoliť pridanie všetkých budov do stavebnej fronty KA Stavbára pod prémiovým účtom",
-            removePremiumButtons: 'Odstrániť "úžasné" Prémium tlačidlá',
+                "Povolit přidání všech budov do stavební fronty pod prémiovým účtem",
+            removePremiumButtons: 'Odstranit Prémiová tlačítka',
             automaticallyAddMiller:
-                "Automaticky pridať Mlyn do stavebnej fronty, keď sú potrební osadníci",
-            delayForRefresh: "Interval obnovovania stránky (v minútach)",
+                "Automaticky přidat Mlýn do stavební fronty",
+            delayForRefresh: "Interval obnovování stránky (v minutách)",
             language: "Jazyk",
-            automaticLanguage: "nastaviť automaticky",
-            apply: "Použiť nastavenia",
-            checkForUpdate: "Skontrolovať aktualizácie",
-            limitPremiumQueue: "Obmedzenie stavebnej fronty prémiového účtu",
-            noLimitPremiumQueue: "bez obmedzenia",
+            automaticLanguage: "nastavit automaticky",
+            apply: "Použít nastavení",
+            checkForUpdate: "Zkontrolovat aktualizace",
+            limitPremiumQueue: "Omezení stavební fronty prémiového účtu",
+            noLimitPremiumQueue: "bez omezení",
             highlightRow:
-                "Zvýrazniť riadok pod kurzorom v stavebnej fronte KA Stavbára",
-            replaceTime: "Použiť čas počítača namiesto času servera",
+                "Zvýraznit řádek pod kurzorem ve stavební frontě KA Stavitele",
             changeNotification:
-                "Upozorniť na zmeny v stavebnej fronte KA Stavbára (výkričník v titule stránky)",
-            hideMaxLevelBuilding: "Skryť budovy maximálnej úrovne",
-            dontRefresh: "Neobnovovať stránku, ak je stavebná fronta plná",
+                "Upozornit na změny ve stavební frontě",
+            hideMaxLevelBuilding: "Skrýt budovy maximální úrovně",
+            dontRefresh: "Neobnovovat stránku, pokud je stavební fronta plná",
             shiftWindow:
-                "Posuň stránku prehliadača nahor, aby sa skryla hlavička stránky",
+                "Posunout stránku prohlížeče nahoru, aby se skryla hlavička stránky",
         },
     },
 };
@@ -245,7 +243,6 @@ class CaptionImpl implements BobCaption {
     private _detectLanguageID(hostname: string): BobLanguageId {
         const t = String(hostname || "").toLowerCase();
         if (t.endsWith(".kingsage.cz") || t.endsWith(".cz")) return "cz";
-        if (t.endsWith(".kingsage.sk") || t.endsWith(".sk")) return "sk";
         return "unknownLanguage";
     }
 

@@ -488,6 +488,7 @@ import type {
                 return false;
             }
             readQueue(state: BobState): void {
+                this.Queue.length = 0;
                 const raw = (this._map[this.label] || "").trim();
                 if (!raw) return;
                 const parts = raw.split(SPRTR);
@@ -644,7 +645,12 @@ import type {
             if (ctx.s !== "build_main") return;
             if (destroyed) return;
             if (_lastRunHref === window.location.href &&
-                document.querySelector("[data-bob-rendered]")) return;
+                document.querySelector("[data-bob-rendered]")) {
+                if (adapter.isQueuePanelOpen?.()) {
+                    try { adapter.renderQueuePanel?.(); } catch { /* ignore */ }
+                }
+                return;
+            }
 
             const villageID = adapter.getVillageID();
             if (villageID === NO_SETT) return;
@@ -724,13 +730,6 @@ import type {
                 }
             }
 
-            if (!_refreshTimer) {
-                _refreshTimer = setTimeout(() => {
-                    _refreshTimer = null;
-                    location.reload();
-                }, getDelayForRefreshMs(opts));
-            }
-
             adapter.setCurrentLevels(LoB, modern, state);
             adapter.readSupplies(state, gameVer);
 
@@ -747,6 +746,17 @@ import type {
 
             if (wq.isFilled()) {
                 wq.saveQueue();
+            }
+
+            if (!_refreshTimer && wq.isFilled()) {
+                _refreshTimer = setTimeout(() => {
+                    _refreshTimer = null;
+                    try { wq.saveQueue(); } catch { /* ignore */ }
+                    location.reload();
+                }, getDelayForRefreshMs(opts));
+            } else if (_refreshTimer && !wq.isFilled()) {
+                clearTimeout(_refreshTimer);
+                _refreshTimer = null;
             }
 
             (window as any).__SEED_BobBuilderBridge = {
