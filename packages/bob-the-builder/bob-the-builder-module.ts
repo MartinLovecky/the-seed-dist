@@ -21,7 +21,6 @@ if (Core.Modules) {
 
         init() {
             if (_bobTheBuilderFeature) return;
-            try { Core.Storage?.set?.("bobTheBuilder.panelUserClosed", false); } catch { /* ignore */ }
             const adapter = getAdapter();
             const STRUCTURE = Core.Features?.BobBuilderStructure as BobBuilderStructure | undefined;
             const TRANSLATIONS = Core.Features?.BobBuilderTranslations;
@@ -110,9 +109,6 @@ if (Core.Modules) {
             }
             try {
                 getAdapter()?.destroyQueuePanel?.();
-            } catch { /* ignore */ }
-            try {
-                Core.Storage?.set?.("bobTheBuilder.panelUserClosed", false);
             } catch { /* ignore */ }
             delete (window as any).__SEED_BobBuilder_Opts;
         },

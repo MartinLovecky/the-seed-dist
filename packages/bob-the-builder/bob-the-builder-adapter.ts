@@ -1607,13 +1607,10 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             footer.textContent = `${rows.length} village${rows.length === 1 ? "" : "s"} in Bob's rotation`;
             body.appendChild(footer);
         },
-
+   
         openQueuePanel(): void {
             const p = document.getElementById("seed-bob-queue-panel");
             if (!p) return;
-            try {
-                (Core.Storage as any)?.set?.("bobTheBuilder.panelUserClosed", false);
-            } catch { /* ignore */ }
             p.style.display = "flex";
             this.renderQueuePanel();
         },

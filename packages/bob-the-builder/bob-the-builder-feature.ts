@@ -62,22 +62,31 @@ import type {
         function savePanelPos(left: string, top: string): void {
             storage.set(PANEL_POS_KEY, { left, top });
         }
+        let _panelUserClosed = false;
         function isPanelWanted(): boolean {
-            return storage.get<boolean>(PANEL_CLOSED_KEY, false) !== true;
+            // Only reopen automatically if the user hasn't explicitly closed it.
+            if (_panelUserClosed) return false;
+            if (storage.get<boolean>(PANEL_CLOSED_KEY, false) === true) return false;
+            return true;
         }
 
         function ensureQueuePanelMounted(): void {
-            if (!isPanelWanted()) return;
-            if (document.getElementById("seed-bob-queue-panel")) {
-                adapter.openQueuePanel?.();
-                storage.set(PANEL_OPEN_KEY, true);
+            if (!isPanelWanted()) {
+                const existing = document.getElementById("seed-bob-queue-panel");
+                if (existing) existing.style.display = "none";
                 return;
             }
-            // gone from DOM — remount
+            const existing = document.getElementById("seed-bob-queue-panel");
+            if (existing) {
+                if (existing.style.display === "none") existing.style.display = "flex";
+                return;
+            }
             adapter.mountQueuePanel?.({
                 handlers: {
                     onSavePosition: (left, top) => savePanelPos(left, top),
                     onClose: () => {
+                        _panelUserClosed = true;
+                        storage.set(PANEL_CLOSED_KEY, true);
                         storage.set(PANEL_OPEN_KEY, false);
                     },
                 },
@@ -688,6 +697,16 @@ import type {
             document.addEventListener("visibilitychange", () => {
                 if (document.visibilityState === "hidden") mark();
             }, { capture: true });
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible" && !destroyed) {
+                    const onBuild = window.location.href.includes("s=build_main");
+                    if (onBuild) {
+                        document.querySelector("[data-bob-rendered]")?.removeAttribute("data-bob-rendered");
+                        _lastRunHref = null;
+                        setTimeout(() => { if (!destroyed) tick({ s: "build_main" } as any); }, 50);
+                    }
+                }
+            });
         }
 
         function _isNavigating(): boolean {
@@ -700,9 +719,9 @@ import type {
             try { adapter.renderQueuePanel?.(); } catch { /* ignore */ }
             if (ctx.s !== "build_main") return;
             if (destroyed) return;
-            if (_lastRunHref === window.location.href &&
-                document.querySelector("[data-bob-rendered]")) {
-                // page already rendered; panel already handled above
+            const alreadyRendered =
+                document.querySelector("[data-bob-rendered]") !== null;
+            if (alreadyRendered && _lastRunHref === window.location.href) {
                 return;
             }
             const villageID = adapter.getVillageID();
@@ -716,7 +735,14 @@ import type {
             const modern = adapter.isModernStyle("mainBuild");
             const premium = adapter.isPremiumAccount(gameVer);
             const LoB = adapter.getListOfBuildings(modern);
-            if (!LoB) return;
+            let _lobRetryCount = 0;
+            if (!LoB) {
+                if (_lobRetryCount++ < 10) {
+                    setTimeout(() => { if (!destroyed) tick(ctx); }, 500);
+                }
+                return;
+            }
+            _lobRetryCount = 0;
 
             const mParam = adapter.paramValueFromHref("M", window.location.href);
             if (mParam && mParam !== adapter.BUILD_PARAM) return;
@@ -756,14 +782,31 @@ import type {
             for (const k of BUILDING_ORDER) {
                 state.curLevels[k] = STRUCTURE[k]!.startsAtZero ? 0 : -1;
             }
-
-            let upgradeLink = "";
+            const winHost = window.location.protocol + "//" + window.location.host;
+            // Legacy fallback only — the primary path derives the URL from buildParam.
             const linkXp = modern
                 ? '//div[@class="button"]/a[contains(@href,"a=buildBuilding")]'
                 : 'descendant::td/a[contains(@href,"a=buildBuilding")]';
             const linkNodes = modern ? adapter.xpath(document, linkXp) : adapter.xpath(LoB, linkXp);
-            if (linkNodes.snapshotLength > 0) {
-                upgradeLink = (linkNodes.snapshotItem(0) as HTMLAnchorElement).href;
+            const upgradeLinkFallback = linkNodes.snapshotLength > 0
+                ? (linkNodes.snapshotItem(0) as HTMLAnchorElement).href
+                : "";
+
+            function makeBuildUrl(buildKey: string): string {
+                // Preferred: rewrite the game's own upgrade link. This preserves
+                // village=, h= (CSRF hash), and any other params the server requires.
+                if (upgradeLinkFallback) {
+                    return adapter.replaceUrlParam(upgradeLinkFallback, "build", buildKey);
+                }
+                // Last resort: build from scratch. Will only work on game versions
+                // that don't require h= and that embed village= in the URL.
+                const def = STRUCTURE[buildKey];
+                if (def?.buildParam && villageID !== NO_SETT) {
+                    return winHost + "/game.php?village=" + villageID +
+                        "&s=build_main&a=buildBuilding&build=" +
+                        encodeURIComponent(def.buildParam) + "&m=build";
+                }
+                return "";
             }
 
             const masonLabel = window.location.hostname.toUpperCase() + " " + villageID;
@@ -782,7 +825,10 @@ import type {
                     }
                 }
             }
-
+            // Refuse to navigate without a valid village id or a scraped upgrade link.
+            if (villageID === NO_SETT && !upgradeLinkFallback) {
+                return;
+            }
             adapter.setCurrentLevels(LoB, modern, state);
             adapter.readSupplies(state, gameVer);
 
@@ -857,8 +903,6 @@ import type {
             LoB.setAttribute("data-bob-rendered", "1");
             _lastRunHref = window.location.href;
             _redirectedHref = null;
-
-            const winHost = window.location.protocol + "//" + window.location.host;
 
             const helpers = {
                 getRealTime,
@@ -935,16 +979,20 @@ import type {
                             !item.resourcesNeeded(state) &&
                             item.requirementsMet(state)) {
                             wq.putBuilding(B.miller!, false, false, i, state);
+                            i++;
+                            continue;
                         }
 
                         const item2 = wq.Queue[i]!;
-                        if (item2.readyForBuilding(state) && upgradeLink) {
-                            const tmpBuild = item2.build;
+                        if (item2.readyForBuilding(state)) {
                             if (hidden) continue;
                             if (_isNavigating()) return;
                             if (_redirectedHref === window.location.href) return;
-                            const targetUrl = adapter.replaceUrlParam(upgradeLink, "build", tmpBuild);
+
+                            const targetUrl = makeBuildUrl(item2.build);
+                            if (!targetUrl) continue;
                             if (targetUrl === window.location.href) return;
+
                             if (!item2.buildAutomatically() ||
                                 item2.getLevel() >= STRUCTURE[item2.build]!.maxLevel) {
                                 wq.removeBuilding(i, state);
@@ -996,8 +1044,17 @@ import type {
                 adapter.setStructure(table);
             },
             openQueuePanel(): void {
-                try { storage.set(PANEL_CLOSED_KEY, false); } catch { /* ignore */ }
+                _panelUserClosed = false;
+                storage.set(PANEL_CLOSED_KEY, false);
+                storage.set(PANEL_OPEN_KEY, true);
                 ensureQueuePanelMounted();
+                adapter.openQueuePanel?.();
+            },
+            closeQueuePanel(): void {
+                _panelUserClosed = true;
+                storage.set(PANEL_CLOSED_KEY, true);
+                storage.set(PANEL_OPEN_KEY, false);
+                adapter.closeQueuePanel?.();
             },
         };
     }

@@ -257,4 +257,5 @@ export interface BobFeature {
     getLanguageList(domain?: string): Record<string, string>;
     setStructure(table: BobBuilderStructure): void;
     openQueuePanel(): void;
+    closeQueuePanel(): void;
 }

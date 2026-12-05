@@ -154,6 +154,16 @@ export interface BuildingCatalogItem {
     maxLevel: number;
 }
 
+export interface QueuePanelHandlers {
+    onSavePosition?(left: string, top: string): void;
+    onClose?(): void;
+}
+
+export interface QueuePanelSavedPos {
+    left: string;
+    top: string;
+}
+
 // ── Bob adapter surface we depend on ──────────────────────────────
 export interface BobAdapter {
     getVillageID(): number;
@@ -175,6 +185,12 @@ export interface BobAdapter {
         savedPos: { left: string; top: string } | null;
     }): HTMLElement | null;
     openQueuePanel(): void;
+     userOpenQueuePanel(): void;
+    closeQueuePanel(): void;
+    isQueuePanelOpen(): boolean;
+    destroyQueuePanel(): void;
+    mountQueuePanel(args: { handlers: QueuePanelHandlers; savedPos: QueuePanelSavedPos | null }): HTMLElement | null;
+    renderQueuePanel(): void;
 }
 
 // ── BlueprintAdapter public surface ───────────────────────────────
