@@ -3,7 +3,7 @@ export { };
 
 import type { ModuleDefinition } from "../../core/src/modules";
 import type { StorageApi } from "../../core/src/types";
-import type {BKeys } from "./bob-the-builder-adapter";
+import type { BKeys } from "./bob-the-builder-adapter";
 
 // ── Building keys ─────────────────────────────────────────────────
 export type BuildingKey =
@@ -256,4 +256,5 @@ export interface BobFeature {
     saveOptions(opts: BobOptions): void;
     getLanguageList(domain?: string): Record<string, string>;
     setStructure(table: BobBuilderStructure): void;
+    openQueuePanel(): void;
 }

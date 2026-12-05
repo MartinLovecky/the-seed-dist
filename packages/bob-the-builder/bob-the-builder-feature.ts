@@ -15,6 +15,9 @@ import type {
     const OPTS_KEY = "bobTheBuilder.opts";
     const UCS_KEY = "bobTheBuilder.ucs";
     const QUEUES_KEY = "bobTheBuilder.queues";
+    const PANEL_POS_KEY = "bobTheBuilder.panelPos";
+    const PANEL_OPEN_KEY = "bobTheBuilder.panelOpen";       // true = user last had it open
+    const PANEL_CLOSED_KEY = "bobTheBuilder.panelUserClosed"; // true = user explicitly closed it
 
     const DEFAULT_OPTS: BobOptions = {
         showAllLinksInPA: true,
@@ -51,6 +54,36 @@ import type {
         }
         function saveOptions(opts: BobOptions): void {
             storage.set(OPTS_KEY, opts);
+        }
+
+        function loadPanelPos(): { left: string; top: string } | null {
+            return storage.get<{ left: string; top: string } | null>(PANEL_POS_KEY, null);
+        }
+        function savePanelPos(left: string, top: string): void {
+            storage.set(PANEL_POS_KEY, { left, top });
+        }
+        function isPanelWanted(): boolean {
+            return storage.get<boolean>(PANEL_CLOSED_KEY, false) !== true;
+        }
+
+        function ensureQueuePanelMounted(): void {
+            if (!isPanelWanted()) return;
+            if (document.getElementById("seed-bob-queue-panel")) {
+                adapter.openQueuePanel?.();
+                storage.set(PANEL_OPEN_KEY, true);
+                return;
+            }
+            // gone from DOM — remount
+            adapter.mountQueuePanel?.({
+                handlers: {
+                    onSavePosition: (left, top) => savePanelPos(left, top),
+                    onClose: () => {
+                        storage.set(PANEL_OPEN_KEY, false);
+                    },
+                },
+                savedPos: loadPanelPos(),
+            });
+            storage.set(PANEL_OPEN_KEY, true);
         }
 
         function getDelayForRefreshMs(opts: BobOptions): number {
@@ -611,11 +644,38 @@ import type {
 
         // ── Tick ───────────────────────────────────────────────────
         let _lastRunHref: string | null = null;
-        let _refreshTimer: ReturnType<typeof setTimeout> | null = null;
         let destroyed = false;
         let _userNavigating = false;
         let _redirectedHref: string | null = null;
         let _navGuardInstalled = false;
+        let _refreshTimer: ReturnType<typeof setTimeout> | null = null;
+        let _refreshDeadline = 0;
+
+        function _armRefresh(wq: WaitingQueue, opts: BobOptions): void {
+            if (_refreshTimer) return;
+            const ms = getDelayForRefreshMs(opts);
+            _refreshDeadline = Date.now() + ms;
+
+            const check = () => {
+                _refreshTimer = null;
+                if (destroyed) return;
+                const remaining = _refreshDeadline - Date.now();
+                if (remaining > 0) {
+                    // re-arm with a short tick — works even when throttled,
+                    // because each tick re-evaluates wall-clock time
+                    _refreshTimer = setTimeout(check, Math.min(remaining, 15000));
+                    return;
+                }
+                try { wq.saveQueue(); } catch { /* ignore */ }
+                location.reload();
+            };
+            _refreshTimer = setTimeout(check, Math.min(ms, 15000));
+        }
+
+        function _disarmRefresh(): void {
+            if (_refreshTimer) { clearTimeout(_refreshTimer); _refreshTimer = null; }
+            _refreshDeadline = 0;
+        }
 
         function _onBeforeUnload(): void { _userNavigating = true; }
 
@@ -631,27 +691,20 @@ import type {
         }
 
         function _isNavigating(): boolean {
-            return _userNavigating || document.visibilityState === "hidden";
+            return _userNavigating;
         }
 
         function tick(ctx: BobContext): void {
             _installNavGuard();
-            if (adapter.isQueuePanelOpen?.()) {
-                try { adapter.renderQueuePanel?.(); } catch { /* ignore */ }
-            }
-
-            // Wait 1 second so the table can render before Bob starts auto-clicking
-            if (_isNavigating()) return;
+            try { ensureQueuePanelMounted(); } catch { /* ignore */ }
+            try { adapter.renderQueuePanel?.(); } catch { /* ignore */ }
             if (ctx.s !== "build_main") return;
             if (destroyed) return;
             if (_lastRunHref === window.location.href &&
                 document.querySelector("[data-bob-rendered]")) {
-                if (adapter.isQueuePanelOpen?.()) {
-                    try { adapter.renderQueuePanel?.(); } catch { /* ignore */ }
-                }
+                // page already rendered; panel already handled above
                 return;
             }
-
             const villageID = adapter.getVillageID();
             if (villageID === NO_SETT) return;
             const opts = loadOptions();
@@ -748,15 +801,10 @@ import type {
                 wq.saveQueue();
             }
 
-            if (!_refreshTimer && wq.isFilled()) {
-                _refreshTimer = setTimeout(() => {
-                    _refreshTimer = null;
-                    try { wq.saveQueue(); } catch { /* ignore */ }
-                    location.reload();
-                }, getDelayForRefreshMs(opts));
-            } else if (_refreshTimer && !wq.isFilled()) {
-                clearTimeout(_refreshTimer);
-                _refreshTimer = null;
+            if (wq.isFilled()) {
+                _armRefresh(wq, opts);
+            } else {
+                _disarmRefresh();
             }
 
             (window as any).__SEED_BobBuilderBridge = {
@@ -876,6 +924,7 @@ import type {
 
             if (wq.isFilled()) {
                 const ctSpace = cq.hasSpace();
+                const hidden = document.visibilityState === "hidden";
                 if (ctSpace) {
                     for (let i = 0; i < wq.Queue.length; i++) {
                         if (i !== 0 && !wq.canOvertake(i)) continue;
@@ -891,6 +940,7 @@ import type {
                         const item2 = wq.Queue[i]!;
                         if (item2.readyForBuilding(state) && upgradeLink) {
                             const tmpBuild = item2.build;
+                            if (hidden) continue;
                             if (_isNavigating()) return;
                             if (_redirectedHref === window.location.href) return;
                             const targetUrl = adapter.replaceUrlParam(upgradeLink, "build", tmpBuild);
@@ -922,7 +972,7 @@ import type {
         // ── Destroy ────────────────────────────────────────────────
         function destroy(): void {
             destroyed = true;
-            if (_refreshTimer) { clearTimeout(_refreshTimer); _refreshTimer = null; }
+            _disarmRefresh();
             _lastRunHref = null;
             _redirectedHref = null;
             _userNavigating = false;
@@ -944,6 +994,10 @@ import type {
             setStructure(table: BobBuilderStructure): void {
                 STRUCTURE = table;
                 adapter.setStructure(table);
+            },
+            openQueuePanel(): void {
+                try { storage.set(PANEL_CLOSED_KEY, false); } catch { /* ignore */ }
+                ensureQueuePanelMounted();
             },
         };
     }

@@ -1391,28 +1391,29 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
         mountQueuePanel({ handlers, savedPos }: { handlers: QueuePanelHandlers; savedPos: QueuePanelSavedPos | null }): HTMLElement | null {
             const PANEL_ID = "seed-bob-queue-panel";
-            if (document.getElementById(PANEL_ID)) return document.getElementById(PANEL_ID);
+            const existing = document.getElementById(PANEL_ID);
+            if (existing) return existing as HTMLElement;
 
             const panel = document.createElement("div");
             panel.id = PANEL_ID;
             panel.style.cssText = `
-        position: fixed;
-        top: 120px;
-        left: 120px;
-        z-index: 999998;
-        display: flex;
-        flex-direction: column;
-        width: 420px;
-        max-height: 70vh;
-        background: linear-gradient(180deg, #0f1624, #0a0f1a);
-        border: 1px solid #3a4d66;
-        border-radius: 14px;
-        box-shadow: 0 24px 64px rgba(0,0,0,.55);
-        font-family: 'Inter',ui-sans-serif,system-ui,sans-serif;
-        font-size: 12px;
-        color: #cbd5e1;
-        overflow: hidden;
-    `;
+                position: fixed;
+                top: 120px;
+                left: 120px;
+                z-index: 999998;
+                display: flex;
+                flex-direction: column;
+                width: 420px;
+                max-height: 70vh;
+                background: linear-gradient(180deg, #0f1624, #0a0f1a);
+                border: 1px solid #3a4d66;
+                    border-radius: 14px;
+                box-shadow: 0 24px 64px rgba(0,0,0,.55);
+                font-family: 'Inter',ui-sans-serif,system-ui,sans-serif;
+                font-size: 12px;
+                color: #cbd5e1;
+                overflow: hidden;
+            `;
 
             if (savedPos && savedPos.left && savedPos.top) {
                 panel.style.left = savedPos.left;
@@ -1420,25 +1421,24 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             }
 
             panel.innerHTML = `
-        <div class="bq-hdr" style="
-            display:flex;align-items:center;justify-content:space-between;
-            padding:10px 16px;
-            background:linear-gradient(180deg,#131c2e,#0f1624);
-            border-bottom:1px solid #253347;
-            cursor:move;user-select:none;flex-shrink:0;
-        ">
-            <span style="font-size:13px;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:8px;">
-                ⚒ Bob's Queue
+            <div class="bq-hdr" style="
+                display:flex;align-items:center;justify-content:space-between;
+                padding:10px 16px;
+                background:linear-gradient(180deg,#131c2e,#0f1624);
+                border-bottom:1px solid #253347;
+                cursor:move;user-select:none;flex-shrink:0;">
+                <span style="font-size:13px;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:8px;">
+                    ⚒ Bob's Queue
             </span>
             <span class="bq-close" style="
                 cursor:pointer;font-size:18px;line-height:1;color:#64748b;
             ">✕</span>
-        </div>
-        <div class="bq-body" style="
+            </div>
+            <div class="bq-body" style="
             padding:12px 16px;overflow-y:auto;flex:1;min-height:0;
             display:flex;flex-direction:column;gap:8px;
-        "></div>
-    `;
+            "></div>
+            `;
 
             document.body.appendChild(panel);
 
@@ -1474,6 +1474,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             };
 
             panel.querySelector(".bq-close")!.addEventListener("click", () => {
+                try {
+                    (Core.Storage as any)?.set?.("bobTheBuilder.panelUserClosed", true);
+                } catch { /* ignore */ }
                 adapter.closeQueuePanel();
                 handlers.onClose?.();
             });
@@ -1608,6 +1611,9 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         openQueuePanel(): void {
             const p = document.getElementById("seed-bob-queue-panel");
             if (!p) return;
+            try {
+                (Core.Storage as any)?.set?.("bobTheBuilder.panelUserClosed", false);
+            } catch { /* ignore */ }
             p.style.display = "flex";
             this.renderQueuePanel();
         },
