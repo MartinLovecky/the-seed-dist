@@ -819,7 +819,6 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
     }
 
     function tick(): void {
-        addLog(`🔑 fired-key=${Storage.key(STORAGE_PREFIX + "fired")} ids=[${[...getFiredIds()].join(",")}]`);
         if (destroyed) return;
         recalcServerOffsetIfNeeded();
 
