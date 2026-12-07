@@ -29,6 +29,7 @@ export { };
         }
 
         release(): void {
+            if (this.running === 0) return;
             this.running--;
             const next = this.queue.shift();
             if (next) next();

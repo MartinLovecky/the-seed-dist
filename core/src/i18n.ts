@@ -46,7 +46,7 @@ export function detectGameLang(): Lang {
     }
     const h1 = document.querySelector("h1")?.textContent?.trim() ?? "";
     if (/^Player\b/i.test(h1)) return "en";
-    if (/^Hráč\b/i.test(h1)) return "cs";
+    if (/^Hráč(?!\p{L})/iu.test(h1)) return "cs";
     const host = location.hostname.toLowerCase();
     if (host.endsWith(".cz")) return "cs";
     if (host.endsWith(".com") || host.endsWith(".net")) return "en";

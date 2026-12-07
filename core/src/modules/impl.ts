@@ -20,17 +20,15 @@ import type {
         return;
     }
 
+    const settingsKey = "settings";
+    const defaultSettings: Settings = { ui: { compactButton: true }, modules: {} };
     let cachedSettings: Settings | null = null;
 
     function mergeDefaults(s: Partial<Settings> | null): Settings {
-        const out = structuredClone(defaultSettings);
-        if (s && typeof s === "object") {
-            if (s.ui && typeof s.ui === "object") out.ui = { ...out.ui, ...s.ui };
-            if (s.modules && typeof s.modules === "object")
-                out.modules = { ...out.modules, ...s.modules };
-            if (s._moduleData && typeof s._moduleData === "object")
-                out._moduleData = { ...s._moduleData };
-        }
+        const out: Settings = { ...structuredClone(defaultSettings), ...(s ?? {}) };
+        out.ui = { ...defaultSettings.ui, ...(s?.ui ?? {}) };
+        out.modules = { ...(s?.modules ?? {}) };
+        if (s?._moduleData) out._moduleData = { ...s._moduleData };
         return out;
     }
 
@@ -40,9 +38,6 @@ import type {
             ? mergeDefaults(raw)
             : structuredClone(defaultSettings);
     }
-
-    const settingsKey = "settings";
-    const defaultSettings: Settings = { ui: { compactButton: true }, modules: {} };
 
     const Modules: ModulesApi = {
         registry: new Map<string, ModuleDefinition>(),
@@ -124,6 +119,11 @@ import type {
                 SEED!.error(`Module "${id}" destroy failed`, err);
             }
 
+            const Tower = Core.Tower as
+                | { unregister(label: string, side: string): void }
+                | undefined;
+            if (Tower && mod.tower) Tower.unregister(mod.tower.label, mod.tower.side);
+
             if (this.isEnabled(id)) {
                 try { mod.onDisable?.(); } catch (err) {
                     SEED!.error(`Module "${id}" onDisable during destroy failed`, err);
@@ -196,9 +196,8 @@ import type {
     };
 
     // Invalidate on storage clear — one canonical path.
-    window.addEventListener("seed:storage-cleared", () => {
-        Modules.invalidateCache();
-    });
+    window.addEventListener("seed:storage-cleared", () => Modules.invalidateCache());
+    window.addEventListener("seed:identity-changed", () => Modules.invalidateCache());
 
     Core.Modules = Modules;
 })();

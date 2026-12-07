@@ -6,8 +6,8 @@ import type {
     CSSApi,
     RouterApi,
     TowerApi,
+    ModulesApi,
 } from "./types";
-import type { ModulesApi } from "./modules";
 import type { AdapterNamespace, FeaturesNamespace } from "./adapters";
 import type { UIApi, BookShellApi } from "./ui-types";
 import type { LocalAliasesPublicApi } from "../../packages/local-aliases/local-aliases-adapter";

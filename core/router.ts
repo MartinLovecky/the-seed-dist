@@ -1,8 +1,7 @@
 // core/router.ts
 export { };
 
-import type { ModulesApi } from "./src/modules";
-import type { RouterApi } from "./src/types";
+import type { RouterApi, ModulesApi } from "./src/types";
 import { buildContext, ctxKey, type RouterContext } from "./src/context";
 
 (function () {
@@ -20,34 +19,31 @@ import { buildContext, ctxKey, type RouterContext } from "./src/context";
     let lastKey = "";
     let _scheduledRun = false;
 
+    const OWN_SELECTOR = "#kes-root, #seed-root, .kes-ui, .seed-ui";
+
+    function isOurNode(node: Node | null): boolean {
+        if (!node) return false;
+        const el = node.nodeType === 1 ? (node as Element) : node.parentElement;
+        if (!el) return false;
+
+        const id = el.id || "";
+        const cls = el.getAttribute("class") || "";   // works for SVG too
+        if (
+            id.startsWith("kes_") || id.startsWith("kes-") ||
+            id.startsWith("seed_") || id.startsWith("seed-") ||
+            cls.includes("kes-") || cls.includes("seed-")
+        ) return true;
+
+        return !!el.closest(OWN_SELECTOR);
+    }
+
+    /** True only if EVERY record in the batch came from our own UI. */
     function isOurOwnMutation(mutations: MutationRecord[]): boolean {
-        for (const m of mutations) {
-            const nodes: Node[] = [
-                m.target,
-                ...Array.from(m.addedNodes ?? []),
-                ...Array.from(m.removedNodes ?? []),
-            ];
-            for (const node of nodes) {
-                if (!node || node.nodeType !== 1) continue;
-                const el = node as HTMLElement;
-                const id = el.id || "";
-                const cls = el.className || "";
-                if (
-                    id.startsWith("kes_") ||
-                    id.startsWith("kes-") ||
-                    id.startsWith("seed_") ||
-                    id.startsWith("seed-") ||
-                    String(cls).includes("kes-") ||
-                    String(cls).includes("seed-")
-                ) {
-                    return true;
-                }
-                if (el.closest?.("#kes-root, #seed-root, .kes-ui, .seed-ui")) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return mutations.every((m) => {
+            if (isOurNode(m.target)) return true;   // change happened inside our UI
+            const changed = [...m.addedNodes, ...m.removedNodes];
+            return changed.length > 0 && changed.every(isOurNode);
+        });
     }
 
     function scheduleRun(): void {
@@ -76,10 +72,8 @@ import { buildContext, ctxKey, type RouterContext } from "./src/context";
             if (observer) return;
             lastKey = ctxKey(buildContext());
 
-            const target =
-                document.getElementById("content_value") || document.body;
             observer = new MutationObserver((mutations) => handleChange(mutations));
-            observer.observe(target, { childList: true, subtree: true });
+            observer.observe(document.body, { childList: true, subtree: true });
         },
 
         stop(): void {

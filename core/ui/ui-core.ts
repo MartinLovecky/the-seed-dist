@@ -2,8 +2,7 @@
 export { };
 
 import type { UIApi } from "../src/ui-types";
-import type { ModuleDefinition, ModulesApi } from "../src/modules";
-import type { IdentityApi, StorageApi, CSSApi } from "../src/types";
+import type { IdentityApi, StorageApi, CSSApi, ModuleDefinition, ModulesApi } from "../src/types";
 import type { UIInternal, UIToggleCb } from "./ui-internal";
 import { buildContext } from "../src/context";
 import { DATA_CHAPTER } from "./book/constants";

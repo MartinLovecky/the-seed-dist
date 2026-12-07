@@ -1,7 +1,7 @@
 // core/ui/book/chapters/Chapter-3-bob.ts
 export { };
 
-import type { ModulesApi } from "../../../src/modules";
+import type { ModulesApi } from "../../../src/types";
 import { MARKET_CHAPTER, LANGUAGE_CHAPTER } from "../constants";
 import type { UIInternal, UIToggleCb } from "../../ui-internal";
 

@@ -55,19 +55,25 @@ export const IDENTITY_KEYS: ReadonlySet<string> = new Set([
     return moves.length;
   }
 
+  function emitIdentityChanged(): void {
+    window.dispatchEvent(new CustomEvent("seed:identity-changed"));
+  }
+
   const Identity: IdentityApi & {
     _deviceUid: string | null;
     _syncNamespace: string | null;
   } = {
     _deviceUid: null,
     _syncNamespace: null,
-    
+
     reset(): void {
       localStorage.removeItem("SEED:gamePlayerId");
       localStorage.removeItem("SEED:deviceSecret");
       this._syncNamespace = null;
       this._deviceUid = null;
+      emitIdentityChanged();
     },
+
     deviceUid(): string {
       if (this._deviceUid) return this._deviceUid;
 
@@ -110,12 +116,14 @@ export const IDENTITY_KEYS: ReadonlySet<string> = new Set([
 
       const migrated = _migrateNamespace(oldNs, newNs);
       SEED!.log(`Player ID set to ${clean}, migrated ${migrated} keys`);
+      emitIdentityChanged();
       return { oldNs, newNs, migrated };
     },
 
     clearPlayerId(): void {
       localStorage.removeItem("SEED:gamePlayerId");
       this._syncNamespace = null;
+      emitIdentityChanged();
     },
   };
 

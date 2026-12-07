@@ -1,8 +1,7 @@
 // core/ui/book/chapters/Chapter-1-modules.ts
 export { };
 
-import type { ModulesApi, ModuleDefinition } from "../../../src/modules";
-import type { StorageApi } from "../../../src/types";
+import type { StorageApi,  ModulesApi, ModuleDefinition  } from "../../../src/types";
 import { buildContext } from "../../../src/context";
 import { MARKET_CHAPTER } from "../constants";
 import type { UIInternal, UIToggleCb } from "../../ui-internal";

@@ -1,6 +1,6 @@
 // core/ui/ui-internal.ts
 import type { UIApi } from "../src/ui-types";
-import type { ModuleDefinition } from "../src/modules";
+import type { ModuleDefinition } from "../src/types";
 
 export interface UIToggleCb {
     (): void;

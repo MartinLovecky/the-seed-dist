@@ -47,6 +47,10 @@ import { IDENTITY_KEYS } from "./identity";
         },
 
         set(k: string, value: unknown): void {
+            if (value === undefined) {
+                this.del(k);
+                return;
+            }
             try {
                 const json = JSON.stringify(value);
                 localStorage.setItem(this.key(k), json);
@@ -103,7 +107,9 @@ import { IDENTITY_KEYS } from "./identity";
         clear(): void {
             for (let i = localStorage.length - 1; i >= 0; i--) {
                 const k = localStorage.key(i);
-                if (k && k.startsWith(SEED!.prefix)) localStorage.removeItem(k);
+                if (k && k.startsWith(SEED!.prefix) && !IDENTITY_KEYS.has(k)) {
+                    localStorage.removeItem(k);
+                }
             }
             window.dispatchEvent(new CustomEvent("seed:storage-cleared"));
         },

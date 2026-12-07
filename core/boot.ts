@@ -6,8 +6,8 @@ import type {
     RouterApi,
     SeedLogger,
     TowerApi,
+    ModulesApi
 } from "./src/types";
-import type { ModulesApi } from "./src/modules";
 import type { UIApi } from "./src/ui-types";
 import { buildContext } from "./src/context";
 
@@ -36,16 +36,16 @@ async function boot(): Promise<void> {
     CSS?.ensure();
 
     // One-shot cleanup: purged legacy keys from older builds.
+    const CLEANUP_FLAG = "SEED:cleanup.marketPresets.v1";
     try {
-        for (let i = localStorage.length - 1; i >= 0; i--) {
-            const k = localStorage.key(i);
-            if (!k) continue;
-            if (
-                k.endsWith(":marketPresets.data") ||
-                k === "SEED:marketPresets.data"
-            ) {
-                localStorage.removeItem(k);
+        if (!localStorage.getItem(CLEANUP_FLAG)) {
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+                const k = localStorage.key(i);
+                if (k && (k.endsWith(":marketPresets.data") || k === "SEED:marketPresets.data")) {
+                    localStorage.removeItem(k);
+                }
             }
+            localStorage.setItem(CLEANUP_FLAG, "1");
         }
     } catch {
         /* ignore */
