@@ -12,6 +12,8 @@ module.exports = function header(version) {
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_xmlhttpRequest
+// @updateURL    https://raw.githubusercontent.com/MartinLovecky/the-seed-dist/main/the-seed.user.js
+// @downloadURL  https://raw.githubusercontent.com/MartinLovecky/the-seed-dist/main/the-seed.user.js
 // ==/UserScript==
 `;
 };
