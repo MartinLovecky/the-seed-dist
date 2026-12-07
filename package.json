@@ -1,6 +1,6 @@
 {
     "name": "the-seed",
-    "version": "5.2.5",
+    "version": "5.2.6",
     "private": true,
     "scripts": {
         "typecheck": "tsc -p tsconfig.json",
