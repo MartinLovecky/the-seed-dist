@@ -589,6 +589,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         im.textContent = ICON_MAN_AT_WORK;
         im.className = "bob-icon bob-icon-worker";
         im.title = xTitle;
+        a.setAttribute("data-bob-plus", "1");
         a.appendChild(im);
         a.addEventListener("click", function (this: HTMLAnchorElement) {
             const buildKey = this.id.replace(RxR, "");
@@ -606,6 +607,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         const myTable = tabsDiv.snapshotItem(0) as Element;
         const btn = document.createElement("div");
         btn.className = "smallButton";
+        btn.setAttribute("data-bob-header-action", "1");
         btn.title = caption.getTranslation(opts.showAllBuildings ? "doNotShowAllTitle" : "showAllTitle");
         btn.style.cssFloat = "right";
         btn.style.margin = "2px 0px 0px 0px";
@@ -626,6 +628,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         const myTable = tabsDiv.snapshotItem(0) as Element;
         const btn = document.createElement("div");
         btn.className = "smallButton";
+        btn.setAttribute("data-bob-header-action", "1");
         btn.title = caption.getTranslation("cancelAllTitle");
         btn.style.cssFloat = "right";
         btn.style.margin = "2px 5px 0px 0px";
@@ -665,6 +668,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
             const btn = document.createElement("div");
             btn.className = "smallButton";
+            btn.setAttribute("data-bob-header-action", "1");
             btn.title = title;
             btn.style.cssFloat = "right";
             btn.style.margin = "2px 5px 0px 0px";
@@ -716,6 +720,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         const myTable = tabsDiv.snapshotItem(0) as Element;
         const btn = document.createElement("div");
         btn.className = "smallButton";
+        btn.setAttribute("data-bob-header-action", "1");
         btn.title = caption.getTranslation("buildAllTitle");
         btn.style.cssFloat = "right";
         btn.style.margin = "2px 5px 0px 0px";
@@ -749,6 +754,14 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
     // ── DOM render: list links (+ buttons) ─────────────────────────
     function renderListLinks(state: BobState, wq: unknown, LoB: Element, modern: boolean, helpers: unknown): void {
         const { premium, opts } = state;
+
+        // tick() can run again after a tab becomes visible. Remove only our
+        // previously injected worker-link cells before rebuilding them.
+        document.querySelectorAll<HTMLAnchorElement>('a[data-bob-plus="1"]').forEach((link) => {
+            const cell = link.closest("td");
+            if (cell) cell.remove();
+            else link.remove();
+        });
         if (!opts.showAllBuildings) {
             const outer = getBuildingsList(LoB, modern);
             for (let i = outer.snapshotLength - 1; i >= 0; i--) {
@@ -774,6 +787,10 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                 }
             }
         }
+        // The village page can be re-rendered when switching tabs. Remove our
+        // previous header controls before inserting the current set.
+        document.querySelectorAll('[data-bob-header-action="1"]').forEach((button) => button.remove());
+
         addShowAllButton(state);
         if ((wq as any).isFilled()) addCancelAllButton(state, wq, helpers);
         if ((wq as any).Queue.length > 1) addLockAllButton(state, wq);
@@ -958,6 +975,10 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
     ): HTMLTableElement | null {
         const { caption, opts, villageID } = state;
 
+        // The feature may re-run on visibility changes without a full page
+        // navigation. Clear rows injected by the previous render first.
+        ctTable?.querySelectorAll('tr[data-bob-generated-row="1"]').forEach((row) => row.remove());
+
         if (!ctTable) {
             ctTable = createConstructionTableEl(p2i, caption);
             if (!ctTable) return null;
@@ -968,6 +989,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         if (wq.isFilled()) {
             if (ctSpace) {
                 const lastRow = ctTable.insertRow(-1);
+                lastRow.setAttribute("data-bob-generated-row", "1");
                 lastRow.insertCell(0);
                 lastRow.cells[0]!.colSpan = ctTable.rows[0]!.cells.length;
                 lastRow.cells[0]!.innerHTML =
@@ -979,6 +1001,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                 let lastRow = ctTable.rows[ctTable.rows.length - 1]!;
                 if (lastRow.cells.length > 1) {
                     lastRow = ctTable.insertRow(-1);
+                    lastRow.setAttribute("data-bob-generated-row", "1");
                     lastRow.insertCell(-1);
                     lastRow.cells[0]!.colSpan = ctTable.rows[0]!.cells.length;
                 }
@@ -993,6 +1016,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
             (ctSpace || ctTable.rows[ctTable.rows.length - 1]!.cells.length > CT_ABORT)
         ) {
             const lastLine = ctTable.insertRow(-1);
+            lastLine.setAttribute("data-bob-generated-row", "1");
             lastLine.insertCell(0);
             lastLine.cells[0]!.colSpan = CT_ABORT + 1;
             lastLine.cells[0]!.innerHTML =
@@ -1071,6 +1095,7 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
             for (let i = 0; i < wq.Queue.length; i++) {
                 const lastRow = ctTable.insertRow(ctTable.rows.length);
+                lastRow.setAttribute("data-bob-generated-row", "1");
                 for (let j = 0; j < numCells; j++) {
                     const cell = lastRow.insertCell(j);
                     if (opts.highlightRow) {
@@ -1492,8 +1517,16 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
             let ucsRecs: string[] = [];
             const stepCountByVid = new Map<string, number>();
+            const settlementByVid = new Map<string, { name: string; coords: string }>();
+
             try {
                 const Storage = Core.Storage!;
+
+                // Storage.keys() returns FULL namespaced keys (e.g. "SEED:host:120:foo"),
+                // but Storage.get() expects the UN-namespaced suffix (e.g. "foo").
+                const nsPrefix = `SEED:${window.location.hostname}:120:`;
+
+                // ── UCS + queue maps (un-namespaced keys via Storage.get) ──
                 const ucsMap = Storage.get<Record<string, string>>("bobTheBuilder.ucs", {});
                 const queueMap = Storage.get<Record<string, string>>("bobTheBuilder.queues", {});
                 const hostLabel = window.location.hostname.toUpperCase() + " UCS";
@@ -1507,30 +1540,85 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                     const parts = String(queueMap[k] || "").split("&");
                     stepCountByVid.set(vid, Math.max(0, parts.length - 1));
                 }
+
+                // ── Settlement navigator: read via Storage.get(suffix) or localStorage ──
+                const allKeys: string[] =
+                    (Storage as any).keys?.() ?? Object.keys(localStorage);
+                const navSuffix = ":settlementNavigator.villages";
+                const host = window.location.hostname;
+
+                for (const key of allKeys) {
+                    if (typeof key !== "string") continue;
+                    if (!key.endsWith(navSuffix)) continue;
+                    if (key.indexOf(host) < 0) continue;
+
+                    try {
+                        let raw: any;
+                        if (key.startsWith(nsPrefix)) {
+                            raw = Storage.get<any>(key.slice(nsPrefix.length), "__MISSING__");
+                        }
+                        if (raw === "__MISSING__" || raw == null) {
+                            raw = localStorage.getItem(key);
+                        }
+
+                        const arr = typeof raw === "string" ? JSON.parse(raw) : raw;
+                        if (!Array.isArray(arr)) continue;
+                        for (const v of arr) {
+                            if (v && v.vid) {
+                                settlementByVid.set(String(v.vid), {
+                                    name: String(v.name ?? ""),
+                                    coords: String(v.coords ?? ""),
+                                });
+                            }
+                        }
+                    } catch (e) {
+                        console.warn("[Bob Queue] settlementNavigator parse failed:", key, e);
+                    }
+                }
             } catch (e) {
                 console.warn("[Bob Queue] read failed:", e);
             }
 
             if (!ucsRecs.length) {
                 body.innerHTML = `
-            <div style="
-                padding:32px 16px;text-align:center;color:#64748b;
-                font-size:12px;font-style:italic;line-height:1.5;
-            ">
-                Bob's queue is empty.<br>
-                <span style="opacity:.7;font-size:11px;">
-                    Apply a Blueprint from a build page, or click a 👷 button.
-                </span>
-            </div>
-        `;
+        <div style="
+            padding:32px 16px;text-align:center;color:#64748b;
+            font-size:12px;font-style:italic;line-height:1.5;
+        ">
+            Bob's queue is empty.<br>
+            <span style="opacity:.7;font-size:11px;">
+                Apply a Blueprint from a build page, or click a 👷 button.
+            </span>
+        </div>
+    `;
                 return;
             }
 
-            // Sort by name
+            // Sort by name — enriched from settlementNavigator when available
             const rows = ucsRecs
                 .map(rec => {
-                    const [vid = "", name, x, y] = rec.split("=");
-                    return { vid, name: name || "(unnamed)", x, y, steps: stepCountByVid.get(vid) ?? 0 };
+                    const [vid = "", savedName, savedX, savedY] = rec.split("=");
+                    const nav = settlementByVid.get(vid);
+                    let name = nav?.name || savedName || "";
+                    let coords: string | undefined =
+                        nav?.coords || (savedX && savedY ? `${savedX}|${savedY}` : undefined);
+
+                    // Fallback: try parsing "Name (x|y)" out of the saved name
+                    if (!coords) {
+                        const m = name.match(/^(.*?)\s*\((\d+\|\d+)\)\s*$/);
+                        if (m) {
+                            name = m[1]!.trim();
+                            coords = m[2];
+                        }
+                    }
+
+                    return {
+                        vid,
+                        name: name || "(unnamed)",
+                        x: coords ? coords.split("|")[0]! : (savedX || "0"),
+                        y: coords ? coords.split("|")[1]! : (savedY || "0"),
+                        steps: stepCountByVid.get(vid) ?? 0,
+                    };
                 })
                 .sort((a, b) => a.name.localeCompare(b.name));
 
@@ -1603,11 +1691,11 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
         margin-top:8px;padding-top:10px;
         border-top:1px solid #1a2332;
         font-size:10px;color:#475569;text-align:center;
-        `;
+    `;
             footer.textContent = `${rows.length} village${rows.length === 1 ? "" : "s"} in Bob's rotation`;
             body.appendChild(footer);
         },
-   
+
         openQueuePanel(): void {
             const p = document.getElementById("seed-bob-queue-panel");
             if (!p) return;

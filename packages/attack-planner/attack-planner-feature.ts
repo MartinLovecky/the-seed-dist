@@ -53,7 +53,12 @@ export function createAttackPlannerFeature(
     { adapter }: FeatureDeps,
 ): AttackPlannerFeature {
     const Storage = Core.Storage!;
-
+    for (const k of ["logLines", "hlRules", "fired"]) {
+        const v = Storage.get<unknown>(STORAGE_PREFIX + k, null);
+        if (v !== null && !Array.isArray(v)) {
+            Storage.set(STORAGE_PREFIX + k, []);
+        }
+    }
     // ── Storage helpers ────────────────────────────────────────
     const storageSetTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
@@ -98,7 +103,6 @@ export function createAttackPlannerFeature(
             if (d > 43200000) d -= 86400000;
             if (d < -43200000) d += 86400000;
             _serverOff = d;
-            debugLog("TIME", `Server offset updated: ${d}ms`);
             return true;
         } catch (e) {
             addLog("Server time parse error", true, e);
@@ -156,8 +160,9 @@ export function createAttackPlannerFeature(
 
     function initWorker(): void {
         if (timerWorker) return;
-        const blob = new Blob(
-            [`const timers={};
+        try {
+            const blob = new Blob(
+                [`const timers={};
             self.onmessage=function(e){
                 if(e.data.cmd==='start'){
                     timers[e.data.id]=setTimeout(()=>{self.postMessage(e.data.id);delete timers[e.data.id];},e.data.ms);
@@ -165,24 +170,42 @@ export function createAttackPlannerFeature(
                     clearTimeout(timers[e.data.id]);delete timers[e.data.id];
                 }
             };`],
-            { type: "application/javascript" },
-        );
-        timerWorker = new Worker(URL.createObjectURL(blob));
-        timerWorker.onmessage = (e: MessageEvent<number>) => {
-            const id = e.data;
-            const cb = workerCallbacks.get(id);
-            if (cb) {
-                cb();
-                workerCallbacks.delete(id);
-                activeTimers.delete(id);
-            }
-        };
+                { type: "application/javascript" },
+            );
+            timerWorker = new Worker(URL.createObjectURL(blob));
+            timerWorker.onmessage = (e: MessageEvent<number>) => {
+                const id = e.data;
+                const cb = workerCallbacks.get(id);
+                if (cb) {
+                    cb();
+                    workerCallbacks.delete(id);
+                    activeTimers.delete(id);
+                }
+            };
+        } catch (e) {
+            console.warn("[AP] Web Worker failed to initialize (likely CSP). Falling back to setTimeout.", e);
+            timerWorker = null; // Ensure it stays null so we use setTimeout
+        }
     }
 
     function preciseTimeout(cb: () => void, ms: number): number {
         if (destroyed) return 0;
+
+        // If worker failed, use standard setTimeout fallback
         initWorker();
-        if (!timerWorker) return 0;
+        if (!timerWorker) {
+            const id = ++workerIdCounter;
+            activeTimers.add(id);
+            const timeoutId = setTimeout(() => {
+                if (destroyed) return;
+                activeTimers.delete(id);
+                cb();
+            }, ms);
+            // Store a way to clear it (we fake the ID to match the worker ID logic)
+            workerCallbacks.set(id, () => clearTimeout(timeoutId));
+            return id;
+        }
+
         const id = ++workerIdCounter;
         workerCallbacks.set(id, cb);
         activeTimers.add(id);
@@ -191,10 +214,17 @@ export function createAttackPlannerFeature(
     }
 
     function clearPreciseTimeout(id: number): void {
-        if (!timerWorker) return;
-        timerWorker.postMessage({ cmd: "clear", id });
-        workerCallbacks.delete(id);
-        activeTimers.delete(id);
+        const clearFn = workerCallbacks.get(id);
+        if (clearFn) {
+            clearFn();
+            workerCallbacks.delete(id);
+            activeTimers.delete(id);
+            return;
+        }
+        if (timerWorker) {
+            timerWorker.postMessage({ cmd: "clear", id });
+            activeTimers.delete(id);
+        }
     }
 
     // ── Send-mode map ──────────────────────────────────────────
@@ -218,8 +248,10 @@ export function createAttackPlannerFeature(
             .map((k) => k + "=" + troopsObj[k])
             .join("&");
     }
+
     function serializeTroopsFromUrl(urlParams: URLSearchParams): string {
-        return adapter.TROOP_KEYS
+        const keys = Array.isArray(adapter.TROOP_KEYS) ? adapter.TROOP_KEYS : [];
+        return keys
             .filter((k) => urlParams.get(k) && urlParams.get(k) !== "0")
             .map((k) => k + "=" + urlParams.get(k))
             .join("&");
@@ -268,7 +300,7 @@ export function createAttackPlannerFeature(
         return Math.max(5000, Math.min(300000, storageGet<number>("arThresh", 20000)));
     }
     function getPrefetchMs(): number {
-        return Math.max(1000, Math.min(10000, storageGet<number>("prefetchMs", 3000)));
+        return Math.max(1000, Math.min(10000, storageGet<number>("prefetchMs", 8000)));
     }
     function getStaggerMs(): number {
         return Math.max(0, Math.min(200, storageGet<number>("staggerMs", 30)));
@@ -320,7 +352,10 @@ export function createAttackPlannerFeature(
             staggerMs: storageGet<number>("staggerMs", 30),
             arThresh: storageGet<number>("arThresh", 20000),
             hlMode: storageGet<HighlightMode>("hlMode", "target"),
-            hlRules: storageGet<HlRule[]>("hlRules", []),
+            hlRules: (() => {
+                const raw = storageGet<unknown>("hlRules", []);
+                return Array.isArray(raw) ? raw as HlRule[] : [];
+            })(),
         };
     }
 
@@ -387,12 +422,13 @@ export function createAttackPlannerFeature(
             },
         });
 
-        const restoredLogs = storageGet<Array<{ msg: string; isErr: boolean; ts: number }>>("logLines", []);
+        const restoredRaw = storageGet<unknown>("logLines", []);
+        const restoredLogs = Array.isArray(restoredRaw) ? restoredRaw as any[] : [];
         if (restoredLogs.length) {
             adapter.appendLog(restoredLogs.map((l) => ({
-                msg: l.msg,
-                isErr: l.isErr,
-                ts: new Date(l.ts),
+                msg: String(l?.msg ?? ""),
+                isErr: !!l?.isErr,
+                ts: new Date(Number(l?.ts) || Date.now()),
             })));
         }
 
@@ -590,7 +626,6 @@ export function createAttackPlannerFeature(
         autoRefreshOn = on;
         debouncedStorageSet("autoref", on);
         panelHandles?.setAutoRefLabel(on);
-        debugLog("AUTOREF", on ? "Enabled" : "Disabled");
 
         if (on && !autoRefTimer) {
             autoRefTimer = setInterval(() => {
@@ -611,12 +646,28 @@ export function createAttackPlannerFeature(
 
     function getNextAttackMs(): number {
         let soonest = Infinity;
+        const OVERDUE_WORDS = ["overdue", "zpožděný", "zpozdeny", "po termínu", "po termine"];
+
         for (const tr of Array.from(document.querySelectorAll<HTMLTableRowElement>("table.borderlist tr"))) {
             const cells = tr.querySelectorAll<HTMLTableCellElement>("td");
             if (cells.length < 6) continue;
             if (!tr.querySelector('a[href*="build_barracks"][href*="send_x"]')) continue;
-            if ((cells[5]?.textContent ?? "").toLowerCase().includes("overdue")) continue;
-            const m = (cells[3]?.textContent ?? "").match(/(\d{1,2}):(\d{2}):(\d{2})/);
+
+            const countdownText = (cells[cells.length - 1]?.textContent ?? "").toLowerCase();
+            if (OVERDUE_WORDS.some((w) => countdownText.includes(w))) continue;
+
+            // Find the arrival time dynamically
+            let arrivalText = "";
+            for (let i = 2; i < cells.length; i++) {
+                const txt = cells[i]?.textContent?.trim() ?? "";
+                if (/\d{1,2}:\d{2}:\d{2}/.test(txt)) {
+                    if (!arrivalText) arrivalText = cells[i + 1]?.textContent?.trim() ?? txt; // guess arrival is next
+                }
+            }
+            // Fallback
+            if (!arrivalText) arrivalText = cells[4]?.textContent?.trim() ?? "";
+
+            const m = arrivalText.match(/(\d{1,2}):(\d{2}):(\d{2})/);
             if (!m) continue;
             const [, hs = "0", ms = "0", ss = "0"] = m;
             const now = serverNow();
@@ -651,7 +702,8 @@ export function createAttackPlannerFeature(
     function flushLog(): void {
         if (panelHandles) adapter.appendLog(logBuffer.slice());
         try {
-            const existing = storageGet<Array<{ msg: string; isErr: boolean; ts: number }>>("logLines", []);
+            const existingRaw = storageGet<unknown>("logLines", []);
+            const existing = Array.isArray(existingRaw) ? existingRaw as any[] : [];
             const merged = [
                 ...logBuffer.map((l) => ({ msg: l.msg, isErr: l.isErr, ts: l.ts.getTime() })),
                 ...existing,
@@ -660,11 +712,6 @@ export function createAttackPlannerFeature(
         } catch { /* ignore */ }
         logBuffer.length = 0;
         logFlushScheduled = false;
-    }
-
-    function debugLog(tag: string, msg: string, data: unknown = null): void {
-        if (!isDebug()) return;
-        addLog(`[DEBUG-${tag}] ${msg}`, false, data);
     }
 
     // ── Prefetch ───────────────────────────────────────────────
@@ -679,7 +726,6 @@ export function createAttackPlannerFeature(
 
     async function prefetchToken(row: PlannerRow): Promise<void> {
         if (prefetchCache.has(row.uid) || prefetchInFlight.has(row.uid)) {
-            debugLog("PREFETCH", `Skip uid=${row.uid} (already cached/in flight)`);
             return;
         }
         prefetchInFlight.add(row.uid);
@@ -706,8 +752,6 @@ export function createAttackPlannerFeature(
         fd1.set("transport", "none");
 
         addLog(`🔍 Prefetching uid=${row.uid} [${row.sendMode}]`);
-        debugLog("PREFETCH", `Start uid=${row.uid}`, { coords: `(${sx}|${sy})`, sendMode: row.sendMode });
-
         try {
             const pStart = performance.now();
             const r = await fetch(buildSubSendUrl(u), {
@@ -725,14 +769,14 @@ export function createAttackPlannerFeature(
             if (!am) {
                 addLog(`❌ No sendTroop uid=${row.uid}`, true);
                 prefetchInFlight.delete(row.uid);
-                debugLog("PREFETCH", `Fail – no form action`, { htmlSnippet: html.substring(0, 200) });
+                markFired(row.uid);
                 return;
             }
 
             const [, actionRaw = ""] = am;
             if (!actionRaw) {
                 prefetchInFlight.delete(row.uid);
-                debugLog("PREFETCH", `Fail – empty form action`, { htmlSnippet: html.substring(0, 200) });
+                markFired(row.uid);
                 return;
             }
 
@@ -797,10 +841,8 @@ export function createAttackPlannerFeature(
                 rttMs,
             });
             addLog(`✅ Cached uid=${row.uid} [${row.sendMode} | 🎯 ${adapter.KATA_TARGETS[row.kataTarget] ?? row.kataTarget}] (RTT: ${rttMs}ms)`);
-            debugLog("PREFETCH", `Success uid=${row.uid}`, { rttMs, coords: `(${sx}|${sy})` });
         } catch (e) {
             addLog(`❌ Pre-fetch fail uid=${row.uid}: ${(e as Error).message}`, true);
-            debugLog("PREFETCH", `Error uid=${row.uid}`, e);
         }
         prefetchInFlight.delete(row.uid);
     }
@@ -810,10 +852,9 @@ export function createAttackPlannerFeature(
         const c = prefetchCache.get(uid);
         if (!c) {
             addLog(`⚠️ fireFromCache: no cache for uid=${uid}`, true);
-            debugLog("FIRE-CACHE", `Miss uid=${uid}`);
             return false;
         }
-        debugLog("FIRE-CACHE", `Attempt uid=${uid}`, { fullUrl: c.fullUrl, coords: c.coords });
+       
         try {
             await enforceFinalSendDelay();
             const r = await fetch(c.fullUrl, {
@@ -830,11 +871,9 @@ export function createAttackPlannerFeature(
             );
             prefetchCache.delete(uid);
             scheduledIds.delete(uid);
-            debugLog("FIRE-CACHE", `Done uid=${uid} status=${r.status}`, { redirected: r.redirected });
             return r.ok || r.redirected;
         } catch (e) {
             addLog(`❌ Fire cache fail uid=${uid}: ${(e as Error).message}`, true);
-            debugLog("FIRE-CACHE", `Exception uid=${uid}`, e);
             prefetchCache.delete(uid);
             scheduledIds.delete(uid);
             return false;
@@ -848,7 +887,6 @@ export function createAttackPlannerFeature(
         const sy = u.searchParams.get("send_y") ?? "0";
         const modeIcon = mode === "silentspy" ? "👁" : mode === "support" ? "🛡" : "⚔";
         addLog(`⏳ Fallback uid=${uid} [${modeIcon} ${mode}${mode !== "silentspy" ? " | 🎯 " + (adapter.KATA_TARGETS[kataTarget] ?? kataTarget) : ""}]`);
-        debugLog("FALLBACK", `Start uid=${uid}`, { coords: `(${sx}|${sy})`, mode, kataTarget });
 
         const fd1 = new URLSearchParams();
         for (const k of adapter.TROOP_KEYS) fd1.set(k, u.searchParams.get(k) ?? "0");
@@ -878,20 +916,17 @@ export function createAttackPlannerFeature(
             });
             if (!r1.ok) {
                 addLog(`❌ Fallback step1 HTTP ${r1.status} uid=${uid}`, true);
-                debugLog("FALLBACK", `Step1 error uid=${uid}`, { status: r1.status });
                 return;
             }
             const html = await r1.text();
             const am = html.match(/action="([^"]*a=sendTroop[^"]*)"/);
             if (!am) {
                 addLog(`❌ No sendTroop form in fallback uid=${uid}`, true);
-                debugLog("FALLBACK", `No form action`, { htmlSnippet: html.substring(0, 200) });
                 return;
             }
 
             const [, actionRaw = ""] = am;
             if (!actionRaw) {
-                debugLog("FALLBACK", `Empty form action`, { htmlSnippet: html.substring(0, 200) });
                 return;
             }
 
@@ -949,19 +984,19 @@ export function createAttackPlannerFeature(
             });
             scheduledIds.delete(uid);
             prefetchCache.delete(uid);
+
             const success = r2.ok || r2.redirected;
             addLog(
                 success
                     ? `✅ Sent! uid=${uid} → (${sx}|${sy})`
                     : `⚠️ HTTP ${r2.status} uid=${uid}`,
             );
-            debugLog("FALLBACK", `Finished uid=${uid} status=${r2.status}`, { redirected: r2.redirected });
         } catch (e) {
             addLog(`❌ Fallback exception uid=${uid}: ${(e as Error).message}`, true);
-            debugLog("FALLBACK", `Exception uid=${uid}`, e);
         }
         scheduledIds.delete(uid);
         prefetchCache.delete(uid);
+        markFired(uid);
     }
 
     // ── Schedule an attack ─────────────────────────────────────
@@ -972,24 +1007,17 @@ export function createAttackPlannerFeature(
         const msUntilTarget = row.targetDate.getTime() - serverNow();
         if (msUntilTarget < -5000) {
             addLog(`⏰ uid=${row.uid} expired (${Math.round(msUntilTarget / 1000)}s ago)`, true);
-            debugLog("SCHED", `Expired uid=${row.uid}`, { msUntilTarget });
             return;
         }
 
         const icon = row.sendMode === "silentspy" ? "👁" : row.sendMode === "support" ? "🛡" : "⚔";
         addLog(`📅 Queued uid=${row.uid} ${icon} in ${Math.max(0, Math.round(msUntilTarget / 1000))}s`);
-        debugLog("SCHED", `Queue uid=${row.uid}`, {
-            msUntilTarget,
-            sendMode: row.sendMode,
-            targetDate: row.targetDate.toISOString(),
-        });
 
         const PF = getPrefetchMs();
 
         if (msUntilTarget <= PF + 500) {
             const baseLead = getEarlyMs();
             const msUntilFire = Math.max(0, msUntilTarget - baseLead);
-            debugLog("SCHED", `Urgent uid=${row.uid} – direct fire in ${msUntilFire}ms`);
             preciseTimeout(() => {
                 if (hasFired(row.uid)) return;
                 markFired(row.uid);
@@ -1000,7 +1028,6 @@ export function createAttackPlannerFeature(
 
         preciseTimeout(() => {
             if (hasFired(row.uid)) {
-                debugLog("SCHED", `Prefetch timeout but already fired uid=${row.uid}`);
                 return;
             }
             void (async () => {
@@ -1010,7 +1037,6 @@ export function createAttackPlannerFeature(
                 group.push(row);
                 burstGroups.set(bucket, group);
                 pendingBursts.add(bucket);
-                debugLog("BURST", `Added uid=${row.uid} to bucket ${new Date(bucket).toLocaleTimeString()} (size=${group.length})`);
             })();
         }, Math.max(0, msUntilTarget - PF));
     }
@@ -1018,6 +1044,7 @@ export function createAttackPlannerFeature(
     // ── Burst arm ──────────────────────────────────────────────
     function armBurstTimers(): void {
         if (destroyed) return;
+
         for (const bucket of pendingBursts) {
             pendingBursts.delete(bucket);
             const attacks = burstGroups.get(bucket);
@@ -1038,7 +1065,6 @@ export function createAttackPlannerFeature(
             const msUntilFirstTarget = first.targetDate.getTime() - serverNow();
             const msUntilBurstArm = Math.max(0, msUntilFirstTarget - totalLead);
 
-            debugLog("BURST", `Arming ${attacks.length} attacks for ${new Date(bucket).toLocaleTimeString()} (lead=${totalLead}ms, arm in ${msUntilBurstArm}ms)`);
 
             preciseTimeout(() => {
                 if (destroyed) return;
@@ -1054,7 +1080,6 @@ export function createAttackPlannerFeature(
                     const cache = prefetchCache.get(atk.uid);
                     const indOneWay = cache ? Math.round(cache.rttMs / 2) : getEarlyMs();
                     const msUntilFire = atk.targetDate.getTime() - serverNow() - (indOneWay + ST * index);
-                    debugLog("BURST-FIRE", `Scheduling uid=${atk.uid} in ${Math.max(0, msUntilFire)}ms (index ${index})`);
                     preciseTimeout(() => {
                         if (hasFired(atk.uid)) return;
                         markFired(atk.uid);
@@ -1249,7 +1274,6 @@ export function createAttackPlannerFeature(
             started = true;
             ensurePanel();
             addLog("🚀 Attack Planner started");
-            debugLog("INIT", "Module started");
         }
 
         adapter.refreshDropdowns(
@@ -1283,9 +1307,6 @@ export function createAttackPlannerFeature(
             if (scheduledIds.has(row.uid) || hasFired(row.uid)) continue;
             scheduleAttack(row);
             filled++;
-        }
-        if (slots > 0 && filled === 0 && rows.length > 0) {
-            debugLog("TICK", `No new attacks scheduled. Active: ${active}, rows: ${rows.length}`);
         }
 
         armBurstTimers();

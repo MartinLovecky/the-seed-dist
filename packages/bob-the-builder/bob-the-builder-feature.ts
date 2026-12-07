@@ -435,10 +435,19 @@ import type {
                 const curLevels = state.curLevels || {};
                 for (let i = 0; i < this.Queue.length; i++) {
                     const build = this.Queue[i]!.build;
-                    const cur = typeof curLevels[build] === "number" ? curLevels[build] : 0;
+                    const definition = STRUCTURE[build];
+                    if (!definition) continue;
+
+                    // A missing/negative level means the building list has not
+                    // supplied a trustworthy level yet. Never discard a saved
+                    // virtual-queue entry based on an incomplete page scrape.
+                    const rawLevel = curLevels[build];
+                    const levelKnown = typeof rawLevel === "number" && rawLevel >= 0;
+                    const cur = levelKnown ? rawLevel : 0;
                     let maxL = this.cq.getMaxLevel(build, cur);
                     if (maxL < 0) maxL = 0;
-                    if (maxL >= STRUCTURE[this.Queue[i]!.build]!.maxLevel) {
+
+                    if (levelKnown && maxL >= definition.maxLevel) {
                         this.Queue.splice(i, 1);
                         i--;
                     } else {
@@ -541,6 +550,9 @@ import type {
                 this._checkLevel(state);
             }
             saveQueue(): void {
+                // Merge into the latest stored map so saving this village cannot
+                // overwrite queue updates made for another village in another tab.
+                this._map = loadQueueMap();
                 if (this.isFilled()) {
                     let txt = this.levelTXT;
                     for (const wb of this.Queue) txt += SPRTR + wb.getRec(ITEM_SPRTR);

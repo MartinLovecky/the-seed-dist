@@ -968,10 +968,9 @@ function clearHighlights(): void {
 // ── Planner row parsing ───────────────────────────────────────────
 function parsePlannerRows(serverNow: () => number, lookupSendMode: SendModeLookup): PlannerRow[] {
     const rows: PlannerRow[] = [];
-    const TOMORROW_WORDS = [
-        "tomorrow", "morgen", "demain", "domani", "mañana", "manana",
-        "sutra", "jutro", "zítra", "zitra", "завтра", "jutri",
-    ];
+
+    const TOMORROW_WORDS = ["tomorrow", "zítra", "zitra"];
+    const OVERDUE_WORDS = ["overdue", "zpoždění"];
 
     for (const tr of Array.from(document.querySelectorAll<HTMLTableRowElement>("table.borderlist tr, table tr"))) {
         const cells = tr.querySelectorAll<HTMLTableCellElement>("td");
@@ -982,23 +981,41 @@ function parsePlannerRows(serverNow: () => number, lookupSendMode: SendModeLooku
 
         const href = link.getAttribute("href");
         if (!href) continue;
-        const startTimeText = cells[3]?.textContent?.trim() ?? "";
-        const arrivalText = cells[4]?.textContent?.trim() ?? "";
-        const countdownText = cells[5]?.textContent?.trim() ?? "";
-        if (countdownText.toLowerCase().includes("overdue")) continue;
 
-        const tm = startTimeText.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+        const countdownText = (cells[cells.length - 1]?.textContent ?? "").toLowerCase();
+        if (OVERDUE_WORDS.some((w) => countdownText.includes(w))) continue;
+
+        let startTimeText = "";
+        let arrivalText = "";
+
+        for (let i = 2; i < cells.length; i++) {
+            const txt = cells[i]?.textContent?.trim() ?? "";
+            if (/\d{1,2}:\d{2}:\d{2}/.test(txt)) {
+                if (!startTimeText) startTimeText = txt;
+                else if (!arrivalText) arrivalText = txt;
+            }
+        }
+
+        if (!arrivalText) {
+            startTimeText = cells[3]?.textContent?.trim() ?? "";
+            arrivalText = cells[4]?.textContent?.trim() ?? "";
+        }
+
+        // We schedule based on the ARRIVAL time (when the attack lands)
+        const tm = arrivalText.match(/(\d{1,2}):(\d{2}):(\d{2})/);
         if (!tm) continue;
 
         const [, h = "0", m = "0", s = "0"] = tm;
         const target = new Date(serverNow());
         target.setHours(Number(h), Number(m), Number(s), 0);
 
-        const lc = startTimeText.toLowerCase();
+        const lc = arrivalText.toLowerCase();
         const isTomorrow = TOMORROW_WORDS.some((w) => lc.includes(w));
-        if (isTomorrow) target.setDate(target.getDate() + 1);
-        else if (target.getTime() - serverNow() < -60000) target.setDate(target.getDate() + 1);
-
+        if (isTomorrow) {
+            target.setDate(target.getDate() + 1);
+        } else if (target.getTime() - serverNow() < -60000) {
+            target.setDate(target.getDate() + 1);
+        }
         const hrefUrl = new URL(href.startsWith("http") ? href : location.origin + href);
         const tx = hrefUrl.searchParams.get("send_x") ?? "0";
         const ty = hrefUrl.searchParams.get("send_y") ?? "0";
