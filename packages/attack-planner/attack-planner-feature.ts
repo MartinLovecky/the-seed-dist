@@ -92,11 +92,13 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
     }
     function serverNow(): number { return Date.now() + _serverOff; }
 
-    let lastFinalSendTime = 0;
+    let nextSendSlot = 0;
     async function enforceFinalSendDelay(): Promise<void> {
-        const now = Date.now(); const elapsed = now - lastFinalSendTime;
-        if (elapsed < MIN_ATTACK_DELAY_MS) await new Promise<void>((resolve) => setTimeout(resolve, MIN_ATTACK_DELAY_MS - elapsed));
-        lastFinalSendTime = Date.now();
+        const now = Date.now();
+        const slot = Math.max(now, nextSendSlot);
+        nextSendSlot = slot + MIN_ATTACK_DELAY_MS;   // reserved immediately, so callers queue up
+        const wait = slot - now;
+        if (wait > 0) await new Promise<void>((resolve) => preciseTimeout(resolve, wait));
     }
 
     let firedSetCache: Set<string> | null = null;
@@ -107,9 +109,13 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
         }
         return firedSetCache;
     }
+    let unloading = false;
+    window.addEventListener("beforeunload", () => { unloading = true; });
+
     function markFired(uid: string): void {
         const set = getFiredIds(); set.add(String(uid));
-        Storage.set(STORAGE_PREFIX + "fired", [...set].slice(-100));
+        const arr = [...set].slice(-100);
+        Storage.set(STORAGE_PREFIX + "fired", arr);
     }
     function hasFired(uid: string): boolean { return getFiredIds().has(String(uid)); }
     function unmarkFired(uid: string): void {
@@ -596,15 +602,18 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
         if (!c) { addLog(`⚠️ fireFromCache: no cache for uid=${uid}`, true); return false; }
         try {
             await enforceFinalSendDelay();
+            if (hasFired(uid)) return true;
+            markFired(uid);
             const r = await fetch(c.fullUrl, { method: "POST", credentials: "include", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: c.formData.toString() });
             const ok = r.ok || r.redirected;
             const icon = c.sendMode === "silentspy" ? "👁" : c.sendMode === "support" ? "🛡" : "⚔";
-            if (ok) { addLog(`✅ Sent! uid=${uid} → ${c.coords} [${icon} ${c.sendMode}]`); markFired(uid); removePersistedScheduleEntry(uid); }
+            if (ok) { addLog(`✅ Sent! uid=${uid} → ${c.coords} [${icon} ${c.sendMode}]`); removePersistedScheduleEntry(uid); }
             else { addLog(`⚠️ HTTP ${r.status} uid=${uid}`, true); unmarkFired(uid); }
             prefetchCache.delete(uid); scheduledIds.delete(uid); scheduledFireAt.delete(uid);
             return ok;
         } catch (e) {
             addLog(`❌ Fire fail uid=${uid}: ${(e as Error).message}`, true);
+            if (!unloading) unmarkFired(uid);
             prefetchCache.delete(uid); scheduledIds.delete(uid); scheduledFireAt.delete(uid); unmarkFired(uid);
             return false;
         }
@@ -622,7 +631,6 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
         fd1.set("village", v); if (av) fd1.set("av", av);
         const postUrl = `${location.origin}/?village=${v}&s=build_barracks&m=command&sub=send`;
         try {
-            await enforceFinalSendDelay();
             const r1 = await fetch(postUrl, { method: "POST", credentials: "include", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd1.toString() });
             if (!r1.ok) { addLog(`❌ Fallback step1 HTTP ${r1.status} uid=${row.uid}`, true); return false; }
             const html = await r1.text();
@@ -642,14 +650,17 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             fd2.set("transport", "none");
             addLog(`🚀 Sending final uid=${row.uid}`);
             await enforceFinalSendDelay();
+            if (hasFired(row.uid)) return true;
+            markFired(row.uid);
             const r2 = await fetch(fullUrl, { method: "POST", credentials: "include", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd2.toString() });
             const success = r2.ok || r2.redirected;
-            if (success) { markFired(row.uid); removePersistedScheduleEntry(row.uid); addLog(`✅ Sent! uid=${row.uid} → (${row.tx}|${row.ty})`); }
+            if (success) { removePersistedScheduleEntry(row.uid); addLog(`✅ Sent! uid=${row.uid} → (${row.tx}|${row.ty})`); }
             else { addLog(`⚠️ HTTP ${r2.status} uid=${row.uid}`, true); unmarkFired(row.uid); }
             scheduledIds.delete(row.uid); scheduledFireAt.delete(row.uid); prefetchCache.delete(row.uid);
             return success;
         } catch (e) {
             addLog(`❌ Fallback exception uid=${row.uid}: ${(e as Error).message}`, true);
+            if (!unloading) unmarkFired(row.uid);
             scheduledIds.delete(row.uid); scheduledFireAt.delete(row.uid); prefetchCache.delete(row.uid); unmarkFired(row.uid);
             return false;
         }
@@ -808,6 +819,7 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
     }
 
     function tick(): void {
+        addLog(`🔑 fired-key=${Storage.key(STORAGE_PREFIX + "fired")} ids=[${[...getFiredIds()].join(",")}]`);
         if (destroyed) return;
         recalcServerOffsetIfNeeded();
 
