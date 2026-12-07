@@ -23,10 +23,12 @@ export const IDS = {
     randomize: "seed_attackSpam_randomize",
     loop: "seed_attackSpam_loop",
     presetSelect: "seed_attackSpam_preset_select",
-    presetName: "seed_attackSpam_preset_name",
     presetList: "seed_attackSpam_preset_list",
     mainView: "seed_attackSpam_main_view",
     presetView: "seed_attackSpam_preset_view",
+    presetSaveRow: "seed_attackSpam_preset_save_row",
+    presetNewName: "seed_attackSpam_preset_new_name",
+    btnConfirmSave: "seed_attackSpam_confirm_save_btn",
 } as const;
 
 export type TroopField =
@@ -105,7 +107,7 @@ export interface AttackSpamAdapter {
     readMultiCount(): number;
     isRandomizeOn(): boolean;
     isLoopOn(): boolean;
-    
+
     // Preset functionality
     loadPresetsIntoUI(): void;
     applySelectedPreset(): void;
@@ -223,6 +225,28 @@ function ensureStyles(): void {
     // Styles bundled in core/ui/styles/adapters/attack-spam.css
 }
 
+// ── Preset Storage ────────────────────────────────────────────────
+function getSavedPresets(): TroopPreset[] {
+    try {
+        const raw = Core.Storage?.get<any>("troopPresets", []);
+        let parsed: unknown = raw;
+        if (typeof raw === "string") {
+            try { parsed = JSON.parse(raw); } catch { parsed = []; }
+        }
+        return Array.isArray(parsed) ? parsed as TroopPreset[] : [];
+    } catch {
+        return [];
+    }
+}
+
+function savePresetsToDisk(presets: TroopPreset[]): void {
+    try {
+        Core.Storage?.set("troopPresets", presets);
+    } catch (e) {
+        console.warn("[AttackSpam] Failed to save presets:", e);
+    }
+}
+
 // ── Toolbox construction ──────────────────────────────────────────
 function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     ensureStyles();
@@ -245,23 +269,38 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     // ── MAIN VIEW ──────────────────────────────────────────────
     const mainView = document.createElement("div");
     mainView.id = IDS.mainView;
-    
+
     const hint = document.createElement("div");
     hint.className = "hint";
-    hint.innerHTML = `Works from ANY page. <a href="#" id="seed_attackSpam_toggle_presets" style="color:var(--seed-accent); text-decoration:underline; float:right;">Manage Presets</a>`;
+    hint.innerHTML = `Works from ANY page. <a href="#" id="seed_attackSpam_toggle_presets">Manage Presets</a>`;
     mainView.appendChild(hint);
 
-    // Preset Dropdown
+    // Preset Dropdown + Apply
     const presetRow = document.createElement("div");
     presetRow.className = "inline";
     presetRow.innerHTML = `
-        <span style="font-weight:700;">Preset:</span>
-        <select id="${IDS.presetSelect}" style="flex:1; padding:4px; border:1px solid var(--seed-border-3); background:var(--seed-bg-input); color:var(--seed-text); border-radius:4px; outline:none;">
-            <option value="">— select —</option>
-        </select>
-        <button id="seed_attackSpam_apply_preset" style="flex:0 0 auto; padding:4px 8px;">Apply</button>
+        <span style="font-weight:600; color:var(--seed-text-dim);">Preset:</span>
+        <select id="${IDS.presetSelect}" style="flex:1; min-width:0;"></select>
+        <button id="seed_attackSpam_apply_preset"
+                style="flex:0 0 auto; padding:6px 12px; font-size:11px;
+                       text-transform:uppercase; letter-spacing:.04em;
+                       background:var(--seed-accent-bg); border:1px solid var(--seed-accent-brd);
+                       color:var(--seed-accent-lo); border-radius:6px; cursor:pointer;
+                       font-weight:600;">Apply</button>
     `;
     mainView.appendChild(presetRow);
+
+    // Save Row (Always Visible)
+    const saveRow = document.createElement("div");
+    saveRow.id = IDS.presetSaveRow;
+    saveRow.className = "inline";
+    saveRow.style.marginTop = "4px";
+    saveRow.style.marginBottom = "12px";
+    saveRow.innerHTML = `
+        <input type="text" id="${IDS.presetNewName}" placeholder="New preset name..." style="flex:1; min-width:0;">
+        <button id="${IDS.btnConfirmSave}" class="btn-save-confirm">Save</button>
+    `;
+    mainView.appendChild(saveRow);
 
     const coordsLabel = document.createElement("div");
     coordsLabel.className = "section-label";
@@ -292,9 +331,9 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     row1.className = "inline";
     row1.innerHTML = `
         <span style="font-weight:700;">Interval:</span>
-        <input id="${IDS.hours}" type="number" min="0" value="0" title="Hours"><span>h</span>
-        <input id="${IDS.mins}" type="number" min="0" value="0" title="Minutes"><span>m</span>
-        <input id="${IDS.secs}" type="number" min="0" value="1" title="Seconds"><span>s</span>
+        <input id="${IDS.hours}" type="number" min="0" value="0" title="Hours" style="width:40px !important;"><span>h</span>
+        <input id="${IDS.mins}" type="number" min="0" value="0" title="Minutes" style="width:40px !important;"><span>m</span>
+        <input id="${IDS.secs}" type="number" min="0" value="1" title="Seconds" style="width:40px !important;"><span>s</span>
     `;
     mainView.appendChild(row1);
 
@@ -309,22 +348,30 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     const row4 = document.createElement("div");
     row4.className = "inline";
+    row4.style.display = "block";
     row4.innerHTML = `
-        <label>
-            <input id="${IDS.randomize}" type="checkbox" checked>
-            <span><b>Randomize</b> (shuffle target order)</span>
-        </label>
-    `;
+    <label class="toggle-card">
+        <input id="${IDS.randomize}" type="checkbox">
+        <span class="toggle-text">
+            <b>Randomize</b>
+            Shuffle target order
+        </span>
+    </label>
+`;
     mainView.appendChild(row4);
 
     const row5 = document.createElement("div");
     row5.className = "inline";
+    row5.style.display = "block";
     row5.innerHTML = `
-        <label>
-            <input id="${IDS.loop}" type="checkbox">
-            <span><b>Loop</b> (repeat until stopped or out of troops)</span>
-        </label>
-    `;
+    <label class="toggle-card">
+        <input id="${IDS.loop}" type="checkbox">
+        <span class="toggle-text">
+            <b>Loop</b>
+            Repeat until stopped or out of troops
+        </span>
+    </label>
+`;
     mainView.appendChild(row5);
 
     const btnRow = document.createElement("div");
@@ -361,20 +408,12 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     const pvHint = document.createElement("div");
     pvHint.className = "hint";
-    pvHint.innerHTML = `Manage shared troop presets. <a href="#" id="seed_attackSpam_toggle_main" style="color:var(--seed-accent); text-decoration:underline; float:right;">Back to Attack</a>`;
+    pvHint.innerHTML = `Manage saved troop presets. <a href="#" id="seed_attackSpam_toggle_main">← Back</a>`;
     presetView.appendChild(pvHint);
-
-    const pvSaveRow = document.createElement("div");
-    pvSaveRow.className = "inline";
-    pvSaveRow.innerHTML = `
-        <input type="text" id="${IDS.presetName}" placeholder="New preset name..." style="flex:1; padding:4px; font-size:12px;">
-        <button id="seed_attackSpam_save_preset" style="padding:4px 8px;">Save Current</button>
-    `;
-    presetView.appendChild(pvSaveRow);
 
     const pvList = document.createElement("div");
     pvList.id = IDS.presetList;
-    pvList.style.cssText = "display:flex; flex-direction:column; gap:4px; margin-top:8px; max-height:300px; overflow-y:auto;";
+    pvList.className = "preset-list-container";
     presetView.appendChild(pvList);
 
     content.appendChild(presetView);
@@ -407,6 +446,48 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         applySelectedPreset();
     });
 
+    // Commit Save
+    const commitSave = () => {
+        const input = el(IDS.presetNewName) as HTMLInputElement;
+        const name = input.value.trim();
+        if (!name) {
+            input.focus();
+            setStatus("Please enter a preset name.", true);
+            return;
+        }
+
+        const troops = readTroops();
+        if (!Object.values(troops).some((v) => (v ?? 0) > 0)) {
+            setStatus("No troops set — nothing to save.", true);
+            return;
+        }
+
+        const cleanTroops: Record<string, number> = {};
+        for (const [k, v] of Object.entries(troops)) {
+            if (typeof v === "number" && v > 0) cleanTroops[k] = v;
+        }
+
+        const presets = getSavedPresets();
+        const newId = Date.now().toString();
+        presets.push({ id: newId, name, troops: cleanTroops });
+        savePresetsToDisk(presets);
+
+        input.value = "";
+        loadPresetsIntoUI();
+
+        setTimeout(() => {
+            const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
+            if (sel) sel.value = newId;
+        }, 10);
+
+        setStatus(`Saved preset "${name}"`);
+    };
+
+    el(IDS.btnConfirmSave)?.addEventListener("click", commitSave);
+    el(IDS.presetNewName)?.addEventListener("keydown", (e) => {
+        if ((e as KeyboardEvent).key === "Enter") commitSave();
+    });
+
     el("seed_attackSpam_toggle_presets")?.addEventListener("click", (e) => {
         e.preventDefault();
         mainView.style.display = "none";
@@ -419,24 +500,6 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         mainView.style.display = "block";
         presetView.style.display = "none";
         loadPresetsIntoUI();
-    });
-
-    el("seed_attackSpam_save_preset")?.addEventListener("click", () => {
-        const nameInput = el(IDS.presetName) as HTMLInputElement;
-        const name = nameInput?.value.trim();
-        if (!name) return;
-
-        // We need to read the current troops from the main view, even though it's hidden
-        const currentTroops = readTroops();
-        
-        const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
-        const newPreset: TroopPreset = { id: Date.now().toString(), name, troops: currentTroops };
-        presets.push(newPreset);
-        Core.Storage?.set("troopPresets", presets);
-
-        nameInput.value = "";
-        renderPresetList();
-        setStatus(`Saved preset "${name}"`);
     });
 
     // ── Drag handling ──────────────────────────────────────────
@@ -525,16 +588,27 @@ function loadPresetsIntoUI(): void {
     const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
     if (!sel) return;
 
-    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
-    sel.innerHTML = '<option value="">— select —</option>' +
-        presets.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+    const presets = getSavedPresets();
+    sel.innerHTML = "";
+
+    const defaultOpt = document.createElement("option");
+    defaultOpt.value = "";
+    defaultOpt.textContent = "— select —";
+    sel.appendChild(defaultOpt);
+
+    for (const p of presets) {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name;
+        sel.appendChild(opt);
+    }
 }
 
 function applySelectedPreset(): void {
     const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
     if (!sel || !sel.value) return;
 
-    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+    const presets = getSavedPresets();
     const preset = presets.find(p => p.id === sel.value);
     if (!preset) return;
 
@@ -553,27 +627,41 @@ function applySelectedPreset(): void {
 function renderPresetList(): void {
     const list = el(IDS.presetList);
     if (!list) return;
-    
-    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
-    
+
+    const presets = getSavedPresets();
+
     if (presets.length === 0) {
-        list.innerHTML = '<div style="font-size:11px; color:var(--seed-text-mute); text-align:center; padding:10px;">No presets saved yet.</div>';
+        list.innerHTML = '<div class="preset-empty">No presets saved yet.<br><span style="opacity:.7;">Use the <b>Save</b> button below the preset dropdown.</span></div>';
         return;
     }
 
-    list.innerHTML = presets.map(p => `
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--seed-bg-2); border:1px solid var(--seed-border-2); padding:6px 8px; border-radius:4px;">
-            <span style="font-size:12px; font-weight:600; color:var(--seed-text);">${p.name}</span>
-            <button class="seed-del-preset" data-id="${p.id}" style="padding:2px 6px; font-size:10px; background:var(--seed-err-bg); color:var(--seed-err-lo); border:1px solid var(--seed-err-brd); border-radius:4px; cursor:pointer;">Delete</button>
-        </div>
-    `).join("");
+    const labelFor = (field: string): string =>
+        TROOP_TYPES.find((t) => t.field === field)?.name ?? field;
 
-    list.querySelectorAll(".seed-del-preset").forEach(btn => {
+    list.innerHTML = presets.map((p) => {
+        const summary = Object.entries(p.troops)
+            .filter(([, n]) => (n as number) > 0)
+            .map(([f, n]) => `<span class="preset-troop">${n} ${labelFor(f)}</span>`)
+            .join("");
+        return `
+            <div class="preset-row" data-id="${p.id}">
+                <div class="preset-info">
+                    <div class="preset-name">${p.name}</div>
+                    <div class="preset-summary">${summary || "<em>empty</em>"}</div>
+                </div>
+                <button class="seed-del-preset" data-id="${p.id}" type="button">Delete</button>
+            </div>
+        `;
+    }).join("");
+
+    list.querySelectorAll<HTMLButtonElement>(".seed-del-preset").forEach((btn) => {
         btn.addEventListener("click", (e) => {
-            const id = (e.target as HTMLElement).dataset.id;
+            e.preventDefault();
+            e.stopPropagation();
+            const id = btn.dataset.id;
             if (!id) return;
-            const filtered = (Core.Storage?.get<TroopPreset[]>("troopPresets", []) || []).filter(x => x.id !== id);
-            Core.Storage?.set("troopPresets", filtered);
+            const filtered = getSavedPresets().filter((x) => x.id !== id);
+            savePresetsToDisk(filtered);
             renderPresetList();
             loadPresetsIntoUI();
             setStatus("Preset deleted.");

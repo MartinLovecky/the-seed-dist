@@ -27,6 +27,30 @@ const CACHE_MAX = 50;
 const AUTOREF_CHECK_INTERVAL_MS = 30_000;
 const EXEC_LEAD_MS = 1500;
 
+// ── Shared presets (matches Command Center's key) ─────────────────
+const SHARED_PRESET_KEY = "troopPresets";
+
+function getSharedPresets(): TroopPreset[] {
+    try {
+        const raw = Core.Storage?.get<any>(SHARED_PRESET_KEY, []);
+        let parsed: unknown = raw;
+        if (typeof raw === "string") {
+            try { parsed = JSON.parse(raw); } catch { parsed = []; }
+        }
+        return Array.isArray(parsed) ? parsed as TroopPreset[] : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveSharedPresets(presets: TroopPreset[]): void {
+    try {
+        Core.Storage?.set(SHARED_PRESET_KEY, presets);
+    } catch (e) {
+        console.warn("[AP] Failed to save presets:", e);
+    }
+}
+
 interface PrefetchEntry { fullUrl: string; formData: URLSearchParams; uid: string; sendMode: SendMode; coords: string; rttMs: number; }
 interface PersistedSchedule { uid: string; fireAt: number; }
 
@@ -234,7 +258,7 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             kataTarget: storageGet<KataTarget>("kataTarget", "main"),
             useKata: storageGet<boolean>("useKata", false),
             startMode: storageGet<"dropdown" | "coords">("startMode", "dropdown"),
-            multi: storageGet<boolean>("multi", false), 
+            multi: storageGet<boolean>("multi", false),
             multiSel: storageGet<string>("multiSel", ""),
             autoref: storageGet<boolean>("autoref", false),
             earlyMs: storageGet<number>("earlyMs", 300),
@@ -244,7 +268,7 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             hlMode: storageGet<HighlightMode>("hlMode", "target"),
             hlRules: (() => { const raw = storageGet<unknown>("hlRules", []); return Array.isArray(raw) ? raw as HlRule[] : []; })(),
             debug: storageGet<boolean>("debug", false),
-            presets: (() => { const raw = Core.Storage?.get<unknown>("troopPresets", []); return Array.isArray(raw) ? raw as TroopPreset[] : []; })(),
+            presets: getSharedPresets(),
             lastPresetId: storageGet<string>("lastPresetId", "")
         };
     }
@@ -290,21 +314,21 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
                 if (!name) return;
                 const troops = adapter.form.getTroops();
                 const newPreset: TroopPreset = { id: Date.now().toString(), name, troops };
-                const cur = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+                const cur = getSharedPresets();
                 cur.push(newPreset);
-                storageSet("presets", cur);
+                saveSharedPresets(cur);
                 storageSet("lastPresetId", newPreset.id);
                 panelHandles?.updatePresets(cur, newPreset.id);
                 adapter.form.setPresetNameInput("");
             },
             onDeletePreset: (id: string) => {
-                const cur = (Core.Storage?.get<TroopPreset[]>("troopPresets", []) || []).filter(p => p.id !== id);
-                Core.Storage?.set("troopPresets", cur);
-                storageSet("presets", cur);
-                panelHandles?.updatePresets(cur, storageGet<string>("lastPresetId", ""));
+                const cur = getSharedPresets().filter(p => p.id !== id);
+                saveSharedPresets(cur);
+                storageSet("lastPresetId", "");
+                panelHandles?.updatePresets(cur, "");
             },
             onApplyPreset: (id: string) => {
-                const cur = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+                const cur = getSharedPresets();
                 const p = cur.find(x => x.id === id);
                 if (p) {
                     adapter.form.setTroops(p.troops);
