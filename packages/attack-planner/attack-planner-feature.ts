@@ -508,6 +508,18 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
         } catch { /* ignore */ }
     }
 
+    function extractGameError(html: string): string {
+        try {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const el = doc.querySelector(".error, .errormessage, .warning, #content .red, .message, .info");
+            const txt = (el?.textContent ?? "").trim().replace(/\s+/g, " ");
+            if (txt) return txt.slice(0, 200);
+            // Fallback: show the start of the main content
+            const body = (doc.querySelector("#content, #main, body")?.textContent ?? "").trim().replace(/\s+/g, " ");
+            return body.slice(0, 200);
+        } catch { return "unparseable response"; }
+    }
+
     function extractSendTroopAction(html: string): string | null {
         try {
             const doc = new DOMParser().parseFromString(html, "text/html");
@@ -556,7 +568,11 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             const html = await r.text();
             const fullUrl = extractSendTroopAction(html);
-            if (!fullUrl) { addLog(`❌ No sendTroop form uid=${row.uid}`, true); prefetchInFlight.delete(row.uid); return; }
+            if (!fullUrl) {
+                addLog(`❌ No sendTroop form uid=${row.uid}: ${extractGameError(html)}`, true);
+                prefetchInFlight.delete(row.uid);
+                return;
+            }
             const fd2 = extractSendTroopForm(html);
             if (!fd2) { addLog(`❌ No sendTroop inputs uid=${row.uid}`, true); prefetchInFlight.delete(row.uid); return; }
             fd2.set("kata_target", row.kataTarget || "main");
@@ -611,7 +627,11 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             if (!r1.ok) { addLog(`❌ Fallback step1 HTTP ${r1.status} uid=${row.uid}`, true); return false; }
             const html = await r1.text();
             const fullUrl = extractSendTroopAction(html);
-            if (!fullUrl) { addLog(`❌ No sendTroop form uid=${row.uid}`, true); return false; }
+            if (!fullUrl) {
+                addLog(`❌ No sendTroop form uid=${row.uid}: ${extractGameError(html)}`, true);
+                prefetchInFlight.delete(row.uid);
+                return false;
+            }
             const fd2 = extractSendTroopForm(html) ?? new URLSearchParams();
             if (!fd2.has("kata_target")) fd2.set("kata_target", row.kataTarget || "main");
             for (const k of adapter.TROOP_KEYS) fd2.set(k, String(row.troops[k] ?? 0));
