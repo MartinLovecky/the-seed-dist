@@ -3,7 +3,7 @@ export { };
 
 import { getAdapterReg } from "../../core/src/registry";
 
-window.__SEED_CORE__ ??= {};
+const Core: NonNullable<Window["__SEED_CORE__"]> = (window.__SEED_CORE__ ??= {});
 
 // ── Constants ─────────────────────────────────────────────────────
 const TOOLBOX_ID = "seed_attackSpam_toolbox";
@@ -22,6 +22,7 @@ export const IDS = {
     multiCount: "seed_attackSpam_multi_count",
     randomize: "seed_attackSpam_randomize",
     loop: "seed_attackSpam_loop",
+    presetSelect: "seed_attackSpam_preset_select",
 } as const;
 
 export type TroopField =
@@ -94,6 +95,10 @@ export interface AttackSpamAdapter {
     readMultiCount(): number;
     isRandomizeOn(): boolean;
     isLoopOn(): boolean;
+
+    // New Preset functionality
+    loadPresetsIntoUI(): void;
+    applySelectedPreset(): void;
 
     toggleVisibility(): void;
     showToolbox(): void;
@@ -232,6 +237,18 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     hint.textContent = "Works from ANY page.";
     content.appendChild(hint);
 
+    // Preset Dropdown
+    const presetRow = document.createElement("div");
+    presetRow.className = "inline";
+    presetRow.innerHTML = `
+        <span style="font-weight:700;">Preset:</span>
+        <select id="${IDS.presetSelect}" style="flex:1; padding:4px; border:1px solid var(--seed-border-3); background:var(--seed-bg-input); color:var(--seed-text); border-radius:4px; outline:none;">
+            <option value="">— select —</option>
+        </select>
+        <button id="seed_attackSpam_apply_preset" style="flex:0 0 auto; padding:4px 8px;">Apply</button>
+    `;
+    content.appendChild(presetRow);
+
     const coordsLabel = document.createElement("div");
     coordsLabel.className = "section-label";
     coordsLabel.textContent = "Target coordinates (one per line: xxx|yyy)";
@@ -344,6 +361,11 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     document.body.appendChild(box);
 
+    // Wire up preset logic
+    el("seed_attackSpam_apply_preset")?.addEventListener("click", () => {
+        applySelectedPreset();
+    });
+
     // ── Drag handling ──────────────────────────────────────────
     let dragging = false;
     let offsetX = 0;
@@ -425,15 +447,57 @@ function isLoopOn(): boolean {
     return (el(IDS.loop) as HTMLInputElement | null)?.checked ?? false;
 }
 
+// ── Presets Logic ─────────────────────────────────────────────────
+interface TroopPreset {
+    id: string;
+    name: string;
+    troops: Record<string, number>;
+}
+
+function loadPresetsIntoUI(): void {
+    const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
+    if (!sel) return;
+
+    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+    sel.innerHTML = '<option value="">— select —</option>' +
+        presets.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+}
+
+function applySelectedPreset(): void {
+    const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
+    if (!sel || !sel.value) return;
+
+    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+    const preset = presets.find(p => p.id === sel.value);
+    if (!preset) return;
+
+    const box = el(TOOLBOX_ID);
+    if (!box) return;
+
+    box.querySelectorAll<HTMLInputElement>('input[type="number"][data-field]').forEach((inp) => {
+        const f = inp.dataset.field as TroopField | undefined;
+        if (!f) return;
+        inp.value = String(preset.troops[f] || 0);
+    });
+
+    setStatus(`Applied preset: ${preset.name}`);
+}
+
 // ── Toolbox visibility ────────────────────────────────────────────
 function toggleVisibility(): void {
     const box = el(TOOLBOX_ID);
-    if (box) box.classList.toggle("seed-cc-visible");
+    if (box) {
+        const isVisible = box.classList.toggle("seed-cc-visible");
+        if (isVisible) loadPresetsIntoUI();
+    }
 }
 
 function showToolbox(): void {
     const box = el(TOOLBOX_ID);
-    if (box) box.classList.add("seed-cc-visible");
+    if (box) {
+        box.classList.add("seed-cc-visible");
+        loadPresetsIntoUI();
+    }
 }
 
 // ── Cleanup ───────────────────────────────────────────────────────
@@ -463,6 +527,8 @@ const adapter: AttackSpamAdapter = {
     readMultiCount,
     isRandomizeOn,
     isLoopOn,
+    loadPresetsIntoUI,
+    applySelectedPreset,
     toggleVisibility,
     showToolbox,
     cleanup,

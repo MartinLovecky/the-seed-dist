@@ -604,3 +604,79 @@
 .ap2-status.is-mt-md {
     margin-top: 8px;
 }
+
+/* ── Hide number input arrows for a cleaner look ── */
+.ap2-input[type=number]::-webkit-inner-spin-button, 
+.ap2-input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+.ap2-input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ── Multi-box Fix ── */
+.ap2-multibox {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    border: 1px solid var(--seed-border-3);
+    background: var(--seed-bg-input);
+    border-radius: var(--seed-r-sm);
+    padding: var(--seed-s-sm);
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: var(--seed-s-sm);
+}
+
+.ap2-multibox label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: var(--seed-fs-sm);
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background 0.1s;
+}
+
+.ap2-multibox label:hover {
+    background: var(--seed-bg-hover);
+}
+
+/* ── Presets UI ── */
+.ap2-preset-row {
+    display: flex;
+    gap: var(--seed-s-sm);
+    align-items: center;
+    margin-bottom: var(--seed-s-sm);
+}
+
+.ap2-preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--seed-s-xs);
+    margin-top: var(--seed-s-sm);
+}
+
+.ap2-preset-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--seed-bg-2);
+    border: 1px solid var(--seed-border-2);
+    padding: 6px 10px;
+    border-radius: var(--seed-r-sm);
+    font-size: var(--seed-fs-sm);
+}
+
+.ap2-preset-item span {
+    font-weight: var(--seed-fw-semibold);
+    color: var(--seed-text);
+}
+
+.ap2-preset-item .ap2-btn {
+    padding: 2px 6px;
+    font-size: 10px;
+}
