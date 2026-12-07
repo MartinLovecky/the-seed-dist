@@ -345,13 +345,12 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
         ownOpts = aliased.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
         const savedSel = new Set((savedState.multiSel || "").split(",").filter(Boolean));
         ownChecks = aliased.filter((o) => (o.value || "").includes("|"))
-            .map((o) => `<label><input type="checkbox" data-coords="1" value="${esc(o.value)}" ${savedSel.has(o.value) ? "checked" : ""}>${esc(o.label)}</label>`).join("");
+            .map((o) => `<label data-name="${esc(o.label.toLowerCase())}"><input type="checkbox" data-coords="1" value="${esc(o.value)}" ${savedSel.has(o.value) ? "checked" : ""}>${esc(o.label)}</label>`).join("");
     }
 
     const smDef = savedState.sendMode || "attack";
     const ktDef = savedState.kataTarget || "main";
     const useKataDef = savedState.useKata;
-    const useDD = (savedState.startMode || "dropdown") !== "coords";
     const multiOn = savedState.multi;
     const debugOn = !!savedState.debug;
 
@@ -371,14 +370,28 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
 </div>
 <div class="ap2-body">
     <div class="ap2-pane${activeTab === "planner" ? " active" : ""}" data-pane="planner">
-        <div class="ap2-row">
-            <span class="ap2-lbl">Start</span>
-            <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_dd" ${useDD ? "checked" : ""}> Drop</label>
-            <label class="ap2-radio-label"><input type="radio" name="ap2_sm" id="ap2_sm_co" ${!useDD ? "checked" : ""}> Coords</label>
-            <label class="ap2-radio-label"><input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi</label>
+        
+        <div class="ap2-row" style="justify-content: space-between; margin-bottom: 2px;">
+            <span class="ap2-lbl" style="margin-bottom:0;">Start Village</span>
+            <label class="ap2-radio-label" style="font-weight:700; color:var(--seed-text);">
+                <input type="checkbox" id="ap2_multi" ${multiOn ? "checked" : ""}> Multi-Select
+            </label>
         </div>
+
         <select id="ap2_startsel" class="ap2-select is-full">${ownOpts}</select>
-        <div id="ap2_multibox" class="ap2-multibox" style="display:none;">${ownChecks}</div>
+        
+        <div id="ap2_multibox" class="ap2-multibox" style="display:none;">
+            <div class="ap2-multi-header">
+                <input type="text" id="ap2_multi_search" class="ap2-input" placeholder="Search villages..." style="flex:1; font-size:11px; height:26px;">
+                <label style="font-size:10px; display:flex; align-items:center; gap:4px; cursor:pointer; margin-left:6px; white-space:nowrap;">
+                    <input type="checkbox" id="ap2_multi_all"> Select All
+                </label>
+            </div>
+            <div class="ap2-multi-list">
+                ${ownChecks}
+            </div>
+        </div>
+
         <div class="ap2-row">
             <span class="ap2-lbl is-tiny">x</span><input id="ap2_sx" class="ap2-input is-coord" value="${esc(defaults.start_x)}">
             <span class="ap2-lbl is-tiny">y</span><input id="ap2_sy" class="ap2-input is-coord" value="${esc(defaults.start_y)}">
@@ -529,8 +542,6 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
     el("ap2_targets")?.addEventListener("input", () => opts.onSaveSetting("targets", (el("ap2_targets") as HTMLTextAreaElement).value));
     el("ap2_sendmode")?.addEventListener("change", () => opts.onSaveSetting("sendMode", (el("ap2_sendmode") as HTMLSelectElement).value));
     el("ap2_katatarget")?.addEventListener("change", () => opts.onSaveSetting("kataTarget", (el("ap2_katatarget") as HTMLSelectElement).value));
-    el("ap2_sm_dd")?.addEventListener("change", () => opts.onSaveSetting("startMode", "dropdown"));
-    el("ap2_sm_co")?.addEventListener("change", () => opts.onSaveSetting("startMode", "coords"));
 
     const ukCheck = el("ap2_use_kata") as HTMLInputElement | null;
     const ktSel = el("ap2_katatarget");
@@ -544,8 +555,12 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
     const syncMulti = (): void => {
         const on = (el("ap2_multi") as HTMLInputElement | null)?.checked ?? false;
         opts.onSaveSetting("multi", on);
-        const mb = el("ap2_multibox"); if (mb) mb.style.display = on ? "grid" : "none";
-        const sel = el("ap2_startsel") as HTMLSelectElement | null; if (sel) sel.disabled = !!on;
+
+        const mb = el("ap2_multibox");
+        if (mb) mb.style.display = on ? "flex" : "none";
+
+        const sel = el("ap2_startsel") as HTMLSelectElement | null;
+        if (sel) sel.style.display = on ? "none" : "block";
     };
     el("ap2_multi")?.addEventListener("change", syncMulti);
     syncMulti();
@@ -555,6 +570,35 @@ function mountPanel(opts: MountPanelOpts): PanelStatusHandles | null {
         const sel = [...box.querySelectorAll<HTMLInputElement>('input[data-coords="1"]:checked')].map((c) => c.value);
         opts.onSaveSetting("multiSel", sel.join(","));
     });
+
+    // Multi-select search & select all
+    const searchBox = el("ap2_multi_search") as HTMLInputElement | null;
+    const allCheck = el("ap2_multi_all") as HTMLInputElement | null;
+
+    if (searchBox) {
+        searchBox.addEventListener("input", () => {
+            const term = searchBox.value.toLowerCase();
+            const labels = panel.querySelectorAll<HTMLElement>("#ap2_multibox label");
+            labels.forEach(lbl => {
+                const name = lbl.dataset.name || "";
+                lbl.style.display = name.includes(term) ? "flex" : "none";
+            });
+        });
+    }
+
+    if (allCheck) {
+        allCheck.addEventListener("change", () => {
+            const isChecked = allCheck.checked;
+            const labels = panel.querySelectorAll<HTMLElement>("#ap2_multibox label");
+            labels.forEach(lbl => {
+                if (lbl.style.display !== "none") {
+                    const cb = lbl.querySelector("input") as HTMLInputElement;
+                    if (cb) cb.checked = isChecked;
+                }
+            });
+            el("ap2_multibox")?.dispatchEvent(new Event("change"));
+        });
+    }
 
     const startSel = el("ap2_startsel") as HTMLSelectElement | null;
     startSel?.addEventListener("change", () => {

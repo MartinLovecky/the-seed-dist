@@ -99,7 +99,9 @@
 }
 
 #seed_attackSpam_toolbox input[type="number"] {
-    width: 60px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 70px;
     padding: var(--seed-s-xs) var(--seed-s-sm);
     border: 1px solid var(--seed-border-3);
     border-radius: var(--seed-r-sm);
@@ -144,6 +146,12 @@
     cursor: pointer;
 }
 
+/* Keep inline inputs compact so they don't stretch the row */
+#seed_attackSpam_toolbox .inline input[type="number"] {
+    width: 60px;
+    max-width: none;
+}
+
 /* ─── Troop grid ───────────────────────────────────────── */
 #seed_attackSpam_toolbox .units {
     display: grid;
@@ -155,8 +163,10 @@
     color: var(--seed-text-2);
 }
 
-#seed_attackSpam_toolbox .units input {
-    width: 64px;
+/* Force inputs to fill the grid column perfectly without overflowing */
+#seed_attackSpam_toolbox .units input[type="number"] {
+    width: 100%;
+    max-width: none;
 }
 
 /* ─── Buttons ──────────────────────────────────────────── */
@@ -253,4 +263,16 @@
     width: 0%;
     background: linear-gradient(90deg, var(--seed-accent), var(--seed-accent-lo));
     transition: width 0.3s ease;
+}
+
+/* ── Hide number input arrows for a cleaner look ── */
+#seed_attackSpam_toolbox input[type="number"]::-webkit-inner-spin-button,
+#seed_attackSpam_toolbox input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#seed_attackSpam_toolbox input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }

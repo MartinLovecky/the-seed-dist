@@ -23,6 +23,10 @@ export const IDS = {
     randomize: "seed_attackSpam_randomize",
     loop: "seed_attackSpam_loop",
     presetSelect: "seed_attackSpam_preset_select",
+    presetName: "seed_attackSpam_preset_name",
+    presetList: "seed_attackSpam_preset_list",
+    mainView: "seed_attackSpam_main_view",
+    presetView: "seed_attackSpam_preset_view",
 } as const;
 
 export type TroopField =
@@ -47,6 +51,12 @@ export const TROOP_TYPES: readonly TroopTypeDef[] = [
     { name: "Trebuchet", field: "kata" },
     { name: "Count", field: "snob" },
 ];
+
+interface TroopPreset {
+    id: string;
+    name: string;
+    troops: Record<string, number>;
+}
 
 // ── Public types ──────────────────────────────────────────────────
 export type Troops = Partial<Record<TroopField, number>>;
@@ -95,8 +105,8 @@ export interface AttackSpamAdapter {
     readMultiCount(): number;
     isRandomizeOn(): boolean;
     isLoopOn(): boolean;
-
-    // New Preset functionality
+    
+    // Preset functionality
     loadPresetsIntoUI(): void;
     applySelectedPreset(): void;
 
@@ -232,10 +242,14 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     const content = document.createElement("div");
     content.className = "content";
 
+    // ── MAIN VIEW ──────────────────────────────────────────────
+    const mainView = document.createElement("div");
+    mainView.id = IDS.mainView;
+    
     const hint = document.createElement("div");
     hint.className = "hint";
-    hint.textContent = "Works from ANY page.";
-    content.appendChild(hint);
+    hint.innerHTML = `Works from ANY page. <a href="#" id="seed_attackSpam_toggle_presets" style="color:var(--seed-accent); text-decoration:underline; float:right;">Manage Presets</a>`;
+    mainView.appendChild(hint);
 
     // Preset Dropdown
     const presetRow = document.createElement("div");
@@ -247,17 +261,17 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         </select>
         <button id="seed_attackSpam_apply_preset" style="flex:0 0 auto; padding:4px 8px;">Apply</button>
     `;
-    content.appendChild(presetRow);
+    mainView.appendChild(presetRow);
 
     const coordsLabel = document.createElement("div");
     coordsLabel.className = "section-label";
     coordsLabel.textContent = "Target coordinates (one per line: xxx|yyy)";
-    content.appendChild(coordsLabel);
+    mainView.appendChild(coordsLabel);
 
     const coords = document.createElement("textarea");
     coords.id = IDS.coords;
     coords.placeholder = "498|521\n498|515\n496|518";
-    content.appendChild(coords);
+    mainView.appendChild(coords);
 
     const unitsWrap = document.createElement("div");
     unitsWrap.className = "units";
@@ -272,7 +286,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         unitsWrap.appendChild(lbl);
         unitsWrap.appendChild(inp);
     }
-    content.appendChild(unitsWrap);
+    mainView.appendChild(unitsWrap);
 
     const row1 = document.createElement("div");
     row1.className = "inline";
@@ -282,7 +296,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         <input id="${IDS.mins}" type="number" min="0" value="0" title="Minutes"><span>m</span>
         <input id="${IDS.secs}" type="number" min="0" value="1" title="Seconds"><span>s</span>
     `;
-    content.appendChild(row1);
+    mainView.appendChild(row1);
 
     const row2 = document.createElement("div");
     row2.className = "inline";
@@ -291,7 +305,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         <input id="${IDS.multiCount}" type="number" min="1" value="1" title="Attacks per target">
         <span style="opacity:.85;">x</span>
     `;
-    content.appendChild(row2);
+    mainView.appendChild(row2);
 
     const row4 = document.createElement("div");
     row4.className = "inline";
@@ -301,7 +315,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
             <span><b>Randomize</b> (shuffle target order)</span>
         </label>
     `;
-    content.appendChild(row4);
+    mainView.appendChild(row4);
 
     const row5 = document.createElement("div");
     row5.className = "inline";
@@ -311,7 +325,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
             <span><b>Loop</b> (repeat until stopped or out of troops)</span>
         </label>
     `;
-    content.appendChild(row5);
+    mainView.appendChild(row5);
 
     const btnRow = document.createElement("div");
     btnRow.className = "btnrow";
@@ -336,7 +350,34 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     btnStop.addEventListener("click", () => opts.handlers.onStop());
 
     btnRow.append(btnAttack, btnPause, btnStop);
-    content.appendChild(btnRow);
+    mainView.appendChild(btnRow);
+
+    content.appendChild(mainView);
+
+    // ── PRESET MANAGER VIEW ────────────────────────────────────
+    const presetView = document.createElement("div");
+    presetView.id = IDS.presetView;
+    presetView.style.display = "none";
+
+    const pvHint = document.createElement("div");
+    pvHint.className = "hint";
+    pvHint.innerHTML = `Manage shared troop presets. <a href="#" id="seed_attackSpam_toggle_main" style="color:var(--seed-accent); text-decoration:underline; float:right;">Back to Attack</a>`;
+    presetView.appendChild(pvHint);
+
+    const pvSaveRow = document.createElement("div");
+    pvSaveRow.className = "inline";
+    pvSaveRow.innerHTML = `
+        <input type="text" id="${IDS.presetName}" placeholder="New preset name..." style="flex:1; padding:4px; font-size:12px;">
+        <button id="seed_attackSpam_save_preset" style="padding:4px 8px;">Save Current</button>
+    `;
+    presetView.appendChild(pvSaveRow);
+
+    const pvList = document.createElement("div");
+    pvList.id = IDS.presetList;
+    pvList.style.cssText = "display:flex; flex-direction:column; gap:4px; margin-top:8px; max-height:300px; overflow-y:auto;";
+    presetView.appendChild(pvList);
+
+    content.appendChild(presetView);
 
     const status = document.createElement("div");
     status.id = IDS.status;
@@ -361,9 +402,41 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     document.body.appendChild(box);
 
-    // Wire up preset logic
+    // ── Wiring ─────────────────────────────────────────────────
     el("seed_attackSpam_apply_preset")?.addEventListener("click", () => {
         applySelectedPreset();
+    });
+
+    el("seed_attackSpam_toggle_presets")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        mainView.style.display = "none";
+        presetView.style.display = "block";
+        renderPresetList();
+    });
+
+    el("seed_attackSpam_toggle_main")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        mainView.style.display = "block";
+        presetView.style.display = "none";
+        loadPresetsIntoUI();
+    });
+
+    el("seed_attackSpam_save_preset")?.addEventListener("click", () => {
+        const nameInput = el(IDS.presetName) as HTMLInputElement;
+        const name = nameInput?.value.trim();
+        if (!name) return;
+
+        // We need to read the current troops from the main view, even though it's hidden
+        const currentTroops = readTroops();
+        
+        const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+        const newPreset: TroopPreset = { id: Date.now().toString(), name, troops: currentTroops };
+        presets.push(newPreset);
+        Core.Storage?.set("troopPresets", presets);
+
+        nameInput.value = "";
+        renderPresetList();
+        setStatus(`Saved preset "${name}"`);
     });
 
     // ── Drag handling ──────────────────────────────────────────
@@ -448,12 +521,6 @@ function isLoopOn(): boolean {
 }
 
 // ── Presets Logic ─────────────────────────────────────────────────
-interface TroopPreset {
-    id: string;
-    name: string;
-    troops: Record<string, number>;
-}
-
 function loadPresetsIntoUI(): void {
     const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
     if (!sel) return;
@@ -481,6 +548,37 @@ function applySelectedPreset(): void {
     });
 
     setStatus(`Applied preset: ${preset.name}`);
+}
+
+function renderPresetList(): void {
+    const list = el(IDS.presetList);
+    if (!list) return;
+    
+    const presets = Core.Storage?.get<TroopPreset[]>("troopPresets", []) || [];
+    
+    if (presets.length === 0) {
+        list.innerHTML = '<div style="font-size:11px; color:var(--seed-text-mute); text-align:center; padding:10px;">No presets saved yet.</div>';
+        return;
+    }
+
+    list.innerHTML = presets.map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--seed-bg-2); border:1px solid var(--seed-border-2); padding:6px 8px; border-radius:4px;">
+            <span style="font-size:12px; font-weight:600; color:var(--seed-text);">${p.name}</span>
+            <button class="seed-del-preset" data-id="${p.id}" style="padding:2px 6px; font-size:10px; background:var(--seed-err-bg); color:var(--seed-err-lo); border:1px solid var(--seed-err-brd); border-radius:4px; cursor:pointer;">Delete</button>
+        </div>
+    `).join("");
+
+    list.querySelectorAll(".seed-del-preset").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const id = (e.target as HTMLElement).dataset.id;
+            if (!id) return;
+            const filtered = (Core.Storage?.get<TroopPreset[]>("troopPresets", []) || []).filter(x => x.id !== id);
+            Core.Storage?.set("troopPresets", filtered);
+            renderPresetList();
+            loadPresetsIntoUI();
+            setStatus("Preset deleted.");
+        });
+    });
 }
 
 // ── Toolbox visibility ────────────────────────────────────────────

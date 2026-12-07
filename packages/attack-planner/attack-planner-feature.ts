@@ -234,7 +234,7 @@ export function createAttackPlannerFeature({ adapter }: FeatureDeps): AttackPlan
             kataTarget: storageGet<KataTarget>("kataTarget", "main"),
             useKata: storageGet<boolean>("useKata", false),
             startMode: storageGet<"dropdown" | "coords">("startMode", "dropdown"),
-            multi: storageGet<boolean>("multi", true), // default to true now!
+            multi: storageGet<boolean>("multi", false), 
             multiSel: storageGet<string>("multiSel", ""),
             autoref: storageGet<boolean>("autoref", false),
             earlyMs: storageGet<number>("earlyMs", 300),
