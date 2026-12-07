@@ -102,8 +102,6 @@ export function createCoordCopyFeature(
     function start(): void {
         if (started) return;
         started = true;
-
-        adapter.ensureStyles();
         detachClick = adapter.attachClickHandler(onIconClick);
 
         // Initial scan

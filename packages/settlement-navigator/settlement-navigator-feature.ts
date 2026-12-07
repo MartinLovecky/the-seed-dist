@@ -6,6 +6,7 @@ import type {
     VillageEntry,
 } from "./settlement-navigator-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
+import { KEY_VILLAGES, KEY_FETCH_TS, readVillages } from "./settlement-navigator-store";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
@@ -22,7 +23,6 @@ export interface SettlementNavigatorFeature {
 }
 
 // ── Constants ─────────────────────────────────────────────────────
-const STORAGE_PREFIX = "settlementNavigator.";
 const REFRESH_TTL_MS = 30 * 60 * 1000;
 
 // ── Factory ───────────────────────────────────────────────────────
@@ -48,26 +48,20 @@ export function createSettlementNavigatorFeature(
 
     // ── Village list cache ─────────────────────────────────────
     function getVillageList(): VillageEntry[] {
-        if (Array.isArray(currentList)) return currentList;
-        const raw = Storage.get<VillageEntry[] | null>(STORAGE_PREFIX + "villages", null);
-        currentList = Array.isArray(raw) ? raw : [];
-        if (raw !== null && !Array.isArray(raw)) {
-            Storage.set(STORAGE_PREFIX + "villages", []);
-        }
-        return currentList;
+        return (currentList ??= readVillages());
     }
 
     function saveVillageList(list: VillageEntry[]): void {
         currentList = Array.isArray(list) ? list : [];
-        Storage.set(STORAGE_PREFIX + "villages", currentList);
-        Storage.set(STORAGE_PREFIX + "fetchTs", Date.now());
+        Storage.set(KEY_VILLAGES, currentList);
+        Storage.set(KEY_FETCH_TS, Date.now());
     }
 
     function needsRefresh(): boolean {
         const list = getVillageList();
         if (!list.length) return true;
 
-        const ts = Storage.get<number>(STORAGE_PREFIX + "fetchTs", 0);
+        const ts = Storage.get<number>(KEY_FETCH_TS, 0);
         if (Date.now() - ts > REFRESH_TTL_MS) return true;
 
         const vid = adapter.getCurrentVid();

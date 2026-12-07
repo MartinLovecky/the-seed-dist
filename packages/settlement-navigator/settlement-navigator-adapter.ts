@@ -2,8 +2,7 @@
 export { };
 
 import { getAdapterReg } from "../../core/src/registry";
-
-window.__SEED_CORE__ ??= {};
+import { readVillages, type VillageWithXY } from "./settlement-navigator-store";
 
 // ── Constants ─────────────────────────────────────────────────────
 const NAV_BAR_ID = "seed-nav-corridor";
@@ -29,7 +28,7 @@ export interface SettlementNavigatorAdapter {
 
     getCurrentVid(): string;
     getPageParamsSuffix(): string;
-
+    getVillages(): VillageWithXY[];
     // game arrow patching
     patchGameArrows(prevHref: string, nextHref: string): void;
 
@@ -173,6 +172,7 @@ const adapter: SettlementNavigatorAdapter = {
     playerInfoUrl,
     parsePlayerVillagesFromHtml,
     cleanup,
+    getVillages: readVillages,
 };
 
 // ── Publish ───────────────────────────────────────────────────────

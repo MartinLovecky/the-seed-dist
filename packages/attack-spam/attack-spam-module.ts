@@ -3,9 +3,15 @@ export { };
 
 import type { ModuleDefinition } from "../../core/src/modules";
 import type { AttackSpamAdapter } from "./attack-spam-adapter";
+import { createI18n } from "../../core/src/i18n";
+import { i18nTable } from "./attack-spam-i18n";
+import { getFeaturesReg } from "../../core/src/registry";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> =
     (window.__SEED_CORE__ ??= {});
+    
+const i18n = createI18n("attackSpam", i18nTable);
+getFeaturesReg().attackSpamI18n = i18n;
 
 type AttackSpamFeature = ReturnType<
     NonNullable<typeof Core.Features>["createAttackSpamFeature"]

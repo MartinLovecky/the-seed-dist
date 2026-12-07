@@ -7,11 +7,25 @@ import type {
     Troops,
 } from "./attack-spam-adapter";
 import { getFeaturesReg } from "../../core/src/registry";
+import type { I18n } from "../../core/src/i18n";
+import type { AttackSpamStrings } from "./attack-spam-i18n";
 
-const Core: NonNullable<Window["__SEED_CORE__"]> =
-    (window.__SEED_CORE__ ??= {});
+const Core: NonNullable<Window["__SEED_CORE__"]> = (window.__SEED_CORE__ ??= {});
 
-// ── Public types ──────────────────────────────────────────────────
+// ── i18n bridge ───────────────────────────────────────────────────
+function getI18n(): I18n<AttackSpamStrings> | null {
+    return (Core.Features as any)?.attackSpamI18n ?? null;
+}
+
+function T<K extends keyof AttackSpamStrings>(
+    key: K,
+    ...args: AttackSpamStrings[K] extends (...a: infer A) => string ? A : never[]
+): string {
+    const i18n = getI18n();
+    if (!i18n) return String(key);
+    return i18n.t(key, ...args);
+}
+
 export interface FeatureDeps {
     adapter: AttackSpamAdapter;
 }
@@ -28,12 +42,10 @@ interface ConfirmInfo {
     error: string;
 }
 
-// ── Constants ─────────────────────────────────────────────────────
 const MOD_ID = "attackSpam";
 const STORAGE_PREFIX = "attackSpam.";
 const MIN_ATTACK_DELAY_MS = 700;
 
-// ── Factory ───────────────────────────────────────────────────────
 export function createAttackSpamFeature(
     { adapter }: FeatureDeps,
 ): AttackSpamFeature {
@@ -48,7 +60,6 @@ export function createAttackSpamFeature(
     let loopCount = 0;
     let handles: ToolboxHandles | null = null;
 
-    // ── Storage helpers ────────────────────────────────────────
     function loadStr(key: string, fb = ""): string {
         return Storage.get<string>(STORAGE_PREFIX + key, fb);
     }
@@ -56,7 +67,6 @@ export function createAttackSpamFeature(
         Storage.set(STORAGE_PREFIX + key, v);
     }
 
-    // ── Session token (cached) ─────────────────────────────────
     function getH(): string {
         const fresh = adapter.getSessionToken();
         if (fresh) {
@@ -120,10 +130,9 @@ export function createAttackSpamFeature(
         );
     }
 
-    // ── Control flow ───────────────────────────────────────────
     function pauseSequence(): void {
         isPaused = true;
-        adapter.setStatus("Paused");
+        adapter.setStatus(T("paused"));
         adapter.updatePauseLabel(true);
         if (pendingTimeout) {
             clearTimeout(pendingTimeout);
@@ -134,7 +143,7 @@ export function createAttackSpamFeature(
     function resumeSequence(): void {
         if (!isPaused) return;
         isPaused = false;
-        adapter.setStatus("Resuming...");
+        adapter.setStatus(T("resuming"));
         adapter.updatePauseLabel(false);
         void sendTarget(currentTargetIndex);
     }
@@ -146,7 +155,7 @@ export function createAttackSpamFeature(
             clearTimeout(pendingTimeout);
             pendingTimeout = null;
         }
-        finishSequence("Stopped.");
+        finishSequence(T("stopped"));
     }
 
     function finishSequence(message: string): void {
@@ -162,7 +171,7 @@ export function createAttackSpamFeature(
     }
 
     function scheduleNextTarget(currentIndex: number, intervalSec: number): void {
-        if (shouldStop) { finishSequence("Stopped."); return; }
+        if (shouldStop) { finishSequence(T("stopped")); return; }
         if (isPaused) return;
 
         const delayMs = Math.max(MIN_ATTACK_DELAY_MS, (intervalSec || 0) * 1000);
@@ -172,23 +181,22 @@ export function createAttackSpamFeature(
         }, delayMs);
     }
 
-    // ── Start ──────────────────────────────────────────────────
     async function startSequence(): Promise<void> {
         const targets = adapter.readCoords();
         if (!targets.length) {
-            adapter.setStatus("No targets entered.", true);
+            adapter.setStatus(T("noTargets"), true);
             return;
         }
 
         const vilnum = adapter.getVillageId();
         if (!vilnum) {
-            adapter.setStatus("Could not get village ID.", true);
+            adapter.setStatus(T("noVillageId"), true);
             return;
         }
 
         const troops = adapter.readTroops();
         if (!Object.values(troops).some((v) => (v ?? 0) > 0)) {
-            adapter.setStatus("No troops selected (all 0).", true);
+            adapter.setStatus(T("noTroops"), true);
             return;
         }
 
@@ -207,19 +215,18 @@ export function createAttackSpamFeature(
 
         const doLoop = adapter.isLoopOn();
         const labels = [
-            doRandomize ? "randomized" : null,
-            doLoop ? "looping" : null,
+            doRandomize ? T("randomize") : null,
+            doLoop ? T("loop") : null,
         ].filter(Boolean).join(", ");
-        adapter.setStatus(labels ? `Starting (${labels})...` : "Starting...");
+        adapter.setStatus(labels ? T("startingWith", labels) : T("starting"));
 
         await sendTarget(0);
     }
 
-    // ── Send loop ──────────────────────────────────────────────
     async function sendTarget(targetIndex: number): Promise<void> {
         currentTargetIndex = targetIndex;
 
-        if (shouldStop) { finishSequence("Stopped."); return; }
+        if (shouldStop) { finishSequence(T("stopped")); return; }
         if (isPaused) return;
 
         if (targetIndex >= targetsList.length) {
@@ -230,12 +237,12 @@ export function createAttackSpamFeature(
                 if (doRandomize) targetsList = shuffleArray(targetsList);
                 currentTargetIndex = 0;
                 adapter.setProgress(0, targetsList.length * adapter.readMultiCount());
-                adapter.setStatus(`Loop #${loopCount + 1} starting...`);
+                adapter.setStatus(T("loopCount", loopCount + 1));
                 await sendTarget(0);
                 return;
             }
             adapter.setProgress(1, 1);
-            finishSequence("All attacks completed.");
+            finishSequence(T("allDone"));
             return;
         }
 
@@ -249,13 +256,13 @@ export function createAttackSpamFeature(
         const tx = Number(txStr.trim());
         const ty = Number(tyStr.trim());
         if (!Number.isFinite(tx) || !Number.isFinite(ty)) {
-            adapter.setStatus(`Invalid coords: ${line}`, true);
+            adapter.setStatus(T("invalidCoords", line), true);
             scheduleNextTarget(targetIndex, 0);
             return;
         }
 
         const vilnum = adapter.getVillageId();
-        if (!vilnum) { finishSequence("Village ID missing."); return; }
+        if (!vilnum) { finishSequence(T("noVillageId")); return; }
 
         const troops = adapter.readTroops();
         const multi = adapter.readMultiCount();
@@ -263,8 +270,8 @@ export function createAttackSpamFeature(
 
         const h = getH();
         if (!h) {
-            adapter.setStatus("Token (h) missing. Refresh any page.", true);
-            finishSequence("Token missing.");
+            adapter.setStatus(T("tokenMissing"), true);
+            finishSequence(T("tokenMissing"));
             return;
         }
 
@@ -272,7 +279,7 @@ export function createAttackSpamFeature(
         const sendUrl = `${base}/game.php?village=${encodeURIComponent(vilnum)}&s=build_barracks&m=command&sub=send`;
 
         try {
-            adapter.setStatus(`Preparing burst to ${tx}|${ty}...`);
+            adapter.setStatus(T("preparing", tx, ty));
             const formData = buildFormData(troops, tx, ty, h);
 
             const confirmHtml = await fetch(sendUrl, {
@@ -287,10 +294,10 @@ export function createAttackSpamFeature(
             const info = extractConfirmInfo(confirmHtml);
             if (info.error) {
                 if (isOutOfTroopsError(info.error)) {
-                    finishSequence(`Out of troops: ${info.error}`);
+                    finishSequence(T("outOfTroops", info.error));
                     return;
                 }
-                adapter.setStatus(`Error: ${info.error}`, true);
+                adapter.setStatus(T("error", info.error), true);
                 scheduleNextTarget(targetIndex, intervalSec);
                 return;
             }
@@ -299,7 +306,7 @@ export function createAttackSpamFeature(
                 const total = targetsList.length * multi;
                 const sent = targetIndex * multi + 1;
                 adapter.setProgress(sent, total);
-                adapter.setStatus(`Sent 1/${multi} to ${tx}|${ty}`);
+                adapter.setStatus(T("sentN", 1, multi, tx, ty));
                 scheduleNextTarget(targetIndex, intervalSec);
                 return;
             }
@@ -309,7 +316,7 @@ export function createAttackSpamFeature(
             const total = targetsList.length * multi;
 
             for (let i = 0; i < multi; i++) {
-                if (shouldStop) { finishSequence("Stopped."); return; }
+                if (shouldStop) { finishSequence(T("stopped")); return; }
                 if (isPaused) return;
 
                 const confirmData = buildFormData(troops, tx, ty, hConfirm);
@@ -327,14 +334,14 @@ export function createAttackSpamFeature(
                 const finalDoc = new DOMParser().parseFromString(finalHtml, "text/html");
                 const finalErrorEl = finalDoc.querySelector(".error");
                 if (finalErrorEl && finalErrorEl.textContent?.trim()) {
-                    adapter.setStatus(`❌ Attack failed: ${finalErrorEl.textContent.trim()}`, true);
-                    finishSequence("Stopped – attack failed");
+                    adapter.setStatus(T("attackFailed", finalErrorEl.textContent.trim()), true);
+                    finishSequence(T("stoppedFailed"));
                     return;
                 }
 
                 const sent = targetIndex * multi + (i + 1);
                 adapter.setProgress(sent, total);
-                adapter.setStatus(`Sent ${i + 1}/${multi} to ${tx}|${ty}`);
+                adapter.setStatus(T("sentN", i + 1, multi, tx, ty));
 
                 if (i + 1 < multi) {
                     await new Promise<void>((r) => setTimeout(r, MIN_ATTACK_DELAY_MS));
@@ -343,12 +350,11 @@ export function createAttackSpamFeature(
 
             scheduleNextTarget(targetIndex, intervalSec);
         } catch {
-            adapter.setStatus("Error sending attack (network/parse).", true);
+            adapter.setStatus(T("networkError"), true);
             scheduleNextTarget(targetIndex, intervalSec);
         }
     }
 
-    // ── UI lifecycle ───────────────────────────────────────────
     function ensureUI(): void {
         if (handles) return;
         handles = adapter.mountToolbox({
@@ -379,7 +385,6 @@ export function createAttackSpamFeature(
         adapter.showToolbox();
     }
 
-    // ── Tick ───────────────────────────────────────────────────
     function tick(): void {
         if (!Core.Modules!.isEnabled(MOD_ID)) {
             if (started) destroy();
@@ -392,7 +397,6 @@ export function createAttackSpamFeature(
         }
     }
 
-    // ── Destroy ────────────────────────────────────────────────
     function destroy(): void {
         isPaused = false;
         shouldStop = true;
@@ -408,6 +412,5 @@ export function createAttackSpamFeature(
     return { tick, openToolbox, destroy };
 }
 
-// ── Publish ───────────────────────────────────────────────────────
 const reg = getFeaturesReg();
 reg.createAttackSpamFeature = createAttackSpamFeature;

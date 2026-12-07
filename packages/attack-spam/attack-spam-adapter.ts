@@ -2,8 +2,24 @@
 export { };
 
 import { getAdapterReg } from "../../core/src/registry";
+import type { I18n } from "../../core/src/i18n";
+import type { AttackSpamStrings } from "./attack-spam-i18n";
 
 const Core: NonNullable<Window["__SEED_CORE__"]> = (window.__SEED_CORE__ ??= {});
+
+// ── i18n bridge ───────────────────────────────────────────────────
+function getI18n(): I18n<AttackSpamStrings> | null {
+    return (Core.Features as any)?.attackSpamI18n ?? null;
+}
+
+function T<K extends keyof AttackSpamStrings>(
+    key: K,
+    ...args: AttackSpamStrings[K] extends (...a: infer A) => string ? A : never[]
+): string {
+    const i18n = getI18n();
+    if (!i18n) return String(key);
+    return i18n.t(key, ...args);
+}
 
 // ── Constants ─────────────────────────────────────────────────────
 const TOOLBOX_ID = "seed_attackSpam_toolbox";
@@ -54,13 +70,26 @@ export const TROOP_TYPES: readonly TroopTypeDef[] = [
     { name: "Count", field: "snob" },
 ];
 
+export const UNIT_ICONS: Readonly<Record<TroopField, string>> = {
+    farmer: "unit_farmer.png",
+    sword: "unit_sword.png",
+    spear: "unit_spear.png",
+    axe: "unit_axe.png",
+    bow: "unit_bow.png",
+    spy: "unit_spy.png",
+    light: "unit_light.png",
+    heavy: "unit_heavy.png",
+    ram: "unit_ram.png",
+    kata: "unit_kata.png",
+    snob: "unit_snob.png",
+};
+
 interface TroopPreset {
     id: string;
     name: string;
     troops: Record<string, number>;
 }
 
-// ── Public types ──────────────────────────────────────────────────
 export type Troops = Partial<Record<TroopField, number>>;
 
 export interface SavedPosition {
@@ -89,6 +118,7 @@ export interface ToolboxHandles {
 export interface AttackSpamAdapter {
     readonly IDS: typeof IDS;
     readonly TROOP_TYPES: readonly TroopTypeDef[];
+    readonly UNIT_ICONS: Readonly<Record<TroopField, string>>;
 
     getSessionToken(): string | null;
     getVillageId(): string;
@@ -97,8 +127,6 @@ export interface AttackSpamAdapter {
     setProgress(current: number, total: number): void;
     setButtons(running: boolean): void;
     updatePauseLabel(paused: boolean): void;
-
-    ensureStyles(): void;
     mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null;
 
     readCoords(): string[];
@@ -108,7 +136,6 @@ export interface AttackSpamAdapter {
     isRandomizeOn(): boolean;
     isLoopOn(): boolean;
 
-    // Preset functionality
     loadPresetsIntoUI(): void;
     applySelectedPreset(): void;
 
@@ -118,30 +145,24 @@ export interface AttackSpamAdapter {
     cleanup(): void;
 }
 
-// ── Module-scoped cleanup state ───────────────────────────────────
 let _handles: ToolboxHandles | null = null;
 
-// ── Helpers ───────────────────────────────────────────────────────
 function el(id: string): HTMLElement | null {
     return document.getElementById(id);
 }
 
-// ── Session token scraping ────────────────────────────────────────
 function getSessionToken(): string | null {
     try {
         const w = window as unknown as { csrf_token?: string };
         if (w.csrf_token) return w.csrf_token;
     } catch { /* ignore */ }
-
     const hInputs = document.querySelectorAll<HTMLInputElement>('input[name="h"]');
     if (hInputs.length > 0) return hInputs[0]!.value;
-
     for (const form of Array.from(document.querySelectorAll<HTMLFormElement>("form"))) {
         for (const input of Array.from(form.querySelectorAll<HTMLInputElement>('input[type="hidden"]'))) {
             if (input.name === "h") return input.value;
         }
     }
-
     const html = document.documentElement.innerHTML;
     const matches = [
         html.match(/name="h"\s+value="([^"]+)"/),
@@ -151,7 +172,6 @@ function getSessionToken(): string | null {
         html.match(/authenticity_token\s*=\s*['"]([^'"]+)['"]/),
     ];
     for (const m of matches) if (m && m[1]) return m[1];
-
     for (const script of Array.from(document.getElementsByTagName("script"))) {
         const text = script.textContent ?? "";
         if (!text) continue;
@@ -171,7 +191,6 @@ function getSessionToken(): string | null {
     return null;
 }
 
-// ── Village ID scraping ───────────────────────────────────────────
 function getVillageId(): string {
     try {
         const m = location.href.match(/[?&]village=(\d+)/);
@@ -187,7 +206,6 @@ function getVillageId(): string {
     return "";
 }
 
-// ── Progress + status ─────────────────────────────────────────────
 function setStatus(message: string, isError = false): void {
     const e = el(IDS.status);
     if (!e) return;
@@ -209,23 +227,18 @@ function setButtons(running: boolean): void {
     const s = el(IDS.btnStop) as HTMLButtonElement | null;
     if (a) {
         a.disabled = running;
-        a.textContent = running ? "Attacking..." : "Start Attack";
+        a.textContent = running ? T("attacking") : T("startAttack");
     }
-    if (p) { p.disabled = !running; p.textContent = "Pause"; }
+    if (p) { p.disabled = !running; p.textContent = T("pause"); }
     if (s) s.disabled = !running;
 }
 
 function updatePauseLabel(paused: boolean): void {
     const p = el(IDS.btnPause);
-    if (p) p.textContent = paused ? "Resume" : "Pause";
+    if (p) p.textContent = paused ? T("resume") : T("pause");
 }
 
-// ── Styles ────────────────────────────────────────────────────────
-function ensureStyles(): void {
-    // Styles bundled in core/ui/styles/adapters/attack-spam.css
-}
 
-// ── Preset Storage ────────────────────────────────────────────────
 function getSavedPresets(): TroopPreset[] {
     try {
         const raw = Core.Storage?.get<any>("troopPresets", []);
@@ -247,9 +260,7 @@ function savePresetsToDisk(presets: TroopPreset[]): void {
     }
 }
 
-// ── Toolbox construction ──────────────────────────────────────────
 function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
-    ensureStyles();
     if (el(TOOLBOX_ID)) return null;
 
     const box = document.createElement("div");
@@ -258,7 +269,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     const header = document.createElement("div");
     header.className = "hdr";
     header.innerHTML = `
-        <span class="title">⚔️ Command-Center</span>
+        <span class="title">${T("title")}</span>
         <span class="close">×</span>
     `;
     box.appendChild(header);
@@ -266,31 +277,28 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     const content = document.createElement("div");
     content.className = "content";
 
-    // ── MAIN VIEW ──────────────────────────────────────────────
     const mainView = document.createElement("div");
     mainView.id = IDS.mainView;
 
     const hint = document.createElement("div");
     hint.className = "hint";
-    hint.innerHTML = `Works from ANY page. <a href="#" id="seed_attackSpam_toggle_presets">Manage Presets</a>`;
+    hint.innerHTML = `${T("hint")} <a href="#" id="seed_attackSpam_toggle_presets">${T("managePresets")}</a>`;
     mainView.appendChild(hint);
 
-    // Preset Dropdown + Apply
     const presetRow = document.createElement("div");
     presetRow.className = "inline";
     presetRow.innerHTML = `
-        <span style="font-weight:600; color:var(--seed-text-dim);">Preset:</span>
+        <span style="font-weight:600; color:var(--seed-text-dim);">${T("presetLabel")}</span>
         <select id="${IDS.presetSelect}" style="flex:1; min-width:0;"></select>
         <button id="seed_attackSpam_apply_preset"
                 style="flex:0 0 auto; padding:6px 12px; font-size:11px;
                        text-transform:uppercase; letter-spacing:.04em;
                        background:var(--seed-accent-bg); border:1px solid var(--seed-accent-brd);
                        color:var(--seed-accent-lo); border-radius:6px; cursor:pointer;
-                       font-weight:600;">Apply</button>
+                       font-weight:600;">${T("applyBtn")}</button>
     `;
     mainView.appendChild(presetRow);
 
-    // Save Row (Always Visible)
     const saveRow = document.createElement("div");
     saveRow.id = IDS.presetSaveRow;
     saveRow.className = "inline";
@@ -298,13 +306,13 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     saveRow.style.marginBottom = "12px";
     saveRow.innerHTML = `
         <input type="text" id="${IDS.presetNewName}" placeholder="New preset name..." style="flex:1; min-width:0;">
-        <button id="${IDS.btnConfirmSave}" class="btn-save-confirm">Save</button>
+        <button id="${IDS.btnConfirmSave}" class="btn-save-confirm">${T("saveBtn")}</button>
     `;
     mainView.appendChild(saveRow);
 
     const coordsLabel = document.createElement("div");
     coordsLabel.className = "section-label";
-    coordsLabel.textContent = "Target coordinates (one per line: xxx|yyy)";
+    coordsLabel.textContent = T("targetCoords");
     mainView.appendChild(coordsLabel);
 
     const coords = document.createElement("textarea");
@@ -316,12 +324,26 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     unitsWrap.className = "units";
     for (const t of TROOP_TYPES) {
         const lbl = document.createElement("div");
-        lbl.textContent = t.name;
+        lbl.className = "unit-lbl";
+
+        const img = document.createElement("img");
+        img.className = "unit-ico";
+        img.src = `/img/units/${UNIT_ICONS[t.field]}`;
+        img.alt = t.name;
+        img.loading = "lazy";
+        img.onerror = () => { img.style.visibility = "hidden"; };
+
+        const txt = document.createElement("span");
+        txt.textContent = t.name;
+
+        lbl.append(img, txt);
+
         const inp = document.createElement("input");
         inp.type = "number";
         inp.min = "0";
         inp.value = "0";
         inp.dataset.field = t.field;
+
         unitsWrap.appendChild(lbl);
         unitsWrap.appendChild(inp);
     }
@@ -330,7 +352,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     const row1 = document.createElement("div");
     row1.className = "inline";
     row1.innerHTML = `
-        <span style="font-weight:700;">Interval:</span>
+        <span style="font-weight:700;">${T("interval")}</span>
         <input id="${IDS.hours}" type="number" min="0" value="0" title="Hours" style="width:40px !important;"><span>h</span>
         <input id="${IDS.mins}" type="number" min="0" value="0" title="Minutes" style="width:40px !important;"><span>m</span>
         <input id="${IDS.secs}" type="number" min="0" value="1" title="Seconds" style="width:40px !important;"><span>s</span>
@@ -340,7 +362,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     const row2 = document.createElement("div");
     row2.className = "inline";
     row2.innerHTML = `
-        <span style="font-weight:700;">Multi:</span>
+        <span style="font-weight:700;">${T("multi")}</span>
         <input id="${IDS.multiCount}" type="number" min="1" value="1" title="Attacks per target">
         <span style="opacity:.85;">x</span>
     `;
@@ -353,8 +375,8 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     <label class="toggle-card">
         <input id="${IDS.randomize}" type="checkbox">
         <span class="toggle-text">
-            <b>Randomize</b>
-            Shuffle target order
+            <b>${T("randomize")}</b>
+            ${T("randomizeDesc")}
         </span>
     </label>
 `;
@@ -367,8 +389,8 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     <label class="toggle-card">
         <input id="${IDS.loop}" type="checkbox">
         <span class="toggle-text">
-            <b>Loop</b>
-            Repeat until stopped or out of troops
+            <b>${T("loop")}</b>
+            ${T("loopDesc")}
         </span>
     </label>
 `;
@@ -379,20 +401,20 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     const btnAttack = document.createElement("button");
     btnAttack.id = IDS.btnAttack;
-    btnAttack.textContent = "Start Attack";
+    btnAttack.textContent = T("startAttack");
     btnAttack.addEventListener("click", () => {
         if (!btnAttack.disabled) opts.handlers.onStart();
     });
 
     const btnPause = document.createElement("button");
     btnPause.id = IDS.btnPause;
-    btnPause.textContent = "Pause";
+    btnPause.textContent = T("pause");
     btnPause.disabled = true;
     btnPause.addEventListener("click", () => opts.handlers.onPauseToggle());
 
     const btnStop = document.createElement("button");
     btnStop.id = IDS.btnStop;
-    btnStop.textContent = "Stop";
+    btnStop.textContent = T("stop");
     btnStop.disabled = true;
     btnStop.addEventListener("click", () => opts.handlers.onStop());
 
@@ -401,14 +423,13 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     content.appendChild(mainView);
 
-    // ── PRESET MANAGER VIEW ────────────────────────────────────
     const presetView = document.createElement("div");
     presetView.id = IDS.presetView;
     presetView.style.display = "none";
 
     const pvHint = document.createElement("div");
     pvHint.className = "hint";
-    pvHint.innerHTML = `Manage saved troop presets. <a href="#" id="seed_attackSpam_toggle_main">← Back</a>`;
+    pvHint.innerHTML = `${T("managePresetsTitle")} <a href="#" id="seed_attackSpam_toggle_main">${T("back")}</a>`;
     presetView.appendChild(pvHint);
 
     const pvList = document.createElement("div");
@@ -441,24 +462,22 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
 
     document.body.appendChild(box);
 
-    // ── Wiring ─────────────────────────────────────────────────
     el("seed_attackSpam_apply_preset")?.addEventListener("click", () => {
         applySelectedPreset();
     });
 
-    // Commit Save
     const commitSave = () => {
         const input = el(IDS.presetNewName) as HTMLInputElement;
         const name = input.value.trim();
         if (!name) {
             input.focus();
-            setStatus("Please enter a preset name.", true);
+            setStatus(T("emptyName"), true);
             return;
         }
 
         const troops = readTroops();
         if (!Object.values(troops).some((v) => (v ?? 0) > 0)) {
-            setStatus("No troops set — nothing to save.", true);
+            setStatus(T("emptyTroops"), true);
             return;
         }
 
@@ -480,7 +499,7 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
             if (sel) sel.value = newId;
         }, 10);
 
-        setStatus(`Saved preset "${name}"`);
+        setStatus(T("presetSaved", name));
     };
 
     el(IDS.btnConfirmSave)?.addEventListener("click", commitSave);
@@ -502,7 +521,6 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
         loadPresetsIntoUI();
     });
 
-    // ── Drag handling ──────────────────────────────────────────
     let dragging = false;
     let offsetX = 0;
     let offsetY = 0;
@@ -544,7 +562,6 @@ function mountToolbox(opts: MountToolboxOpts): ToolboxHandles | null {
     return handles;
 }
 
-// ── Value readers ─────────────────────────────────────────────────
 function readCoords(): string[] {
     const t = el(IDS.coords) as HTMLTextAreaElement | null;
     const raw = String(t?.value ?? "");
@@ -583,7 +600,6 @@ function isLoopOn(): boolean {
     return (el(IDS.loop) as HTMLInputElement | null)?.checked ?? false;
 }
 
-// ── Presets Logic ─────────────────────────────────────────────────
 function loadPresetsIntoUI(): void {
     const sel = el(IDS.presetSelect) as HTMLSelectElement | null;
     if (!sel) return;
@@ -621,7 +637,7 @@ function applySelectedPreset(): void {
         inp.value = String(preset.troops[f] || 0);
     });
 
-    setStatus(`Applied preset: ${preset.name}`);
+    setStatus(T("presetApplied", preset.name));
 }
 
 function renderPresetList(): void {
@@ -631,7 +647,7 @@ function renderPresetList(): void {
     const presets = getSavedPresets();
 
     if (presets.length === 0) {
-        list.innerHTML = '<div class="preset-empty">No presets saved yet.<br><span style="opacity:.7;">Use the <b>Save</b> button below the preset dropdown.</span></div>';
+        list.innerHTML = `<div class="preset-empty">${T("noPresets")}</div>`;
         return;
     }
 
@@ -649,7 +665,7 @@ function renderPresetList(): void {
                     <div class="preset-name">${p.name}</div>
                     <div class="preset-summary">${summary || "<em>empty</em>"}</div>
                 </div>
-                <button class="seed-del-preset" data-id="${p.id}" type="button">Delete</button>
+                <button class="seed-del-preset" data-id="${p.id}" type="button">${T("delete")}</button>
             </div>
         `;
     }).join("");
@@ -664,12 +680,11 @@ function renderPresetList(): void {
             savePresetsToDisk(filtered);
             renderPresetList();
             loadPresetsIntoUI();
-            setStatus("Preset deleted.");
+            setStatus(T("confirmDelete"));
         });
     });
 }
 
-// ── Toolbox visibility ────────────────────────────────────────────
 function toggleVisibility(): void {
     const box = el(TOOLBOX_ID);
     if (box) {
@@ -686,7 +701,6 @@ function showToolbox(): void {
     }
 }
 
-// ── Cleanup ───────────────────────────────────────────────────────
 function cleanup(): void {
     if (_handles) {
         try { _handles.detachDrag(); } catch { /* ignore */ }
@@ -695,17 +709,16 @@ function cleanup(): void {
     el(TOOLBOX_ID)?.remove();
 }
 
-// ── Adapter object ────────────────────────────────────────────────
 const adapter: AttackSpamAdapter = {
     IDS,
     TROOP_TYPES,
+    UNIT_ICONS,
     getSessionToken,
     getVillageId,
     setStatus,
     setProgress,
     setButtons,
     updatePauseLabel,
-    ensureStyles,
     mountToolbox,
     readCoords,
     readTroops,
@@ -720,7 +733,6 @@ const adapter: AttackSpamAdapter = {
     cleanup,
 };
 
-// ── Publish ───────────────────────────────────────────────────────
 const reg = getAdapterReg();
 reg.KingAge ??= {};
 reg.KingAge.attackSpam = adapter;

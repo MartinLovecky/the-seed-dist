@@ -86,7 +86,6 @@ export interface LocalAliasesAdapter {
     injectSortBar(table: HTMLTableElement, onReset: () => void): void;
 
     // Panel
-    ensureStyles(): void;
     mountPanel(opts: MountPanelOpts): PanelHandles | null;
 
     // Public API (also published to window.__SEED_LocalAliases by the feature)
@@ -621,13 +620,8 @@ function injectSortBar(table: HTMLTableElement, onReset: () => void): void {
     table.insertAdjacentElement("beforebegin", bar);
 }
 
-// ── Panel ─────────────────────────────────────────────────────────
-function ensureStyles(): void {
-    // Styles bundled in src/ui/styles/adapters/local-aliases.css
-}
-
 function mountPanel(opts: MountPanelOpts): PanelHandles | null {
-    ensureStyles();
+
     if (el(PANEL_ID)) return null;
 
     const panel = document.createElement("div");
@@ -808,7 +802,6 @@ const adapter: LocalAliasesAdapter = {
     disableGameSorting,
     injectDragHandles,
     injectSortBar,
-    ensureStyles,
     mountPanel,
     publicApi: null,   // set by the feature once it constructs its API
     cleanup,

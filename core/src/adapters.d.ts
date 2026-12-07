@@ -102,6 +102,7 @@ import type { AutoRenameStrings } from "../../packages/auto-rename-attacks/auto-
 import type { FullArmyCalcStrings } from "../../packages/full-army-calc/full-army-calc-i18n";
 import type { BlueprintStrings } from "../../packages/blueprints/blueprint-i18n";
 import type { ResourceTransportsStrings } from "../../packages/resource-transports/resource-transports-i18n";
+import type { AttackSpamStrings } from "../../packages/attack-spam/attack-spam-i18n";
 
 // ── Namespace definitions ────────────────────────────────────────
 export interface AdapterNamespace {
@@ -197,4 +198,5 @@ export interface FeaturesNamespace {
     fullArmyCalcI18n?: I18n<FullArmyCalcStrings>;
     blueprintI18n?: I18n<BlueprintStrings>;
     resourceTransportsI18n?: I18n<ResourceTransportsStrings>;
+    attackSpamI18n?: I18n<AttackSpamStrings>;
 }

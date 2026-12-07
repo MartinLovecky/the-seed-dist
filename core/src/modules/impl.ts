@@ -70,6 +70,26 @@ import type {
             return typeof val === "boolean" ? val : def;
         },
 
+        migrateModuleId(oldId: string, newId: string): boolean {
+            const s = this.settings();
+            let changed = false;
+
+            const store = s._moduleData;
+            if (store?.[oldId]) {
+                // new id wins on key collision, same policy as Identity._migrateNamespace
+                store[newId] = { ...store[oldId], ...(store[newId] ?? {}) };
+                delete store[oldId];
+                changed = true;
+            }
+            if (oldId in s.modules) {
+                if (!(newId in s.modules)) s.modules[newId] = s.modules[oldId]!;
+                delete s.modules[oldId];
+                changed = true;
+            }
+            if (changed) this.saveSettings(s);
+            return changed;
+        },
+
         setEnabled(id: string, enabled: boolean): boolean {
             const mod = this.registry.get(id);
             if (!mod) return false;

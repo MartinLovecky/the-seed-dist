@@ -678,3 +678,38 @@
     border-color: var(--seed-err-brd);
     color: var(--seed-err-lo);
 }
+
+/* ─── Unit row label (icon + text) ─────────────────────── */
+#seed_attackSpam_toolbox .units>.unit-lbl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: var(--seed-r-xs);
+    transition: background var(--seed-t-fast), color var(--seed-t-fast);
+    cursor: default;
+}
+
+#seed_attackSpam_toolbox .unit-ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+    transition: transform var(--seed-t-fast), filter var(--seed-t-fast);
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Hover on label OR input highlights the whole row */
+#seed_attackSpam_toolbox .units>.unit-lbl:hover,
+#seed_attackSpam_toolbox .units>.unit-lbl:hover+input,
+#seed_attackSpam_toolbox .units>input:hover,
+#seed_attackSpam_toolbox .units>input:focus {
+    background: var(--seed-accent-bg);
+    color: var(--seed-text) !important;
+}
+
+#seed_attackSpam_toolbox .units>.unit-lbl:hover .unit-ico {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 6px var(--seed-accent-glow));
+}

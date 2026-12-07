@@ -115,7 +115,6 @@ export interface AllianceCoordinatesAdapter {
     parseMemberUrls(membersHtml: string): string[];
 
     // UI
-    ensureStyles(): void;
     injectPlayerLine(): PlayerRowHandles | null;
     injectAllianceLine(): PlayerRowHandles | null;
     showSinglePlayer(
@@ -382,14 +381,9 @@ function parseMemberUrls(membersHtml: string): string[] {
     return out;
 }
 
-// ── Styles ────────────────────────────────────────────────────────
-function ensureStyles(): void {
-    // Styles bundled in src/ui/styles/adapters/alliance-coordinates.css
-}
 
 // ── Injected rows ─────────────────────────────────────────────────
 function injectPlayerLine(): PlayerRowHandles | null {
-    ensureStyles();
     const table = findPropertiesTable();
     if (!table) return null;
     if (table.querySelector("#seed_getPlayerCoords")) return null;
@@ -402,7 +396,6 @@ function injectPlayerLine(): PlayerRowHandles | null {
 }
 
 function injectAllianceLine(): PlayerRowHandles | null {
-    ensureStyles();
     const table = findPropertiesTable();
     if (!table) return null;
     if (table.querySelector("#seed_getAllyCoordinates")) return null;
@@ -476,7 +469,6 @@ function showSinglePlayer(
     playerPoints: number,
     myPoints: number,
 ): void {
-    ensureStyles();
     document.querySelectorAll(".seed_coords_wrap_player").forEach((n) => n.remove());
 
     const wrap = document.createElement("div");
@@ -594,7 +586,7 @@ function showAllianceData(
     playerData: PlayerScan[],
     myPoints: number,
 ): void {
-    ensureStyles();
+
     document.querySelectorAll(".seed_coords_wrap").forEach((n) => n.remove());
 
     playerData.sort((a, b) => b.settlements.length - a.settlements.length);
@@ -795,7 +787,7 @@ const adapter: AllianceCoordinatesAdapter = {
     extractPlayerPointsFromDoc, extractSettlementsFromPlayerDoc,
     getAllianceMembersLink, getAllianceName, pickMembersTable,
     parsePlayerIdFromHref, parseMemberUrls,
-    ensureStyles, injectPlayerLine, injectAllianceLine,
+    injectPlayerLine, injectAllianceLine,
     showSinglePlayer, showAllianceData,
     cleanup,
 };

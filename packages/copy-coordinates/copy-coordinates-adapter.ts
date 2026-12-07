@@ -45,9 +45,6 @@ export type CopyHandler = (coord: string) => Promise<boolean>;
 
 export interface CoordCopyAdapter {
     readonly CLS: string;
-
-    // UI
-    ensureStyles(): void;
     makeIcon(coord: string): HTMLSpanElement;
     setSuccess(icon: HTMLElement): void;
     setReset(icon: HTMLElement): void;
@@ -64,11 +61,6 @@ export interface CoordCopyAdapter {
     // Cleanup
     removeAllIcons(): void;
     cleanup(): void;
-}
-
-// ── Styles ────────────────────────────────────────────────────────
-function ensureStyles(): void {
-    // Styles bundled in core/ui/styles/adapters/copy-coordinates.css
 }
 
 // ── Icon factory ──────────────────────────────────────────────────
@@ -222,7 +214,6 @@ function cleanup(): void {
 // ── Adapter object ────────────────────────────────────────────────
 const adapter: CoordCopyAdapter = {
     CLS,
-    ensureStyles,
     makeIcon,
     setSuccess,
     setReset,

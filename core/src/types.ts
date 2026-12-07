@@ -51,6 +51,7 @@ export interface ModulesApi {
     register(def: ModuleDefinition): void;
     initAll(): void;
     runAll(ctx: unknown): void;
+    migrateModuleId(oldId: string, newId: string): boolean;
 }
 
 // ── Logger ────────────────────────────────────────────────────────

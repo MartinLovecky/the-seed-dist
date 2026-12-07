@@ -1521,11 +1521,6 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
 
             try {
                 const Storage = Core.Storage!;
-
-                // Storage.keys() returns FULL namespaced keys (e.g. "SEED:host:120:foo"),
-                // but Storage.get() expects the UN-namespaced suffix (e.g. "foo").
-                const nsPrefix = `SEED:${window.location.hostname}:120:`;
-
                 // ── UCS + queue maps (un-namespaced keys via Storage.get) ──
                 const ucsMap = Storage.get<Record<string, string>>("bobTheBuilder.ucs", {});
                 const queueMap = Storage.get<Record<string, string>>("bobTheBuilder.queues", {});
@@ -1540,40 +1535,10 @@ export const bobTheBuilderAdapter: BobAdapter = (function () {
                     const parts = String(queueMap[k] || "").split("&");
                     stepCountByVid.set(vid, Math.max(0, parts.length - 1));
                 }
-
-                // ── Settlement navigator: read via Storage.get(suffix) or localStorage ──
-                const allKeys: string[] =
-                    (Storage as any).keys?.() ?? Object.keys(localStorage);
-                const navSuffix = ":settlementNavigator.villages";
-                const host = window.location.hostname;
-
-                for (const key of allKeys) {
-                    if (typeof key !== "string") continue;
-                    if (!key.endsWith(navSuffix)) continue;
-                    if (key.indexOf(host) < 0) continue;
-
-                    try {
-                        let raw: any;
-                        if (key.startsWith(nsPrefix)) {
-                            raw = Storage.get<any>(key.slice(nsPrefix.length), "__MISSING__");
-                        }
-                        if (raw === "__MISSING__" || raw == null) {
-                            raw = localStorage.getItem(key);
-                        }
-
-                        const arr = typeof raw === "string" ? JSON.parse(raw) : raw;
-                        if (!Array.isArray(arr)) continue;
-                        for (const v of arr) {
-                            if (v && v.vid) {
-                                settlementByVid.set(String(v.vid), {
-                                    name: String(v.name ?? ""),
-                                    coords: String(v.coords ?? ""),
-                                });
-                            }
-                        }
-                    } catch (e) {
-                        console.warn("[Bob Queue] settlementNavigator parse failed:", key, e);
-                    }
+                // settlement navigator
+                const nav = Core.Adapter?.KingAge.settlementNavigator;
+                for (const v of nav?.getVillages() ?? []) {
+                    settlementByVid.set(v.vid, {name: v.name, coords: v.coords});
                 }
             } catch (e) {
                 console.warn("[Bob Queue] read failed:", e);

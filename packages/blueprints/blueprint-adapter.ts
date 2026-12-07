@@ -328,51 +328,10 @@ export const blueprintAdapter: BlueprintAdapter = (function () {
                 map.set(vid, rec);
             }
 
-            // 1) localAliases
-            if (Core.Modules) {
-                let aliasesRaw: unknown = null;
-                try { aliasesRaw = Core.Modules.getModuleData<unknown>("localAliases", "aliases", null); }
-                catch { /* ignore */ }
-                if (typeof aliasesRaw === "string") {
-                    try { aliasesRaw = JSON.parse(aliasesRaw); }
-                    catch { aliasesRaw = null; }
-                }
-
-                if (Array.isArray(aliasesRaw)) {
-                    for (const v of aliasesRaw as Array<Record<string, unknown>>) {
-                        if (!v || !v.name) continue;
-                        put(v.vid, v.name, v.x, v.y, true);
-                    }
-                } else if (aliasesRaw && typeof aliasesRaw === "object") {
-                    for (const [vid, name] of Object.entries(aliasesRaw as Record<string, unknown>)) {
-                        put(vid, name, 0, 0, true);
-                    }
-                }
-            }
-
-            // 2) settlementNavigator
-            if (Core.Modules) {
-                let sn: unknown = null;
-                try { sn = Core.Modules.getModuleData<unknown>("settlementNavigator", "villages", null); }
-                catch { /* ignore */ }
-                if (sn == null) {
-                    try { sn = Core.Modules.getModuleData<unknown>("settlement-navigator", "villages", null); }
-                    catch { /* ignore */ }
-                }
-                if (typeof sn === "string") {
-                    try { sn = JSON.parse(sn); } catch { sn = null; }
-                }
-                if (Array.isArray(sn)) {
-                    for (const v of sn as Array<Record<string, unknown>>) {
-                        if (!v) continue;
-                        let x = 0, y = 0;
-                        if (v.coords) {
-                            const m = String(v.coords).match(/(\d{1,3})\s*\|\s*(\d{1,3})/);
-                            if (m) { x = +m[1]!; y = +m[2]!; }
-                        }
-                        put(v.vid, v.name, x, y, false);
-                    }
-                }
+            //  settlementNavigator
+            const nav = Core.Adapter?.KingAge.settlementNavigator;
+            for (const v of nav?.getVillages() ?? []) {
+                put(v.vid, v.name, v.x, v.y, false);
             }
 
             return [...map.values()].sort(
