@@ -4,21 +4,13 @@ export { };
 import type { UIApi } from "../src/ui-types";
 import type { IdentityApi, StorageApi, CSSApi, ModuleDefinition, ModulesApi } from "../src/types";
 import type { UIInternal, UIToggleCb } from "./ui-internal";
-import { buildContext } from "../src/context";
 import { DATA_CHAPTER } from "./book/constants";
 
 interface UIConcrete extends UIInternal {
-    // Private implementation state — not in UIInternal.
-    _cachedBook: HTMLElement | null;
-    _cachedChapter: number | null;
     _flipTimer: ReturnType<typeof setTimeout> | null;
-    _cachedSize: string | null;
-    _cachedSearch: string;
-    _cachedFilter: string;
-    _cornerTemplate: SVGElement | null;
     _cornerHTML: string | null;
     _keyboardHandlerInstalled?: boolean;
-    _moduleToggleHandler?: ((event: MouseEvent) => void) | null;
+    _closeTimer: ReturnType<typeof setTimeout> | null;
 }
 
 (function () {
@@ -41,22 +33,14 @@ interface UIConcrete extends UIInternal {
         cssId: "kes-style",
         isOpen: false,
         currentChapter: 0,
-
         _dmSearch: "",
         _dmFilter: "all",
-        _dmInitialized: false,
         _scSearch: "",
         _scChip: "all",
         _scStatus: "all",
         _scKeyHandler: null,
-
-        _cachedBook: null,
-        _cachedChapter: null,
+        _closeTimer: null,
         _flipTimer: null,
-        _cachedSize: null,
-        _cachedSearch: "",
-        _cachedFilter: "all",
-        _cornerTemplate: null,
         _cornerHTML: null,
 
         ensureCSS(): void {
@@ -127,7 +111,7 @@ interface UIConcrete extends UIInternal {
 
         // ── Mount ─────────────────────────────────────────────────
         mount(): void {
-            if (document.getElementById(this.rootId)) return;
+            if (document.getElementById("kes-fab")) return;
             this.ensureCSS();
 
             const fab = document.createElement("div");
@@ -180,7 +164,7 @@ interface UIConcrete extends UIInternal {
             document.body.appendChild(fab);
             document.body.appendChild(overlay);
             document.body.appendChild(panel);
-
+            this._updateIdWarning();
             if (!this._keyboardHandlerInstalled) {
                 document.addEventListener("keydown", (event) => {
                     if (event.key === "Escape" && this.isOpen) this.close();
@@ -191,6 +175,7 @@ interface UIConcrete extends UIInternal {
 
         // ── Open / Close ──────────────────────────────────────────
         open(): void {
+            if (this._closeTimer) { clearTimeout(this._closeTimer); this._closeTimer = null; }
             this.isOpen = true;
             const overlay = document.getElementById("kes-overlay");
             const panel = document.getElementById("kes-panel");
@@ -213,7 +198,8 @@ interface UIConcrete extends UIInternal {
             const overlay = document.getElementById("kes-overlay");
             if (!panel) return;
             panel.classList.remove("seed-open");
-            setTimeout(() => {
+            this._closeTimer = setTimeout(() => {
+                this._closeTimer = null;
                 panel.style.display = "none";
                 if (overlay) overlay.style.display = "none";
             }, 350);
@@ -224,10 +210,9 @@ interface UIConcrete extends UIInternal {
             const panel = document.getElementById("kes-panel");
             if (!panel) return;
 
-            const currentSize = Storage.get<string>("uiSize", "size-1080");
             panel.classList.toggle("seed-modern", this.currentChapter === 0);
 
-            if (this.currentChapter === DATA_CHAPTER && this._dmInitialized) {
+            if (this.currentChapter === DATA_CHAPTER && document.getElementById("seed-dm-groups")) {
                 this._refreshDataManagementList();
                 return;
             }
@@ -262,31 +247,6 @@ interface UIConcrete extends UIInternal {
             if (idWarn) panel.appendChild(idWarn);
             panel.appendChild(frag);
             this._updateIdWarning();
-
-            if (this._moduleToggleHandler) {
-                panel.removeEventListener("click", this._moduleToggleHandler);
-            }
-            this._moduleToggleHandler = (event: MouseEvent) => {
-                const target = event.target as HTMLElement | null;
-                const modItem = target?.closest<HTMLElement>(".sb-mod");
-                if (!modItem || !panel.contains(modItem)) return;
-                const id = modItem.dataset.modId;
-                if (!id) return;
-                Modules.toggle(id);
-                const on = Modules.isEnabled(id);
-                modItem.classList.toggle("is-on", on);
-                const seal = modItem.querySelector(".sb-seal");
-                if (seal) seal.textContent = on ? "✦" : "·";
-                this._updateModuleToggles(panel);
-                Modules.runAll(buildContext());
-            };
-            panel.addEventListener("click", this._moduleToggleHandler);
-
-            this._cachedBook = bookEl;
-            this._cachedChapter = this.currentChapter;
-            this._cachedSize = currentSize;
-            this._cachedSearch = this._dmSearch;
-            this._cachedFilter = this._dmFilter;
         },
 
         _updateIdWarning(): void {
@@ -297,25 +257,6 @@ interface UIConcrete extends UIInternal {
 
             const fab = document.getElementById("kes-fab");
             if (fab) fab.classList.toggle("warn", !hasId);
-        },
-
-        _updateModuleToggles(container: HTMLElement): void {
-            container.querySelectorAll<HTMLElement>(".sb-mod").forEach((el) => {
-                const id = el.dataset.modId;
-                if (!id) return;
-                const on = Modules.isEnabled(id);
-                el.classList.toggle("is-on", on);
-                const seal = el.querySelector(".sb-seal");
-                if (seal) seal.textContent = on ? "✦" : "·";
-            });
-
-            container.querySelectorAll<HTMLElement>(".sb-group-ct").forEach((ct) => {
-                const groupEl = ct.closest<HTMLElement>(".sb-group");
-                if (!groupEl) return;
-                const total = groupEl.querySelectorAll(".sb-mod").length;
-                const enabled = groupEl.querySelectorAll(".sb-mod.is-on").length;
-                ct.textContent = `${enabled} / ${total} awakened`;
-            });
         },
 
         _flipTo(chapter: number): void {
@@ -365,13 +306,6 @@ interface UIConcrete extends UIInternal {
             return this._renderComingSoon(_c, _u, _t);
         },
         _renderDataManagementKeys(_container: HTMLElement): void { /* Chapter-5 */ },
-        _makeModItem(m: ModuleDefinition, _u): HTMLElement {
-            const el = document.createElement("div");
-            el.className = "sb-mod";
-            el.textContent = m.title || m.id;
-            return el;
-        },
-        _makeGroup(_g: unknown, _u): HTMLElement | null { return null; },
         _renderModuleList(_c: HTMLElement): void { /* Chapter-1 */ },
         _refreshDataManagementList(): void { /* Chapter-5 */ },
     };

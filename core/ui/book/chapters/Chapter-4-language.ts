@@ -1,7 +1,6 @@
 // core/ui/book/chapters/Chapter-4-language.ts
 export { };
 
-import "../../../src/types";
 import {
     getRegisteredI18nModules,
     getGlobalDefaultLang,
@@ -15,17 +14,6 @@ import {
 } from "../../../src/i18n";
 import { BOB_CHAPTER, DATA_CHAPTER } from "../constants";
 import type { UIInternal, UIToggleCb } from "../../ui-internal";
-
-interface BookShellRef {
-    nav(opts: {
-        page: string;
-        prev?: number | null;
-        next?: number;
-        nextDisabled?: boolean;
-        home?: boolean;
-        data?: boolean;
-    }): HTMLElement;
-}
 
 const LANG_LABELS: Record<Lang, string> = {
     cs: "Čeština",
@@ -41,7 +29,7 @@ function labelFor(lang: Lang): string {
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     const UI = Core.UI;
-    const BookShell: BookShellRef | undefined = Core.BookShell;
+    const BookShell = Core.BookShell;
 
     if (!UI || !BookShell) {
         console.error("[Chapter-4-language] missing Core deps — aborting");
@@ -54,24 +42,6 @@ function labelFor(lang: Lang): string {
             _updateCbs: UIToggleCb[],
             _totalEl: HTMLElement,
         ): HTMLElement {
-            const wrap = document.createElement("div");
-            wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
-
-            const book = document.createElement("div");
-            book.className = "sb-book";
-
-            const pages = document.createElement("div");
-            pages.className = "sb-pages";
-            pages.style.background = "#0b1220";
-            pages.style.border = "0";
-
-            const page = document.createElement("div");
-            page.className = "sb-page sb-page-l";
-            page.style.cssText =
-                "display:flex;flex-direction:column;" +
-                "background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);" +
-                "padding:24px 28px 32px;border:0;color:#e5edf8;";
-
             const topbar = document.createElement("div");
             topbar.className = "lang-topbar";
             topbar.innerHTML = `
@@ -81,7 +51,6 @@ function labelFor(lang: Lang): string {
                     <div class="lang-subtitle">Per-module display language</div>
                 </div>
             `;
-            page.appendChild(topbar);
 
             // ── Global default ─────────────────────────────────
             const defaultSection = document.createElement("div");
@@ -125,7 +94,6 @@ function labelFor(lang: Lang): string {
             defaultRow.appendChild(defaultLbl);
             defaultRow.appendChild(defaultSel);
             defaultSection.appendChild(defaultRow);
-            page.appendChild(defaultSection);
 
             // ── Per-module overrides ───────────────────────────
             const modSection = document.createElement("div");
@@ -139,7 +107,6 @@ function labelFor(lang: Lang): string {
             const modList = document.createElement("div");
             modList.className = "lang-mod-list";
             modSection.appendChild(modList);
-            page.appendChild(modSection);
 
             const renderModuleRows = (): void => {
                 modList.innerHTML = "";
@@ -209,19 +176,15 @@ function labelFor(lang: Lang): string {
             footerNote.textContent =
                 "Only modules using the shared i18n runtime are listed. " +
                 "Changes take effect on the next page load or when the module re-runs.";
-            page.appendChild(footerNote);
 
-            pages.appendChild(page);
-            book.appendChild(pages);
-            wrap.appendChild(book);
-
-            wrap.appendChild(BookShell.nav({
-                page: "Chapter IV — Language",
-                prev: BOB_CHAPTER,
-                next: DATA_CHAPTER,
-            }));
-
-            return wrap;
+            return BookShell.darkPage({
+                children: [topbar, defaultSection, modSection, footerNote],
+                nav: {
+                    page: "Chapter IV — Language · Page 4",
+                    prev: BOB_CHAPTER,
+                    next: DATA_CHAPTER
+                },
+            });
         },
     } as Partial<UIInternal>);
 })();

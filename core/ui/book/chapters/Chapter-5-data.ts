@@ -5,17 +5,6 @@ import type { StorageApi } from "../../../src/types";
 import { LANGUAGE_CHAPTER } from "../constants";
 import type { UIInternal, UIToggleCb } from "../../ui-internal";
 
-interface BookShellRef {
-    nav(opts: {
-        page: string;
-        prev?: number | null;
-        next?: number;
-        nextDisabled?: boolean;
-        home?: boolean;
-        data?: boolean;
-    }): HTMLElement;
-}
-
 (function () {
     "use strict";
 
@@ -23,7 +12,7 @@ interface BookShellRef {
     const UI = Core.UI;
     const Storage: StorageApi | undefined = Core.Storage;
     const Identity = Core.Identity;
-    const BookShell: BookShellRef | undefined = Core.BookShell;
+    const BookShell = Core.BookShell;
 
     if (!UI || !Storage || !Identity || !BookShell) {
         console.error("[Chapter-5] missing Core deps — aborting");
@@ -73,24 +62,6 @@ interface BookShellRef {
                 groups[mod].push(k);
             });
             const sortedModules = Object.keys(groups).sort();
-
-            const wrap = document.createElement("div");
-            wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
-
-            const book = document.createElement("div");
-            book.className = "sb-book";
-            const pages = document.createElement("div");
-            pages.className = "sb-pages";
-            pages.style.background = "#0b1220";
-            pages.style.border = "0";
-
-            const page = document.createElement("div");
-            page.className = "sb-page sb-page-l";
-            page.style.cssText =
-                "display:flex;flex-direction:column;" +
-                "background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);" +
-                "padding:24px 28px 32px;border:0;color:#e5edf8;";
-
             const topbar = document.createElement("div");
             topbar.className = "dm-topbar";
             topbar.innerHTML = `
@@ -100,13 +71,11 @@ interface BookShellRef {
                     <div class="dm-subtitle">Inspect · Export</div>
                 </div>
             `;
-            page.appendChild(topbar);
 
             const body = document.createElement("div");
             body.className = "dm-scroll";
             body.style.flex = "1";
             body.style.minHeight = "0";
-            page.appendChild(body);
 
             // ── Player Identity ────────────────────────────────
             const idDetails = document.createElement("details");
@@ -379,19 +348,15 @@ interface BookShellRef {
             body.appendChild(advDetails);
             body.appendChild(storeDetails);
 
-            pages.appendChild(page);
-            book.appendChild(pages);
-            wrap.appendChild(book);
-
-            wrap.appendChild(BookShell.nav({
-                page: "Chapter V — Data Management",
-                prev: LANGUAGE_CHAPTER,
-                nextDisabled: true,
-                data: false,
-            }));
-
-            S._dmInitialized = true;
-            return wrap;
+            return BookShell.darkPage({
+                children: [topbar, body],
+                nav: {
+                    page: "Chapter V — Data Management · Page 5",
+                    prev: LANGUAGE_CHAPTER,
+                    nextDisabled: true,
+                    data: false
+                },
+            });
         },
 
         _renderDataManagementKeys(container: HTMLElement): void {
@@ -534,15 +499,13 @@ interface BookShellRef {
                 empty.textContent = "No matching keys found.";
                 container.appendChild(empty);
             }
+            const stats = document.getElementById("seed-dm-stats");
+            if (stats) stats.textContent = `${allKeys.length} key${allKeys.length !== 1 ? "s" : ""}`;
         },
 
         _refreshDataManagementList(): void {
             const container = document.getElementById("seed-dm-groups");
-            if (!container) {
-                S._dmInitialized = false;
-                S.render();
-                return;
-            }
+            if (!container) { S.render(); return; }
             S._renderDataManagementKeys(container);
         },
     } as Partial<UIInternal>);

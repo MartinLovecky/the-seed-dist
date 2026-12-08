@@ -198,6 +198,10 @@ import type {
     // Invalidate on storage clear — one canonical path.
     window.addEventListener("seed:storage-cleared", () => Modules.invalidateCache());
     window.addEventListener("seed:identity-changed", () => Modules.invalidateCache());
-
+    window.addEventListener("seed:storage-changed", (e) => {
+        if ((e as CustomEvent<{ key: string }>).detail?.key === settingsKey) {
+            cachedSettings = null;
+        }
+    });
     Core.Modules = Modules;
 })();

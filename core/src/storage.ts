@@ -105,11 +105,10 @@ import { IDENTITY_KEYS } from "./identity";
         },
 
         clear(): void {
+            const prefix = `${SEED!.prefix}${Identity!.syncNamespace()}:`;
             for (let i = localStorage.length - 1; i >= 0; i--) {
                 const k = localStorage.key(i);
-                if (k && k.startsWith(SEED!.prefix) && !IDENTITY_KEYS.has(k)) {
-                    localStorage.removeItem(k);
-                }
+                if (k && k.startsWith(prefix)) localStorage.removeItem(k);
             }
             window.dispatchEvent(new CustomEvent("seed:storage-cleared"));
         },

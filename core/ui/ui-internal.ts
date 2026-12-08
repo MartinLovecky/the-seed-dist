@@ -1,6 +1,5 @@
 // core/ui/ui-internal.ts
 import type { UIApi } from "../src/ui-types";
-import type { ModuleDefinition } from "../src/types";
 
 export interface UIToggleCb {
     (): void;
@@ -14,7 +13,6 @@ export interface UIInternal extends UIApi {
     // Search / filter state used by chapters that expose a list.
     _dmSearch: string;
     _dmFilter: string;
-    _dmInitialized: boolean;
     _scSearch: string;
     _scChip: string;
     _scStatus: "all" | "enabled" | "disabled";
@@ -42,7 +40,6 @@ export interface UIInternal extends UIApi {
         totalEl: HTMLElement,
     ): HTMLElement;
     _refreshDataManagementList(): void;
-    _updateModuleToggles(container: HTMLElement): void;
     _updateIdWarning(): void;
 
     // ── Per-chapter renderers (installed by Chapter-1..5) ──────
@@ -67,21 +64,5 @@ export interface UIInternal extends UIApi {
         totalEl: HTMLElement,
     ): HTMLElement;
     _renderDataManagementKeys(container: HTMLElement): void;
-
-    // ── Chapter I helpers ───────────────────────────────────────
-    _makeModItem(
-        m: ModuleDefinition,
-        updateCbs: UIToggleCb[],
-    ): HTMLElement;
-    _makeGroup(
-        grp: {
-            ids: string[];
-            label: string;
-            rune?: string;
-            cols?: number;
-            note?: string;
-        },
-        updateCbs: UIToggleCb[],
-    ): HTMLElement | null;
     _renderModuleList(container: HTMLElement): void;
 }

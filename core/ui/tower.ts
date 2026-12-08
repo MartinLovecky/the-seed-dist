@@ -67,9 +67,7 @@ interface TowerInternal extends TowerApi {
 
         unregister(label: string, side: string = "left"): void {
             const normalised: "left" | "right" = side === "right" ? "right" : "left";
-            const key = `${normalised}:${label}`;
-            this.buttons.delete(key);
-            this._scheduleRender();
+            if (this.buttons.delete(`${normalised}:${label}`)) this._scheduleRender();
         },
 
         entries(side: "left" | "right"): TowerEntry[] {
@@ -77,13 +75,11 @@ interface TowerInternal extends TowerApi {
         },
 
         _scheduleRender(): void {
-            if (!this._renderScheduled) {
-                this._renderScheduled = true;
-                requestAnimationFrame(() => {
-                    this.render();
-                    this._renderScheduled = false;
-                });
-            }
+            if (this._renderScheduled) return;
+            this._renderScheduled = true;
+            requestAnimationFrame(() => {
+                try { this.render(); } finally { this._renderScheduled = false; }
+            });
         },
 
         ensureCSS(): void {

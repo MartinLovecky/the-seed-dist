@@ -49,4 +49,5 @@ export interface BookShellApi {
     nav(opts: BookShellNavOpts): HTMLElement;
     sizeBtn(): HTMLButtonElement;
     dataBtn(): HTMLButtonElement;
+    darkPage(opts: { children: HTMLElement[]; nav: BookShellNavOpts }): HTMLElement;
 }

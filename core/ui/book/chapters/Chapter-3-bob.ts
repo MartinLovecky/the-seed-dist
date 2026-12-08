@@ -40,24 +40,13 @@ interface BobQueuePanel {
     openQueuePanel(): void;
 }
 
-interface BookShellRef {
-    nav(opts: {
-        page: string;
-        prev?: number | null;
-        next?: number;
-        nextDisabled?: boolean;
-        home?: boolean;
-        data?: boolean;
-    }): HTMLElement;
-}
-
 (function () {
     "use strict";
 
     const Core = (window.__SEED_CORE__ = window.__SEED_CORE__ || {});
     const UI = Core.UI;
     const Modules: ModulesApi | undefined = Core.Modules;
-    const BookShell: BookShellRef | undefined = Core.BookShell;
+    const BookShell = Core.BookShell;
 
     if (!UI || !Modules || !BookShell) {
         console.error("[Chapter-3] missing Core deps — aborting");
@@ -75,24 +64,6 @@ interface BookShellRef {
             const opts = Bob ? Bob.load() : null;
             const langList = Bob && opts ? Bob.getLanguageList() : { "-": "Auto-detect" };
 
-            const wrap = document.createElement("div");
-            wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
-
-            const book = document.createElement("div");
-            book.className = "sb-book";
-
-            const pages = document.createElement("div");
-            pages.className = "sb-pages";
-            pages.style.background = "#0b1220";
-            pages.style.border = "0";
-
-            const page = document.createElement("div");
-            page.className = "sb-page sb-page-l";
-            page.style.cssText =
-                "display:flex;flex-direction:column;" +
-                "background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);" +
-                "padding:24px 28px 32px;border:0;color:#e5edf8;";
-
             const topbar = document.createElement("div");
             topbar.className = "bob-topbar";
             topbar.innerHTML = `
@@ -105,7 +76,6 @@ interface BookShellRef {
                     📋 View queue
                 </button>
             `;
-            page.appendChild(topbar);
 
             topbar.querySelector("#bob-open-queue-btn")?.addEventListener("click", () => {
                 const a = Core.Adapter?.KingAge?.bobTheBuilder as unknown as BobQueuePanel | undefined;
@@ -143,16 +113,14 @@ interface BookShellRef {
                         then return to wake the mason's settings.
                     </div>
                 `;
-                page.appendChild(empty);
-                pages.appendChild(page);
-                book.appendChild(pages);
-                wrap.appendChild(book);
-                wrap.appendChild(BookShell.nav({
-                    page: "Chapter III — Bob the Builder",
-                    prev: MARKET_CHAPTER,
-                    next: LANGUAGE_CHAPTER,
-                }));
-                return wrap;
+                return BookShell.darkPage({
+                    children: [topbar, empty],
+                    nav: {
+                        page: "Chapter III — Bob the Builder · Page 3",
+                        prev: MARKET_CHAPTER,
+                        next: LANGUAGE_CHAPTER
+                    },
+                });
             }
 
             const scroll = document.createElement("div");
@@ -219,10 +187,14 @@ interface BookShellRef {
                 if (typeof min === "number") inp.min = String(min);
                 if (typeof max === "number") inp.max = String(max);
                 inp.addEventListener("input", () => {
-                    const v = parseInt(inp.value, 10);
-                    opts[key] = (isNaN(v) ? 0 : v) as never;
+                    let v = parseInt(inp.value, 10);
+                    if (isNaN(v)) return;
+                    if (typeof min === "number") v = Math.max(min, v);
+                    if (typeof max === "number") v = Math.min(max, v);
+                    opts[key] = v as never;
                     persist();
                 });
+                inp.addEventListener("blur", () => { inp.value = String(opts[key] ?? 0); });
 
                 row.appendChild(lbl);
                 row.appendChild(inp);
@@ -298,23 +270,18 @@ interface BookShellRef {
             }
             addSelectRow(sLang, "forcedLanguage", "Display language", langOptions);
             scroll.appendChild(sLang);
-
-            page.appendChild(scroll);
-
             const footerNote = document.createElement("div");
             footerNote.className = "bob-footer-note";
             footerNote.textContent = "Settings apply to the next page load. Open a building page to see them in effect.";
-            page.appendChild(footerNote);
 
-            pages.appendChild(page);
-            book.appendChild(pages);
-            wrap.appendChild(book);
-            wrap.appendChild(BookShell.nav({
-                page: "Chapter III — Bob the Builder",
-                prev: MARKET_CHAPTER,
-                next: LANGUAGE_CHAPTER,
-            }));
-            return wrap;
+            return BookShell.darkPage({
+                children: [topbar, scroll, footerNote],
+                nav: {
+                    page: "Chapter III — Bob the Builder · Page 3",
+                    prev: MARKET_CHAPTER,
+                    next: LANGUAGE_CHAPTER
+                },
+            });
         },
     } as Partial<UIInternal>);
 })();

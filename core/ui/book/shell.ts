@@ -119,6 +119,27 @@ import type { UIInternal } from "../ui-internal";
             return wrap;
         },
 
+        darkPage(opts: { children: HTMLElement[]; nav: BookShellNavOpts }): HTMLElement {
+            const wrap = document.createElement("div");
+            wrap.style.cssText = "width:100%;min-width:0;display:flex;flex-direction:column;";
+            const book = document.createElement("div");
+            book.className = "sb-book";
+            const pages = document.createElement("div");
+            pages.className = "sb-pages";
+            pages.style.cssText = "background:#0b1220;border:0;";
+            const page = document.createElement("div");
+            page.className = "sb-page sb-page-l";
+            page.style.cssText =
+                "display:flex;flex-direction:column;" +
+                "background:linear-gradient(180deg,#0b1220 0%,#0a101c 100%);" +
+                "padding:24px 28px 32px;border:0;color:#e5edf8;";
+            page.append(...opts.children);
+            pages.appendChild(page);
+            book.appendChild(pages);
+            wrap.append(book, this.nav(opts.nav));
+            return wrap;
+        },
+
         nav(opts: BookShellNavOpts): HTMLElement {
             const { page, prev, next, nextDisabled, home = true, data = true } = opts;
             const nav = document.createElement("div");

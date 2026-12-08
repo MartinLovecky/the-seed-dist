@@ -1,21 +1,10 @@
 // core/ui/book/chapters/Chapter-1-modules.ts
 export { };
 
-import type { StorageApi,  ModulesApi, ModuleDefinition  } from "../../../src/types";
+import type { StorageApi, ModulesApi, ModuleDefinition } from "../../../src/types";
 import { buildContext } from "../../../src/context";
 import { MARKET_CHAPTER } from "../constants";
 import type { UIInternal, UIToggleCb } from "../../ui-internal";
-
-interface BookShellRef {
-    nav(opts: {
-        page: string;
-        prev?: number | null;
-        next?: number;
-        nextDisabled?: boolean;
-        home?: boolean;
-        data?: boolean;
-    }): HTMLElement;
-}
 
 (function () {
     "use strict";
@@ -24,7 +13,7 @@ interface BookShellRef {
     const UI = Core.UI;
     const Modules: ModulesApi | undefined = Core.Modules;
     const Storage: StorageApi | undefined = Core.Storage;
-    const BookShell: BookShellRef | undefined = Core.BookShell;
+    const BookShell = Core.BookShell;
 
     if (!UI || !Modules || !Storage || !BookShell) {
         console.error("[Chapter-1] missing Core deps — aborting");
@@ -34,69 +23,6 @@ interface BookShellRef {
     const S = UI as UIInternal;
 
     Object.assign(UI, {
-        _makeModItem(m: ModuleDefinition, _updateCbs: UIToggleCb[]): HTMLElement {
-            const on = Modules.isEnabled(m.id);
-            const item = document.createElement("div");
-            item.className = "sb-mod" + (on ? " is-on" : "");
-            item.dataset.modId = m.id;
-            item.title = m.description || "";
-
-            const nameEl = document.createElement("div");
-            nameEl.className = "sb-mod-name";
-            nameEl.textContent = m.title || m.id;
-
-            const seal = document.createElement("div");
-            seal.className = "sb-seal";
-            seal.textContent = on ? "✦" : "·";
-
-            item.appendChild(nameEl);
-            item.appendChild(seal);
-            return item;
-        },
-
-        _makeGroup(
-            grp: { ids: string[]; label: string; rune?: string; cols?: number; note?: string },
-            updateCbs: UIToggleCb[],
-        ): HTMLElement | null {
-            const mods = grp.ids
-                .map((id) => Modules.registry.get(id))
-                .filter((m): m is ModuleDefinition => Boolean(m));
-            if (!mods.length) return null;
-
-            const enabledCount = (): number => mods.filter((m) => Modules.isEnabled(m.id)).length;
-            const wrap = document.createElement("div");
-            wrap.className = "sb-group";
-            const hdr = document.createElement("div");
-            hdr.className = "sb-group-hdr";
-            const nameEl = document.createElement("div");
-            nameEl.className = "sb-group-name";
-            nameEl.innerHTML = `<span class="sb-group-rune">${grp.rune || "✦"}</span> ${grp.label}`;
-            const ct = document.createElement("div");
-            ct.className = "sb-group-ct";
-            ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
-
-            hdr.appendChild(nameEl);
-            hdr.appendChild(ct);
-            wrap.appendChild(hdr);
-
-            updateCbs.push(() => {
-                ct.textContent = `${enabledCount()} / ${mods.length} awakened`;
-            });
-
-            const grid = document.createElement("div");
-            grid.className = `sb-grid sbg${grp.cols || 5}`;
-            mods.forEach((m) => grid.appendChild((this as UIInternal)._makeModItem(m, updateCbs)));
-            wrap.appendChild(grid);
-
-            if (grp.note) {
-                const note = document.createElement("div");
-                note.className = "sb-note";
-                note.textContent = grp.note;
-                wrap.appendChild(note);
-            }
-            return wrap;
-        },
-
         _renderModulesSpread(_updateCbs: UIToggleCb[], _totalEl: HTMLElement): HTMLElement {
             const allMods = Array.from(Modules.registry.values());
             const wrap = document.createElement("div");
@@ -150,7 +76,7 @@ interface BookShellRef {
             searchWrap.className = "sc-search-wrap";
             searchWrap.innerHTML = `
                 <span class="sc-search-icon">🔍</span>
-                <input type="text" class="sc-search" placeholder="Search modules by name or description…" value="${S._scSearch || ""}">
+                <input type="text" class="sc-search" placeholder="Search modules by name or description…">
                 <span class="sc-search-hint">Ctrl K</span>
             `;
             page.appendChild(searchWrap);
@@ -159,6 +85,7 @@ interface BookShellRef {
             listContainer.className = "sc-list";
 
             const searchInput = searchWrap.querySelector<HTMLInputElement>(".sc-search")!;
+            searchInput.value = S._scSearch || "";
             searchInput.addEventListener("input", () => {
                 S._scSearch = searchInput.value.toLowerCase();
                 S._renderModuleList(listContainer);
@@ -228,8 +155,10 @@ interface BookShellRef {
             resetBtn.className = "sb-btn";
             resetBtn.textContent = "Restore All";
             resetBtn.addEventListener("click", () => {
-                Storage.del(Modules.settingsKey);
-                Modules.invalidateCache();
+                for (const m of Modules.registry.values()) {
+                    const def = m.defaultEnabled ?? false;
+                    if (Modules.isEnabled(m.id) !== def) Modules.setEnabled(m.id, def);
+                }
                 S.render();
                 Modules.runAll(buildContext());
             });
@@ -246,7 +175,7 @@ interface BookShellRef {
             wrap.appendChild(book);
 
             wrap.appendChild(BookShell.nav({
-                page: "Chapter I — The Enchantments",
+                page: "Chapter I — The Enchantments · Page 1",
                 prev: null,
                 next: MARKET_CHAPTER,
                 home: false,
